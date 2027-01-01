@@ -13,6 +13,7 @@ class CommitCommentEventComment implements SdkJsonModel {
   final int? position;
   final int? line;
   final String? commitId;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String? createdAt;
@@ -65,54 +66,80 @@ class CommitCommentEventComment implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? reactions = sdkOmittedValue,
-  }) => CommitCommentEventComment(
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as ReactionRollup?,
-  );
+  }) =>
+      CommitCommentEventComment(
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as ReactionRollup?,
+      );
 
-  factory CommitCommentEventComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitCommentEventComment(
-    htmlUrl: json['html_url'] as String?,
-    url: json['url'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    body: json['body'] as String?,
-    path: json['path'] as String?,
-    position: (json['position'] as num?)?.toInt(),
-    line: (json['line'] as num?)?.toInt(),
-    commitId: json['commit_id'] as String?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    reactions: json['reactions'] != null ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CommitCommentEventComment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitCommentEventComment(
+            htmlUrl: json['html_url'] as String?,
+            url: json['url'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            body: json['body'] as String?,
+            path: json['path'] as String?,
+            position: (json['position'] as num?)?.toInt(),
+            line: (json['line'] as num?)?.toInt(),
+            commitId: json['commit_id'] as String?,
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            reactions: json['reactions'] != null
+                ? ReactionRollup.fromJson(
+                    json['reactions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (htmlUrl case final value?) 'html_url': value,
-    if (url case final value?) 'url': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (body case final value?) 'body': value,
-    if (path case final value?) 'path': value,
-    if (position case final value?) 'position': value,
-    if (line case final value?) 'line': value,
-    if (commitId case final value?) 'commit_id': value,
-    if (user case final value?) 'user': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (reactions case final value?) 'reactions': value.toJson(),
-  };
+        if (htmlUrl case final value?) 'html_url': value,
+        if (url case final value?) 'url': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (body case final value?) 'body': value,
+        if (path case final value?) 'path': value,
+        if (position case final value?) 'position': value,
+        if (line case final value?) 'line': value,
+        if (commitId case final value?) 'commit_id': value,
+        if (user case final value?) 'user': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (reactions case final value?) 'reactions': value.toJson(),
+      };
 }
 
 class CommitCommentEvent implements SdkJsonModel {
@@ -121,27 +148,39 @@ class CommitCommentEvent implements SdkJsonModel {
 
   const CommitCommentEvent({required this.action, required this.comment});
 
-  CommitCommentEvent Function({String action, CommitCommentEventComment comment}) get copyWith => _copyWith;
+  CommitCommentEvent Function(
+      {String action,
+      CommitCommentEventComment comment}) get copyWith => _copyWith;
 
   CommitCommentEvent _copyWith({
     Object? action = sdkOmittedValue,
     Object? comment = sdkOmittedValue,
-  }) => CommitCommentEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as CommitCommentEventComment,
-  );
+  }) =>
+      CommitCommentEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as CommitCommentEventComment,
+      );
 
-  factory CommitCommentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommitCommentEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    comment: sdkRequired<CommitCommentEventComment>(
-      json['comment'] != null ? CommitCommentEventComment.fromJson(json['comment'] as Map<String, dynamic>) : null,
-      'comment',
-    ),
-  ), json);
+  factory CommitCommentEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommitCommentEvent(
+            action: sdkRequired<String>(json['action'] as String?, 'action'),
+            comment: sdkRequired<CommitCommentEventComment>(
+              json['comment'] != null
+                  ? CommitCommentEventComment.fromJson(
+                      json['comment'] as Map<String, dynamic>)
+                  : null,
+              'comment',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'comment': comment.toJson(),
-  };
+        'action': action,
+        'comment': comment.toJson(),
+      };
 }

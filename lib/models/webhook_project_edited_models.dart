@@ -9,21 +9,25 @@ class WebhookProjectEditedChangesBody implements SdkJsonModel {
 
   const WebhookProjectEditedChangesBody({required this.from});
 
-  WebhookProjectEditedChangesBody Function({String from}) get copyWith => _copyWith;
+  WebhookProjectEditedChangesBody Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookProjectEditedChangesBody _copyWith({Object? from = sdkOmittedValue}) => WebhookProjectEditedChangesBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookProjectEditedChangesBody _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookProjectEditedChangesBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookProjectEditedChangesBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectEditedChangesBody(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookProjectEditedChangesBody(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookProjectEditedChangesName implements SdkJsonModel {
@@ -32,21 +36,25 @@ class WebhookProjectEditedChangesName implements SdkJsonModel {
 
   const WebhookProjectEditedChangesName({required this.from});
 
-  WebhookProjectEditedChangesName Function({String from}) get copyWith => _copyWith;
+  WebhookProjectEditedChangesName Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookProjectEditedChangesName _copyWith({Object? from = sdkOmittedValue}) => WebhookProjectEditedChangesName(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookProjectEditedChangesName _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookProjectEditedChangesName(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookProjectEditedChangesName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectEditedChangesName(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookProjectEditedChangesName(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// The changes to the project if the action was `edited`.
@@ -64,43 +72,63 @@ class WebhookProjectEditedChanges implements SdkJsonModel {
   WebhookProjectEditedChanges _copyWith({
     Object? body = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => WebhookProjectEditedChanges(
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhookProjectEditedChangesBody?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as WebhookProjectEditedChangesName?,
-  );
+  }) =>
+      WebhookProjectEditedChanges(
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhookProjectEditedChangesBody?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as WebhookProjectEditedChangesName?,
+      );
 
-  factory WebhookProjectEditedChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookProjectEditedChanges(
-    body: json['body'] != null ? WebhookProjectEditedChangesBody.fromJson(json['body'] as Map<String, dynamic>) : null,
-    name: json['name'] != null ? WebhookProjectEditedChangesName.fromJson(json['name'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookProjectEditedChanges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectEditedChanges(
+            body: json['body'] != null
+                ? WebhookProjectEditedChangesBody.fromJson(
+                    json['body'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] != null
+                ? WebhookProjectEditedChangesName.fromJson(
+                    json['name'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'body': value.toJson(),
-    if (name case final value?) 'name': value.toJson(),
-  };
+        if (body case final value?) 'body': value.toJson(),
+        if (name case final value?) 'name': value.toJson(),
+      };
 }
 
 class WebhookProjectEdited implements SdkJsonModel {
   final WebhookProjectEditedAction action;
+
   /// The changes to the project if the action was `edited`.
   final WebhookProjectEditedChanges? changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
   final WebhooksProject project;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -135,56 +163,89 @@ class WebhookProjectEdited implements SdkJsonModel {
     Object? project = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookProjectEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookProjectEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookProjectEditedChanges?,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    project: identical(project, sdkOmittedValue) ? this.project : project as WebhooksProject,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookProjectEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookProjectEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookProjectEditedChanges?,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        project: identical(project, sdkOmittedValue)
+            ? this.project
+            : project as WebhooksProject,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookProjectEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookProjectEdited(
-    action: sdkRequired<WebhookProjectEditedAction>(
-      json['action'] != null ? WebhookProjectEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: json['changes'] != null
-      ? WebhookProjectEditedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-      : null,
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    project: sdkRequired<WebhooksProject>(
-      json['project'] != null ? WebhooksProject.fromJson(json['project'] as Map<String, dynamic>) : null,
-      'project',
-    ),
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookProjectEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectEdited(
+            action: sdkRequired<WebhookProjectEditedAction>(
+              json['action'] != null
+                  ? WebhookProjectEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: json['changes'] != null
+                ? WebhookProjectEditedChanges.fromJson(
+                    json['changes'] as Map<String, dynamic>)
+                : null,
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            project: sdkRequired<WebhooksProject>(
+              json['project'] != null
+                  ? WebhooksProject.fromJson(
+                      json['project'] as Map<String, dynamic>)
+                  : null,
+              'project',
+            ),
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (changes case final value?) 'changes': value.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'project': project.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        if (changes case final value?) 'changes': value.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'project': project.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

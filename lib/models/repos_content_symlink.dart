@@ -8,32 +8,38 @@ class ContentSymlinkLinks implements SdkJsonModel {
   final String? html;
   final String self;
 
-  const ContentSymlinkLinks({required this.git, required this.html, required this.self});
+  const ContentSymlinkLinks(
+      {required this.git, required this.html, required this.self});
 
-  ContentSymlinkLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  ContentSymlinkLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   ContentSymlinkLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => ContentSymlinkLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      ContentSymlinkLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory ContentSymlinkLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSymlinkLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory ContentSymlinkLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSymlinkLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 /// An object describing a symlink
@@ -90,52 +96,71 @@ class ContentSymlink implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? downloadUrl = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => ContentSymlink(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentSymlinkType,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ContentSymlinkLinks,
-  );
+  }) =>
+      ContentSymlink(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentSymlinkType,
+        target:
+            identical(target, sdkOmittedValue) ? this.target : target as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ContentSymlinkLinks,
+      );
 
-  factory ContentSymlink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSymlink(
-    type: sdkRequired<ContentSymlinkType>(
-      json['type'] != null ? ContentSymlinkType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    target: sdkRequired<String>(json['target'] as String?, 'target'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: json['git_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    links: sdkRequired<ContentSymlinkLinks>(
-      json['_links'] != null ? ContentSymlinkLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-  ), json);
+  factory ContentSymlink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContentSymlink(
+        type: sdkRequired<ContentSymlinkType>(
+          json['type'] != null
+              ? ContentSymlinkType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        target: sdkRequired<String>(json['target'] as String?, 'target'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        gitUrl: json['git_url'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        downloadUrl: json['download_url'] as String?,
+        links: sdkRequired<ContentSymlinkLinks>(
+          json['_links'] != null
+              ? ContentSymlinkLinks.fromJson(
+                  json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'target': target,
-    'size': size,
-    'name': name,
-    'path': path,
-    'sha': sha,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'download_url': downloadUrl,
-    '_links': links.toJson(),
-  };
+        'type': type.toJson(),
+        'target': target,
+        'size': size,
+        'name': name,
+        'path': path,
+        'sha': sha,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'download_url': downloadUrl,
+        '_links': links.toJson(),
+      };
 }

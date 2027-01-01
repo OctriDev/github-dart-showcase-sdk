@@ -6,18 +6,25 @@ part of 'code_scanning_code_scanning_variant.dart';
 class CodeScanningVariantAnalysisRepoTask implements SdkJsonModel {
   /// A GitHub repository.
   final SimpleRepository repository;
+
   /// The new status of the CodeQL variant analysis repository task.
   final CodeScanningVariantAnalysisStatus analysisStatus;
+
   /// The size of the artifact. This is only available for successful analyses.
   final int? artifactSizeInBytes;
+
   /// The number of results in the case of a successful analysis. This is only available for successful analyses.
   final int? resultCount;
+
   /// The reason of the failure of this repo task. This is only available if the repository task has failed.
   final String? failureMessage;
+
   /// The SHA of the commit the CodeQL database was built against. This is only available for successful analyses.
   final String? databaseCommitSha;
+
   /// The source location prefix to use. This is only available for successful analyses.
   final String? sourceLocationPrefix;
+
   /// The URL of the artifact. This is only available for successful analyses.
   final String? artifactUrl;
 
@@ -52,58 +59,85 @@ class CodeScanningVariantAnalysisRepoTask implements SdkJsonModel {
     Object? databaseCommitSha = sdkOmittedValue,
     Object? sourceLocationPrefix = sdkOmittedValue,
     Object? artifactUrl = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisRepoTask(
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as SimpleRepository,
-    analysisStatus: identical(
-      analysisStatus,
-      sdkOmittedValue,
-    ) ? this.analysisStatus : analysisStatus as CodeScanningVariantAnalysisStatus,
-    artifactSizeInBytes: identical(
-      artifactSizeInBytes,
-      sdkOmittedValue,
-    ) ? this.artifactSizeInBytes : artifactSizeInBytes as int?,
-    resultCount: identical(resultCount, sdkOmittedValue) ? this.resultCount : resultCount as int?,
-    failureMessage: identical(failureMessage, sdkOmittedValue) ? this.failureMessage : failureMessage as String?,
-    databaseCommitSha: identical(
-      databaseCommitSha,
-      sdkOmittedValue,
-    ) ? this.databaseCommitSha : databaseCommitSha as String?,
-    sourceLocationPrefix: identical(
-      sourceLocationPrefix,
-      sdkOmittedValue,
-    ) ? this.sourceLocationPrefix : sourceLocationPrefix as String?,
-    artifactUrl: identical(artifactUrl, sdkOmittedValue) ? this.artifactUrl : artifactUrl as String?,
-  );
+  }) =>
+      CodeScanningVariantAnalysisRepoTask(
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as SimpleRepository,
+        analysisStatus: identical(
+          analysisStatus,
+          sdkOmittedValue,
+        )
+            ? this.analysisStatus
+            : analysisStatus as CodeScanningVariantAnalysisStatus,
+        artifactSizeInBytes: identical(
+          artifactSizeInBytes,
+          sdkOmittedValue,
+        )
+            ? this.artifactSizeInBytes
+            : artifactSizeInBytes as int?,
+        resultCount: identical(resultCount, sdkOmittedValue)
+            ? this.resultCount
+            : resultCount as int?,
+        failureMessage: identical(failureMessage, sdkOmittedValue)
+            ? this.failureMessage
+            : failureMessage as String?,
+        databaseCommitSha: identical(
+          databaseCommitSha,
+          sdkOmittedValue,
+        )
+            ? this.databaseCommitSha
+            : databaseCommitSha as String?,
+        sourceLocationPrefix: identical(
+          sourceLocationPrefix,
+          sdkOmittedValue,
+        )
+            ? this.sourceLocationPrefix
+            : sourceLocationPrefix as String?,
+        artifactUrl: identical(artifactUrl, sdkOmittedValue)
+            ? this.artifactUrl
+            : artifactUrl as String?,
+      );
 
-  factory CodeScanningVariantAnalysisRepoTask.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisRepoTask(
-    repository: sdkRequired<SimpleRepository>(
-      json['repository'] != null ? SimpleRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    analysisStatus: sdkRequired<CodeScanningVariantAnalysisStatus>(
-      json['analysis_status'] != null
-        ? CodeScanningVariantAnalysisStatus.fromJson(json['analysis_status'] as String)
-        : null,
-      'analysis_status',
-    ),
-    artifactSizeInBytes: (json['artifact_size_in_bytes'] as num?)?.toInt(),
-    resultCount: (json['result_count'] as num?)?.toInt(),
-    failureMessage: json['failure_message'] as String?,
-    databaseCommitSha: json['database_commit_sha'] as String?,
-    sourceLocationPrefix: json['source_location_prefix'] as String?,
-    artifactUrl: json['artifact_url'] as String?,
-  ), json);
+  factory CodeScanningVariantAnalysisRepoTask.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisRepoTask(
+            repository: sdkRequired<SimpleRepository>(
+              json['repository'] != null
+                  ? SimpleRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            analysisStatus: sdkRequired<CodeScanningVariantAnalysisStatus>(
+              json['analysis_status'] != null
+                  ? CodeScanningVariantAnalysisStatus.fromJson(
+                      json['analysis_status'] as String)
+                  : null,
+              'analysis_status',
+            ),
+            artifactSizeInBytes:
+                (json['artifact_size_in_bytes'] as num?)?.toInt(),
+            resultCount: (json['result_count'] as num?)?.toInt(),
+            failureMessage: json['failure_message'] as String?,
+            databaseCommitSha: json['database_commit_sha'] as String?,
+            sourceLocationPrefix: json['source_location_prefix'] as String?,
+            artifactUrl: json['artifact_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository': repository.toJson(),
-    'analysis_status': analysisStatus.toJson(),
-    if (artifactSizeInBytes case final value?) 'artifact_size_in_bytes': value,
-    if (resultCount case final value?) 'result_count': value,
-    if (failureMessage case final value?) 'failure_message': value,
-    if (databaseCommitSha case final value?) 'database_commit_sha': value,
-    if (sourceLocationPrefix case final value?) 'source_location_prefix': value,
-    if (artifactUrl case final value?) 'artifact_url': value,
-  };
+        'repository': repository.toJson(),
+        'analysis_status': analysisStatus.toJson(),
+        if (artifactSizeInBytes case final value?)
+          'artifact_size_in_bytes': value,
+        if (resultCount case final value?) 'result_count': value,
+        if (failureMessage case final value?) 'failure_message': value,
+        if (databaseCommitSha case final value?) 'database_commit_sha': value,
+        if (sourceLocationPrefix case final value?)
+          'source_location_prefix': value,
+        if (artifactUrl case final value?) 'artifact_url': value,
+      };
 }

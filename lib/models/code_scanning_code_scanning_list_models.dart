@@ -4,63 +4,72 @@
 part of 'code_scanning_code_scanning_list.dart';
 
 final class CodeScanningListAlertsForOrgSort {
-
   final String value;
 
   const CodeScanningListAlertsForOrgSort._(this.value);
 
-  factory CodeScanningListAlertsForOrgSort.fromJson(String value) => CodeScanningListAlertsForOrgSort._(value);
+  factory CodeScanningListAlertsForOrgSort.fromJson(String value) =>
+      CodeScanningListAlertsForOrgSort._(value);
 
   static const created = CodeScanningListAlertsForOrgSort._('created');
   static const updated = CodeScanningListAlertsForOrgSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CodeScanningListAlertsForOrgSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CodeScanningListAlertsForOrgSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CodeScanningListAlertsForRepoSort {
-
   final String value;
 
   const CodeScanningListAlertsForRepoSort._(this.value);
 
-  factory CodeScanningListAlertsForRepoSort.fromJson(String value) => CodeScanningListAlertsForRepoSort._(value);
+  factory CodeScanningListAlertsForRepoSort.fromJson(String value) =>
+      CodeScanningListAlertsForRepoSort._(value);
 
   static const created = CodeScanningListAlertsForRepoSort._('created');
   static const updated = CodeScanningListAlertsForRepoSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CodeScanningListAlertsForRepoSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CodeScanningListAlertsForRepoSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CodeScanningListRecentAnalysesSort {
-
   final String value;
 
   const CodeScanningListRecentAnalysesSort._(this.value);
 
-  factory CodeScanningListRecentAnalysesSort.fromJson(String value) => CodeScanningListRecentAnalysesSort._(value);
+  factory CodeScanningListRecentAnalysesSort.fromJson(String value) =>
+      CodeScanningListRecentAnalysesSort._(value);
 
   static const created = CodeScanningListRecentAnalysesSort._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CodeScanningListRecentAnalysesSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CodeScanningListRecentAnalysesSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

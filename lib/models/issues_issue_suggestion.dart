@@ -7,29 +7,41 @@ part of 'issues_issue.dart';
 class IssueSuggestion implements SdkJsonModel {
   /// The unique identifier of the suggestion.
   final int id;
+
   /// The unique identifier of the issue the suggestion applies to.
   final int issueId;
+
   /// The kind of change proposed.
   final IssueSuggestionAction action;
+
   /// The suggestion's lifecycle state.
   final IssueSuggestionState state;
+
   /// The identifier of the target the change applies to (issue type, label, field, assignee, or duplicate issue), when
   /// applicable.
   final int? targetId;
+
   /// The proposed value, when applicable. An array for multi-select field suggestions.
   final IssueSuggestionTargetValue? targetValue;
+
   /// The rationale the actor provided for the suggestion.
   final String? rationale;
+
   /// The actor's confidence level in the suggestion.
   final IssueSuggestionConfidence? confidence;
+
   /// The unique identifier of the actor that proposed the suggestion.
   final int? actorId;
+
   /// The identifier of the timeline event created when the suggestion was approved, when applicable.
   final int? issueEventId;
+
   /// The unique identifier of the user who approved or dismissed the suggestion.
   final int? resolvedBy;
+
   /// The time the suggestion was created.
   final String createdAt;
+
   /// The time the suggestion was last updated.
   final String updatedAt;
 
@@ -79,61 +91,98 @@ class IssueSuggestion implements SdkJsonModel {
     Object? resolvedBy = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => IssueSuggestion(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
-    action: identical(action, sdkOmittedValue) ? this.action : action as IssueSuggestionAction,
-    state: identical(state, sdkOmittedValue) ? this.state : state as IssueSuggestionState,
-    targetId: identical(targetId, sdkOmittedValue) ? this.targetId : targetId as int?,
-    targetValue: identical(
-      targetValue,
-      sdkOmittedValue,
-    ) ? this.targetValue : targetValue as IssueSuggestionTargetValue?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    confidence: identical(confidence, sdkOmittedValue) ? this.confidence : confidence as IssueSuggestionConfidence?,
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as int?,
-    issueEventId: identical(issueEventId, sdkOmittedValue) ? this.issueEventId : issueEventId as int?,
-    resolvedBy: identical(resolvedBy, sdkOmittedValue) ? this.resolvedBy : resolvedBy as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      IssueSuggestion(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issueId:
+            identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as IssueSuggestionAction,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as IssueSuggestionState,
+        targetId: identical(targetId, sdkOmittedValue)
+            ? this.targetId
+            : targetId as int?,
+        targetValue: identical(
+          targetValue,
+          sdkOmittedValue,
+        )
+            ? this.targetValue
+            : targetValue as IssueSuggestionTargetValue?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        confidence: identical(confidence, sdkOmittedValue)
+            ? this.confidence
+            : confidence as IssueSuggestionConfidence?,
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as int?,
+        issueEventId: identical(issueEventId, sdkOmittedValue)
+            ? this.issueEventId
+            : issueEventId as int?,
+        resolvedBy: identical(resolvedBy, sdkOmittedValue)
+            ? this.resolvedBy
+            : resolvedBy as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory IssueSuggestion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueSuggestion(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueId: sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
-    action: sdkRequired<IssueSuggestionAction>(
-      json['action'] != null ? IssueSuggestionAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    state: sdkRequired<IssueSuggestionState>(
-      json['state'] != null ? IssueSuggestionState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    targetId: (json['target_id'] as num?)?.toInt(),
-    targetValue: json['target_value'] != null ? IssueSuggestionTargetValue.fromJson(json['target_value']) : null,
-    rationale: json['rationale'] as String?,
-    confidence: json['confidence'] != null ? IssueSuggestionConfidence.fromJson(json['confidence'] as String) : null,
-    actorId: (json['actor_id'] as num?)?.toInt(),
-    issueEventId: (json['issue_event_id'] as num?)?.toInt(),
-    resolvedBy: (json['resolved_by'] as num?)?.toInt(),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory IssueSuggestion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueSuggestion(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        issueId:
+            sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
+        action: sdkRequired<IssueSuggestionAction>(
+          json['action'] != null
+              ? IssueSuggestionAction.fromJson(json['action'] as String)
+              : null,
+          'action',
+        ),
+        state: sdkRequired<IssueSuggestionState>(
+          json['state'] != null
+              ? IssueSuggestionState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        targetId: (json['target_id'] as num?)?.toInt(),
+        targetValue: json['target_value'] != null
+            ? IssueSuggestionTargetValue.fromJson(json['target_value'])
+            : null,
+        rationale: json['rationale'] as String?,
+        confidence: json['confidence'] != null
+            ? IssueSuggestionConfidence.fromJson(json['confidence'] as String)
+            : null,
+        actorId: (json['actor_id'] as num?)?.toInt(),
+        issueEventId: (json['issue_event_id'] as num?)?.toInt(),
+        resolvedBy: (json['resolved_by'] as num?)?.toInt(),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'issue_id': issueId,
-    'action': action.toJson(),
-    'state': state.toJson(),
-    'target_id': targetId,
-    'target_value': targetValue?.toJson(),
-    'rationale': rationale,
-    'confidence': confidence?.toJson(),
-    'actor_id': actorId,
-    'issue_event_id': issueEventId,
-    'resolved_by': resolvedBy,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'issue_id': issueId,
+        'action': action.toJson(),
+        'state': state.toJson(),
+        'target_id': targetId,
+        'target_value': targetValue?.toJson(),
+        'rationale': rationale,
+        'confidence': confidence?.toJson(),
+        'actor_id': actorId,
+        'issue_event_id': issueEventId,
+        'resolved_by': resolvedBy,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

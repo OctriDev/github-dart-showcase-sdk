@@ -11,23 +11,39 @@ class AgentAutomationsGetAutomationResponseTriggers implements SdkJsonModel {
   final AgentAutomationsGetAutomationResponseTriggersIssueOpened? issueOpened;
   final AgentAutomationsGetAutomationResponseTriggersIssueLabeled? issueLabeled;
   final AgentAutomationsGetAutomationResponseTriggersWorkflowRun? workflowRun;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestOpened? pullRequestOpened;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize? pullRequestSynchronize;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestMerged? pullRequestMerged;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestOpened?
+      pullRequestOpened;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize?
+      pullRequestSynchronize;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestMerged?
+      pullRequestMerged;
   final AgentAutomationsGetAutomationResponseTriggersIssueComment? issueComment;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestComment? pullRequestComment;
-  final AgentAutomationsGetAutomationResponseTriggersDiscussionOpened? discussionOpened;
-  final AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated? discussionUpdated;
-  final AgentAutomationsGetAutomationResponseTriggersDiscussionComment? discussionComment;
-  final AgentAutomationsGetAutomationResponseTriggersIssueAssigned? issueAssigned;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned? pullRequestAssigned;
-  final AgentAutomationsGetAutomationResponseTriggersSubIssueAdded? subIssueAdded;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview? pullRequestReadyForReview;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled? pullRequestLabeled;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict? pullRequestMergeConflict;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted;
-  final AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested? pullRequestReviewRequested;
-  final AgentAutomationsGetAutomationResponseTriggersAutomationCompleted? automationCompleted;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestComment?
+      pullRequestComment;
+  final AgentAutomationsGetAutomationResponseTriggersDiscussionOpened?
+      discussionOpened;
+  final AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated?
+      discussionUpdated;
+  final AgentAutomationsGetAutomationResponseTriggersDiscussionComment?
+      discussionComment;
+  final AgentAutomationsGetAutomationResponseTriggersIssueAssigned?
+      issueAssigned;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned?
+      pullRequestAssigned;
+  final AgentAutomationsGetAutomationResponseTriggersSubIssueAdded?
+      subIssueAdded;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview?
+      pullRequestReadyForReview;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled?
+      pullRequestLabeled;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict?
+      pullRequestMergeConflict;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted?
+      pullRequestReviewSubmitted;
+  final AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested?
+      pullRequestReviewRequested;
+  final AgentAutomationsGetAutomationResponseTriggersAutomationCompleted?
+      automationCompleted;
 
   const AgentAutomationsGetAutomationResponseTriggers({
     this.interval,
@@ -58,23 +74,37 @@ class AgentAutomationsGetAutomationResponseTriggers implements SdkJsonModel {
     AgentAutomationsGetAutomationResponseTriggersIssueOpened? issueOpened,
     AgentAutomationsGetAutomationResponseTriggersIssueLabeled? issueLabeled,
     AgentAutomationsGetAutomationResponseTriggersWorkflowRun? workflowRun,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestOpened? pullRequestOpened,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize? pullRequestSynchronize,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestMerged? pullRequestMerged,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestOpened?
+        pullRequestOpened,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize?
+        pullRequestSynchronize,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestMerged?
+        pullRequestMerged,
     AgentAutomationsGetAutomationResponseTriggersIssueComment? issueComment,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestComment? pullRequestComment,
-    AgentAutomationsGetAutomationResponseTriggersDiscussionOpened? discussionOpened,
-    AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated? discussionUpdated,
-    AgentAutomationsGetAutomationResponseTriggersDiscussionComment? discussionComment,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestComment?
+        pullRequestComment,
+    AgentAutomationsGetAutomationResponseTriggersDiscussionOpened?
+        discussionOpened,
+    AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated?
+        discussionUpdated,
+    AgentAutomationsGetAutomationResponseTriggersDiscussionComment?
+        discussionComment,
     AgentAutomationsGetAutomationResponseTriggersIssueAssigned? issueAssigned,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned? pullRequestAssigned,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned?
+        pullRequestAssigned,
     AgentAutomationsGetAutomationResponseTriggersSubIssueAdded? subIssueAdded,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview? pullRequestReadyForReview,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled? pullRequestLabeled,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict? pullRequestMergeConflict,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted? pullRequestReviewSubmitted,
-    AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested? pullRequestReviewRequested,
-    AgentAutomationsGetAutomationResponseTriggersAutomationCompleted? automationCompleted,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview?
+        pullRequestReadyForReview,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled?
+        pullRequestLabeled,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict?
+        pullRequestMergeConflict,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted?
+        pullRequestReviewSubmitted,
+    AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested?
+        pullRequestReviewRequested,
+    AgentAutomationsGetAutomationResponseTriggersAutomationCompleted?
+        automationCompleted,
   }) get copyWith => _copyWith;
 
   AgentAutomationsGetAutomationResponseTriggers _copyWith({
@@ -99,217 +129,303 @@ class AgentAutomationsGetAutomationResponseTriggers implements SdkJsonModel {
     Object? pullRequestReviewSubmitted = sdkOmittedValue,
     Object? pullRequestReviewRequested = sdkOmittedValue,
     Object? automationCompleted = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponseTriggers(
-    interval: identical(
-      interval,
-      sdkOmittedValue,
-    ) ? this.interval : interval as AgentAutomationsGetAutomationResponseTriggersInterval?,
-    issueOpened: identical(
-      issueOpened,
-      sdkOmittedValue,
-    ) ? this.issueOpened : issueOpened as AgentAutomationsGetAutomationResponseTriggersIssueOpened?,
-    issueLabeled: identical(
-      issueLabeled,
-      sdkOmittedValue,
-    ) ? this.issueLabeled : issueLabeled as AgentAutomationsGetAutomationResponseTriggersIssueLabeled?,
-    workflowRun: identical(
-      workflowRun,
-      sdkOmittedValue,
-    ) ? this.workflowRun : workflowRun as AgentAutomationsGetAutomationResponseTriggersWorkflowRun?,
-    pullRequestOpened: identical(
-      pullRequestOpened,
-      sdkOmittedValue,
-    ) ? this.pullRequestOpened : pullRequestOpened as AgentAutomationsGetAutomationResponseTriggersPullRequestOpened?,
-    pullRequestSynchronize: identical(
-      pullRequestSynchronize,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestSynchronize
-      : pullRequestSynchronize as AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize?,
-    pullRequestMerged: identical(
-      pullRequestMerged,
-      sdkOmittedValue,
-    ) ? this.pullRequestMerged : pullRequestMerged as AgentAutomationsGetAutomationResponseTriggersPullRequestMerged?,
-    issueComment: identical(
-      issueComment,
-      sdkOmittedValue,
-    ) ? this.issueComment : issueComment as AgentAutomationsGetAutomationResponseTriggersIssueComment?,
-    pullRequestComment: identical(
-      pullRequestComment,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestComment
-      : pullRequestComment as AgentAutomationsGetAutomationResponseTriggersPullRequestComment?,
-    discussionOpened: identical(
-      discussionOpened,
-      sdkOmittedValue,
-    ) ? this.discussionOpened : discussionOpened as AgentAutomationsGetAutomationResponseTriggersDiscussionOpened?,
-    discussionUpdated: identical(
-      discussionUpdated,
-      sdkOmittedValue,
-    ) ? this.discussionUpdated : discussionUpdated as AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated?,
-    discussionComment: identical(
-      discussionComment,
-      sdkOmittedValue,
-    ) ? this.discussionComment : discussionComment as AgentAutomationsGetAutomationResponseTriggersDiscussionComment?,
-    issueAssigned: identical(
-      issueAssigned,
-      sdkOmittedValue,
-    ) ? this.issueAssigned : issueAssigned as AgentAutomationsGetAutomationResponseTriggersIssueAssigned?,
-    pullRequestAssigned: identical(
-      pullRequestAssigned,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestAssigned
-      : pullRequestAssigned as AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned?,
-    subIssueAdded: identical(
-      subIssueAdded,
-      sdkOmittedValue,
-    ) ? this.subIssueAdded : subIssueAdded as AgentAutomationsGetAutomationResponseTriggersSubIssueAdded?,
-    pullRequestReadyForReview: identical(
-      pullRequestReadyForReview,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReadyForReview
-      : pullRequestReadyForReview as AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview?,
-    pullRequestLabeled: identical(
-      pullRequestLabeled,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestLabeled
-      : pullRequestLabeled as AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled?,
-    pullRequestMergeConflict: identical(
-      pullRequestMergeConflict,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestMergeConflict
-      : pullRequestMergeConflict as AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict?,
-    pullRequestReviewSubmitted: identical(
-      pullRequestReviewSubmitted,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewSubmitted
-      : pullRequestReviewSubmitted as AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted?,
-    pullRequestReviewRequested: identical(
-      pullRequestReviewRequested,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewRequested
-      : pullRequestReviewRequested as AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested?,
-    automationCompleted: identical(
-      automationCompleted,
-      sdkOmittedValue,
-    )
-      ? this.automationCompleted
-      : automationCompleted as AgentAutomationsGetAutomationResponseTriggersAutomationCompleted?,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponseTriggers(
+        interval: identical(
+          interval,
+          sdkOmittedValue,
+        )
+            ? this.interval
+            : interval
+                as AgentAutomationsGetAutomationResponseTriggersInterval?,
+        issueOpened: identical(
+          issueOpened,
+          sdkOmittedValue,
+        )
+            ? this.issueOpened
+            : issueOpened
+                as AgentAutomationsGetAutomationResponseTriggersIssueOpened?,
+        issueLabeled: identical(
+          issueLabeled,
+          sdkOmittedValue,
+        )
+            ? this.issueLabeled
+            : issueLabeled
+                as AgentAutomationsGetAutomationResponseTriggersIssueLabeled?,
+        workflowRun: identical(
+          workflowRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowRun
+            : workflowRun
+                as AgentAutomationsGetAutomationResponseTriggersWorkflowRun?,
+        pullRequestOpened: identical(
+          pullRequestOpened,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestOpened
+            : pullRequestOpened
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestOpened?,
+        pullRequestSynchronize: identical(
+          pullRequestSynchronize,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestSynchronize
+            : pullRequestSynchronize
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize?,
+        pullRequestMerged: identical(
+          pullRequestMerged,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMerged
+            : pullRequestMerged
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestMerged?,
+        issueComment: identical(
+          issueComment,
+          sdkOmittedValue,
+        )
+            ? this.issueComment
+            : issueComment
+                as AgentAutomationsGetAutomationResponseTriggersIssueComment?,
+        pullRequestComment: identical(
+          pullRequestComment,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestComment
+            : pullRequestComment
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestComment?,
+        discussionOpened: identical(
+          discussionOpened,
+          sdkOmittedValue,
+        )
+            ? this.discussionOpened
+            : discussionOpened
+                as AgentAutomationsGetAutomationResponseTriggersDiscussionOpened?,
+        discussionUpdated: identical(
+          discussionUpdated,
+          sdkOmittedValue,
+        )
+            ? this.discussionUpdated
+            : discussionUpdated
+                as AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated?,
+        discussionComment: identical(
+          discussionComment,
+          sdkOmittedValue,
+        )
+            ? this.discussionComment
+            : discussionComment
+                as AgentAutomationsGetAutomationResponseTriggersDiscussionComment?,
+        issueAssigned: identical(
+          issueAssigned,
+          sdkOmittedValue,
+        )
+            ? this.issueAssigned
+            : issueAssigned
+                as AgentAutomationsGetAutomationResponseTriggersIssueAssigned?,
+        pullRequestAssigned: identical(
+          pullRequestAssigned,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestAssigned
+            : pullRequestAssigned
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned?,
+        subIssueAdded: identical(
+          subIssueAdded,
+          sdkOmittedValue,
+        )
+            ? this.subIssueAdded
+            : subIssueAdded
+                as AgentAutomationsGetAutomationResponseTriggersSubIssueAdded?,
+        pullRequestReadyForReview: identical(
+          pullRequestReadyForReview,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReadyForReview
+            : pullRequestReadyForReview
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview?,
+        pullRequestLabeled: identical(
+          pullRequestLabeled,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestLabeled
+            : pullRequestLabeled
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled?,
+        pullRequestMergeConflict: identical(
+          pullRequestMergeConflict,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestMergeConflict
+            : pullRequestMergeConflict
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict?,
+        pullRequestReviewSubmitted: identical(
+          pullRequestReviewSubmitted,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewSubmitted
+            : pullRequestReviewSubmitted
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted?,
+        pullRequestReviewRequested: identical(
+          pullRequestReviewRequested,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewRequested
+            : pullRequestReviewRequested
+                as AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested?,
+        automationCompleted: identical(
+          automationCompleted,
+          sdkOmittedValue,
+        )
+            ? this.automationCompleted
+            : automationCompleted
+                as AgentAutomationsGetAutomationResponseTriggersAutomationCompleted?,
+      );
 
-  factory AgentAutomationsGetAutomationResponseTriggers.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseTriggers(
-    interval: json['interval'] != null ? AgentAutomationsGetAutomationResponseTriggersInterval.fromJson(
-      json['interval'] as Map<String, dynamic>
-    ) : null,
-    issueOpened: json['issue_opened'] != null ? AgentAutomationsGetAutomationResponseTriggersIssueOpened.fromJson(
-      json['issue_opened'] as Map<String, dynamic>
-    ) : null,
-    issueLabeled: json['issue_labeled'] != null ? AgentAutomationsGetAutomationResponseTriggersIssueLabeled.fromJson(
-      json['issue_labeled'] as Map<String, dynamic>
-    ) : null,
-    workflowRun: json['workflow_run'] != null ? AgentAutomationsGetAutomationResponseTriggersWorkflowRun.fromJson(
-      json['workflow_run'] as Map<String, dynamic>
-    ) : null,
-    pullRequestOpened: json['pull_request_opened'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestOpened.fromJson(
-      json['pull_request_opened'] as Map<String, dynamic>
-    ) : null,
-    pullRequestSynchronize: json['pull_request_synchronize'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize.fromJson(
-      json['pull_request_synchronize'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMerged: json['pull_request_merged'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestMerged.fromJson(
-      json['pull_request_merged'] as Map<String, dynamic>
-    ) : null,
-    issueComment: json['issue_comment'] != null ? AgentAutomationsGetAutomationResponseTriggersIssueComment.fromJson(
-      json['issue_comment'] as Map<String, dynamic>
-    ) : null,
-    pullRequestComment: json['pull_request_comment'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestComment.fromJson(
-      json['pull_request_comment'] as Map<String, dynamic>
-    ) : null,
-    discussionOpened: json['discussion_opened'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersDiscussionOpened.fromJson(
-      json['discussion_opened'] as Map<String, dynamic>
-    ) : null,
-    discussionUpdated: json['discussion_updated'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated.fromJson(
-      json['discussion_updated'] as Map<String, dynamic>
-    ) : null,
-    discussionComment: json['discussion_comment'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersDiscussionComment.fromJson(
-      json['discussion_comment'] as Map<String, dynamic>
-    ) : null,
-    issueAssigned: json['issue_assigned'] != null ? AgentAutomationsGetAutomationResponseTriggersIssueAssigned.fromJson(
-      json['issue_assigned'] as Map<String, dynamic>
-    ) : null,
-    pullRequestAssigned: json['pull_request_assigned'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned.fromJson(
-      json['pull_request_assigned'] as Map<String, dynamic>
-    ) : null,
-    subIssueAdded: json['sub_issue_added'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersSubIssueAdded.fromJson(
-      json['sub_issue_added'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReadyForReview: json['pull_request_ready_for_review'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview.fromJson(
-      json['pull_request_ready_for_review'] as Map<String, dynamic>
-    ) : null,
-    pullRequestLabeled: json['pull_request_labeled'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled.fromJson(
-      json['pull_request_labeled'] as Map<String, dynamic>
-    ) : null,
-    pullRequestMergeConflict: json['pull_request_merge_conflict'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict.fromJson(
-      json['pull_request_merge_conflict'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewSubmitted: json['pull_request_review_submitted'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted.fromJson(
-      json['pull_request_review_submitted'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewRequested: json['pull_request_review_requested'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested.fromJson(
-      json['pull_request_review_requested'] as Map<String, dynamic>
-    ) : null,
-    automationCompleted: json['automation_completed'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersAutomationCompleted.fromJson(
-      json['automation_completed'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AgentAutomationsGetAutomationResponseTriggers.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseTriggers(
+            interval: json['interval'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersInterval
+                    .fromJson(json['interval'] as Map<String, dynamic>)
+                : null,
+            issueOpened: json['issue_opened'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueOpened
+                    .fromJson(json['issue_opened'] as Map<String, dynamic>)
+                : null,
+            issueLabeled: json['issue_labeled'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueLabeled
+                    .fromJson(json['issue_labeled'] as Map<String, dynamic>)
+                : null,
+            workflowRun: json['workflow_run'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersWorkflowRun
+                    .fromJson(json['workflow_run'] as Map<String, dynamic>)
+                : null,
+            pullRequestOpened: json['pull_request_opened'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestOpened
+                    .fromJson(
+                        json['pull_request_opened'] as Map<String, dynamic>)
+                : null,
+            pullRequestSynchronize: json['pull_request_synchronize'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestSynchronize
+                    .fromJson(json['pull_request_synchronize']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestMerged: json['pull_request_merged'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestMerged
+                    .fromJson(
+                        json['pull_request_merged'] as Map<String, dynamic>)
+                : null,
+            issueComment: json['issue_comment'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueComment
+                    .fromJson(json['issue_comment'] as Map<String, dynamic>)
+                : null,
+            pullRequestComment: json['pull_request_comment'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestComment
+                    .fromJson(
+                        json['pull_request_comment'] as Map<String, dynamic>)
+                : null,
+            discussionOpened: json['discussion_opened'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersDiscussionOpened
+                    .fromJson(json['discussion_opened'] as Map<String, dynamic>)
+                : null,
+            discussionUpdated: json['discussion_updated'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersDiscussionUpdated
+                    .fromJson(
+                        json['discussion_updated'] as Map<String, dynamic>)
+                : null,
+            discussionComment: json['discussion_comment'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersDiscussionComment
+                    .fromJson(
+                        json['discussion_comment'] as Map<String, dynamic>)
+                : null,
+            issueAssigned: json['issue_assigned'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueAssigned
+                    .fromJson(json['issue_assigned'] as Map<String, dynamic>)
+                : null,
+            pullRequestAssigned: json['pull_request_assigned'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned
+                    .fromJson(
+                        json['pull_request_assigned'] as Map<String, dynamic>)
+                : null,
+            subIssueAdded: json['sub_issue_added'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersSubIssueAdded
+                    .fromJson(json['sub_issue_added'] as Map<String, dynamic>)
+                : null,
+            pullRequestReadyForReview: json['pull_request_ready_for_review'] !=
+                    null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview
+                    .fromJson(json['pull_request_ready_for_review']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestLabeled: json['pull_request_labeled'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestLabeled
+                    .fromJson(
+                        json['pull_request_labeled'] as Map<String, dynamic>)
+                : null,
+            pullRequestMergeConflict: json['pull_request_merge_conflict'] !=
+                    null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict
+                    .fromJson(json['pull_request_merge_conflict']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewSubmitted: json['pull_request_review_submitted'] !=
+                    null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestReviewSubmitted
+                    .fromJson(json['pull_request_review_submitted']
+                        as Map<String, dynamic>)
+                : null,
+            pullRequestReviewRequested: json['pull_request_review_requested'] !=
+                    null
+                ? AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested
+                    .fromJson(json['pull_request_review_requested']
+                        as Map<String, dynamic>)
+                : null,
+            automationCompleted: json['automation_completed'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersAutomationCompleted
+                    .fromJson(
+                        json['automation_completed'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (interval case final value?) 'interval': value.toJson(),
-    if (issueOpened case final value?) 'issue_opened': value.toJson(),
-    if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
-    if (workflowRun case final value?) 'workflow_run': value.toJson(),
-    if (pullRequestOpened case final value?) 'pull_request_opened': value.toJson(),
-    if (pullRequestSynchronize case final value?) 'pull_request_synchronize': value.toJson(),
-    if (pullRequestMerged case final value?) 'pull_request_merged': value.toJson(),
-    if (issueComment case final value?) 'issue_comment': value.toJson(),
-    if (pullRequestComment case final value?) 'pull_request_comment': value.toJson(),
-    if (discussionOpened case final value?) 'discussion_opened': value.toJson(),
-    if (discussionUpdated case final value?) 'discussion_updated': value.toJson(),
-    if (discussionComment case final value?) 'discussion_comment': value.toJson(),
-    if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
-    if (pullRequestAssigned case final value?) 'pull_request_assigned': value.toJson(),
-    if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
-    if (pullRequestReadyForReview case final value?) 'pull_request_ready_for_review': value.toJson(),
-    if (pullRequestLabeled case final value?) 'pull_request_labeled': value.toJson(),
-    if (pullRequestMergeConflict case final value?) 'pull_request_merge_conflict': value.toJson(),
-    if (pullRequestReviewSubmitted case final value?) 'pull_request_review_submitted': value.toJson(),
-    if (pullRequestReviewRequested case final value?) 'pull_request_review_requested': value.toJson(),
-    if (automationCompleted case final value?) 'automation_completed': value.toJson(),
-  };
+        if (interval case final value?) 'interval': value.toJson(),
+        if (issueOpened case final value?) 'issue_opened': value.toJson(),
+        if (issueLabeled case final value?) 'issue_labeled': value.toJson(),
+        if (workflowRun case final value?) 'workflow_run': value.toJson(),
+        if (pullRequestOpened case final value?)
+          'pull_request_opened': value.toJson(),
+        if (pullRequestSynchronize case final value?)
+          'pull_request_synchronize': value.toJson(),
+        if (pullRequestMerged case final value?)
+          'pull_request_merged': value.toJson(),
+        if (issueComment case final value?) 'issue_comment': value.toJson(),
+        if (pullRequestComment case final value?)
+          'pull_request_comment': value.toJson(),
+        if (discussionOpened case final value?)
+          'discussion_opened': value.toJson(),
+        if (discussionUpdated case final value?)
+          'discussion_updated': value.toJson(),
+        if (discussionComment case final value?)
+          'discussion_comment': value.toJson(),
+        if (issueAssigned case final value?) 'issue_assigned': value.toJson(),
+        if (pullRequestAssigned case final value?)
+          'pull_request_assigned': value.toJson(),
+        if (subIssueAdded case final value?) 'sub_issue_added': value.toJson(),
+        if (pullRequestReadyForReview case final value?)
+          'pull_request_ready_for_review': value.toJson(),
+        if (pullRequestLabeled case final value?)
+          'pull_request_labeled': value.toJson(),
+        if (pullRequestMergeConflict case final value?)
+          'pull_request_merge_conflict': value.toJson(),
+        if (pullRequestReviewSubmitted case final value?)
+          'pull_request_review_submitted': value.toJson(),
+        if (pullRequestReviewRequested case final value?)
+          'pull_request_review_requested': value.toJson(),
+        if (automationCompleted case final value?)
+          'automation_completed': value.toJson(),
+      };
 }
 
 /// A GitHub user
@@ -319,23 +435,27 @@ class AgentAutomationsGetAutomationResponseCreatedBy implements SdkJsonModel {
 
   const AgentAutomationsGetAutomationResponseCreatedBy({this.id});
 
-  AgentAutomationsGetAutomationResponseCreatedBy Function({int? id}) get copyWith => _copyWith;
+  AgentAutomationsGetAutomationResponseCreatedBy Function({int? id})
+      get copyWith => _copyWith;
 
   AgentAutomationsGetAutomationResponseCreatedBy _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentAutomationsGetAutomationResponseCreatedBy(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentAutomationsGetAutomationResponseCreatedBy(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentAutomationsGetAutomationResponseCreatedBy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseCreatedBy(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentAutomationsGetAutomationResponseCreatedBy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseCreatedBy(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// A full representation of an automation including all configuration fields and repository identity (used in
@@ -343,42 +463,57 @@ class AgentAutomationsGetAutomationResponseCreatedBy implements SdkJsonModel {
 class AgentAutomationsGetAutomationResponse implements SdkJsonModel {
   /// The unique identifier of the automation.
   final String id;
+
   /// Repository identity for an automation in cross-repository list responses.
   final AgentAutomationsGetAutomationResponseRepository repository;
+
   /// The name of the automation.
   final String name;
+
   /// Whether the automation is currently enabled.
   final bool? enabled;
+
   /// Who owns the automation. `user` keeps it private to its creator and its runs act as that user. `repository` makes
   /// it belong to the repository, visible to anyone with read access to the repository, and its runs act as the Copilot
   /// app rather than as a person.
   final AgentAutomationsGetAutomationResponseOwnerType? ownerType;
+
   /// Controls which repository resources a run may modify. `trigger` limits writes to the resource that started the
   /// run, when one exists, and resources created during the run; `repository` allows writes to any resource in the
   /// repository. Supported values: `trigger`, `repository`.
   final AgentAutomationsGetAutomationResponseWriteScope? writeScope;
+
   /// When true, event-triggered runs require the event actor to have repo write permission, even when the org's
   /// allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as the
   /// automation owner.
   final bool? requireActorWritePermission;
+
   /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
   /// trigger-specific configuration schema.
   final AgentAutomationsGetAutomationResponseTriggers? triggers;
+
   /// The prompt template for the automation.
   final String prompt;
+
   /// The tools available to the automation.
   final List<String>? tools;
+
   /// Custom agents (subagents) this automation is allowed to invoke.
   final List<String>? allowedCustomAgents;
+
   /// The model to use for sessions triggered by this automation. Omit to use the platform default.
   final String? model;
+
   /// The reasoning effort to use for sessions triggered by this automation. Omit or leave empty for no override.
   /// Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
   final String? reasoningEffort;
+
   /// When the automation was created.
   final String createdAt;
+
   /// When the automation was last updated.
   final String updatedAt;
+
   /// A GitHub user
   final AgentAutomationsGetAutomationResponseCreatedBy createdBy;
 
@@ -437,179 +572,237 @@ class AgentAutomationsGetAutomationResponse implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? createdBy = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as AgentAutomationsGetAutomationResponseRepository,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    ownerType: identical(
-      ownerType,
-      sdkOmittedValue,
-    ) ? this.ownerType : ownerType as AgentAutomationsGetAutomationResponseOwnerType?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsGetAutomationResponseWriteScope?,
-    requireActorWritePermission: identical(
-      requireActorWritePermission,
-      sdkOmittedValue,
-    ) ? this.requireActorWritePermission : requireActorWritePermission as bool?,
-    triggers: identical(
-      triggers,
-      sdkOmittedValue,
-    ) ? this.triggers : triggers as AgentAutomationsGetAutomationResponseTriggers?,
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<String>?,
-    allowedCustomAgents: identical(
-      allowedCustomAgents,
-      sdkOmittedValue,
-    ) ? this.allowedCustomAgents : allowedCustomAgents as List<String>?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    reasoningEffort: identical(reasoningEffort, sdkOmittedValue) ? this.reasoningEffort : reasoningEffort as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    createdBy: identical(
-      createdBy,
-      sdkOmittedValue,
-    ) ? this.createdBy : createdBy as AgentAutomationsGetAutomationResponseCreatedBy,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository as AgentAutomationsGetAutomationResponseRepository,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        ownerType: identical(
+          ownerType,
+          sdkOmittedValue,
+        )
+            ? this.ownerType
+            : ownerType as AgentAutomationsGetAutomationResponseOwnerType?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope as AgentAutomationsGetAutomationResponseWriteScope?,
+        requireActorWritePermission: identical(
+          requireActorWritePermission,
+          sdkOmittedValue,
+        )
+            ? this.requireActorWritePermission
+            : requireActorWritePermission as bool?,
+        triggers: identical(
+          triggers,
+          sdkOmittedValue,
+        )
+            ? this.triggers
+            : triggers as AgentAutomationsGetAutomationResponseTriggers?,
+        prompt:
+            identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<String>?,
+        allowedCustomAgents: identical(
+          allowedCustomAgents,
+          sdkOmittedValue,
+        )
+            ? this.allowedCustomAgents
+            : allowedCustomAgents as List<String>?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        reasoningEffort: identical(reasoningEffort, sdkOmittedValue)
+            ? this.reasoningEffort
+            : reasoningEffort as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        createdBy: identical(
+          createdBy,
+          sdkOmittedValue,
+        )
+            ? this.createdBy
+            : createdBy as AgentAutomationsGetAutomationResponseCreatedBy,
+      );
 
-  factory AgentAutomationsGetAutomationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    repository: sdkRequired<AgentAutomationsGetAutomationResponseRepository>(
-      json['repository'] != null ? AgentAutomationsGetAutomationResponseRepository.fromJson(
-        json['repository'] as Map<String, dynamic>
-      ) : null,
-      'repository',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    enabled: json['enabled'] as bool?,
-    ownerType: json['owner_type'] != null
-      ? AgentAutomationsGetAutomationResponseOwnerType.fromJson(json['owner_type'] as String)
-      : null,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsGetAutomationResponseWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-    requireActorWritePermission: json['require_actor_write_permission'] as bool?,
-    triggers: json['triggers'] != null ? AgentAutomationsGetAutomationResponseTriggers.fromJson(
-      json['triggers'] as Map<String, dynamic>
-    ) : null,
-    prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
-    tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
-    allowedCustomAgents: (json['allowed_custom_agents'] as List?)?.map((e) => e as String).toList(),
-    model: json['model'] as String?,
-    reasoningEffort: json['reasoning_effort'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    createdBy: sdkRequired<AgentAutomationsGetAutomationResponseCreatedBy>(
-      json['created_by'] != null ? AgentAutomationsGetAutomationResponseCreatedBy.fromJson(
-        json['created_by'] as Map<String, dynamic>
-      ) : null,
-      'created_by',
-    ),
-  ), json);
+  factory AgentAutomationsGetAutomationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            repository:
+                sdkRequired<AgentAutomationsGetAutomationResponseRepository>(
+              json['repository'] != null
+                  ? AgentAutomationsGetAutomationResponseRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            enabled: json['enabled'] as bool?,
+            ownerType: json['owner_type'] != null
+                ? AgentAutomationsGetAutomationResponseOwnerType.fromJson(
+                    json['owner_type'] as String)
+                : null,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsGetAutomationResponseWriteScope.fromJson(
+                    json['write_scope'] as String)
+                : null,
+            requireActorWritePermission:
+                json['require_actor_write_permission'] as bool?,
+            triggers: json['triggers'] != null
+                ? AgentAutomationsGetAutomationResponseTriggers.fromJson(
+                    json['triggers'] as Map<String, dynamic>)
+                : null,
+            prompt: sdkRequired<String>(json['prompt'] as String?, 'prompt'),
+            tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
+            allowedCustomAgents: (json['allowed_custom_agents'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            model: json['model'] as String?,
+            reasoningEffort: json['reasoning_effort'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            createdBy:
+                sdkRequired<AgentAutomationsGetAutomationResponseCreatedBy>(
+              json['created_by'] != null
+                  ? AgentAutomationsGetAutomationResponseCreatedBy.fromJson(
+                      json['created_by'] as Map<String, dynamic>)
+                  : null,
+              'created_by',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'repository': repository.toJson(),
-    'name': name,
-    if (enabled case final value?) 'enabled': value,
-    if (ownerType case final value?) 'owner_type': value.toJson(),
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-    if (requireActorWritePermission case final value?) 'require_actor_write_permission': value,
-    if (triggers case final value?) 'triggers': value.toJson(),
-    'prompt': prompt,
-    if (tools case final value?) 'tools': value,
-    if (allowedCustomAgents case final value?) 'allowed_custom_agents': value,
-    if (model case final value?) 'model': value,
-    if (reasoningEffort case final value?) 'reasoning_effort': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'created_by': createdBy.toJson(),
-  };
+        'id': id,
+        'repository': repository.toJson(),
+        'name': name,
+        if (enabled case final value?) 'enabled': value,
+        if (ownerType case final value?) 'owner_type': value.toJson(),
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+        if (requireActorWritePermission case final value?)
+          'require_actor_write_permission': value,
+        if (triggers case final value?) 'triggers': value.toJson(),
+        'prompt': prompt,
+        if (tools case final value?) 'tools': value,
+        if (allowedCustomAgents case final value?)
+          'allowed_custom_agents': value,
+        if (model case final value?) 'model': value,
+        if (reasoningEffort case final value?) 'reasoning_effort': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'created_by': createdBy.toJson(),
+      };
 }
 
 /// The entity who created this task
-class AgentAutomationsListAutomationTasksResponseTasksItemCreator implements SdkJsonModel {
+class AgentAutomationsListAutomationTasksResponseTasksItemCreator
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
   const AgentAutomationsListAutomationTasksResponseTasksItemCreator({this.id});
 
-  AgentAutomationsListAutomationTasksResponseTasksItemCreator Function({int? id}) get copyWith => _copyWith;
+  AgentAutomationsListAutomationTasksResponseTasksItemCreator Function(
+      {int? id}) get copyWith => _copyWith;
 
   AgentAutomationsListAutomationTasksResponseTasksItemCreator _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentAutomationsListAutomationTasksResponseTasksItemCreator(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentAutomationsListAutomationTasksResponseTasksItemCreator(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentAutomationsListAutomationTasksResponseTasksItemCreator.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationTasksResponseTasksItemCreator(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentAutomationsListAutomationTasksResponseTasksItemCreator.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationTasksResponseTasksItemCreator(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// A GitHub user
-class AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem implements SdkJsonModel {
+class AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
-  const AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem({this.id});
+  const AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
+      {this.id});
 
-  AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem Function(
-    {int? id}
-  ) get copyWith => _copyWith;
+  AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem
+      Function({int? id}) get copyWith => _copyWith;
 
-  AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+  AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem
+      _copyWith({Object? id = sdkOmittedValue}) =>
+          AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
+            id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+          );
 
-  factory AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The owner of the repository
-class AgentAutomationsListAutomationTasksResponseTasksItemOwner implements SdkJsonModel {
+class AgentAutomationsListAutomationTasksResponseTasksItemOwner
+    implements SdkJsonModel {
   /// The unique identifier of the user
   final int? id;
 
   const AgentAutomationsListAutomationTasksResponseTasksItemOwner({this.id});
 
-  AgentAutomationsListAutomationTasksResponseTasksItemOwner Function({int? id}) get copyWith => _copyWith;
+  AgentAutomationsListAutomationTasksResponseTasksItemOwner Function({int? id})
+      get copyWith => _copyWith;
 
   AgentAutomationsListAutomationTasksResponseTasksItemOwner _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => AgentAutomationsListAutomationTasksResponseTasksItemOwner(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      AgentAutomationsListAutomationTasksResponseTasksItemOwner(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AgentAutomationsListAutomationTasksResponseTasksItemOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationTasksResponseTasksItemOwner(
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AgentAutomationsListAutomationTasksResponseTasksItemOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationTasksResponseTasksItemOwner(
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

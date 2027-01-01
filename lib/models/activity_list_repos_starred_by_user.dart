@@ -8,30 +8,36 @@ sealed class ActivityListReposStarredByUserResponse extends SdkUnion {
   factory ActivityListReposStarredByUserResponse.fromJson(Object? json) {
     if (json is List) {
       try {
-        return ActivityListReposStarredByUserResponseListStarredRepository(
-          json.map((item) => StarredRepository.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return ActivityListReposStarredByUserResponseListStarredRepository(json
+            .map((item) =>
+                StarredRepository.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return ActivityListReposStarredByUserResponseListRepository(
-          json.map((item) => Repository.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return ActivityListReposStarredByUserResponseListRepository(json
+            .map((item) => Repository.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
-    throw FormatException("No variant matched for ActivityListReposStarredByUserResponse");
+    throw FormatException(
+        "No variant matched for ActivityListReposStarredByUserResponse");
   }
 }
 
-final class ActivityListReposStarredByUserResponseListStarredRepository extends ActivityListReposStarredByUserResponse {
+final class ActivityListReposStarredByUserResponseListStarredRepository
+    extends ActivityListReposStarredByUserResponse {
   final List<StarredRepository> value;
   const ActivityListReposStarredByUserResponseListStarredRepository(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class ActivityListReposStarredByUserResponseListRepository extends ActivityListReposStarredByUserResponse {
+final class ActivityListReposStarredByUserResponseListRepository
+    extends ActivityListReposStarredByUserResponse {
   final List<Repository> value;
   const ActivityListReposStarredByUserResponseListRepository(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

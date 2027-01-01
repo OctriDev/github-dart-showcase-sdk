@@ -14,19 +14,23 @@ import '../types.dart';
 /// (classic).
 ///
 /// [enterprise] The slug version of the enterprise name.
-Future<ActionsCacheRetentionLimitForEnterprise> actionsGetActionsCacheRetentionLimitForEnterprise(ClientConfig config,
-    {required String enterprise, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheRetentionLimitForEnterprise>('GET',
+Future<ActionsCacheRetentionLimitForEnterprise>
+    actionsGetActionsCacheRetentionLimitForEnterprise(ClientConfig config,
+        {required String enterprise, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsCacheRetentionLimitForEnterprise>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/actions/cache/retention-limit',
           config: config,
           operationId: 'actionsGetActionsCacheRetentionLimitForEnterprise',
-          fromJsonRaw: (value) => ActionsCacheRetentionLimitForEnterprise.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheRetentionLimitForEnterprise.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -40,12 +44,13 @@ Future<ActionsCacheRetentionLimitForEnterprise> actionsGetActionsCacheRetentionL
 /// [maxCacheRetentionDays] For repositories & organizations in an enterprise,
 ///   the maximum duration, in days, for which caches in a repository may be
 ///   retained.
-Future<void>
-    actionsSetActionsCacheRetentionLimitForEnterprise(ClientConfig config,
-        {required String enterprise,
-        int? maxCacheRetentionDays,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheRetentionLimitForEnterprise(
+    ClientConfig config,
+    {required String enterprise,
+    int? maxCacheRetentionDays,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/actions/cache/retention-limit',
           config: config,
@@ -56,9 +61,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheRetentionLimitForEnterprise',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -70,19 +78,23 @@ Future<void>
 /// (classic).
 ///
 /// [enterprise] The slug version of the enterprise name.
-Future<ActionsCacheStorageLimitForEnterprise> actionsGetActionsCacheStorageLimitForEnterprise(ClientConfig config,
-    {required String enterprise, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheStorageLimitForEnterprise>('GET',
+Future<ActionsCacheStorageLimitForEnterprise>
+    actionsGetActionsCacheStorageLimitForEnterprise(ClientConfig config,
+        {required String enterprise, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsCacheStorageLimitForEnterprise>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/actions/cache/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForEnterprise',
-          fromJsonRaw: (value) => ActionsCacheStorageLimitForEnterprise.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheStorageLimitForEnterprise.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -95,12 +107,13 @@ Future<ActionsCacheStorageLimitForEnterprise> actionsGetActionsCacheStorageLimit
 /// [enterprise] The slug version of the enterprise name.
 /// [maxCacheSizeGb] For repositories & organizations in an enterprise, the
 ///   maximum size limit for the sum of all caches in a repository, in gigabytes.
-Future<void>
-    actionsSetActionsCacheStorageLimitForEnterprise(ClientConfig config,
-        {required String enterprise,
-        int? maxCacheSizeGb,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheStorageLimitForEnterprise(
+    ClientConfig config,
+    {required String enterprise,
+    int? maxCacheSizeGb,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/actions/cache/storage-limit',
           config: config,
@@ -109,9 +122,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheStorageLimitForEnterprise',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -121,22 +137,25 @@ Future<void>
 /// scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsCacheRetentionLimitForOrganization> actionsGetActionsCacheRetentionLimitForOrganization(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ActionsCacheRetentionLimitForOrganization>('GET',
-            '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
-                '/retention-limit',
-            config: config,
-            operationId: 'actionsGetActionsCacheRetentionLimitForOrganization',
-            fromJsonRaw: (value) => ActionsCacheRetentionLimitForOrganization.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ActionsCacheRetentionLimitForOrganization>
+    actionsGetActionsCacheRetentionLimitForOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsCacheRetentionLimitForOrganization>(
+          'GET',
+          '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
+              '/retention-limit',
+          config: config,
+          operationId: 'actionsGetActionsCacheRetentionLimitForOrganization',
+          fromJsonRaw: (value) =>
+              ActionsCacheRetentionLimitForOrganization.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not set
 /// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
@@ -145,12 +164,13 @@ Future<ActionsCacheRetentionLimitForOrganization> actionsGetActionsCacheRetentio
 /// [org] The organization name. The name is not case sensitive.
 /// [maxCacheRetentionDays] For repositories in this organization, the maximum
 ///   duration, in days, for which caches in a repository may be retained.
-Future<void>
-    actionsSetActionsCacheRetentionLimitForOrganization(ClientConfig config,
-        {required String org,
-        int? maxCacheRetentionDays,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheRetentionLimitForOrganization(
+    ClientConfig config,
+    {required String org,
+    int? maxCacheRetentionDays,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
               '/retention-limit',
           config: config,
@@ -161,9 +181,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheRetentionLimitForOrganization',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -173,19 +196,23 @@ Future<void>
 /// use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsCacheStorageLimitForOrganization> actionsGetActionsCacheStorageLimitForOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheStorageLimitForOrganization>('GET',
+Future<ActionsCacheStorageLimitForOrganization>
+    actionsGetActionsCacheStorageLimitForOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsCacheStorageLimitForOrganization>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
               '/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForOrganization',
-          fromJsonRaw: (value) => ActionsCacheStorageLimitForOrganization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheStorageLimitForOrganization.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -196,12 +223,13 @@ Future<ActionsCacheStorageLimitForOrganization> actionsGetActionsCacheStorageLim
 /// [org] The organization name. The name is not case sensitive.
 /// [maxCacheSizeGb] For repositories in the organization, the maximum size
 ///   limit for the sum of all caches in a repository, in gigabytes.
-Future<void>
-    actionsSetActionsCacheStorageLimitForOrganization(ClientConfig config,
-        {required String org,
-        int? maxCacheSizeGb,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheStorageLimitForOrganization(
+    ClientConfig config,
+    {required String org,
+    int? maxCacheSizeGb,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/organizations/${SdkUtils.pathSegment('org', org)}/actions/cache'
               '/storage-limit',
           config: config,
@@ -210,9 +238,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheStorageLimitForOrganization',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -222,13 +253,16 @@ Future<void>
 /// OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsCacheUsageOrgEnterprise> actionsGetActionsCacheUsageForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<ActionsCacheUsageOrgEnterprise> actionsGetActionsCacheUsageForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsCacheUsageOrgEnterprise>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/cache/usage',
           config: config,
           operationId: 'actionsGetActionsCacheUsageForOrg',
-          fromJsonRaw: (value) => ActionsCacheUsageOrgEnterprise.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsCacheUsageOrgEnterprise.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -250,13 +284,16 @@ Future<ActionsGetActionsCacheUsageByRepoForOrgResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetActionsCacheUsageByRepoForOrgResponse>('GET',
+  return (await sdkRequest<ActionsGetActionsCacheUsageByRepoForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/cache'
               '/usage-by-repository',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsGetActionsCacheUsageByRepoForOrg',
-          fromJsonRaw: (value) => ActionsGetActionsCacheUsageByRepoForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetActionsCacheUsageByRepoForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -271,18 +308,20 @@ Future<ActionsGetActionsCacheUsageByRepoForOrgResponse>
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListHostedRunnersForOrgResponse>
-    actionsListHostedRunnersForOrg(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<ActionsListHostedRunnersForOrgResponse> actionsListHostedRunnersForOrg(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListHostedRunnersForOrgResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListHostedRunnersForOrg',
-          fromJsonRaw: (value) => ActionsListHostedRunnersForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListHostedRunnersForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -328,7 +367,8 @@ Future<ActionsHostedRunner> actionsCreateHostedRunnerForOrg(ClientConfig config,
             'image_gen': SdkUtils.optional(imageGen)
           },
           operationId: 'actionsCreateHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -337,14 +377,19 @@ Future<ActionsHostedRunner> actionsCreateHostedRunnerForOrg(ClientConfig config,
 /// `manage_runners:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsListCustomImagesForOrgResponse> actionsListCustomImagesForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListCustomImagesForOrgResponse>('GET',
+Future<ActionsListCustomImagesForOrgResponse> actionsListCustomImagesForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListCustomImagesForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom',
           config: config,
           operationId: 'actionsListCustomImagesForOrg',
-          fromJsonRaw: (value) => ActionsListCustomImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListCustomImagesForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -354,18 +399,20 @@ Future<ActionsListCustomImagesForOrgResponse> actionsListCustomImagesForOrg(Clie
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [imageDefinitionId] Image definition ID of custom image
-Future<ActionsHostedRunnerCustomImage>
-    actionsGetCustomImageForOrg(ClientConfig config,
-        {required String org,
-        required int imageDefinitionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsHostedRunnerCustomImage>('GET',
+Future<ActionsHostedRunnerCustomImage> actionsGetCustomImageForOrg(
+    ClientConfig config,
+    {required String org,
+    required int imageDefinitionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsHostedRunnerCustomImage>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom'
               '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
           config: config,
           operationId: 'actionsGetCustomImageForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunnerCustomImage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsHostedRunnerCustomImage.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -379,7 +426,8 @@ Future<void> actionsDeleteCustomImageFromOrg(ClientConfig config,
     {required String org,
     required int imageDefinitionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom'
               '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}',
@@ -400,14 +448,17 @@ Future<ActionsListCustomImageVersionsForOrgResponse>
         {required int imageDefinitionId,
         required String org,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListCustomImageVersionsForOrgResponse>('GET',
+  return (await sdkRequest<ActionsListCustomImageVersionsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom'
               '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
               '/versions',
           config: config,
           operationId: 'actionsListCustomImageVersionsForOrg',
-          fromJsonRaw: (value) => ActionsListCustomImageVersionsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListCustomImageVersionsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -426,14 +477,17 @@ Future<ActionsHostedRunnerCustomImageVersion>
         RequestOptions? requestOptions}) async {
   sdkValidatePattern('version', version, '^\\d+\\.\\d+\\.\\d+\$');
 
-  return (await sdkRequest<ActionsHostedRunnerCustomImageVersion>('GET',
+  return (await sdkRequest<ActionsHostedRunnerCustomImageVersion>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom'
               '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
               '/versions/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetCustomImageVersionForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunnerCustomImageVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunnerCustomImageVersion.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -451,7 +505,8 @@ Future<void> actionsDeleteCustomImageVersionFromOrg(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidatePattern('version', version, '^\\d+\\.\\d+\\.\\d+\$');
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/images/custom'
               '/${SdkUtils.pathSegment('image_definition_id', imageDefinitionId)}'
@@ -466,46 +521,57 @@ Future<void> actionsDeleteCustomImageVersionFromOrg(ClientConfig config,
 /// Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> actionsGetHostedRunnersGithubOwnedImagesForOrg(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-                '/images/github-owned',
-            config: config,
-            operationId: 'actionsGetHostedRunnersGithubOwnedImagesForOrg',
-            fromJsonRaw: (value) => ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions))
-        .data;
-  }
+Future<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>
+    actionsGetHostedRunnersGithubOwnedImagesForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
+              '/images/github-owned',
+          config: config,
+          operationId: 'actionsGetHostedRunnersGithubOwnedImagesForOrg',
+          fromJsonRaw: (value) =>
+              ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions))
+      .data;
+}
 
 /// Get the list of partner images available for GitHub-hosted runners for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsGetHostedRunnersPartnerImagesForOrgResponse> actionsGetHostedRunnersPartnerImagesForOrg(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ActionsGetHostedRunnersPartnerImagesForOrgResponse>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
-                '/images/partner',
-            config: config,
-            operationId: 'actionsGetHostedRunnersPartnerImagesForOrg',
-            fromJsonRaw: (value) => ActionsGetHostedRunnersPartnerImagesForOrgResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions))
-        .data;
-  }
+Future<ActionsGetHostedRunnersPartnerImagesForOrgResponse>
+    actionsGetHostedRunnersPartnerImagesForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsGetHostedRunnersPartnerImagesForOrgResponse>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
+              '/images/partner',
+          config: config,
+          operationId: 'actionsGetHostedRunnersPartnerImagesForOrg',
+          fromJsonRaw: (value) =>
+              ActionsGetHostedRunnersPartnerImagesForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions))
+      .data;
+}
 
 /// Get the GitHub-hosted runners limits for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsHostedRunnerLimits> actionsGetHostedRunnersLimitsForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsHostedRunnerLimits>('GET',
+Future<ActionsHostedRunnerLimits> actionsGetHostedRunnersLimitsForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsHostedRunnerLimits>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/limits',
           config: config,
           operationId: 'actionsGetHostedRunnersLimitsForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunnerLimits.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunnerLimits.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -513,14 +579,18 @@ Future<ActionsHostedRunnerLimits> actionsGetHostedRunnersLimitsForOrg(ClientConf
 /// Get the list of machine specs available for GitHub-hosted runners for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse> actionsGetHostedRunnersMachineSpecsForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetHostedRunnersMachineSpecsForOrgResponse>('GET',
+Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse>
+    actionsGetHostedRunnersMachineSpecsForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsGetHostedRunnersMachineSpecsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/machine-sizes',
           config: config,
           operationId: 'actionsGetHostedRunnersMachineSpecsForOrg',
-          fromJsonRaw: (value) => ActionsGetHostedRunnersMachineSpecsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetHostedRunnersMachineSpecsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -528,14 +598,18 @@ Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse> actionsGetHostedRunner
 /// Get the list of platforms available for GitHub-hosted runners for an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsGetHostedRunnersPlatformsForOrgResponse> actionsGetHostedRunnersPlatformsForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetHostedRunnersPlatformsForOrgResponse>('GET',
+Future<ActionsGetHostedRunnersPlatformsForOrgResponse>
+    actionsGetHostedRunnersPlatformsForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsGetHostedRunnersPlatformsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/platforms',
           config: config,
           operationId: 'actionsGetHostedRunnersPlatformsForOrg',
-          fromJsonRaw: (value) => ActionsGetHostedRunnersPlatformsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetHostedRunnersPlatformsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -549,12 +623,14 @@ Future<ActionsHostedRunner> actionsGetHostedRunnerForOrg(ClientConfig config,
     {required String org,
     required int hostedRunnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsHostedRunner>('GET',
+  return (await sdkRequest<ActionsHostedRunner>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
           operationId: 'actionsGetHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -598,7 +674,8 @@ Future<ActionsHostedRunner> actionsUpdateHostedRunnerForOrg(ClientConfig config,
     String? imageVersion,
     bool? imageGen,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsHostedRunner>('PATCH',
+  return (await sdkRequest<ActionsHostedRunner>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
@@ -614,7 +691,8 @@ Future<ActionsHostedRunner> actionsUpdateHostedRunnerForOrg(ClientConfig config,
             'image_gen': SdkUtils.optional(imageGen)
           },
           operationId: 'actionsUpdateHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -627,12 +705,14 @@ Future<ActionsHostedRunner> actionsDeleteHostedRunnerForOrg(ClientConfig config,
     {required String org,
     required int hostedRunnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsHostedRunner>('DELETE',
+  return (await sdkRequest<ActionsHostedRunner>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/hosted-runners'
               '/${SdkUtils.pathSegment('hosted_runner_id', hostedRunnerId)}',
           config: config,
           operationId: 'actionsDeleteHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsHostedRunner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -641,13 +721,15 @@ Future<ActionsHostedRunner> actionsDeleteHostedRunnerForOrg(ClientConfig config,
 /// organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsOrganizationPermissions> actionsGetGithubActionsPermissionsOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<ActionsOrganizationPermissions>
+    actionsGetGithubActionsPermissionsOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsOrganizationPermissions>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions',
           config: config,
           operationId: 'actionsGetGithubActionsPermissionsOrganization',
-          fromJsonRaw: (value) => ActionsOrganizationPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsOrganizationPermissions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -689,22 +771,25 @@ Future<void> actionsSetGithubActionsPermissionsOrganization(ClientConfig config,
 /// this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsArtifactAndLogRetentionResponse> actionsGetArtifactAndLogRetentionSettingsOrganization(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-                '/artifact-and-log-retention',
-            config: config,
-            operationId: 'actionsGetArtifactAndLogRetentionSettingsOrganization',
-            fromJsonRaw: (value) => ActionsArtifactAndLogRetentionResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ActionsArtifactAndLogRetentionResponse>
+    actionsGetArtifactAndLogRetentionSettingsOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
+              '/artifact-and-log-retention',
+          config: config,
+          operationId: 'actionsGetArtifactAndLogRetentionSettingsOrganization',
+          fromJsonRaw: (value) =>
+              ActionsArtifactAndLogRetentionResponse.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization. Checks
 /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
@@ -715,12 +800,13 @@ Future<ActionsArtifactAndLogRetentionResponse> actionsGetArtifactAndLogRetention
 /// [org] The organization name. The name is not case sensitive.
 /// [days] The number of days to retain checks, workflow runs, commit statuses,
 ///   artifacts, and logs
-Future<void>
-    actionsSetArtifactAndLogRetentionSettingsOrganization(ClientConfig config,
-        {required String org,
-        required int days,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetArtifactAndLogRetentionSettingsOrganization(
+    ClientConfig config,
+    {required String org,
+    required int days,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/artifact-and-log-retention',
           config: config,
@@ -729,10 +815,14 @@ Future<void>
           operationId: 'actionsSetArtifactAndLogRetentionSettingsOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -741,16 +831,24 @@ Future<void>
 /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsForkPrContributorApproval> actionsGetForkPrContributorApprovalPermissionsOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsForkPrContributorApproval>('GET',
+Future<ActionsForkPrContributorApproval>
+    actionsGetForkPrContributorApprovalPermissionsOrganization(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsForkPrContributorApproval>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/fork-pr-contributor-approval',
           config: config,
-          operationId: 'actionsGetForkPrContributorApprovalPermissionsOrganization',
-          fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsGetForkPrContributorApprovalPermissionsOrganization',
+          fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -760,22 +858,26 @@ Future<ActionsForkPrContributorApproval> actionsGetForkPrContributorApprovalPerm
 /// [org] The organization name. The name is not case sensitive.
 /// [approvalPolicy] The policy that controls when fork PR workflows require
 ///   approval from a maintainer.
-Future<void>
-    actionsSetForkPrContributorApprovalPermissionsOrganization(ClientConfig config,
-        {required String org,
-        required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetForkPrContributorApprovalPermissionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/fork-pr-contributor-approval',
           config: config,
           body: {'approval_policy': approvalPolicy},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetForkPrContributorApprovalPermissionsOrganization',
+          operationId:
+              'actionsSetForkPrContributorApprovalPermissionsOrganization',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -783,19 +885,25 @@ Future<void>
 /// Gets the settings for whether workflows from fork pull requests can run on private repositories in an organization.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsForkPrWorkflowsPrivateRepos> actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>('GET',
+Future<ActionsForkPrWorkflowsPrivateRepos>
+    actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/fork-pr-workflows-private-repos',
           config: config,
-          operationId: 'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization',
-          fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization',
+          fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -811,31 +919,40 @@ Future<ActionsForkPrWorkflowsPrivateRepos> actionsGetPrivateRepoForkPrWorkflowsS
 ///   workflows triggered by pull requests from forks.
 /// [requireApprovalForForkPrWorkflows] Whether workflows triggered by pull
 ///   requests from forks require approval from a repository administrator to run.
-Future<void>
-    actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(ClientConfig config,
-        {required String org,
-        required bool runWorkflowsFromForkPullRequests,
-        bool? sendWriteTokensToWorkflows,
-        bool? sendSecretsAndVariables,
-        bool? requireApprovalForForkPrWorkflows,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+    ClientConfig config,
+    {required String org,
+    required bool runWorkflowsFromForkPullRequests,
+    bool? sendWriteTokensToWorkflows,
+    bool? sendSecretsAndVariables,
+    bool? requireApprovalForForkPrWorkflows,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/fork-pr-workflows-private-repos',
           config: config,
           body: {
-            'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
-            'send_write_tokens_to_workflows': SdkUtils.optional(sendWriteTokensToWorkflows),
-            'send_secrets_and_variables': SdkUtils.optional(sendSecretsAndVariables),
-            'require_approval_for_fork_pr_workflows': SdkUtils.optional(requireApprovalForForkPrWorkflows)
+            'run_workflows_from_fork_pull_requests':
+                runWorkflowsFromForkPullRequests,
+            'send_write_tokens_to_workflows':
+                SdkUtils.optional(sendWriteTokensToWorkflows),
+            'send_secrets_and_variables':
+                SdkUtils.optional(sendSecretsAndVariables),
+            'require_approval_for_fork_pr_workflows':
+                SdkUtils.optional(requireApprovalForForkPrWorkflows)
           },
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization',
+          operationId:
+              'actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -853,18 +970,24 @@ Future<void>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>
-    actionsListSelectedRepositoriesEnabledGithubActionsOrganization(ClientConfig config,
+    actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+        ClientConfig config,
         {required String org,
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>('GET',
+  return (await sdkRequest<
+              ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
-          operationId: 'actionsListSelectedRepositoriesEnabledGithubActionsOrganization',
-          fromJsonRaw: (value) => ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsListSelectedRepositoriesEnabledGithubActionsOrganization',
+          fromJsonRaw: (value) =>
+              ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -876,18 +999,20 @@ Future<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [selectedRepositoryIds] List of repository IDs to enable for GitHub Actions.
-Future<void>
-    actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(ClientConfig config,
-        {required String org,
-        required List<int> selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required List<int> selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetSelectedRepositoriesEnabledGithubActionsOrganization',
+          operationId:
+              'actionsSetSelectedRepositoriesEnabledGithubActionsOrganization',
           options: requestOptions))
       .data;
 }
@@ -899,17 +1024,19 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsEnableSelectedRepositoryGithubActionsOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsEnableSelectedRepositoryGithubActionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsEnableSelectedRepositoryGithubActionsOrganization',
+          operationId:
+              'actionsEnableSelectedRepositoryGithubActionsOrganization',
           options: requestOptions))
       .data;
 }
@@ -921,17 +1048,19 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsDisableSelectedRepositoryGithubActionsOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> actionsDisableSelectedRepositoryGithubActionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsDisableSelectedRepositoryGithubActionsOrganization',
+          operationId:
+              'actionsDisableSelectedRepositoryGithubActionsOrganization',
           options: requestOptions))
       .data;
 }
@@ -942,14 +1071,18 @@ Future<void>
 /// `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<SelectedActions> actionsGetAllowedActionsOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SelectedActions>('GET',
+Future<SelectedActions> actionsGetAllowedActionsOrganization(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SelectedActions>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/selected-actions',
           config: config,
           operationId: 'actionsGetAllowedActionsOrganization',
-          fromJsonRaw: (value) => SelectedActions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SelectedActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -976,7 +1109,8 @@ Future<void> actionsSetAllowedActionsOrganization(ClientConfig config,
     bool? verifiedAllowed,
     List<String>? patternsAllowed,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/selected-actions',
           config: config,
@@ -995,19 +1129,22 @@ Future<void> actionsSetAllowedActionsOrganization(ClientConfig config,
 /// need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<SelfHostedRunnersSettings> actionsGetSelfHostedRunnersPermissionsOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SelfHostedRunnersSettings>('GET',
+Future<SelfHostedRunnersSettings>
+    actionsGetSelfHostedRunnersPermissionsOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SelfHostedRunnersSettings>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners',
           config: config,
           operationId: 'actionsGetSelfHostedRunnersPermissionsOrganization',
-          fromJsonRaw: (value) => SelfHostedRunnersSettings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SelfHostedRunnersSettings.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1017,12 +1154,14 @@ Future<SelfHostedRunnersSettings> actionsGetSelfHostedRunnersPermissionsOrganiza
 /// [org] The organization name. The name is not case sensitive.
 /// [enabledRepositories] The policy that controls whether self-hosted runners
 ///   can be used in the organization
-Future<void>
-    actionsSetSelfHostedRunnersPermissionsOrganization(ClientConfig config,
-        {required String org,
-        required ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetSelfHostedRunnersPermissionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+        enabledRepositories,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners',
           config: config,
@@ -1031,10 +1170,14 @@ Future<void>
           operationId: 'actionsSetSelfHostedRunnersPermissionsOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1051,22 +1194,30 @@ Future<void>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>
-    actionsListSelectedRepositoriesSelfHostedRunnersOrganization(ClientConfig config,
+    actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+        ClientConfig config,
         {required String org,
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>('GET',
+  return (await sdkRequest<
+              ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
-          operationId: 'actionsListSelectedRepositoriesSelfHostedRunnersOrganization',
-          fromJsonRaw: (value) => ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsListSelectedRepositoriesSelfHostedRunnersOrganization',
+          fromJsonRaw: (value) =>
+              ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1078,23 +1229,28 @@ Future<ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [selectedRepositoryIds] IDs of repositories that can use repository-level
 ///   self-hosted runners
-Future<void>
-    actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(ClientConfig config,
-        {required String org,
-        required List<int> selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+    ClientConfig config,
+    {required String org,
+    required List<int> selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization',
+          operationId:
+              'actionsSetSelectedRepositoriesSelfHostedRunnersOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1105,25 +1261,28 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsEnableSelectedRepositorySelfHostedRunnersOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsEnableSelectedRepositorySelfHostedRunnersOrganization',
+          operationId:
+              'actionsEnableSelectedRepositorySelfHostedRunnersOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1133,25 +1292,28 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsDisableSelectedRepositorySelfHostedRunnersOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/self-hosted-runners/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsDisableSelectedRepositorySelfHostedRunnersOrganization',
+          operationId:
+              'actionsDisableSelectedRepositorySelfHostedRunnersOrganization',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1162,18 +1324,23 @@ Future<void>
 /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<ActionsGetDefaultWorkflowPermissions> actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
-                '/workflow',
-            config: config,
-            operationId: 'actionsGetGithubActionsDefaultWorkflowPermissionsOrganization',
-            fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(value as Map<String, dynamic>),
-            options: requestOptions))
-        .data;
-  }
+Future<ActionsGetDefaultWorkflowPermissions>
+    actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
+              '/workflow',
+          config: config,
+          operationId:
+              'actionsGetGithubActionsDefaultWorkflowPermissionsOrganization',
+          fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(
+              value as Map<String, dynamic>),
+          options: requestOptions))
+      .data;
+}
 
 /// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization, and
 /// sets if GitHub Actions can submit approving pull request reviews. For more information, see "[Setting the
@@ -1186,22 +1353,26 @@ Future<ActionsGetDefaultWorkflowPermissions> actionsGetGithubActionsDefaultWorkf
 ///   GITHUB_TOKEN when running workflows.
 /// [canApprovePullRequestReviews] Whether GitHub Actions can approve pull
 ///   requests. Enabling this can be a security risk.
-Future<void>
-    actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(ClientConfig config,
-        {required String org,
-        ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
-        bool? canApprovePullRequestReviews,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+    ClientConfig config,
+    {required String org,
+    ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
+    bool? canApprovePullRequestReviews,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/permissions'
               '/workflow',
           config: config,
           body: {
-            'default_workflow_permissions': SdkUtils.optional(defaultWorkflowPermissions),
-            'can_approve_pull_request_reviews': SdkUtils.optional(canApprovePullRequestReviews)
+            'default_workflow_permissions':
+                SdkUtils.optional(defaultWorkflowPermissions),
+            'can_approve_pull_request_reviews':
+                SdkUtils.optional(canApprovePullRequestReviews)
           },
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetGithubActionsDefaultWorkflowPermissionsOrganization',
+          operationId:
+              'actionsSetGithubActionsDefaultWorkflowPermissionsOrganization',
           options: requestOptions))
       .data;
 }
@@ -1220,23 +1391,26 @@ Future<void>
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [hasParents] Include policies configured at higher levels that apply to this
 ///   organization
-Future<ActionsGetOrgActionsPoliciesResponse>
-    actionsGetOrgActionsPolicies(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        bool? hasParents,
-        RequestOptions? requestOptions}) async {
+Future<ActionsGetOrgActionsPoliciesResponse> actionsGetOrgActionsPolicies(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    bool? hasParents,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsGetOrgActionsPoliciesResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies',
           config: config,
           query: {'per_page': perPage, 'page': page, 'has_parents': hasParents},
           operationId: 'actionsGetOrgActionsPolicies',
-          fromJsonRaw: (value) => ActionsGetOrgActionsPoliciesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsGetOrgActionsPoliciesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1270,12 +1444,16 @@ Future<ActionsPolicy> actionsCreateOrgActionsPolicy(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'actionsCreateOrgActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1288,17 +1466,19 @@ Future<ActionsPolicy> actionsGetOrgActionsPolicy(ClientConfig config,
     {required String org,
     required int policyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPolicy>('GET',
+  return (await sdkRequest<ActionsPolicy>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           operationId: 'actionsGetOrgActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1323,7 +1503,8 @@ Future<ActionsPolicy> actionsUpdateOrgActionsPolicy(ClientConfig config,
     ActionsPolicyOrgConditions? conditions,
     List<ActionsRule>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPolicy>('PUT',
+  return (await sdkRequest<ActionsPolicy>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
@@ -1334,12 +1515,16 @@ Future<ActionsPolicy> actionsUpdateOrgActionsPolicy(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'actionsUpdateOrgActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1355,7 +1540,8 @@ Future<void> actionsDeleteOrgActionsPolicy(ClientConfig config,
     {required String org,
     required int policyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
@@ -1363,9 +1549,9 @@ Future<void> actionsDeleteOrgActionsPolicy(ClientConfig config,
           operationId: 'actionsDeleteOrgActionsPolicy',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1388,7 +1574,8 @@ Future<ActionsListSelfHostedRunnerGroupsForOrgResponse>
         int? page,
         String? visibleToRepository,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelfHostedRunnerGroupsForOrgResponse>('GET',
+  return (await sdkRequest<ActionsListSelfHostedRunnerGroupsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups',
           config: config,
           query: {
@@ -1397,7 +1584,9 @@ Future<ActionsListSelfHostedRunnerGroupsForOrgResponse>
             'visible_to_repository': visibleToRepository
           },
           operationId: 'actionsListSelfHostedRunnerGroupsForOrg',
-          fromJsonRaw: (value) => ActionsListSelfHostedRunnerGroupsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelfHostedRunnerGroupsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1421,18 +1610,18 @@ Future<ActionsListSelfHostedRunnerGroupsForOrgResponse>
 ///   `true`.
 /// [networkConfigurationId] The identifier of a hosted compute network
 ///   configuration.
-Future<RunnerGroupsOrg>
-    actionsCreateSelfHostedRunnerGroupForOrg(ClientConfig config,
-        {required String org,
-        required String name,
-        ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility? visibility,
-        List<int>? selectedRepositoryIds,
-        List<int>? runners,
-        bool? allowsPublicRepositories,
-        bool? restrictedToWorkflows,
-        List<String>? selectedWorkflows,
-        String? networkConfigurationId,
-        RequestOptions? requestOptions}) async {
+Future<RunnerGroupsOrg> actionsCreateSelfHostedRunnerGroupForOrg(
+    ClientConfig config,
+    {required String org,
+    required String name,
+    ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility? visibility,
+    List<int>? selectedRepositoryIds,
+    List<int>? runners,
+    bool? allowsPublicRepositories,
+    bool? restrictedToWorkflows,
+    List<String>? selectedWorkflows,
+    String? networkConfigurationId,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<RunnerGroupsOrg>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups',
           config: config,
@@ -1441,13 +1630,16 @@ Future<RunnerGroupsOrg>
             'visibility': SdkUtils.optional(visibility),
             'selected_repository_ids': SdkUtils.optional(selectedRepositoryIds),
             'runners': SdkUtils.optional(runners),
-            'allows_public_repositories': SdkUtils.optional(allowsPublicRepositories),
+            'allows_public_repositories':
+                SdkUtils.optional(allowsPublicRepositories),
             'restricted_to_workflows': SdkUtils.optional(restrictedToWorkflows),
             'selected_workflows': SdkUtils.optional(selectedWorkflows),
-            'network_configuration_id': SdkUtils.optional(networkConfigurationId)
+            'network_configuration_id':
+                SdkUtils.optional(networkConfigurationId)
           },
           operationId: 'actionsCreateSelfHostedRunnerGroupForOrg',
-          fromJsonRaw: (value) => RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1457,17 +1649,19 @@ Future<RunnerGroupsOrg>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
-Future<RunnerGroupsOrg>
-    actionsGetSelfHostedRunnerGroupForOrg(ClientConfig config,
-        {required String org,
-        required int runnerGroupId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunnerGroupsOrg>('GET',
+Future<RunnerGroupsOrg> actionsGetSelfHostedRunnerGroupForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerGroupId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RunnerGroupsOrg>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerGroupForOrg',
-          fromJsonRaw: (value) => RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1489,31 +1683,35 @@ Future<RunnerGroupsOrg>
 ///   `true`.
 /// [networkConfigurationId] The identifier of a hosted compute network
 ///   configuration.
-Future<RunnerGroupsOrg>
-    actionsUpdateSelfHostedRunnerGroupForOrg(ClientConfig config,
-        {required String org,
-        required int runnerGroupId,
-        required String name,
-        ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility? visibility,
-        bool? allowsPublicRepositories,
-        bool? restrictedToWorkflows,
-        List<String>? selectedWorkflows,
-        String? networkConfigurationId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunnerGroupsOrg>('PATCH',
+Future<RunnerGroupsOrg> actionsUpdateSelfHostedRunnerGroupForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerGroupId,
+    required String name,
+    ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility? visibility,
+    bool? allowsPublicRepositories,
+    bool? restrictedToWorkflows,
+    List<String>? selectedWorkflows,
+    String? networkConfigurationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RunnerGroupsOrg>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
           body: {
             'name': name,
             'visibility': SdkUtils.optional(visibility),
-            'allows_public_repositories': SdkUtils.optional(allowsPublicRepositories),
+            'allows_public_repositories':
+                SdkUtils.optional(allowsPublicRepositories),
             'restricted_to_workflows': SdkUtils.optional(restrictedToWorkflows),
             'selected_workflows': SdkUtils.optional(selectedWorkflows),
-            'network_configuration_id': SdkUtils.optional(networkConfigurationId)
+            'network_configuration_id':
+                SdkUtils.optional(networkConfigurationId)
           },
           operationId: 'actionsUpdateSelfHostedRunnerGroupForOrg',
-          fromJsonRaw: (value) => RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunnerGroupsOrg.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1527,7 +1725,8 @@ Future<void> actionsDeleteSelfHostedRunnerGroupFromOrg(ClientConfig config,
     {required String org,
     required int runnerGroupId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}',
           config: config,
@@ -1555,14 +1754,17 @@ Future<ActionsListGithubHostedRunnersInGroupForOrgResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListGithubHostedRunnersInGroupForOrgResponse>('GET',
+  return (await sdkRequest<ActionsListGithubHostedRunnersInGroupForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
               '/hosted-runners',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListGithubHostedRunnersInGroupForOrg',
-          fromJsonRaw: (value) => ActionsListGithubHostedRunnersInGroupForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListGithubHostedRunnersInGroupForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1585,14 +1787,18 @@ Future<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>('GET',
+  return (await sdkRequest<
+              ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
               '/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListRepoAccessToSelfHostedRunnerGroupInOrg',
-          fromJsonRaw: (value) => ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1604,13 +1810,14 @@ Future<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse>
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [selectedRepositoryIds] List of repository IDs that can access the runner
 ///   group.
-Future<void>
-    actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(ClientConfig config,
-        {required String org,
-        required int runnerGroupId,
-        required List<int> selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerGroupId,
+    required List<int> selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
               '/repositories',
@@ -1629,13 +1836,14 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(ClientConfig config,
-        {required String org,
-        required int runnerGroupId,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerGroupId,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -1654,13 +1862,14 @@ Future<void>
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerGroupId] Unique identifier of the self-hosted runner group.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(ClientConfig config,
-        {required String org,
-        required int runnerGroupId,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerGroupId,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -1689,13 +1898,16 @@ Future<ActionsListSelfHostedRunnersInGroupForOrgResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelfHostedRunnersInGroupForOrgResponse>('GET',
+  return (await sdkRequest<ActionsListSelfHostedRunnersInGroupForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListSelfHostedRunnersInGroupForOrg',
-          fromJsonRaw: (value) => ActionsListSelfHostedRunnersInGroupForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelfHostedRunnersInGroupForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1711,7 +1923,8 @@ Future<void> actionsSetSelfHostedRunnersInGroupForOrg(ClientConfig config,
     required int runnerGroupId,
     required List<int> runners,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners',
           config: config,
@@ -1733,7 +1946,8 @@ Future<void> actionsAddSelfHostedRunnerToGroupForOrg(ClientConfig config,
     required int runnerGroupId,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
@@ -1755,7 +1969,8 @@ Future<void> actionsRemoveSelfHostedRunnerFromGroupForOrg(ClientConfig config,
     required int runnerGroupId,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runner-groups'
               '/${SdkUtils.pathSegment('runner_group_id', runnerGroupId)}/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
@@ -1790,7 +2005,9 @@ Future<ActionsListSelfHostedRunnersForOrgResponse>
           config: config,
           query: {'name': name, 'per_page': perPage, 'page': page},
           operationId: 'actionsListSelfHostedRunnersForOrg',
-          fromJsonRaw: (value) => ActionsListSelfHostedRunnersForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelfHostedRunnersForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1807,12 +2024,15 @@ Future<ActionsGetRunnerVersionDeprecationForOrgResponse>
         {required String org,
         required String version,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetRunnerVersionDeprecationForOrgResponse>('GET',
+  return (await sdkRequest<ActionsGetRunnerVersionDeprecationForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/deprecations/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetRunnerVersionDeprecationForOrg',
-          fromJsonRaw: (value) => ActionsGetRunnerVersionDeprecationForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetRunnerVersionDeprecationForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1822,15 +2042,18 @@ Future<ActionsGetRunnerVersionDeprecationForOrgResponse>
 /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<RunnerApplication>> actionsListRunnerApplicationsForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<List<RunnerApplication>> actionsListRunnerApplicationsForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<RunnerApplication>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners/downloads',
           config: config,
           operationId: 'actionsListRunnerApplicationsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RunnerApplication.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RunnerApplication.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1847,17 +2070,18 @@ Future<List<RunnerApplication>> actionsListRunnerApplicationsForOrg(ClientConfig
 ///   items**: 1. **Maximum items**: 100.
 /// [workFolder] The working directory to be used for job execution, relative to
 ///   the runner install directory.
-Future<ActionsRunnerJitconfig>
-    actionsGenerateRunnerJitconfigForOrg(ClientConfig config,
-        {required String org,
-        required String name,
-        required int runnerGroupId,
-        required List<String> labels,
-        String? workFolder,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerJitconfig> actionsGenerateRunnerJitconfigForOrg(
+    ClientConfig config,
+    {required String org,
+    required String name,
+    required int runnerGroupId,
+    required List<String> labels,
+    String? workFolder,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 1, max: 100);
 
-  return (await sdkRequest<ActionsRunnerJitconfig>('POST',
+  return (await sdkRequest<ActionsRunnerJitconfig>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/generate-jitconfig',
           config: config,
@@ -1868,12 +2092,16 @@ Future<ActionsRunnerJitconfig>
             'work_folder': SdkUtils.optional(workFolder)
           },
           operationId: 'actionsGenerateRunnerJitconfigForOrg',
-          fromJsonRaw: (value) => ActionsRunnerJitconfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerJitconfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1886,14 +2114,18 @@ Future<ActionsRunnerJitconfig>
 /// (classic) need the `repo` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<AuthenticationToken> actionsCreateRegistrationTokenForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AuthenticationToken>('POST',
+Future<AuthenticationToken> actionsCreateRegistrationTokenForOrg(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AuthenticationToken>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/registration-token',
           config: config,
           operationId: 'actionsCreateRegistrationTokenForOrg',
-          fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1908,12 +2140,14 @@ Future<AuthenticationToken> actionsCreateRegistrationTokenForOrg(ClientConfig co
 /// [org] The organization name. The name is not case sensitive.
 Future<AuthenticationToken> actionsCreateRemoveTokenForOrg(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AuthenticationToken>('POST',
+  return (await sdkRequest<AuthenticationToken>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/remove-token',
           config: config,
           operationId: 'actionsCreateRemoveTokenForOrg',
-          fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1928,12 +2162,14 @@ Future<Runner> actionsGetSelfHostedRunnerForOrg(ClientConfig config,
     {required String org,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Runner>('GET',
+  return (await sdkRequest<Runner>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => Runner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Runner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1950,14 +2186,18 @@ Future<void> actionsDeleteSelfHostedRunnerFromOrg(ClientConfig config,
     {required String org,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteSelfHostedRunnerFromOrg',
           options: requestOptions,
-          errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1967,19 +2207,23 @@ Future<void> actionsDeleteSelfHostedRunnerFromOrg(ClientConfig config,
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
-Future<ActionsRunnerLabels>
-    actionsListLabelsForSelfHostedRunnerForOrg(ClientConfig config,
-        {required String org,
-        required int runnerId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabels>('GET',
+Future<ActionsRunnerLabels> actionsListLabelsForSelfHostedRunnerForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsListLabelsForSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1990,25 +2234,29 @@ Future<ActionsRunnerLabels>
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [labels] The names of the custom labels to add to the runner.
-Future<ActionsRunnerLabels>
-    actionsAddCustomLabelsToSelfHostedRunnerForOrg(ClientConfig config,
-        {required String org,
-        required int runnerId,
-        required List<String> labels,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerLabels> actionsAddCustomLabelsToSelfHostedRunnerForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerId,
+    required List<String> labels,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 1, max: 100);
 
-  return (await sdkRequest<ActionsRunnerLabels>('POST',
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsAddCustomLabelsToSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2022,25 +2270,29 @@ Future<ActionsRunnerLabels>
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [labels] The names of the custom labels to set for the runner. You can pass
 ///   an empty array to remove all custom labels.
-Future<ActionsRunnerLabels>
-    actionsSetCustomLabelsForSelfHostedRunnerForOrg(ClientConfig config,
-        {required String org,
-        required int runnerId,
-        required List<String> labels,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerLabels> actionsSetCustomLabelsForSelfHostedRunnerForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerId,
+    required List<String> labels,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 0, max: 100);
 
-  return (await sdkRequest<ActionsRunnerLabels>('PUT',
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsSetCustomLabelsForSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2057,14 +2309,18 @@ Future<ActionsRunnerLabelsReadonly>
         {required String org,
         required int runnerId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabelsReadonly>('DELETE',
+  return (await sdkRequest<ActionsRunnerLabelsReadonly>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2077,24 +2333,27 @@ Future<ActionsRunnerLabelsReadonly>
 /// [org] The organization name. The name is not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [name] The name of a self-hosted runner's custom label.
-Future<ActionsRunnerLabels>
-    actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(ClientConfig config,
-        {required String org,
-        required int runnerId,
-        required String name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabels>('DELETE',
+Future<ActionsRunnerLabels> actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+    ClientConfig config,
+    {required String org,
+    required int runnerId,
+    required String name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsRemoveCustomLabelFromSelfHostedRunnerForOrg',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2120,7 +2379,8 @@ Future<ActionsListOrgSecretsResponse> actionsListOrgSecrets(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListOrgSecrets',
-          fromJsonRaw: (value) => ActionsListOrgSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListOrgSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2137,7 +2397,8 @@ Future<ActionsPublicKey> actionsGetOrgPublicKey(ClientConfig config,
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets/public-key',
           config: config,
           operationId: 'actionsGetOrgPublicKey',
-          fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2153,12 +2414,14 @@ Future<OrganizationActionsSecret> actionsGetOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationActionsSecret>('GET',
+  return (await sdkRequest<OrganizationActionsSecret>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetOrgSecret',
-          fromJsonRaw: (value) => OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2205,7 +2468,8 @@ Future<Map<String, dynamic>> actionsCreateOrUpdateOrgSecret(ClientConfig config,
     '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})\$',
   );
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -2232,7 +2496,8 @@ Future<void> actionsDeleteOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -2262,13 +2527,16 @@ Future<ActionsListSelectedReposForOrgSecretResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelectedReposForOrgSecretResponse>('GET',
+  return (await sdkRequest<ActionsListSelectedReposForOrgSecretResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListSelectedReposForOrgSecret',
-          fromJsonRaw: (value) => ActionsListSelectedReposForOrgSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelectedReposForOrgSecretResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2295,7 +2563,8 @@ Future<void> actionsSetSelectedReposForOrgSecret(ClientConfig config,
     required String secretName,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
@@ -2325,7 +2594,8 @@ Future<void> actionsAddSelectedRepoToOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -2355,7 +2625,8 @@ Future<void> actionsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -2377,18 +2648,19 @@ Future<void> actionsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListOrgVariablesResponse>
-    actionsListOrgVariables(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<ActionsListOrgVariablesResponse> actionsListOrgVariables(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActionsListOrgVariablesResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListOrgVariables',
-          fromJsonRaw: (value) => ActionsListOrgVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListOrgVariablesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2440,12 +2712,14 @@ Future<OrganizationActionsVariable> actionsGetOrgVariable(ClientConfig config,
     {required String org,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationActionsVariable>('GET',
+  return (await sdkRequest<OrganizationActionsVariable>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetOrgVariable',
-          fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2473,7 +2747,8 @@ Future<void> actionsUpdateOrgVariable(ClientConfig config,
     ActionsUpdateOrgVariableRequestBodyVisibility? visibility,
     List<int>? selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
@@ -2500,7 +2775,8 @@ Future<void> actionsDeleteOrgVariable(ClientConfig config,
     {required String org,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
@@ -2530,13 +2806,16 @@ Future<ActionsListSelectedReposForOrgVariableResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelectedReposForOrgVariableResponse>('GET',
+  return (await sdkRequest<ActionsListSelectedReposForOrgVariableResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'actionsListSelectedReposForOrgVariable',
-          fromJsonRaw: (value) => ActionsListSelectedReposForOrgVariableResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelectedReposForOrgVariableResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2556,7 +2835,8 @@ Future<void> actionsSetSelectedReposForOrgVariable(ClientConfig config,
     required String name,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
@@ -2585,7 +2865,8 @@ Future<void> actionsAddSelectedRepoToOrgVariable(ClientConfig config,
     required String name,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -2614,7 +2895,8 @@ Future<void> actionsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
     required String name,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -2639,21 +2921,23 @@ Future<void> actionsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [name] The name field of an artifact. When specified, only artifacts with
 ///   this name will be returned.
-Future<ActionsListArtifactsForRepoResponse>
-    actionsListArtifactsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListArtifactsForRepoResponse>('GET',
+Future<ActionsListArtifactsForRepoResponse> actionsListArtifactsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListArtifactsForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts',
           config: config,
           query: {'per_page': perPage, 'page': page, 'name': name},
           operationId: 'actionsListArtifactsForRepo',
-          fromJsonRaw: (value) => ActionsListArtifactsForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListArtifactsForRepoResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2670,13 +2954,15 @@ Future<Artifact> actionsGetArtifact(ClientConfig config,
     required String repo,
     required int artifactId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Artifact>('GET',
+  return (await sdkRequest<Artifact>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
               '/${SdkUtils.pathSegment('artifact_id', artifactId)}',
           config: config,
           operationId: 'actionsGetArtifact',
-          fromJsonRaw: (value) => Artifact.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Artifact.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2693,7 +2979,8 @@ Future<void> actionsDeleteArtifact(ClientConfig config,
     required String repo,
     required int artifactId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
               '/${SdkUtils.pathSegment('artifact_id', artifactId)}',
@@ -2722,7 +3009,8 @@ Future<void> actionsDownloadArtifact(ClientConfig config,
     required int artifactId,
     required String archiveFormat,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/artifacts'
               '/${SdkUtils.pathSegment('artifact_id', artifactId)}'
@@ -2731,7 +3019,9 @@ Future<void> actionsDownloadArtifact(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDownloadArtifact',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2747,17 +3037,20 @@ Future<ActionsCacheRetentionLimitForRepository>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheRetentionLimitForRepository>('GET',
+  return (await sdkRequest<ActionsCacheRetentionLimitForRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
           config: config,
           operationId: 'actionsGetActionsCacheRetentionLimitForRepository',
-          fromJsonRaw: (value) => ActionsCacheRetentionLimitForRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheRetentionLimitForRepository.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2770,13 +3063,14 @@ Future<ActionsCacheRetentionLimitForRepository>
 ///   not case sensitive.
 /// [maxCacheRetentionDays] The maximum number of days to keep caches in this
 ///   repository.
-Future<void>
-    actionsSetActionsCacheRetentionLimitForRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? maxCacheRetentionDays,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheRetentionLimitForRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? maxCacheRetentionDays,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/retention-limit',
           config: config,
@@ -2787,9 +3081,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheRetentionLimitForRepository',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2806,17 +3103,20 @@ Future<ActionsCacheStorageLimitForRepository>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheStorageLimitForRepository>('GET',
+  return (await sdkRequest<ActionsCacheStorageLimitForRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
           config: config,
           operationId: 'actionsGetActionsCacheStorageLimitForRepository',
-          fromJsonRaw: (value) => ActionsCacheStorageLimitForRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheStorageLimitForRepository.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2829,13 +3129,14 @@ Future<ActionsCacheStorageLimitForRepository>
 ///   not case sensitive.
 /// [maxCacheSizeGb] The maximum total cache size for this repository, in
 ///   gigabytes.
-Future<void>
-    actionsSetActionsCacheStorageLimitForRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? maxCacheSizeGb,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetActionsCacheStorageLimitForRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? maxCacheSizeGb,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/storage-limit',
           config: config,
@@ -2844,9 +3145,12 @@ Future<void>
           operationId: 'actionsSetActionsCacheStorageLimitForRepository',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2859,17 +3163,19 @@ Future<void>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<ActionsCacheUsageByRepository>
-    actionsGetActionsCacheUsage(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheUsageByRepository>('GET',
+Future<ActionsCacheUsageByRepository> actionsGetActionsCacheUsage(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsCacheUsageByRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/cache/usage',
           config: config,
           operationId: 'actionsGetActionsCacheUsage',
-          fromJsonRaw: (value) => ActionsCacheUsageByRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsCacheUsageByRepository.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2904,7 +3210,8 @@ Future<ActionsCacheList> actionsGetActionsCacheList(ClientConfig config,
     ActionsGetActionsCacheListSort? sort,
     SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheList>('GET',
+  return (await sdkRequest<ActionsCacheList>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
           config: config,
@@ -2917,7 +3224,8 @@ Future<ActionsCacheList> actionsGetActionsCacheList(ClientConfig config,
             'direction': direction
           },
           operationId: 'actionsGetActionsCacheList',
-          fromJsonRaw: (value) => ActionsCacheList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheList.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2940,13 +3248,15 @@ Future<ActionsCacheList> actionsDeleteActionsCacheByKey(ClientConfig config,
     required String key,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsCacheList>('DELETE',
+  return (await sdkRequest<ActionsCacheList>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/caches',
           config: config,
           query: {'key': key, 'ref': ref},
           operationId: 'actionsDeleteActionsCacheByKey',
-          fromJsonRaw: (value) => ActionsCacheList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsCacheList.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2963,7 +3273,8 @@ Future<void> actionsDeleteActionsCacheById(ClientConfig config,
     required String repo,
     required int cacheId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/caches'
               '/${SdkUtils.pathSegment('cache_id', cacheId)}',
@@ -2988,22 +3299,27 @@ Future<void> actionsDeleteActionsCacheById(ClientConfig config,
 ///   If specified, the query only searches for results after this cursor. For
 ///   more information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ConcurrencyGroupList>
-    actionsListConcurrencyGroupsForRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConcurrencyGroupList>('GET',
+Future<ConcurrencyGroupList> actionsListConcurrencyGroupsForRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConcurrencyGroupList>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups',
           config: config,
           query: {'per_page': perPage, 'after': after},
           operationId: 'actionsListConcurrencyGroupsForRepository',
-          fromJsonRaw: (value) => ConcurrencyGroupList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConcurrencyGroupList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3028,14 +3344,14 @@ Future<ConcurrencyGroupList>
 /// [aheadOfJob] Filter to items ahead of this job ID in the queue, plus the job
 ///   itself. Matches job-level concurrency and reusable-workflow leases on the
 ///   job's ancestor paths. Mutually exclusive with `ahead_of_run`.
-Future<ConcurrencyGroup>
-    actionsGetConcurrencyGroupForRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String concurrencyGroupName,
-        int? aheadOfRun,
-        int? aheadOfJob,
-        RequestOptions? requestOptions}) async {
+Future<ConcurrencyGroup> actionsGetConcurrencyGroupForRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String concurrencyGroupName,
+    int? aheadOfRun,
+    int? aheadOfJob,
+    RequestOptions? requestOptions}) async {
   if (aheadOfRun != null) {
     validateRange('ahead_of_run', aheadOfRun, min: 1);
   }
@@ -3043,18 +3359,22 @@ Future<ConcurrencyGroup>
     validateRange('ahead_of_job', aheadOfJob, min: 1);
   }
 
-  return (await sdkRequest<ConcurrencyGroup>('GET',
+  return (await sdkRequest<ConcurrencyGroup>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/concurrency_groups'
               '/${SdkUtils.pathSegment('concurrency_group_name', concurrencyGroupName)}',
           config: config,
           query: {'ahead_of_run': aheadOfRun, 'ahead_of_job': aheadOfJob},
           operationId: 'actionsGetConcurrencyGroupForRepository',
-          fromJsonRaw: (value) => ConcurrencyGroup.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConcurrencyGroup.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3071,7 +3391,8 @@ Future<Job> actionsGetJobForWorkflowRun(ClientConfig config,
     required String repo,
     required int jobId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Job>('GET',
+  return (await sdkRequest<Job>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
               '/${SdkUtils.pathSegment('job_id', jobId)}',
@@ -3096,7 +3417,8 @@ Future<void> actionsDownloadJobLogsForWorkflowRun(ClientConfig config,
     required String repo,
     required int jobId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
               '/${SdkUtils.pathSegment('job_id', jobId)}/logs',
@@ -3123,7 +3445,8 @@ Future<Map<String, dynamic>> actionsReRunJobForWorkflowRun(ClientConfig config,
     bool? enableDebugLogging,
     bool? enableDebugger,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
               '/${SdkUtils.pathSegment('job_id', jobId)}/rerun',
@@ -3135,7 +3458,9 @@ Future<Map<String, dynamic>> actionsReRunJobForWorkflowRun(ClientConfig config,
           operationId: 'actionsReRunJobForWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3159,7 +3484,8 @@ Future<void> actionsDownloadStepLogsForWorkflowRunJob(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('step_number', stepNumber, min: 0);
 
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/jobs'
               '/${SdkUtils.pathSegment('job_id', jobId)}/steps'
@@ -3177,23 +3503,25 @@ Future<void> actionsDownloadStepLogsForWorkflowRunJob(ClientConfig config,
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<OidcCustomSubRepo>
-    actionsGetCustomOidcSubClaimForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OidcCustomSubRepo>('GET',
+Future<OidcCustomSubRepo> actionsGetCustomOidcSubClaimForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<OidcCustomSubRepo>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
               '/sub',
           config: config,
           operationId: 'actionsGetCustomOidcSubClaimForRepo',
-          fromJsonRaw: (value) => OidcCustomSubRepo.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OidcCustomSubRepo.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3210,15 +3538,16 @@ Future<OidcCustomSubRepo>
 /// [useImmutableSubject] Whether to opt in to the immutable OIDC subject claim
 ///   format for this repository. When `true`, OIDC tokens will use a stable,
 ///   repository-ID-based `sub` claim.
-Future<Map<String, dynamic>>
-    actionsSetCustomOidcSubClaimForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required bool useDefault,
-        List<String>? includeClaimKeys,
-        bool? useImmutableSubject,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+Future<Map<String, dynamic>> actionsSetCustomOidcSubClaimForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required bool useDefault,
+    List<String>? includeClaimKeys,
+    bool? useImmutableSubject,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/oidc/customization'
               '/sub',
@@ -3232,9 +3561,12 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3259,13 +3591,16 @@ Future<ActionsListRepoOrganizationSecretsResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoOrganizationSecretsResponse>('GET',
+  return (await sdkRequest<ActionsListRepoOrganizationSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/organization-secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoOrganizationSecrets',
-          fromJsonRaw: (value) => ActionsListRepoOrganizationSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListRepoOrganizationSecretsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3290,14 +3625,17 @@ Future<ActionsListRepoOrganizationVariablesResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoOrganizationVariablesResponse>('GET',
+  return (await sdkRequest<ActionsListRepoOrganizationVariablesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions'
               '/organization-variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoOrganizationVariables',
-          fromJsonRaw: (value) => ActionsListRepoOrganizationVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListRepoOrganizationVariablesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3314,12 +3652,14 @@ Future<ActionsRepositoryPermissions>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRepositoryPermissions>('GET',
+  return (await sdkRequest<ActionsRepositoryPermissions>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
           config: config,
           operationId: 'actionsGetGithubActionsPermissionsRepository',
-          fromJsonRaw: (value) => ActionsRepositoryPermissions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsRepositoryPermissions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3342,7 +3682,8 @@ Future<void> actionsSetGithubActionsPermissionsRepository(ClientConfig config,
     AllowedActions? allowedActions,
     bool? shaPinningRequired,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions',
           config: config,
@@ -3366,17 +3707,19 @@ Future<void> actionsSetGithubActionsPermissionsRepository(ClientConfig config,
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<ActionsWorkflowAccessToRepository>
-    actionsGetWorkflowAccessToRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsWorkflowAccessToRepository>('GET',
+Future<ActionsWorkflowAccessToRepository> actionsGetWorkflowAccessToRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsWorkflowAccessToRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
           config: config,
           operationId: 'actionsGetWorkflowAccessToRepository',
-          fromJsonRaw: (value) => ActionsWorkflowAccessToRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsWorkflowAccessToRepository.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3400,7 +3743,8 @@ Future<void> actionsSetWorkflowAccessToRepository(ClientConfig config,
     required String repo,
     required ActionsWorkflowAccessToRepositoryAccessLevel accessLevel,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/access',
           config: config,
@@ -3424,15 +3768,20 @@ Future<ActionsArtifactAndLogRetentionResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>('GET',
+  return (await sdkRequest<ActionsArtifactAndLogRetentionResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/artifact-and-log-retention',
           config: config,
           operationId: 'actionsGetArtifactAndLogRetentionSettingsRepository',
-          fromJsonRaw: (value) => ActionsArtifactAndLogRetentionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsArtifactAndLogRetentionResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -3446,13 +3795,14 @@ Future<ActionsArtifactAndLogRetentionResponse>
 ///   not case sensitive.
 /// [days] The number of days to retain checks, workflow runs, commit statuses,
 ///   artifacts, and logs
-Future<void>
-    actionsSetArtifactAndLogRetentionSettingsRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int days,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetArtifactAndLogRetentionSettingsRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int days,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/artifact-and-log-retention',
@@ -3462,8 +3812,10 @@ Future<void>
           operationId: 'actionsSetArtifactAndLogRetentionSettingsRepository',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3475,19 +3827,25 @@ Future<void>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 Future<ActionsForkPrContributorApproval>
-    actionsGetForkPrContributorApprovalPermissionsRepository(ClientConfig config,
+    actionsGetForkPrContributorApprovalPermissionsRepository(
+        ClientConfig config,
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsForkPrContributorApproval>('GET',
+  return (await sdkRequest<ActionsForkPrContributorApproval>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/fork-pr-contributor-approval',
           config: config,
-          operationId: 'actionsGetForkPrContributorApprovalPermissionsRepository',
-          fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsGetForkPrContributorApprovalPermissionsRepository',
+          fromJsonRaw: (value) => ActionsForkPrContributorApproval.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -3499,24 +3857,28 @@ Future<ActionsForkPrContributorApproval>
 ///   not case sensitive.
 /// [approvalPolicy] The policy that controls when fork PR workflows require
 ///   approval from a maintainer.
-Future<void>
-    actionsSetForkPrContributorApprovalPermissionsRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetForkPrContributorApprovalPermissionsRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/fork-pr-contributor-approval',
           config: config,
           body: {'approval_policy': approvalPolicy},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetForkPrContributorApprovalPermissionsRepository',
+          operationId:
+              'actionsSetForkPrContributorApprovalPermissionsRepository',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3532,18 +3894,20 @@ Future<ActionsForkPrWorkflowsPrivateRepos>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>('GET',
+  return (await sdkRequest<ActionsForkPrWorkflowsPrivateRepos>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/fork-pr-workflows-private-repos',
           config: config,
           operationId: 'actionsGetPrivateRepoForkPrWorkflowsSettingsRepository',
-          fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsForkPrWorkflowsPrivateRepos.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3562,32 +3926,39 @@ Future<ActionsForkPrWorkflowsPrivateRepos>
 ///   workflows triggered by pull requests from forks.
 /// [requireApprovalForForkPrWorkflows] Whether workflows triggered by pull
 ///   requests from forks require approval from a repository administrator to run.
-Future<void>
-    actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required bool runWorkflowsFromForkPullRequests,
-        bool? sendWriteTokensToWorkflows,
-        bool? sendSecretsAndVariables,
-        bool? requireApprovalForForkPrWorkflows,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required bool runWorkflowsFromForkPullRequests,
+    bool? sendWriteTokensToWorkflows,
+    bool? sendSecretsAndVariables,
+    bool? requireApprovalForForkPrWorkflows,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/fork-pr-workflows-private-repos',
           config: config,
           body: {
-            'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
-            'send_write_tokens_to_workflows': SdkUtils.optional(sendWriteTokensToWorkflows),
-            'send_secrets_and_variables': SdkUtils.optional(sendSecretsAndVariables),
-            'require_approval_for_fork_pr_workflows': SdkUtils.optional(requireApprovalForForkPrWorkflows)
+            'run_workflows_from_fork_pull_requests':
+                runWorkflowsFromForkPullRequests,
+            'send_write_tokens_to_workflows':
+                SdkUtils.optional(sendWriteTokensToWorkflows),
+            'send_secrets_and_variables':
+                SdkUtils.optional(sendSecretsAndVariables),
+            'require_approval_for_fork_pr_workflows':
+                SdkUtils.optional(requireApprovalForForkPrWorkflows)
           },
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsSetPrivateRepoForkPrWorkflowsSettingsRepository',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3604,13 +3975,15 @@ Future<SelectedActions> actionsGetAllowedActionsRepository(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SelectedActions>('GET',
+  return (await sdkRequest<SelectedActions>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/selected-actions',
           config: config,
           operationId: 'actionsGetAllowedActionsRepository',
-          fromJsonRaw: (value) => SelectedActions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SelectedActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3640,7 +4013,8 @@ Future<void> actionsSetAllowedActionsRepository(ClientConfig config,
     bool? verifiedAllowed,
     List<String>? patternsAllowed,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions'
               '/selected-actions',
@@ -3666,16 +4040,20 @@ Future<void> actionsSetAllowedActionsRepository(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 Future<ActionsGetDefaultWorkflowPermissions>
-    actionsGetGithubActionsDefaultWorkflowPermissionsRepository(ClientConfig config,
+    actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
+        ClientConfig config,
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>('GET',
+  return (await sdkRequest<ActionsGetDefaultWorkflowPermissions>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
           config: config,
-          operationId: 'actionsGetGithubActionsDefaultWorkflowPermissionsRepository',
-          fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsGetGithubActionsDefaultWorkflowPermissionsRepository',
+          fromJsonRaw: (value) => ActionsGetDefaultWorkflowPermissions.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3693,23 +4071,27 @@ Future<ActionsGetDefaultWorkflowPermissions>
 ///   GITHUB_TOKEN when running workflows.
 /// [canApprovePullRequestReviews] Whether GitHub Actions can approve pull
 ///   requests. Enabling this can be a security risk.
-Future<void>
-    actionsSetGithubActionsDefaultWorkflowPermissionsRepository(ClientConfig config,
-        {required String owner,
-        required String repo,
-        ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
-        bool? canApprovePullRequestReviews,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
+    bool? canApprovePullRequestReviews,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/permissions/workflow',
           config: config,
           body: {
-            'default_workflow_permissions': SdkUtils.optional(defaultWorkflowPermissions),
-            'can_approve_pull_request_reviews': SdkUtils.optional(canApprovePullRequestReviews)
+            'default_workflow_permissions':
+                SdkUtils.optional(defaultWorkflowPermissions),
+            'can_approve_pull_request_reviews':
+                SdkUtils.optional(canApprovePullRequestReviews)
           },
           decoder: SdkResponseDecoder.empty,
-          operationId: 'actionsSetGithubActionsDefaultWorkflowPermissionsRepository',
+          operationId:
+              'actionsSetGithubActionsDefaultWorkflowPermissionsRepository',
           options: requestOptions))
       .data;
 }
@@ -3730,25 +4112,30 @@ Future<void>
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [hasParents] Include policies configured at higher levels that apply to this
 ///   repository
-Future<ActionsGetRepoActionsPoliciesResponse>
-    actionsGetRepoActionsPolicies(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        bool? hasParents,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetRepoActionsPoliciesResponse>('GET',
+Future<ActionsGetRepoActionsPoliciesResponse> actionsGetRepoActionsPolicies(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    bool? hasParents,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsGetRepoActionsPoliciesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
           config: config,
           query: {'per_page': perPage, 'page': page, 'has_parents': hasParents},
           operationId: 'actionsGetRepoActionsPolicies',
-          fromJsonRaw: (value) => ActionsGetRepoActionsPoliciesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetRepoActionsPoliciesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3775,7 +4162,8 @@ Future<ActionsPolicy> actionsCreateRepoActionsPolicy(ClientConfig config,
     ActionsPolicyRepoConditions? conditions,
     List<ActionsRule>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPolicy>('POST',
+  return (await sdkRequest<ActionsPolicy>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/policies',
           config: config,
@@ -3786,12 +4174,16 @@ Future<ActionsPolicy> actionsCreateRepoActionsPolicy(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'actionsCreateRepoActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3810,18 +4202,20 @@ Future<ActionsPolicy> actionsGetRepoActionsPolicy(ClientConfig config,
     required String repo,
     required int policyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPolicy>('GET',
+  return (await sdkRequest<ActionsPolicy>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
           config: config,
           operationId: 'actionsGetRepoActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3849,7 +4243,8 @@ Future<ActionsPolicy> actionsUpdateRepoActionsPolicy(ClientConfig config,
     ActionsPolicyRepoConditions? conditions,
     List<ActionsRule>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPolicy>('PUT',
+  return (await sdkRequest<ActionsPolicy>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
@@ -3861,12 +4256,16 @@ Future<ActionsPolicy> actionsUpdateRepoActionsPolicy(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'actionsUpdateRepoActionsPolicy',
-          fromJsonRaw: (value) => ActionsPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3885,7 +4284,8 @@ Future<void> actionsDeleteRepoActionsPolicy(ClientConfig config,
     required String repo,
     required int policyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/policies'
               '/${SdkUtils.pathSegment('policy_id', policyId)}',
@@ -3894,9 +4294,9 @@ Future<void> actionsDeleteRepoActionsPolicy(ClientConfig config,
           operationId: 'actionsDeleteRepoActionsPolicy',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3922,13 +4322,16 @@ Future<ActionsListSelfHostedRunnersForRepoResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListSelfHostedRunnersForRepoResponse>('GET',
+  return (await sdkRequest<ActionsListSelfHostedRunnersForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners',
           config: config,
           query: {'name': name, 'per_page': perPage, 'page': page},
           operationId: 'actionsListSelfHostedRunnersForRepo',
-          fromJsonRaw: (value) => ActionsListSelfHostedRunnersForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListSelfHostedRunnersForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3948,13 +4351,16 @@ Future<ActionsGetRunnerVersionDeprecationForRepoResponse>
         required String repo,
         required String version,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsGetRunnerVersionDeprecationForRepoResponse>('GET',
+  return (await sdkRequest<ActionsGetRunnerVersionDeprecationForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/deprecations'
               '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'actionsGetRunnerVersionDeprecationForRepo',
-          fromJsonRaw: (value) => ActionsGetRunnerVersionDeprecationForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsGetRunnerVersionDeprecationForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3966,19 +4372,21 @@ Future<ActionsGetRunnerVersionDeprecationForRepoResponse>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<List<RunnerApplication>>
-    actionsListRunnerApplicationsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RunnerApplication>>('GET',
+Future<List<RunnerApplication>> actionsListRunnerApplicationsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<RunnerApplication>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/downloads',
           config: config,
           operationId: 'actionsListRunnerApplicationsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RunnerApplication.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RunnerApplication.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -3996,18 +4404,19 @@ Future<List<RunnerApplication>>
 ///   items**: 1. **Maximum items**: 100.
 /// [workFolder] The working directory to be used for job execution, relative to
 ///   the runner install directory.
-Future<ActionsRunnerJitconfig>
-    actionsGenerateRunnerJitconfigForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String name,
-        required int runnerGroupId,
-        required List<String> labels,
-        String? workFolder,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerJitconfig> actionsGenerateRunnerJitconfigForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String name,
+    required int runnerGroupId,
+    required List<String> labels,
+    String? workFolder,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 1, max: 100);
 
-  return (await sdkRequest<ActionsRunnerJitconfig>('POST',
+  return (await sdkRequest<ActionsRunnerJitconfig>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/generate-jitconfig',
@@ -4019,12 +4428,16 @@ Future<ActionsRunnerJitconfig>
             'work_folder': SdkUtils.optional(workFolder)
           },
           operationId: 'actionsGenerateRunnerJitconfigForRepo',
-          fromJsonRaw: (value) => ActionsRunnerJitconfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerJitconfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4038,18 +4451,20 @@ Future<ActionsRunnerJitconfig>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<AuthenticationToken>
-    actionsCreateRegistrationTokenForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AuthenticationToken>('POST',
+Future<AuthenticationToken> actionsCreateRegistrationTokenForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AuthenticationToken>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/registration-token',
           config: config,
           operationId: 'actionsCreateRegistrationTokenForRepo',
-          fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4067,12 +4482,14 @@ Future<AuthenticationToken> actionsCreateRemoveTokenForRepo(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AuthenticationToken>('POST',
+  return (await sdkRequest<AuthenticationToken>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners/remove-token',
           config: config,
           operationId: 'actionsCreateRemoveTokenForRepo',
-          fromJsonRaw: (value) => AuthenticationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AuthenticationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4090,13 +4507,15 @@ Future<Runner> actionsGetSelfHostedRunnerForRepo(ClientConfig config,
     required String repo,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Runner>('GET',
+  return (await sdkRequest<Runner>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
           config: config,
           operationId: 'actionsGetSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => Runner.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Runner.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4115,7 +4534,8 @@ Future<void> actionsDeleteSelfHostedRunnerFromRepo(ClientConfig config,
     required String repo,
     required int runnerId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}',
@@ -4123,7 +4543,10 @@ Future<void> actionsDeleteSelfHostedRunnerFromRepo(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'actionsDeleteSelfHostedRunnerFromRepo',
           options: requestOptions,
-          errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4135,21 +4558,25 @@ Future<void> actionsDeleteSelfHostedRunnerFromRepo(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
-Future<ActionsRunnerLabels>
-    actionsListLabelsForSelfHostedRunnerForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runnerId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabels>('GET',
+Future<ActionsRunnerLabels> actionsListLabelsForSelfHostedRunnerForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runnerId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           operationId: 'actionsListLabelsForSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4162,27 +4589,31 @@ Future<ActionsRunnerLabels>
 ///   not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [labels] The names of the custom labels to add to the runner.
-Future<ActionsRunnerLabels>
-    actionsAddCustomLabelsToSelfHostedRunnerForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runnerId,
-        required List<String> labels,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerLabels> actionsAddCustomLabelsToSelfHostedRunnerForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runnerId,
+    required List<String> labels,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 1, max: 100);
 
-  return (await sdkRequest<ActionsRunnerLabels>('POST',
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsAddCustomLabelsToSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4197,27 +4628,31 @@ Future<ActionsRunnerLabels>
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [labels] The names of the custom labels to set for the runner. You can pass
 ///   an empty array to remove all custom labels.
-Future<ActionsRunnerLabels>
-    actionsSetCustomLabelsForSelfHostedRunnerForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runnerId,
-        required List<String> labels,
-        RequestOptions? requestOptions}) async {
+Future<ActionsRunnerLabels> actionsSetCustomLabelsForSelfHostedRunnerForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runnerId,
+    required List<String> labels,
+    RequestOptions? requestOptions}) async {
   validateItems('labels', labels, min: 0, max: 100);
 
-  return (await sdkRequest<ActionsRunnerLabels>('PUT',
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
           body: {'labels': labels},
           operationId: 'actionsSetCustomLabelsForSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4236,15 +4671,20 @@ Future<ActionsRunnerLabelsReadonly>
         required String repo,
         required int runnerId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabelsReadonly>('DELETE',
+  return (await sdkRequest<ActionsRunnerLabelsReadonly>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels',
           config: config,
-          operationId: 'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo',
+          fromJsonRaw: (value) => ActionsRunnerLabelsReadonly.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4258,26 +4698,29 @@ Future<ActionsRunnerLabelsReadonly>
 ///   not case sensitive.
 /// [runnerId] Unique identifier of the self-hosted runner.
 /// [name] The name of a self-hosted runner's custom label.
-Future<ActionsRunnerLabels>
-    actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runnerId,
-        required String name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsRunnerLabels>('DELETE',
+Future<ActionsRunnerLabels> actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runnerId,
+    required String name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsRunnerLabels>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runners'
               '/${SdkUtils.pathSegment('runner_id', runnerId)}/labels'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsRemoveCustomLabelFromSelfHostedRunnerForRepo',
-          fromJsonRaw: (value) => ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsRunnerLabels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4319,26 +4762,27 @@ Future<ActionsRunnerLabels>
 ///   specify.
 /// [headSha] Only returns workflow runs that are associated with the specified
 ///   `head_sha`.
-Future<ActionsListWorkflowRunsForRepoResponse>
-    actionsListWorkflowRunsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        String? actor,
-        String? branch,
-        String? event,
-        ActionsListWorkflowRunsForRepoStatus? status,
-        int? perPage,
-        int? page,
-        String? created,
-        bool? excludePullRequests,
-        int? checkSuiteId,
-        String? headSha,
-        RequestOptions? requestOptions}) async {
+Future<ActionsListWorkflowRunsForRepoResponse> actionsListWorkflowRunsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    String? actor,
+    String? branch,
+    String? event,
+    ActionsListWorkflowRunsForRepoStatus? status,
+    int? perPage,
+    int? page,
+    String? created,
+    bool? excludePullRequests,
+    int? checkSuiteId,
+    String? headSha,
+    RequestOptions? requestOptions}) async {
   if (created != null) {
     sdkValidateDateTime('created', created);
   }
 
-  return (await sdkRequest<ActionsListWorkflowRunsForRepoResponse>('GET',
+  return (await sdkRequest<ActionsListWorkflowRunsForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs',
           config: config,
@@ -4355,7 +4799,9 @@ Future<ActionsListWorkflowRunsForRepoResponse>
             'head_sha': headSha
           },
           operationId: 'actionsListWorkflowRunsForRepo',
-          fromJsonRaw: (value) => ActionsListWorkflowRunsForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListWorkflowRunsForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4375,14 +4821,16 @@ Future<WorkflowRun> actionsGetWorkflowRun(ClientConfig config,
     required int runId,
     bool? excludePullRequests,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkflowRun>('GET',
+  return (await sdkRequest<WorkflowRun>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           query: {'exclude_pull_requests': excludePullRequests},
           operationId: 'actionsGetWorkflowRun',
-          fromJsonRaw: (value) => WorkflowRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4399,7 +4847,8 @@ Future<void> actionsDeleteWorkflowRun(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}',
@@ -4422,15 +4871,17 @@ Future<List<EnvironmentApprovals>> actionsGetReviewsForRun(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<EnvironmentApprovals>>('GET',
+  return (await sdkRequest<List<EnvironmentApprovals>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/approvals',
           config: config,
           operationId: 'actionsGetReviewsForRun',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => EnvironmentApprovals.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  EnvironmentApprovals.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -4449,7 +4900,8 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/approve',
@@ -4458,9 +4910,9 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4480,17 +4932,18 @@ Future<Map<String, dynamic>> actionsApproveWorkflowRun(ClientConfig config,
 /// [name] The name field of an artifact. When specified, only artifacts with
 ///   this name will be returned.
 /// [direction] The direction to sort the results by.
-Future<ActionsListWorkflowRunArtifactsResponse>
-    actionsListWorkflowRunArtifacts(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runId,
-        int? perPage,
-        int? page,
-        String? name,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListWorkflowRunArtifactsResponse>('GET',
+Future<ActionsListWorkflowRunArtifactsResponse> actionsListWorkflowRunArtifacts(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runId,
+    int? perPage,
+    int? page,
+    String? name,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListWorkflowRunArtifactsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/artifacts',
@@ -4502,7 +4955,9 @@ Future<ActionsListWorkflowRunArtifactsResponse>
             'direction': direction
           },
           operationId: 'actionsListWorkflowRunArtifacts',
-          fromJsonRaw: (value) => ActionsListWorkflowRunArtifactsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListWorkflowRunArtifactsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4524,7 +4979,8 @@ Future<WorkflowRun> actionsGetWorkflowRunAttempt(ClientConfig config,
     required int attemptNumber,
     bool? excludePullRequests,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkflowRun>('GET',
+  return (await sdkRequest<WorkflowRun>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
@@ -4532,7 +4988,8 @@ Future<WorkflowRun> actionsGetWorkflowRunAttempt(ClientConfig config,
           config: config,
           query: {'exclude_pull_requests': excludePullRequests},
           operationId: 'actionsGetWorkflowRunAttempt',
-          fromJsonRaw: (value) => WorkflowRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4563,7 +5020,8 @@ Future<ActionsListJobsForWorkflowRunAttemptResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListJobsForWorkflowRunAttemptResponse>('GET',
+  return (await sdkRequest<ActionsListJobsForWorkflowRunAttemptResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
@@ -4571,9 +5029,13 @@ Future<ActionsListJobsForWorkflowRunAttemptResponse>
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListJobsForWorkflowRunAttempt',
-          fromJsonRaw: (value) => ActionsListJobsForWorkflowRunAttemptResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListJobsForWorkflowRunAttemptResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -4593,7 +5055,8 @@ Future<void> actionsDownloadWorkflowRunAttemptLogs(ClientConfig config,
     required int runId,
     required int attemptNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/attempts'
@@ -4617,7 +5080,8 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/cancel',
@@ -4625,7 +5089,9 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
           operationId: 'actionsCancelWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4657,27 +5123,31 @@ Future<Map<String, dynamic>> actionsCancelWorkflowRun(ClientConfig config,
 ///   If specified, the query only searches for results after this cursor. For
 ///   more information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ConcurrencyGroupRunList>
-    actionsListConcurrencyGroupsForWorkflowRun(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runId,
-        int? perPage,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConcurrencyGroupRunList>('GET',
+Future<ConcurrencyGroupRunList> actionsListConcurrencyGroupsForWorkflowRun(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runId,
+    int? perPage,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConcurrencyGroupRunList>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/concurrency_groups',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'actionsListConcurrencyGroupsForWorkflowRun',
-          fromJsonRaw: (value) => ConcurrencyGroupRunList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConcurrencyGroupRunList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4705,7 +5175,8 @@ Future<void> actionsReviewCustomGatesForRun(ClientConfig config,
     required int runId,
     required ActionsReviewCustomGatesForRunBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/deployment_protection_rule',
@@ -4731,7 +5202,8 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/force-cancel',
@@ -4739,7 +5211,9 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
           operationId: 'actionsForceCancelWorkflowRun',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4762,23 +5236,26 @@ Future<Map<String, dynamic>> actionsForceCancelWorkflowRun(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListJobsForWorkflowRunResponse>
-    actionsListJobsForWorkflowRun(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runId,
-        ActionsListJobsForWorkflowRunFilter? filter,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListJobsForWorkflowRunResponse>('GET',
+Future<ActionsListJobsForWorkflowRunResponse> actionsListJobsForWorkflowRun(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runId,
+    ActionsListJobsForWorkflowRunFilter? filter,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListJobsForWorkflowRunResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/jobs',
           config: config,
           query: {'filter': filter, 'per_page': perPage, 'page': page},
           operationId: 'actionsListJobsForWorkflowRun',
-          fromJsonRaw: (value) => ActionsListJobsForWorkflowRunResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListJobsForWorkflowRunResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4797,7 +5274,8 @@ Future<void> actionsDownloadWorkflowRunLogs(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/logs',
@@ -4820,7 +5298,8 @@ Future<void> actionsDeleteWorkflowRunLogs(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/logs',
@@ -4829,9 +5308,9 @@ Future<void> actionsDeleteWorkflowRunLogs(ClientConfig config,
           operationId: 'actionsDeleteWorkflowRunLogs',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4843,21 +5322,23 @@ Future<void> actionsDeleteWorkflowRunLogs(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [runId] The unique identifier of the workflow run.
-Future<List<PendingDeployment>>
-    actionsGetPendingDeploymentsForRun(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PendingDeployment>>('GET',
+Future<List<PendingDeployment>> actionsGetPendingDeploymentsForRun(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<PendingDeployment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
           config: config,
           operationId: 'actionsGetPendingDeploymentsForRun',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PendingDeployment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PendingDeployment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -4874,16 +5355,17 @@ Future<List<PendingDeployment>>
 /// [state] Whether to approve or reject deployment to the specified
 ///   environments.
 /// [comment] A comment to accompany the deployment review
-Future<List<Deployment>>
-    actionsReviewPendingDeploymentsForRun(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int runId,
-        required List<int> environmentIds,
-        required ActionsReviewPendingDeploymentsForRunRequestBodyState state,
-        required String comment,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Deployment>>('POST',
+Future<List<Deployment>> actionsReviewPendingDeploymentsForRun(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int runId,
+    required List<int> environmentIds,
+    required ActionsReviewPendingDeploymentsForRunRequestBodyState state,
+    required String comment,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Deployment>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/pending_deployments',
@@ -4894,9 +5376,9 @@ Future<List<Deployment>>
             'comment': comment
           },
           operationId: 'actionsReviewPendingDeploymentsForRun',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Deployment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Deployment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -4915,7 +5397,8 @@ Future<Map<String, dynamic>> actionsReRunWorkflow(ClientConfig config,
     required int runId,
     bool? enableDebugLogging,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/rerun',
@@ -4941,7 +5424,8 @@ Future<Map<String, dynamic>> actionsReRunWorkflowFailedJobs(ClientConfig config,
     required int runId,
     bool? enableDebugLogging,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/rerun-failed-jobs',
@@ -4974,13 +5458,15 @@ Future<WorkflowRunUsage> actionsGetWorkflowRunUsage(ClientConfig config,
     required String repo,
     required int runId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkflowRunUsage>('GET',
+  return (await sdkRequest<WorkflowRunUsage>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/runs'
               '/${SdkUtils.pathSegment('run_id', runId)}/timing',
           config: config,
           operationId: 'actionsGetWorkflowRunUsage',
-          fromJsonRaw: (value) => WorkflowRunUsage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowRunUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4998,20 +5484,22 @@ Future<WorkflowRunUsage> actionsGetWorkflowRunUsage(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListRepoSecretsResponse>
-    actionsListRepoSecrets(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoSecretsResponse>('GET',
+Future<ActionsListRepoSecretsResponse> actionsListRepoSecrets(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListRepoSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoSecrets',
-          fromJsonRaw: (value) => ActionsListRepoSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListRepoSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5027,12 +5515,14 @@ Future<ActionsPublicKey> actionsGetRepoPublicKey(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPublicKey>('GET',
+  return (await sdkRequest<ActionsPublicKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets/public-key',
           config: config,
           operationId: 'actionsGetRepoPublicKey',
-          fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5050,13 +5540,15 @@ Future<ActionsSecret> actionsGetRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsSecret>('GET',
+  return (await sdkRequest<ActionsSecret>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetRepoSecret',
-          fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5077,21 +5569,22 @@ Future<ActionsSecret> actionsGetRepoSecret(ClientConfig config,
 ///   key](https://docs.github.com/rest/actions/secrets#get-a-repository-public-key)
 ///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
-Future<Map<String, dynamic>>
-    actionsCreateOrUpdateRepoSecret(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String secretName,
-        required String encryptedValue,
-        required String keyId,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> actionsCreateOrUpdateRepoSecret(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String secretName,
+    required String encryptedValue,
+    required String keyId,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern(
     'encrypted_value',
     encryptedValue,
     '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})\$',
   );
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -5116,7 +5609,8 @@ Future<void> actionsDeleteRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -5139,20 +5633,22 @@ Future<void> actionsDeleteRepoSecret(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListRepoVariablesResponse>
-    actionsListRepoVariables(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoVariablesResponse>('GET',
+Future<ActionsListRepoVariablesResponse> actionsListRepoVariables(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListRepoVariablesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoVariables',
-          fromJsonRaw: (value) => ActionsListRepoVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListRepoVariablesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5172,7 +5668,8 @@ Future<Map<String, dynamic>> actionsCreateRepoVariable(ClientConfig config,
     required String name,
     required String value_,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/variables',
           config: config,
@@ -5195,13 +5692,15 @@ Future<ActionsVariable> actionsGetRepoVariable(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsVariable>('GET',
+  return (await sdkRequest<ActionsVariable>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetRepoVariable',
-          fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5223,7 +5722,8 @@ Future<void> actionsUpdateRepoVariable(ClientConfig config,
     String? name_2,
     String? value_,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
@@ -5251,7 +5751,8 @@ Future<void> actionsDeleteRepoVariable(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/variables'
               '/${SdkUtils.pathSegment('name', name)}',
@@ -5274,20 +5775,22 @@ Future<void> actionsDeleteRepoVariable(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListRepoWorkflowsResponse>
-    actionsListRepoWorkflows(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListRepoWorkflowsResponse>('GET',
+Future<ActionsListRepoWorkflowsResponse> actionsListRepoWorkflows(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListRepoWorkflowsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListRepoWorkflows',
-          fromJsonRaw: (value) => ActionsListRepoWorkflowsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListRepoWorkflowsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5306,13 +5809,15 @@ Future<Workflow> actionsGetWorkflow(ClientConfig config,
     required String repo,
     required ActionsGetWorkflowWorkflowId workflowId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Workflow>('GET',
+  return (await sdkRequest<Workflow>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}',
           config: config,
           operationId: 'actionsGetWorkflow',
-          fromJsonRaw: (value) => Workflow.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Workflow.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5331,7 +5836,8 @@ Future<void> actionsDisableWorkflow(ClientConfig config,
     required String repo,
     required ActionsGetWorkflowWorkflowId workflowId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}/disable',
@@ -5360,16 +5866,17 @@ Future<void> actionsDisableWorkflow(ClientConfig config,
 ///   workflow file will be used when `inputs` are omitted.
 /// [returnRunDetails] Whether the response should include the workflow run ID
 ///   and URLs.
-Future<WorkflowDispatchResponse>
-    actionsCreateWorkflowDispatch(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required ActionsGetWorkflowWorkflowId workflowId,
-        required String ref,
-        Map<String, Object?>? inputs,
-        bool? returnRunDetails,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkflowDispatchResponse>('POST',
+Future<WorkflowDispatchResponse> actionsCreateWorkflowDispatch(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required ActionsGetWorkflowWorkflowId workflowId,
+    required String ref,
+    Map<String, Object?>? inputs,
+    bool? returnRunDetails,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkflowDispatchResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}/dispatches',
@@ -5380,7 +5887,8 @@ Future<WorkflowDispatchResponse>
             'return_run_details': SdkUtils.optional(returnRunDetails)
           },
           operationId: 'actionsCreateWorkflowDispatch',
-          fromJsonRaw: (value) => WorkflowDispatchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowDispatchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5399,7 +5907,8 @@ Future<void> actionsEnableWorkflow(ClientConfig config,
     required String repo,
     required ActionsGetWorkflowWorkflowId workflowId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}/enable',
@@ -5450,27 +5959,28 @@ Future<void> actionsEnableWorkflow(ClientConfig config,
 ///   specify.
 /// [headSha] Only returns workflow runs that are associated with the specified
 ///   `head_sha`.
-Future<ActionsListWorkflowRunsResponse>
-    actionsListWorkflowRuns(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required ActionsGetWorkflowWorkflowId workflowId,
-        String? actor,
-        String? branch,
-        String? event,
-        ActionsListWorkflowRunsForRepoStatus? status,
-        int? perPage,
-        int? page,
-        String? created,
-        bool? excludePullRequests,
-        int? checkSuiteId,
-        String? headSha,
-        RequestOptions? requestOptions}) async {
+Future<ActionsListWorkflowRunsResponse> actionsListWorkflowRuns(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required ActionsGetWorkflowWorkflowId workflowId,
+    String? actor,
+    String? branch,
+    String? event,
+    ActionsListWorkflowRunsForRepoStatus? status,
+    int? perPage,
+    int? page,
+    String? created,
+    bool? excludePullRequests,
+    int? checkSuiteId,
+    String? headSha,
+    RequestOptions? requestOptions}) async {
   if (created != null) {
     sdkValidateDateTime('created', created);
   }
 
-  return (await sdkRequest<ActionsListWorkflowRunsResponse>('GET',
+  return (await sdkRequest<ActionsListWorkflowRunsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}/runs',
@@ -5488,7 +5998,8 @@ Future<ActionsListWorkflowRunsResponse>
             'head_sha': headSha
           },
           operationId: 'actionsListWorkflowRuns',
-          fromJsonRaw: (value) => ActionsListWorkflowRunsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ActionsListWorkflowRunsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5516,13 +6027,15 @@ Future<WorkflowUsage> actionsGetWorkflowUsage(ClientConfig config,
     required String repo,
     required ActionsGetWorkflowWorkflowId workflowId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkflowUsage>('GET',
+  return (await sdkRequest<WorkflowUsage>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/actions/workflows'
               '/${SdkUtils.pathSegment('workflow_id', workflowId)}/timing',
           config: config,
           operationId: 'actionsGetWorkflowUsage',
-          fromJsonRaw: (value) => WorkflowUsage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5542,15 +6055,16 @@ Future<WorkflowUsage> actionsGetWorkflowUsage(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListEnvironmentSecretsResponse>
-    actionsListEnvironmentSecrets(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListEnvironmentSecretsResponse>('GET',
+Future<ActionsListEnvironmentSecretsResponse> actionsListEnvironmentSecrets(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListEnvironmentSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5558,7 +6072,9 @@ Future<ActionsListEnvironmentSecretsResponse>
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListEnvironmentSecrets',
-          fromJsonRaw: (value) => ActionsListEnvironmentSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListEnvironmentSecretsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5577,14 +6093,16 @@ Future<ActionsPublicKey> actionsGetEnvironmentPublicKey(ClientConfig config,
     required String repo,
     required String environmentName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPublicKey>('GET',
+  return (await sdkRequest<ActionsPublicKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
               '/secrets/public-key',
           config: config,
           operationId: 'actionsGetEnvironmentPublicKey',
-          fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5605,14 +6123,16 @@ Future<ActionsSecret> actionsGetEnvironmentSecret(ClientConfig config,
     required String environmentName,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsSecret>('GET',
+  return (await sdkRequest<ActionsSecret>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
               '/secrets/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'actionsGetEnvironmentSecret',
-          fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5635,22 +6155,23 @@ Future<ActionsSecret> actionsGetEnvironmentSecret(ClientConfig config,
 ///   key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-key)
 ///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
-Future<Map<String, dynamic>>
-    actionsCreateOrUpdateEnvironmentSecret(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required String secretName,
-        required String encryptedValue,
-        required String keyId,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> actionsCreateOrUpdateEnvironmentSecret(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required String secretName,
+    required String encryptedValue,
+    required String keyId,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern(
     'encrypted_value',
     encryptedValue,
     '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})\$',
   );
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5679,7 +6200,8 @@ Future<void> actionsDeleteEnvironmentSecret(ClientConfig config,
     required String environmentName,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5706,15 +6228,16 @@ Future<void> actionsDeleteEnvironmentSecret(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActionsListEnvironmentVariablesResponse>
-    actionsListEnvironmentVariables(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsListEnvironmentVariablesResponse>('GET',
+Future<ActionsListEnvironmentVariablesResponse> actionsListEnvironmentVariables(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActionsListEnvironmentVariablesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5722,7 +6245,9 @@ Future<ActionsListEnvironmentVariablesResponse>
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'actionsListEnvironmentVariables',
-          fromJsonRaw: (value) => ActionsListEnvironmentVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsListEnvironmentVariablesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5738,15 +6263,16 @@ Future<ActionsListEnvironmentVariablesResponse>
 ///   For example, any slashes in the name must be replaced with `%2F`.
 /// [name] The name of the variable.
 /// [value_] The value of the variable.
-Future<Map<String, dynamic>>
-    actionsCreateEnvironmentVariable(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required String name,
-        required String value_,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+Future<Map<String, dynamic>> actionsCreateEnvironmentVariable(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required String name,
+    required String value_,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5775,14 +6301,16 @@ Future<ActionsVariable> actionsGetEnvironmentVariable(ClientConfig config,
     required String environmentName,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsVariable>('GET',
+  return (await sdkRequest<ActionsVariable>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
               '/variables/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'actionsGetEnvironmentVariable',
-          fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5807,7 +6335,8 @@ Future<void> actionsUpdateEnvironmentVariable(ClientConfig config,
     String? name_2,
     String? value_,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -5839,7 +6368,8 @@ Future<void> actionsDeleteEnvironmentVariable(ClientConfig config,
     required String name,
     required String environmentName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'

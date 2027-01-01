@@ -5,36 +5,38 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhookTeamCreatedRepositoryOwnerType {
-
   final String value;
 
   const WebhookTeamCreatedRepositoryOwnerType._(this.value);
 
   factory WebhookTeamCreatedRepositoryOwnerType.fromJson(String value) =>
-    WebhookTeamCreatedRepositoryOwnerType._(value);
+      WebhookTeamCreatedRepositoryOwnerType._(value);
 
   static const bot = WebhookTeamCreatedRepositoryOwnerType._('Bot');
   static const user = WebhookTeamCreatedRepositoryOwnerType._('User');
-  static const organization = WebhookTeamCreatedRepositoryOwnerType._('Organization');
+  static const organization =
+      WebhookTeamCreatedRepositoryOwnerType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamCreatedRepositoryOwnerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamCreatedRepositoryOwnerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamCreatedRepositoryVisibility {
-
   final String value;
 
   const WebhookTeamCreatedRepositoryVisibility._(this.value);
 
   factory WebhookTeamCreatedRepositoryVisibility.fromJson(String value) =>
-    WebhookTeamCreatedRepositoryVisibility._(value);
+      WebhookTeamCreatedRepositoryVisibility._(value);
 
   static const public = WebhookTeamCreatedRepositoryVisibility._('public');
   static const private = WebhookTeamCreatedRepositoryVisibility._('private');
@@ -42,65 +44,73 @@ final class WebhookTeamCreatedRepositoryVisibility {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamCreatedRepositoryVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamCreatedRepositoryVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamDeletedAction {
-
   final String value;
 
   const WebhookTeamDeletedAction._(this.value);
 
-  factory WebhookTeamDeletedAction.fromJson(String value) => WebhookTeamDeletedAction._(value);
+  factory WebhookTeamDeletedAction.fromJson(String value) =>
+      WebhookTeamDeletedAction._(value);
 
   static const deleted = WebhookTeamDeletedAction._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamDeletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamDeletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamDeletedRepositoryOwnerType {
-
   final String value;
 
   const WebhookTeamDeletedRepositoryOwnerType._(this.value);
 
   factory WebhookTeamDeletedRepositoryOwnerType.fromJson(String value) =>
-    WebhookTeamDeletedRepositoryOwnerType._(value);
+      WebhookTeamDeletedRepositoryOwnerType._(value);
 
   static const bot = WebhookTeamDeletedRepositoryOwnerType._('Bot');
   static const user = WebhookTeamDeletedRepositoryOwnerType._('User');
-  static const organization = WebhookTeamDeletedRepositoryOwnerType._('Organization');
+  static const organization =
+      WebhookTeamDeletedRepositoryOwnerType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamDeletedRepositoryOwnerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamDeletedRepositoryOwnerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamDeletedRepositoryVisibility {
-
   final String value;
 
   const WebhookTeamDeletedRepositoryVisibility._(this.value);
 
   factory WebhookTeamDeletedRepositoryVisibility.fromJson(String value) =>
-    WebhookTeamDeletedRepositoryVisibility._(value);
+      WebhookTeamDeletedRepositoryVisibility._(value);
 
   static const public = WebhookTeamDeletedRepositoryVisibility._('public');
   static const private = WebhookTeamDeletedRepositoryVisibility._('private');
@@ -108,64 +118,73 @@ final class WebhookTeamDeletedRepositoryVisibility {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamDeletedRepositoryVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamDeletedRepositoryVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamEditedAction {
-
   final String value;
 
   const WebhookTeamEditedAction._(this.value);
 
-  factory WebhookTeamEditedAction.fromJson(String value) => WebhookTeamEditedAction._(value);
+  factory WebhookTeamEditedAction.fromJson(String value) =>
+      WebhookTeamEditedAction._(value);
 
   static const edited = WebhookTeamEditedAction._('edited');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamEditedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamEditedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamEditedRepositoryOwnerType {
-
   final String value;
 
   const WebhookTeamEditedRepositoryOwnerType._(this.value);
 
-  factory WebhookTeamEditedRepositoryOwnerType.fromJson(String value) => WebhookTeamEditedRepositoryOwnerType._(value);
+  factory WebhookTeamEditedRepositoryOwnerType.fromJson(String value) =>
+      WebhookTeamEditedRepositoryOwnerType._(value);
 
   static const bot = WebhookTeamEditedRepositoryOwnerType._('Bot');
   static const user = WebhookTeamEditedRepositoryOwnerType._('User');
-  static const organization = WebhookTeamEditedRepositoryOwnerType._('Organization');
+  static const organization =
+      WebhookTeamEditedRepositoryOwnerType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamEditedRepositoryOwnerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamEditedRepositoryOwnerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamEditedRepositoryVisibility {
-
   final String value;
 
   const WebhookTeamEditedRepositoryVisibility._(this.value);
 
   factory WebhookTeamEditedRepositoryVisibility.fromJson(String value) =>
-    WebhookTeamEditedRepositoryVisibility._(value);
+      WebhookTeamEditedRepositoryVisibility._(value);
 
   static const public = WebhookTeamEditedRepositoryVisibility._('public');
   static const private = WebhookTeamEditedRepositoryVisibility._('private');
@@ -173,121 +192,143 @@ final class WebhookTeamEditedRepositoryVisibility {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamEditedRepositoryVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamEditedRepositoryVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamRemovedFromRepositoryAction {
-
   final String value;
 
   const WebhookTeamRemovedFromRepositoryAction._(this.value);
 
   factory WebhookTeamRemovedFromRepositoryAction.fromJson(String value) =>
-    WebhookTeamRemovedFromRepositoryAction._(value);
+      WebhookTeamRemovedFromRepositoryAction._(value);
 
-  static const removedFromRepository = WebhookTeamRemovedFromRepositoryAction._('removed_from_repository');
+  static const removedFromRepository =
+      WebhookTeamRemovedFromRepositoryAction._('removed_from_repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookTeamRemovedFromRepositoryAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookTeamRemovedFromRepositoryAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamRemovedFromRepositoryRepositoryOwnerType {
-
   final String value;
 
   const WebhookTeamRemovedFromRepositoryRepositoryOwnerType._(this.value);
 
-  factory WebhookTeamRemovedFromRepositoryRepositoryOwnerType.fromJson(String value) =>
-    WebhookTeamRemovedFromRepositoryRepositoryOwnerType._(value);
+  factory WebhookTeamRemovedFromRepositoryRepositoryOwnerType.fromJson(
+          String value) =>
+      WebhookTeamRemovedFromRepositoryRepositoryOwnerType._(value);
 
-  static const bot = WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('Bot');
-  static const user = WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('User');
-  static const organization = WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('Organization');
+  static const bot =
+      WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('Bot');
+  static const user =
+      WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('User');
+  static const organization =
+      WebhookTeamRemovedFromRepositoryRepositoryOwnerType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookTeamRemovedFromRepositoryRepositoryOwnerType && other.value == value;
+      other is WebhookTeamRemovedFromRepositoryRepositoryOwnerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookTeamRemovedFromRepositoryRepositoryVisibility {
-
   final String value;
 
   const WebhookTeamRemovedFromRepositoryRepositoryVisibility._(this.value);
 
-  factory WebhookTeamRemovedFromRepositoryRepositoryVisibility.fromJson(String value) =>
-    WebhookTeamRemovedFromRepositoryRepositoryVisibility._(value);
+  factory WebhookTeamRemovedFromRepositoryRepositoryVisibility.fromJson(
+          String value) =>
+      WebhookTeamRemovedFromRepositoryRepositoryVisibility._(value);
 
-  static const public = WebhookTeamRemovedFromRepositoryRepositoryVisibility._('public');
-  static const private = WebhookTeamRemovedFromRepositoryRepositoryVisibility._('private');
-  static const internal = WebhookTeamRemovedFromRepositoryRepositoryVisibility._('internal');
+  static const public =
+      WebhookTeamRemovedFromRepositoryRepositoryVisibility._('public');
+  static const private =
+      WebhookTeamRemovedFromRepositoryRepositoryVisibility._('private');
+  static const internal =
+      WebhookTeamRemovedFromRepositoryRepositoryVisibility._('internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookTeamRemovedFromRepositoryRepositoryVisibility && other.value == value;
+      other is WebhookTeamRemovedFromRepositoryRepositoryVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookWatchStartedAction {
-
   final String value;
 
   const WebhookWatchStartedAction._(this.value);
 
-  factory WebhookWatchStartedAction.fromJson(String value) => WebhookWatchStartedAction._(value);
+  factory WebhookWatchStartedAction.fromJson(String value) =>
+      WebhookWatchStartedAction._(value);
 
   static const started = WebhookWatchStartedAction._('started');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookWatchStartedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookWatchStartedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookWorkflowJobCompletedAction {
-
   final String value;
 
   const WebhookWorkflowJobCompletedAction._(this.value);
 
-  factory WebhookWorkflowJobCompletedAction.fromJson(String value) => WebhookWorkflowJobCompletedAction._(value);
+  factory WebhookWorkflowJobCompletedAction.fromJson(String value) =>
+      WebhookWorkflowJobCompletedAction._(value);
 
   static const completed = WebhookWorkflowJobCompletedAction._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookWorkflowJobCompletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookWorkflowJobCompletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

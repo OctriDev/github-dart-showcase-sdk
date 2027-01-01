@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class DependencyGraphNamespace {
   final ClientConfig _config;
   DependencyGraphNamespace(ClientConfig config) : _config = config;
+
   /// Gets the diff of the dependency changes between two commits of a repository, based on the changes to the
   /// dependency manifests made in those commits.
   Future<List<DependencyGraphDiffItem>> diffRange(
@@ -35,7 +36,8 @@ class DependencyGraphNamespace {
   /// of materials (SBOM) for a repository in SPDX JSON format.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<DependencyGraphSpdxSbom> exportSbom(
       {required String owner,
       required String repo,
@@ -67,11 +69,10 @@ class DependencyGraphNamespace {
   }
 
   /// Triggers a job to generate a software bill of materials (SBOM) for a repository in SPDX JSON format.
-  Future<DependencyGraphGenerateSbomReportResponse>
-      generateSbomReport(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<DependencyGraphGenerateSbomReportResponse> generateSbomReport(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return dependency_graph_methods.dependencyGraphGenerateSbomReport(
       _config,
       owner: owner,
@@ -115,5 +116,4 @@ class DependencyGraphNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

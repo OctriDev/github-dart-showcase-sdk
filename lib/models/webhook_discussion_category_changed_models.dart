@@ -3,7 +3,8 @@
 
 part of 'webhook_discussion_category_changed.dart';
 
-class WebhookDiscussionCategoryChangedChangesCategoryFrom implements SdkJsonModel {
+class WebhookDiscussionCategoryChangedChangesCategoryFrom
+    implements SdkJsonModel {
   final String createdAt;
   final String description;
   final String emoji;
@@ -52,46 +53,67 @@ class WebhookDiscussionCategoryChangedChangesCategoryFrom implements SdkJsonMode
     Object? repositoryId = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookDiscussionCategoryChangedChangesCategoryFrom(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    isAnswerable: identical(isAnswerable, sdkOmittedValue) ? this.isAnswerable : isAnswerable as bool,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhookDiscussionCategoryChangedChangesCategoryFrom(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        isAnswerable: identical(isAnswerable, sdkOmittedValue)
+            ? this.isAnswerable
+            : isAnswerable as bool,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory WebhookDiscussionCategoryChangedChangesCategoryFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCategoryChangedChangesCategoryFrom(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    emoji: sdkRequired<String>(json['emoji'] as String?, 'emoji'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    isAnswerable: sdkRequired<bool>(json['is_answerable'] as bool?, 'is_answerable'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: json['node_id'] as String?,
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory WebhookDiscussionCategoryChangedChangesCategoryFrom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCategoryChangedChangesCategoryFrom(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            emoji: sdkRequired<String>(json['emoji'] as String?, 'emoji'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            isAnswerable: sdkRequired<bool>(
+                json['is_answerable'] as bool?, 'is_answerable'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: json['node_id'] as String?,
+            repositoryId: sdkRequired<int>(
+                (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    'emoji': emoji,
-    'id': id,
-    'is_answerable': isAnswerable,
-    'name': name,
-    if (nodeId case final value?) 'node_id': value,
-    'repository_id': repositoryId,
-    'slug': slug,
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        'emoji': emoji,
+        'id': id,
+        'is_answerable': isAnswerable,
+        'name': name,
+        if (nodeId case final value?) 'node_id': value,
+        'repository_id': repositoryId,
+        'slug': slug,
+        'updated_at': updatedAt,
+      };
 }
 
 class WebhookDiscussionCategoryChangedChangesCategory implements SdkJsonModel {
@@ -99,30 +121,37 @@ class WebhookDiscussionCategoryChangedChangesCategory implements SdkJsonModel {
 
   const WebhookDiscussionCategoryChangedChangesCategory({required this.from});
 
-  WebhookDiscussionCategoryChangedChangesCategory Function({
-    WebhookDiscussionCategoryChangedChangesCategoryFrom from
-  }) get copyWith => _copyWith;
+  WebhookDiscussionCategoryChangedChangesCategory Function(
+          {WebhookDiscussionCategoryChangedChangesCategoryFrom from})
+      get copyWith => _copyWith;
 
   WebhookDiscussionCategoryChangedChangesCategory _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookDiscussionCategoryChangedChangesCategory(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookDiscussionCategoryChangedChangesCategoryFrom,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookDiscussionCategoryChangedChangesCategory(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhookDiscussionCategoryChangedChangesCategoryFrom,
+      );
 
-  factory WebhookDiscussionCategoryChangedChangesCategory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCategoryChangedChangesCategory(
-    from: sdkRequired<WebhookDiscussionCategoryChangedChangesCategoryFrom>(
-      json['from'] != null
-        ? WebhookDiscussionCategoryChangedChangesCategoryFrom.fromJson(json['from'] as Map<String, dynamic>)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookDiscussionCategoryChangedChangesCategory.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCategoryChangedChangesCategory(
+            from: sdkRequired<
+                WebhookDiscussionCategoryChangedChangesCategoryFrom>(
+              json['from'] != null
+                  ? WebhookDiscussionCategoryChangedChangesCategoryFrom
+                      .fromJson(json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }
 
 class WebhookDiscussionCategoryChangedChanges implements SdkJsonModel {
@@ -130,55 +159,68 @@ class WebhookDiscussionCategoryChangedChanges implements SdkJsonModel {
 
   const WebhookDiscussionCategoryChangedChanges({required this.category});
 
-  WebhookDiscussionCategoryChangedChanges Function({
-    WebhookDiscussionCategoryChangedChangesCategory category
-  }) get copyWith => _copyWith;
+  WebhookDiscussionCategoryChangedChanges Function(
+          {WebhookDiscussionCategoryChangedChangesCategory category})
+      get copyWith => _copyWith;
 
   WebhookDiscussionCategoryChangedChanges _copyWith(
-    {Object? category = sdkOmittedValue}
-  ) => WebhookDiscussionCategoryChangedChanges(
-    category: identical(
-      category,
-      sdkOmittedValue,
-    ) ? this.category : category as WebhookDiscussionCategoryChangedChangesCategory,
-  );
+          {Object? category = sdkOmittedValue}) =>
+      WebhookDiscussionCategoryChangedChanges(
+        category: identical(
+          category,
+          sdkOmittedValue,
+        )
+            ? this.category
+            : category as WebhookDiscussionCategoryChangedChangesCategory,
+      );
 
-  factory WebhookDiscussionCategoryChangedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCategoryChangedChanges(
-    category: sdkRequired<WebhookDiscussionCategoryChangedChangesCategory>(
-      json['category'] != null ? WebhookDiscussionCategoryChangedChangesCategory.fromJson(
-        json['category'] as Map<String, dynamic>
-      ) : null,
-      'category',
-    ),
-  ), json);
+  factory WebhookDiscussionCategoryChangedChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCategoryChangedChanges(
+            category:
+                sdkRequired<WebhookDiscussionCategoryChangedChangesCategory>(
+              json['category'] != null
+                  ? WebhookDiscussionCategoryChangedChangesCategory.fromJson(
+                      json['category'] as Map<String, dynamic>)
+                  : null,
+              'category',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'category': category.toJson(),
-  };
+        'category': category.toJson(),
+      };
 }
 
 class WebhookDiscussionCategoryChanged implements SdkJsonModel {
   final WebhookDiscussionCategoryChangedAction action;
   final WebhookDiscussionCategoryChangedChanges changes;
+
   /// A Discussion in a repository.
   final Discussion discussion;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -213,64 +255,99 @@ class WebhookDiscussionCategoryChanged implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookDiscussionCategoryChanged(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookDiscussionCategoryChangedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookDiscussionCategoryChangedChanges,
-    discussion: identical(discussion, sdkOmittedValue) ? this.discussion : discussion as Discussion,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookDiscussionCategoryChanged(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookDiscussionCategoryChangedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookDiscussionCategoryChangedChanges,
+        discussion: identical(discussion, sdkOmittedValue)
+            ? this.discussion
+            : discussion as Discussion,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookDiscussionCategoryChanged.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCategoryChanged(
-    action: sdkRequired<WebhookDiscussionCategoryChangedAction>(
-      json['action'] != null ? WebhookDiscussionCategoryChangedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookDiscussionCategoryChangedChanges>(
-      json['changes'] != null
-        ? WebhookDiscussionCategoryChangedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    discussion: sdkRequired<Discussion>(
-      json['discussion'] != null ? Discussion.fromJson(json['discussion'] as Map<String, dynamic>) : null,
-      'discussion',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookDiscussionCategoryChanged.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCategoryChanged(
+            action: sdkRequired<WebhookDiscussionCategoryChangedAction>(
+              json['action'] != null
+                  ? WebhookDiscussionCategoryChangedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookDiscussionCategoryChangedChanges>(
+              json['changes'] != null
+                  ? WebhookDiscussionCategoryChangedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            discussion: sdkRequired<Discussion>(
+              json['discussion'] != null
+                  ? Discussion.fromJson(
+                      json['discussion'] as Map<String, dynamic>)
+                  : null,
+              'discussion',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    'discussion': discussion.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        'discussion': discussion.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

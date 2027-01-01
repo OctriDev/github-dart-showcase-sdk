@@ -7,8 +7,10 @@ part of 'reactions.dart';
 class Reaction implements SdkJsonModel {
   final int id;
   final String nodeId;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
+
   /// The reaction to use
   final ReactionContent content;
   final String createdAt;
@@ -35,42 +37,57 @@ class Reaction implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? content = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Reaction(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as ReactionContent,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      Reaction(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ReactionContent,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
-  factory Reaction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Reaction(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    content: sdkRequired<ReactionContent>(
-      json['content'] != null ? ReactionContent.fromJson(json['content'] as String) : null,
-      'content',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+  factory Reaction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Reaction(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        content: sdkRequired<ReactionContent>(
+          json['content'] != null
+              ? ReactionContent.fromJson(json['content'] as String)
+              : null,
+          'content',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'user': user?.toJson(),
-    'content': content.toJson(),
-    'created_at': createdAt,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'user': user?.toJson(),
+        'content': content.toJson(),
+        'created_at': createdAt,
+      };
 }
 
 final class ReactionsListForCommitCommentContent {
-
   final String value;
 
   const ReactionsListForCommitCommentContent._(this.value);
 
-  factory ReactionsListForCommitCommentContent.fromJson(String value) => ReactionsListForCommitCommentContent._(value);
+  factory ReactionsListForCommitCommentContent.fromJson(String value) =>
+      ReactionsListForCommitCommentContent._(value);
 
   static const plus1 = ReactionsListForCommitCommentContent._('+1');
   static const minus1 = ReactionsListForCommitCommentContent._('-1');
@@ -83,21 +100,24 @@ final class ReactionsListForCommitCommentContent {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReactionsListForCommitCommentContent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionsListForCommitCommentContent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReactionsListForIssueCommentContent {
-
   final String value;
 
   const ReactionsListForIssueCommentContent._(this.value);
 
-  factory ReactionsListForIssueCommentContent.fromJson(String value) => ReactionsListForIssueCommentContent._(value);
+  factory ReactionsListForIssueCommentContent.fromJson(String value) =>
+      ReactionsListForIssueCommentContent._(value);
 
   static const plus1 = ReactionsListForIssueCommentContent._('+1');
   static const minus1 = ReactionsListForIssueCommentContent._('-1');
@@ -110,21 +130,24 @@ final class ReactionsListForIssueCommentContent {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReactionsListForIssueCommentContent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionsListForIssueCommentContent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReactionsListForIssueContent {
-
   final String value;
 
   const ReactionsListForIssueContent._(this.value);
 
-  factory ReactionsListForIssueContent.fromJson(String value) => ReactionsListForIssueContent._(value);
+  factory ReactionsListForIssueContent.fromJson(String value) =>
+      ReactionsListForIssueContent._(value);
 
   static const plus1 = ReactionsListForIssueContent._('+1');
   static const minus1 = ReactionsListForIssueContent._('-1');
@@ -137,50 +160,61 @@ final class ReactionsListForIssueContent {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReactionsListForIssueContent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionsListForIssueContent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReactionsListForPullRequestReviewCommentContent {
-
   final String value;
 
   const ReactionsListForPullRequestReviewCommentContent._(this.value);
 
-  factory ReactionsListForPullRequestReviewCommentContent.fromJson(String value) =>
-    ReactionsListForPullRequestReviewCommentContent._(value);
+  factory ReactionsListForPullRequestReviewCommentContent.fromJson(
+          String value) =>
+      ReactionsListForPullRequestReviewCommentContent._(value);
 
   static const plus1 = ReactionsListForPullRequestReviewCommentContent._('+1');
   static const minus1 = ReactionsListForPullRequestReviewCommentContent._('-1');
-  static const laugh = ReactionsListForPullRequestReviewCommentContent._('laugh');
-  static const confused = ReactionsListForPullRequestReviewCommentContent._('confused');
-  static const heart = ReactionsListForPullRequestReviewCommentContent._('heart');
-  static const hooray = ReactionsListForPullRequestReviewCommentContent._('hooray');
-  static const rocket = ReactionsListForPullRequestReviewCommentContent._('rocket');
+  static const laugh =
+      ReactionsListForPullRequestReviewCommentContent._('laugh');
+  static const confused =
+      ReactionsListForPullRequestReviewCommentContent._('confused');
+  static const heart =
+      ReactionsListForPullRequestReviewCommentContent._('heart');
+  static const hooray =
+      ReactionsListForPullRequestReviewCommentContent._('hooray');
+  static const rocket =
+      ReactionsListForPullRequestReviewCommentContent._('rocket');
   static const eyes = ReactionsListForPullRequestReviewCommentContent._('eyes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReactionsListForPullRequestReviewCommentContent && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReactionsListForPullRequestReviewCommentContent &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReactionsListForReleaseContent {
-
   final String value;
 
   const ReactionsListForReleaseContent._(this.value);
 
-  factory ReactionsListForReleaseContent.fromJson(String value) => ReactionsListForReleaseContent._(value);
+  factory ReactionsListForReleaseContent.fromJson(String value) =>
+      ReactionsListForReleaseContent._(value);
 
   static const plus1 = ReactionsListForReleaseContent._('+1');
   static const laugh = ReactionsListForReleaseContent._('laugh');
@@ -191,10 +225,13 @@ final class ReactionsListForReleaseContent {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReactionsListForReleaseContent && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReactionsListForReleaseContent && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

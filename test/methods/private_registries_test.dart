@@ -2,21 +2,29 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/private_registries.dart' as private_registries_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/private_registries.dart'
+    as private_registries_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('private_registries', (config) {
     test('privateRegistriesCreateOrgPrivateRegistry', () async {
-      final example = MethodExample('privateRegistriesCreateOrgPrivateRegistry');
-      final actual = await private_registries_methods.privateRegistriesCreateOrgPrivateRegistry(
+      final example =
+          MethodExample('privateRegistriesCreateOrgPrivateRegistry');
+      final actual = await private_registries_methods
+          .privateRegistriesCreateOrgPrivateRegistry(
         config,
         org: 'org',
-        registryType: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType.fromJson('maven_repository'),
+        registryType:
+            PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
+                .fromJson('maven_repository'),
         url: 'https://maven.pkg.github.com/organization/',
-        visibility: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility.fromJson('private'),
+        visibility:
+            PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility
+                .fromJson('private'),
         username: 'monalisa',
         replacesBase: true,
         encryptedValue: 'c2VjcmV0',
@@ -42,16 +50,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('privateRegistriesCreateOrgPrivateRegistry answers 404 with its declared error body', () async {
-      final example = MethodExample('privateRegistriesCreateOrgPrivateRegistry', '404');
+    test(
+        'privateRegistriesCreateOrgPrivateRegistry answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('privateRegistriesCreateOrgPrivateRegistry', '404');
       await example.expectError(
         404,
-        () => private_registries_methods.privateRegistriesCreateOrgPrivateRegistry(
+        () => private_registries_methods
+            .privateRegistriesCreateOrgPrivateRegistry(
           config,
           org: 'org',
-          registryType: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType.fromJson('maven_repository'),
+          registryType:
+              PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
+                  .fromJson('maven_repository'),
           url: 'https://maven.pkg.github.com/organization/',
-          visibility: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility.fromJson('private'),
+          visibility:
+              PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility
+                  .fromJson('private'),
           username: 'monalisa',
           replacesBase: true,
           encryptedValue: 'c2VjcmV0',
@@ -78,18 +94,23 @@ void main() {
     });
 
     test('privateRegistriesDeleteOrgPrivateRegistry', () async {
-      await private_registries_methods.privateRegistriesDeleteOrgPrivateRegistry(
+      await private_registries_methods
+          .privateRegistriesDeleteOrgPrivateRegistry(
         config,
         org: 'org',
         secretName: 'Example Name',
       );
     });
 
-    test('privateRegistriesDeleteOrgPrivateRegistry answers 400 with its declared error body', () async {
-      final example = MethodExample('privateRegistriesDeleteOrgPrivateRegistry', '400');
+    test(
+        'privateRegistriesDeleteOrgPrivateRegistry answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('privateRegistriesDeleteOrgPrivateRegistry', '400');
       await example.expectError(
         400,
-        () => private_registries_methods.privateRegistriesDeleteOrgPrivateRegistry(
+        () => private_registries_methods
+            .privateRegistriesDeleteOrgPrivateRegistry(
           config,
           org: 'org',
           secretName: 'Example Name',
@@ -99,7 +120,8 @@ void main() {
 
     test('privateRegistriesGetOrgPrivateRegistry', () async {
       final example = MethodExample('privateRegistriesGetOrgPrivateRegistry');
-      final actual = await private_registries_methods.privateRegistriesGetOrgPrivateRegistry(
+      final actual = await private_registries_methods
+          .privateRegistriesGetOrgPrivateRegistry(
         config,
         org: 'org',
         secretName: 'Example Name',
@@ -107,8 +129,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('privateRegistriesGetOrgPrivateRegistry answers 404 with its declared error body', () async {
-      final example = MethodExample('privateRegistriesGetOrgPrivateRegistry', '404');
+    test(
+        'privateRegistriesGetOrgPrivateRegistry answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('privateRegistriesGetOrgPrivateRegistry', '404');
       await example.expectError(
         404,
         () => private_registries_methods.privateRegistriesGetOrgPrivateRegistry(
@@ -121,21 +146,27 @@ void main() {
 
     test('privateRegistriesGetOrgPublicKey', () async {
       final example = MethodExample('privateRegistriesGetOrgPublicKey');
-      final actual = await private_registries_methods.privateRegistriesGetOrgPublicKey(config, org: 'org');
+      final actual = await private_registries_methods
+          .privateRegistriesGetOrgPublicKey(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('privateRegistriesGetOrgPublicKey answers 404 with its declared error body', () async {
+    test(
+        'privateRegistriesGetOrgPublicKey answers 404 with its declared error body',
+        () async {
       final example = MethodExample('privateRegistriesGetOrgPublicKey', '404');
       await example.expectError(
         404,
-        () => private_registries_methods.privateRegistriesGetOrgPublicKey(config, org: 'org'),
+        () => private_registries_methods
+            .privateRegistriesGetOrgPublicKey(config, org: 'org'),
       );
     });
 
     test('privateRegistriesListOrgPrivateRegistries', () async {
-      final example = MethodExample('privateRegistriesListOrgPrivateRegistries');
-      final actual = await private_registries_methods.privateRegistriesListOrgPrivateRegistries(
+      final example =
+          MethodExample('privateRegistriesListOrgPrivateRegistries');
+      final actual = await private_registries_methods
+          .privateRegistriesListOrgPrivateRegistries(
         config,
         org: 'org',
         perPage: 30,
@@ -144,11 +175,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('privateRegistriesListOrgPrivateRegistries answers 400 with its declared error body', () async {
-      final example = MethodExample('privateRegistriesListOrgPrivateRegistries', '400');
+    test(
+        'privateRegistriesListOrgPrivateRegistries answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('privateRegistriesListOrgPrivateRegistries', '400');
       await example.expectError(
         400,
-        () => private_registries_methods.privateRegistriesListOrgPrivateRegistries(
+        () => private_registries_methods
+            .privateRegistriesListOrgPrivateRegistries(
           config,
           org: 'org',
           perPage: 30,
@@ -158,7 +193,8 @@ void main() {
     });
 
     test('privateRegistriesUpdateOrgPrivateRegistry', () async {
-      await private_registries_methods.privateRegistriesUpdateOrgPrivateRegistry(
+      await private_registries_methods
+          .privateRegistriesUpdateOrgPrivateRegistry(
         config,
         org: 'org',
         secretName: 'Example Name',
@@ -189,11 +225,15 @@ void main() {
       );
     });
 
-    test('privateRegistriesUpdateOrgPrivateRegistry answers 404 with its declared error body', () async {
-      final example = MethodExample('privateRegistriesUpdateOrgPrivateRegistry', '404');
+    test(
+        'privateRegistriesUpdateOrgPrivateRegistry answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('privateRegistriesUpdateOrgPrivateRegistry', '404');
       await example.expectError(
         404,
-        () => private_registries_methods.privateRegistriesUpdateOrgPrivateRegistry(
+        () => private_registries_methods
+            .privateRegistriesUpdateOrgPrivateRegistry(
           config,
           org: 'org',
           secretName: 'Example Name',

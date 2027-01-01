@@ -9,7 +9,8 @@ class OrgHookConfig implements SdkJsonModel {
   final String? contentType;
   final String? secret;
 
-  const OrgHookConfig({this.url, this.insecureSsl, this.contentType, this.secret});
+  const OrgHookConfig(
+      {this.url, this.insecureSsl, this.contentType, this.secret});
 
   OrgHookConfig Function({
     String? url,
@@ -23,27 +24,36 @@ class OrgHookConfig implements SdkJsonModel {
     Object? insecureSsl = sdkOmittedValue,
     Object? contentType = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
-  }) => OrgHookConfig(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-  );
+  }) =>
+      OrgHookConfig(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+      );
 
-  factory OrgHookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgHookConfig(
-    url: json['url'] as String?,
-    insecureSsl: json['insecure_ssl'] as String?,
-    contentType: json['content_type'] as String?,
-    secret: json['secret'] as String?,
-  ), json);
+  factory OrgHookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OrgHookConfig(
+        url: json['url'] as String?,
+        insecureSsl: json['insecure_ssl'] as String?,
+        contentType: json['content_type'] as String?,
+        secret: json['secret'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value,
-    if (contentType case final value?) 'content_type': value,
-    if (secret case final value?) 'secret': value,
-  };
+        if (url case final value?) 'url': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value,
+        if (contentType case final value?) 'content_type': value,
+        if (secret case final value?) 'secret': value,
+      };
 }
 
 /// Org Hook
@@ -100,51 +110,73 @@ class OrgHook implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => OrgHook(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    pingUrl: identical(pingUrl, sdkOmittedValue) ? this.pingUrl : pingUrl as String,
-    deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue) ? this.deliveriesUrl : deliveriesUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-    config: identical(config, sdkOmittedValue) ? this.config : config as OrgHookConfig,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+      OrgHook(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        pingUrl: identical(pingUrl, sdkOmittedValue)
+            ? this.pingUrl
+            : pingUrl as String,
+        deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue)
+            ? this.deliveriesUrl
+            : deliveriesUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as OrgHookConfig,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory OrgHook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgHook(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    pingUrl: sdkRequired<String>(json['ping_url'] as String?, 'ping_url'),
-    deliveriesUrl: json['deliveries_url'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-    config: sdkRequired<OrgHookConfig>(
-      json['config'] != null ? OrgHookConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-      'config',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory OrgHook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OrgHook(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        pingUrl: sdkRequired<String>(json['ping_url'] as String?, 'ping_url'),
+        deliveriesUrl: json['deliveries_url'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        events: sdkRequired<List<String>>(
+            (json['events'] as List?)?.map((e) => e as String).toList(),
+            'events'),
+        active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+        config: sdkRequired<OrgHookConfig>(
+          json['config'] != null
+              ? OrgHookConfig.fromJson(json['config'] as Map<String, dynamic>)
+              : null,
+          'config',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'url': url,
-    'ping_url': pingUrl,
-    if (deliveriesUrl case final value?) 'deliveries_url': value,
-    'name': name,
-    'events': events,
-    'active': active,
-    'config': config.toJson(),
-    'updated_at': updatedAt,
-    'created_at': createdAt,
-    'type': type,
-  };
+        'id': id,
+        'url': url,
+        'ping_url': pingUrl,
+        if (deliveriesUrl case final value?) 'deliveries_url': value,
+        'name': name,
+        'events': events,
+        'active': active,
+        'config': config.toJson(),
+        'updated_at': updatedAt,
+        'created_at': createdAt,
+        'type': type,
+      };
 }
 
 class OrgMembershipPermissions implements SdkJsonModel {
@@ -152,41 +184,57 @@ class OrgMembershipPermissions implements SdkJsonModel {
 
   const OrgMembershipPermissions({required this.canCreateRepository});
 
-  OrgMembershipPermissions Function({bool canCreateRepository}) get copyWith => _copyWith;
+  OrgMembershipPermissions Function({bool canCreateRepository}) get copyWith =>
+      _copyWith;
 
-  OrgMembershipPermissions _copyWith({Object? canCreateRepository = sdkOmittedValue}) => OrgMembershipPermissions(
-    canCreateRepository: identical(
-      canCreateRepository,
-      sdkOmittedValue,
-    ) ? this.canCreateRepository : canCreateRepository as bool,
-  );
+  OrgMembershipPermissions _copyWith(
+          {Object? canCreateRepository = sdkOmittedValue}) =>
+      OrgMembershipPermissions(
+        canCreateRepository: identical(
+          canCreateRepository,
+          sdkOmittedValue,
+        )
+            ? this.canCreateRepository
+            : canCreateRepository as bool,
+      );
 
-  factory OrgMembershipPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgMembershipPermissions(
-    canCreateRepository: sdkRequired<bool>(json['can_create_repository'] as bool?, 'can_create_repository'),
-  ), json);
+  factory OrgMembershipPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgMembershipPermissions(
+            canCreateRepository: sdkRequired<bool>(
+                json['can_create_repository'] as bool?,
+                'can_create_repository'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'can_create_repository': canCreateRepository,
-  };
+        'can_create_repository': canCreateRepository,
+      };
 }
 
 /// Org Membership
 class OrgMembership implements SdkJsonModel {
   final String url;
+
   /// The state of the member in the organization. The `pending` state indicates the user has not yet accepted an
   /// invitation.
   final OrgMembershipState state;
+
   /// The user's membership type in the organization.
   final OrgMembershipRole role;
+
   /// Whether the user has direct membership in the organization.
   final bool? directMembership;
+
   /// The slugs of the enterprise teams providing the user with indirect membership in the organization.
   /// A limit of 100 enterprise team slugs is returned.
   final List<String>? enterpriseTeamsProvidingIndirectMembership;
   final String organizationUrl;
+
   /// A GitHub organization.
   final OrganizationSimple organization;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final OrgMembershipPermissions? permissions;
@@ -225,60 +273,90 @@ class OrgMembership implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? permissions = sdkOmittedValue,
-  }) => OrgMembership(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as OrgMembershipState,
-    role: identical(role, sdkOmittedValue) ? this.role : role as OrgMembershipRole,
-    directMembership: identical(directMembership, sdkOmittedValue) ? this.directMembership : directMembership as bool?,
-    enterpriseTeamsProvidingIndirectMembership: identical(
-      enterpriseTeamsProvidingIndirectMembership,
-      sdkOmittedValue,
-    ) ? this.enterpriseTeamsProvidingIndirectMembership : enterpriseTeamsProvidingIndirectMembership as List<String>?,
-    organizationUrl: identical(organizationUrl, sdkOmittedValue) ? this.organizationUrl : organizationUrl as String,
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as OrganizationSimple,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as OrgMembershipPermissions?,
-  );
+  }) =>
+      OrgMembership(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as OrgMembershipState,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as OrgMembershipRole,
+        directMembership: identical(directMembership, sdkOmittedValue)
+            ? this.directMembership
+            : directMembership as bool?,
+        enterpriseTeamsProvidingIndirectMembership: identical(
+          enterpriseTeamsProvidingIndirectMembership,
+          sdkOmittedValue,
+        )
+            ? this.enterpriseTeamsProvidingIndirectMembership
+            : enterpriseTeamsProvidingIndirectMembership as List<String>?,
+        organizationUrl: identical(organizationUrl, sdkOmittedValue)
+            ? this.organizationUrl
+            : organizationUrl as String,
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as OrganizationSimple,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as OrgMembershipPermissions?,
+      );
 
-  factory OrgMembership.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgMembership(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    state: sdkRequired<OrgMembershipState>(
-      json['state'] != null ? OrgMembershipState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    role: sdkRequired<OrgMembershipRole>(
-      json['role'] != null ? OrgMembershipRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    directMembership: json['direct_membership'] as bool?,
-    enterpriseTeamsProvidingIndirectMembership: (
-      json['enterprise_teams_providing_indirect_membership'] as List?
-    )?.map((e) => e as String).toList(),
-    organizationUrl: sdkRequired<String>(json['organization_url'] as String?, 'organization_url'),
-    organization: sdkRequired<OrganizationSimple>(
-      json['organization'] != null ? OrganizationSimple.fromJson(json['organization'] as Map<String, dynamic>) : null,
-      'organization',
-    ),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    permissions: json['permissions'] != null ? OrgMembershipPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory OrgMembership.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OrgMembership(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        state: sdkRequired<OrgMembershipState>(
+          json['state'] != null
+              ? OrgMembershipState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        role: sdkRequired<OrgMembershipRole>(
+          json['role'] != null
+              ? OrgMembershipRole.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+        directMembership: json['direct_membership'] as bool?,
+        enterpriseTeamsProvidingIndirectMembership:
+            (json['enterprise_teams_providing_indirect_membership'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+        organizationUrl: sdkRequired<String>(
+            json['organization_url'] as String?, 'organization_url'),
+        organization: sdkRequired<OrganizationSimple>(
+          json['organization'] != null
+              ? OrganizationSimple.fromJson(
+                  json['organization'] as Map<String, dynamic>)
+              : null,
+          'organization',
+        ),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        permissions: json['permissions'] != null
+            ? OrgMembershipPermissions.fromJson(
+                json['permissions'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'state': state.toJson(),
-    'role': role.toJson(),
-    if (directMembership case final value?) 'direct_membership': value,
-    if (
-      enterpriseTeamsProvidingIndirectMembership case final value?
-    ) 'enterprise_teams_providing_indirect_membership': value,
-    'organization_url': organizationUrl,
-    'organization': organization.toJson(),
-    'user': user?.toJson(),
-    if (permissions case final value?) 'permissions': value.toJson(),
-  };
+        'url': url,
+        'state': state.toJson(),
+        'role': role.toJson(),
+        if (directMembership case final value?) 'direct_membership': value,
+        if (enterpriseTeamsProvidingIndirectMembership case final value?)
+          'enterprise_teams_providing_indirect_membership': value,
+        'organization_url': organizationUrl,
+        'organization': organization.toJson(),
+        'user': user?.toJson(),
+        if (permissions case final value?) 'permissions': value.toJson(),
+      };
 }
 
 /// List of custom property values for a repository
@@ -286,6 +364,7 @@ class OrgRepoCustomPropertyValues implements SdkJsonModel {
   final int repositoryId;
   final String repositoryName;
   final String repositoryFullName;
+
   /// List of custom property names and associated values
   final List<CustomPropertyValue> properties;
 
@@ -308,31 +387,50 @@ class OrgRepoCustomPropertyValues implements SdkJsonModel {
     Object? repositoryName = sdkOmittedValue,
     Object? repositoryFullName = sdkOmittedValue,
     Object? properties = sdkOmittedValue,
-  }) => OrgRepoCustomPropertyValues(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    repositoryName: identical(repositoryName, sdkOmittedValue) ? this.repositoryName : repositoryName as String,
-    repositoryFullName: identical(
-      repositoryFullName,
-      sdkOmittedValue,
-    ) ? this.repositoryFullName : repositoryFullName as String,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as List<CustomPropertyValue>,
-  );
+  }) =>
+      OrgRepoCustomPropertyValues(
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        repositoryName: identical(repositoryName, sdkOmittedValue)
+            ? this.repositoryName
+            : repositoryName as String,
+        repositoryFullName: identical(
+          repositoryFullName,
+          sdkOmittedValue,
+        )
+            ? this.repositoryFullName
+            : repositoryFullName as String,
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as List<CustomPropertyValue>,
+      );
 
-  factory OrgRepoCustomPropertyValues.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgRepoCustomPropertyValues(
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    repositoryName: sdkRequired<String>(json['repository_name'] as String?, 'repository_name'),
-    repositoryFullName: sdkRequired<String>(json['repository_full_name'] as String?, 'repository_full_name'),
-    properties: sdkRequired<List<CustomPropertyValue>>(
-      (json['properties'] as List?)?.map((e) => CustomPropertyValue.fromJson(e as Map<String, dynamic>)).toList(),
-      'properties',
-    ),
-  ), json);
+  factory OrgRepoCustomPropertyValues.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgRepoCustomPropertyValues(
+            repositoryId: sdkRequired<int>(
+                (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+            repositoryName: sdkRequired<String>(
+                json['repository_name'] as String?, 'repository_name'),
+            repositoryFullName: sdkRequired<String>(
+                json['repository_full_name'] as String?,
+                'repository_full_name'),
+            properties: sdkRequired<List<CustomPropertyValue>>(
+              (json['properties'] as List?)
+                  ?.map((e) =>
+                      CustomPropertyValue.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'properties',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId,
-    'repository_name': repositoryName,
-    'repository_full_name': repositoryFullName,
-    'properties': properties.map((item) => item.toJson()).toList(),
-  };
+        'repository_id': repositoryId,
+        'repository_name': repositoryName,
+        'repository_full_name': repositoryFullName,
+        'properties': properties.map((item) => item.toJson()).toList(),
+      };
 }

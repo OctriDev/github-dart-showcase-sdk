@@ -4,37 +4,43 @@
 part of 'repos_repos.dart';
 
 final class ReposListActivitiesActivityType {
-
   final String value;
 
   const ReposListActivitiesActivityType._(this.value);
 
-  factory ReposListActivitiesActivityType.fromJson(String value) => ReposListActivitiesActivityType._(value);
+  factory ReposListActivitiesActivityType.fromJson(String value) =>
+      ReposListActivitiesActivityType._(value);
 
   static const push = ReposListActivitiesActivityType._('push');
   static const forcePush = ReposListActivitiesActivityType._('force_push');
-  static const branchCreation = ReposListActivitiesActivityType._('branch_creation');
-  static const branchDeletion = ReposListActivitiesActivityType._('branch_deletion');
+  static const branchCreation =
+      ReposListActivitiesActivityType._('branch_creation');
+  static const branchDeletion =
+      ReposListActivitiesActivityType._('branch_deletion');
   static const prMerge = ReposListActivitiesActivityType._('pr_merge');
-  static const mergeQueueMerge = ReposListActivitiesActivityType._('merge_queue_merge');
+  static const mergeQueueMerge =
+      ReposListActivitiesActivityType._('merge_queue_merge');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListActivitiesActivityType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListActivitiesActivityType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListActivitiesTimePeriod {
-
   final String value;
 
   const ReposListActivitiesTimePeriod._(this.value);
 
-  factory ReposListActivitiesTimePeriod.fromJson(String value) => ReposListActivitiesTimePeriod._(value);
+  factory ReposListActivitiesTimePeriod.fromJson(String value) =>
+      ReposListActivitiesTimePeriod._(value);
 
   static const day = ReposListActivitiesTimePeriod._('day');
   static const week = ReposListActivitiesTimePeriod._('week');
@@ -44,10 +50,13 @@ final class ReposListActivitiesTimePeriod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListActivitiesTimePeriod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListActivitiesTimePeriod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

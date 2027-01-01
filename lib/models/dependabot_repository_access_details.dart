@@ -9,7 +9,8 @@ class DependabotRepositoryAccessDetails implements SdkJsonModel {
   final DependabotRepositoryAccessDetailsDefaultLevel? defaultLevel;
   final List<NullableSimpleRepository?>? accessibleRepositories;
 
-  const DependabotRepositoryAccessDetails({this.defaultLevel, this.accessibleRepositories});
+  const DependabotRepositoryAccessDetails(
+      {this.defaultLevel, this.accessibleRepositories});
 
   DependabotRepositoryAccessDetails Function({
     DependabotRepositoryAccessDetailsDefaultLevel? defaultLevel,
@@ -19,32 +20,44 @@ class DependabotRepositoryAccessDetails implements SdkJsonModel {
   DependabotRepositoryAccessDetails _copyWith({
     Object? defaultLevel = sdkOmittedValue,
     Object? accessibleRepositories = sdkOmittedValue,
-  }) => DependabotRepositoryAccessDetails(
-    defaultLevel: identical(
-      defaultLevel,
-      sdkOmittedValue,
-    ) ? this.defaultLevel : defaultLevel as DependabotRepositoryAccessDetailsDefaultLevel?,
-    accessibleRepositories: identical(
-      accessibleRepositories,
-      sdkOmittedValue,
-    ) ? this.accessibleRepositories : accessibleRepositories as List<NullableSimpleRepository?>?,
-  );
+  }) =>
+      DependabotRepositoryAccessDetails(
+        defaultLevel: identical(
+          defaultLevel,
+          sdkOmittedValue,
+        )
+            ? this.defaultLevel
+            : defaultLevel as DependabotRepositoryAccessDetailsDefaultLevel?,
+        accessibleRepositories: identical(
+          accessibleRepositories,
+          sdkOmittedValue,
+        )
+            ? this.accessibleRepositories
+            : accessibleRepositories as List<NullableSimpleRepository?>?,
+      );
 
-  factory DependabotRepositoryAccessDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotRepositoryAccessDetails(
-    defaultLevel: json['default_level'] != null
-      ? DependabotRepositoryAccessDetailsDefaultLevel.fromJson(json['default_level'] as String)
-      : null,
-    accessibleRepositories: (json['accessible_repositories'] as List?)?.map(
-      (e) => e == null ? null : NullableSimpleRepository.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DependabotRepositoryAccessDetails.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotRepositoryAccessDetails(
+            defaultLevel: json['default_level'] != null
+                ? DependabotRepositoryAccessDetailsDefaultLevel.fromJson(
+                    json['default_level'] as String)
+                : null,
+            accessibleRepositories: (json['accessible_repositories'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : NullableSimpleRepository.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (defaultLevel case final value?) 'default_level': value.toJson(),
-    if (
-      accessibleRepositories case final value?
-    ) 'accessible_repositories': value.map((item) => item?.toJson()).toList(),
-  };
+        if (defaultLevel case final value?) 'default_level': value.toJson(),
+        if (accessibleRepositories case final value?)
+          'accessible_repositories':
+              value.map((item) => item?.toJson()).toList(),
+      };
 }

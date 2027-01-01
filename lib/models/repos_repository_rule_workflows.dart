@@ -6,10 +6,12 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleWorkflowsParameters implements SdkJsonModel {
   /// Allow repositories and branches to be created if a check would otherwise prohibit it.
   final bool? doNotEnforceOnCreate;
+
   /// Workflows that must pass for this rule to pass.
   final List<RepositoryRuleParamsWorkflowFileReference> workflows;
 
-  const RepositoryRuleWorkflowsParameters({this.doNotEnforceOnCreate, required this.workflows});
+  const RepositoryRuleWorkflowsParameters(
+      {this.doNotEnforceOnCreate, required this.workflows});
 
   RepositoryRuleWorkflowsParameters Function({
     bool? doNotEnforceOnCreate,
@@ -19,33 +21,45 @@ class RepositoryRuleWorkflowsParameters implements SdkJsonModel {
   RepositoryRuleWorkflowsParameters _copyWith({
     Object? doNotEnforceOnCreate = sdkOmittedValue,
     Object? workflows = sdkOmittedValue,
-  }) => RepositoryRuleWorkflowsParameters(
-    doNotEnforceOnCreate: identical(
-      doNotEnforceOnCreate,
-      sdkOmittedValue,
-    ) ? this.doNotEnforceOnCreate : doNotEnforceOnCreate as bool?,
-    workflows: identical(
-      workflows,
-      sdkOmittedValue,
-    ) ? this.workflows : workflows as List<RepositoryRuleParamsWorkflowFileReference>,
-  );
+  }) =>
+      RepositoryRuleWorkflowsParameters(
+        doNotEnforceOnCreate: identical(
+          doNotEnforceOnCreate,
+          sdkOmittedValue,
+        )
+            ? this.doNotEnforceOnCreate
+            : doNotEnforceOnCreate as bool?,
+        workflows: identical(
+          workflows,
+          sdkOmittedValue,
+        )
+            ? this.workflows
+            : workflows as List<RepositoryRuleParamsWorkflowFileReference>,
+      );
 
-  factory RepositoryRuleWorkflowsParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleWorkflowsParameters(
-    doNotEnforceOnCreate: json['do_not_enforce_on_create'] as bool?,
-    workflows: sdkRequired<List<RepositoryRuleParamsWorkflowFileReference>>(
-      (json['workflows'] as List?)?.map(
-        (e) => RepositoryRuleParamsWorkflowFileReference.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'workflows',
-    ),
-  ), json);
+  factory RepositoryRuleWorkflowsParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleWorkflowsParameters(
+            doNotEnforceOnCreate: json['do_not_enforce_on_create'] as bool?,
+            workflows:
+                sdkRequired<List<RepositoryRuleParamsWorkflowFileReference>>(
+              (json['workflows'] as List?)
+                  ?.map((e) =>
+                      RepositoryRuleParamsWorkflowFileReference.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'workflows',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (doNotEnforceOnCreate case final value?) 'do_not_enforce_on_create': value,
-    'workflows': workflows.map((item) => item.toJson()).toList(),
-  };
+        if (doNotEnforceOnCreate case final value?)
+          'do_not_enforce_on_create': value,
+        'workflows': workflows.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Require all changes made to a targeted branch to pass the specified workflows before they can be merged.
@@ -63,27 +77,38 @@ class RepositoryRuleWorkflows implements SdkJsonModel {
   RepositoryRuleWorkflows _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleWorkflows(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleWorkflowsType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleWorkflowsParameters?,
-  );
+  }) =>
+      RepositoryRuleWorkflows(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleWorkflowsType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleWorkflowsParameters?,
+      );
 
-  factory RepositoryRuleWorkflows.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleWorkflows(
-    type: sdkRequired<RepositoryRuleWorkflowsType>(
-      json['type'] != null ? RepositoryRuleWorkflowsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleWorkflowsParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleWorkflows.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleWorkflows(
+            type: sdkRequired<RepositoryRuleWorkflowsType>(
+              json['type'] != null
+                  ? RepositoryRuleWorkflowsType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleWorkflowsParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

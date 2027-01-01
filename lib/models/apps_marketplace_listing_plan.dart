@@ -65,64 +65,98 @@ class MarketplaceListingPlan implements SdkJsonModel {
     Object? unitName = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? bullets = sdkOmittedValue,
-  }) => MarketplaceListingPlan(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    accountsUrl: identical(accountsUrl, sdkOmittedValue) ? this.accountsUrl : accountsUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int,
-    yearlyPriceInCents: identical(
-      yearlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.yearlyPriceInCents : yearlyPriceInCents as int,
-    priceModel: identical(
-      priceModel,
-      sdkOmittedValue,
-    ) ? this.priceModel : priceModel as MarketplaceListingPlanPriceModel,
-    hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue) ? this.hasFreeTrial : hasFreeTrial as bool,
-    unitName: identical(unitName, sdkOmittedValue) ? this.unitName : unitName as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    bullets: identical(bullets, sdkOmittedValue) ? this.bullets : bullets as List<String>,
-  );
+  }) =>
+      MarketplaceListingPlan(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        accountsUrl: identical(accountsUrl, sdkOmittedValue)
+            ? this.accountsUrl
+            : accountsUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int,
+        yearlyPriceInCents: identical(
+          yearlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.yearlyPriceInCents
+            : yearlyPriceInCents as int,
+        priceModel: identical(
+          priceModel,
+          sdkOmittedValue,
+        )
+            ? this.priceModel
+            : priceModel as MarketplaceListingPlanPriceModel,
+        hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue)
+            ? this.hasFreeTrial
+            : hasFreeTrial as bool,
+        unitName: identical(unitName, sdkOmittedValue)
+            ? this.unitName
+            : unitName as String?,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        bullets: identical(bullets, sdkOmittedValue)
+            ? this.bullets
+            : bullets as List<String>,
+      );
 
-  factory MarketplaceListingPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MarketplaceListingPlan(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    accountsUrl: sdkRequired<String>(json['accounts_url'] as String?, 'accounts_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    monthlyPriceInCents: sdkRequired<int>((json['monthly_price_in_cents'] as num?)?.toInt(), 'monthly_price_in_cents'),
-    yearlyPriceInCents: sdkRequired<int>((json['yearly_price_in_cents'] as num?)?.toInt(), 'yearly_price_in_cents'),
-    priceModel: sdkRequired<MarketplaceListingPlanPriceModel>(
-      json['price_model'] != null ? MarketplaceListingPlanPriceModel.fromJson(json['price_model'] as String) : null,
-      'price_model',
-    ),
-    hasFreeTrial: sdkRequired<bool>(json['has_free_trial'] as bool?, 'has_free_trial'),
-    unitName: json['unit_name'] as String?,
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    bullets: sdkRequired<List<String>>((json['bullets'] as List?)?.map((e) => e as String).toList(), 'bullets'),
-  ), json);
+  factory MarketplaceListingPlan.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarketplaceListingPlan(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            accountsUrl: sdkRequired<String>(
+                json['accounts_url'] as String?, 'accounts_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            monthlyPriceInCents: sdkRequired<int>(
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+                'monthly_price_in_cents'),
+            yearlyPriceInCents: sdkRequired<int>(
+                (json['yearly_price_in_cents'] as num?)?.toInt(),
+                'yearly_price_in_cents'),
+            priceModel: sdkRequired<MarketplaceListingPlanPriceModel>(
+              json['price_model'] != null
+                  ? MarketplaceListingPlanPriceModel.fromJson(
+                      json['price_model'] as String)
+                  : null,
+              'price_model',
+            ),
+            hasFreeTrial: sdkRequired<bool>(
+                json['has_free_trial'] as bool?, 'has_free_trial'),
+            unitName: json['unit_name'] as String?,
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            bullets: sdkRequired<List<String>>(
+                (json['bullets'] as List?)?.map((e) => e as String).toList(),
+                'bullets'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'accounts_url': accountsUrl,
-    'id': id,
-    'number': number,
-    'name': name,
-    'description': description,
-    'monthly_price_in_cents': monthlyPriceInCents,
-    'yearly_price_in_cents': yearlyPriceInCents,
-    'price_model': priceModel.toJson(),
-    'has_free_trial': hasFreeTrial,
-    'unit_name': unitName,
-    'state': state,
-    'bullets': bullets,
-  };
+        'url': url,
+        'accounts_url': accountsUrl,
+        'id': id,
+        'number': number,
+        'name': name,
+        'description': description,
+        'monthly_price_in_cents': monthlyPriceInCents,
+        'yearly_price_in_cents': yearlyPriceInCents,
+        'price_model': priceModel.toJson(),
+        'has_free_trial': hasFreeTrial,
+        'unit_name': unitName,
+        'state': state,
+        'bullets': bullets,
+      };
 }

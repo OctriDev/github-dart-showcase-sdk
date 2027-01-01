@@ -4,22 +4,25 @@
 part of 'code_quality.dart';
 
 final class CodeQualityListFindingsForRepoState {
-
   final String value;
 
   const CodeQualityListFindingsForRepoState._(this.value);
 
-  factory CodeQualityListFindingsForRepoState.fromJson(String value) => CodeQualityListFindingsForRepoState._(value);
+  factory CodeQualityListFindingsForRepoState.fromJson(String value) =>
+      CodeQualityListFindingsForRepoState._(value);
 
   static const open = CodeQualityListFindingsForRepoState._('open');
   static const dismissed = CodeQualityListFindingsForRepoState._('dismissed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CodeQualityListFindingsForRepoState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CodeQualityListFindingsForRepoState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

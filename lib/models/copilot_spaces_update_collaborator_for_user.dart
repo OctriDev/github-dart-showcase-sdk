@@ -4,24 +4,27 @@
 part of 'copilot_spaces.dart';
 
 final class CopilotSpacesUpdateCollaboratorForUserActorType {
-
   final String value;
 
   const CopilotSpacesUpdateCollaboratorForUserActorType._(this.value);
 
-  factory CopilotSpacesUpdateCollaboratorForUserActorType.fromJson(String value) =>
-    CopilotSpacesUpdateCollaboratorForUserActorType._(value);
+  factory CopilotSpacesUpdateCollaboratorForUserActorType.fromJson(
+          String value) =>
+      CopilotSpacesUpdateCollaboratorForUserActorType._(value);
 
   static const user = CopilotSpacesUpdateCollaboratorForUserActorType._('User');
   static const team = CopilotSpacesUpdateCollaboratorForUserActorType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesUpdateCollaboratorForUserActorType && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesUpdateCollaboratorForUserActorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

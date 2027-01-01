@@ -6,50 +6,62 @@ part of 'repos_rule.dart';
 class RuleSuiteRuleEvaluationsItemRuleSource implements SdkJsonModel {
   /// The type of rule source.
   final String? type;
+
   /// The ID of the rule source.
   final int? id;
+
   /// The name of the rule source.
   final String? name;
 
   const RuleSuiteRuleEvaluationsItemRuleSource({this.type, this.id, this.name});
 
-  RuleSuiteRuleEvaluationsItemRuleSource Function({String? type, int? id, String? name}) get copyWith => _copyWith;
+  RuleSuiteRuleEvaluationsItemRuleSource Function(
+      {String? type, int? id, String? name}) get copyWith => _copyWith;
 
   RuleSuiteRuleEvaluationsItemRuleSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => RuleSuiteRuleEvaluationsItemRuleSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      RuleSuiteRuleEvaluationsItemRuleSource(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory RuleSuiteRuleEvaluationsItemRuleSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuiteRuleEvaluationsItemRuleSource(
-    type: json['type'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-  ), json);
+  factory RuleSuiteRuleEvaluationsItemRuleSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RuleSuiteRuleEvaluationsItemRuleSource(
+            type: json['type'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class RuleSuiteRuleEvaluationsItem implements SdkJsonModel {
   final RuleSuiteRuleEvaluationsItemRuleSource? ruleSource;
+
   /// The enforcement level of this rule source.
   final RuleSuiteRuleEvaluationsItemEnforcement? enforcement;
+
   /// The result of the evaluation of the individual rule.
   final RuleSuiteRuleEvaluationsItemResult? result;
+
   /// The type of rule.
   final String? ruleType;
+
   /// Additional metadata about the rule evaluation.
   final RuleSuiteRuleEvaluationsItemMetadata? metadata;
+
   /// The detailed failure message for the rule. Null if the rule passed.
   final String? details;
 
@@ -78,71 +90,104 @@ class RuleSuiteRuleEvaluationsItem implements SdkJsonModel {
     Object? ruleType = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? details = sdkOmittedValue,
-  }) => RuleSuiteRuleEvaluationsItem(
-    ruleSource: identical(
-      ruleSource,
-      sdkOmittedValue,
-    ) ? this.ruleSource : ruleSource as RuleSuiteRuleEvaluationsItemRuleSource?,
-    enforcement: identical(
-      enforcement,
-      sdkOmittedValue,
-    ) ? this.enforcement : enforcement as RuleSuiteRuleEvaluationsItemEnforcement?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as RuleSuiteRuleEvaluationsItemResult?,
-    ruleType: identical(ruleType, sdkOmittedValue) ? this.ruleType : ruleType as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as RuleSuiteRuleEvaluationsItemMetadata?,
-    details: identical(details, sdkOmittedValue) ? this.details : details as String?,
-  );
+  }) =>
+      RuleSuiteRuleEvaluationsItem(
+        ruleSource: identical(
+          ruleSource,
+          sdkOmittedValue,
+        )
+            ? this.ruleSource
+            : ruleSource as RuleSuiteRuleEvaluationsItemRuleSource?,
+        enforcement: identical(
+          enforcement,
+          sdkOmittedValue,
+        )
+            ? this.enforcement
+            : enforcement as RuleSuiteRuleEvaluationsItemEnforcement?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as RuleSuiteRuleEvaluationsItemResult?,
+        ruleType: identical(ruleType, sdkOmittedValue)
+            ? this.ruleType
+            : ruleType as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as RuleSuiteRuleEvaluationsItemMetadata?,
+        details: identical(details, sdkOmittedValue)
+            ? this.details
+            : details as String?,
+      );
 
   factory RuleSuiteRuleEvaluationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RuleSuiteRuleEvaluationsItem(
-    ruleSource: json['rule_source'] != null ? RuleSuiteRuleEvaluationsItemRuleSource.fromJson(
-      json['rule_source'] as Map<String, dynamic>
-    ) : null,
-    enforcement: json['enforcement'] != null
-      ? RuleSuiteRuleEvaluationsItemEnforcement.fromJson(json['enforcement'] as String)
-      : null,
-    result: json['result'] != null ? RuleSuiteRuleEvaluationsItemResult.fromJson(json['result'] as String) : null,
-    ruleType: json['rule_type'] as String?,
-    metadata: json['metadata'] != null ? RuleSuiteRuleEvaluationsItemMetadata.fromJson(json['metadata']) : null,
-    details: json['details'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          RuleSuiteRuleEvaluationsItem(
+            ruleSource: json['rule_source'] != null
+                ? RuleSuiteRuleEvaluationsItemRuleSource.fromJson(
+                    json['rule_source'] as Map<String, dynamic>)
+                : null,
+            enforcement: json['enforcement'] != null
+                ? RuleSuiteRuleEvaluationsItemEnforcement.fromJson(
+                    json['enforcement'] as String)
+                : null,
+            result: json['result'] != null
+                ? RuleSuiteRuleEvaluationsItemResult.fromJson(
+                    json['result'] as String)
+                : null,
+            ruleType: json['rule_type'] as String?,
+            metadata: json['metadata'] != null
+                ? RuleSuiteRuleEvaluationsItemMetadata.fromJson(
+                    json['metadata'])
+                : null,
+            details: json['details'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ruleSource case final value?) 'rule_source': value.toJson(),
-    if (enforcement case final value?) 'enforcement': value.toJson(),
-    if (result case final value?) 'result': value.toJson(),
-    if (ruleType case final value?) 'rule_type': value,
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (details case final value?) 'details': value,
-  };
+        if (ruleSource case final value?) 'rule_source': value.toJson(),
+        if (enforcement case final value?) 'enforcement': value.toJson(),
+        if (result case final value?) 'result': value.toJson(),
+        if (ruleType case final value?) 'rule_type': value,
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (details case final value?) 'details': value,
+      };
 }
 
 /// Response
 class RuleSuite implements SdkJsonModel {
   /// The unique identifier of the rule insight.
   final int? id;
+
   /// The number that identifies the user.
   final int? actorId;
+
   /// The handle for the GitHub user account.
   final String? actorName;
+
   /// The previous commit SHA of the ref.
   final String? beforeSha;
+
   /// The new commit SHA of the ref.
   final String? afterSha;
+
   /// The ref name that the evaluation ran on.
   final String? ref;
+
   /// The ID of the repository associated with the rule evaluation.
   final int? repositoryId;
+
   /// The name of the repository without the `.git` extension.
   final String? repositoryName;
   final String? pushedAt;
+
   /// The result of the rule evaluations for rules with the `active` enforcement status.
   final RuleSuiteResult? result;
+
   /// The result of the rule evaluations for rules with the `active` and `evaluate` enforcement statuses, demonstrating
   /// whether rules would pass or fail if all rules in the rule suite were `active`. Null if no rules with `evaluate`
   /// enforcement status were run.
   final RuleSuiteEvaluationResult? evaluationResult;
+
   /// Details on the evaluated rules.
   final List<RuleSuiteRuleEvaluationsItem>? ruleEvaluations;
 
@@ -189,59 +234,88 @@ class RuleSuite implements SdkJsonModel {
     Object? result = sdkOmittedValue,
     Object? evaluationResult = sdkOmittedValue,
     Object? ruleEvaluations = sdkOmittedValue,
-  }) => RuleSuite(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as int?,
-    actorName: identical(actorName, sdkOmittedValue) ? this.actorName : actorName as String?,
-    beforeSha: identical(beforeSha, sdkOmittedValue) ? this.beforeSha : beforeSha as String?,
-    afterSha: identical(afterSha, sdkOmittedValue) ? this.afterSha : afterSha as String?,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    repositoryName: identical(repositoryName, sdkOmittedValue) ? this.repositoryName : repositoryName as String?,
-    pushedAt: identical(pushedAt, sdkOmittedValue) ? this.pushedAt : pushedAt as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as RuleSuiteResult?,
-    evaluationResult: identical(
-      evaluationResult,
-      sdkOmittedValue,
-    ) ? this.evaluationResult : evaluationResult as RuleSuiteEvaluationResult?,
-    ruleEvaluations: identical(
-      ruleEvaluations,
-      sdkOmittedValue,
-    ) ? this.ruleEvaluations : ruleEvaluations as List<RuleSuiteRuleEvaluationsItem>?,
-  );
+  }) =>
+      RuleSuite(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as int?,
+        actorName: identical(actorName, sdkOmittedValue)
+            ? this.actorName
+            : actorName as String?,
+        beforeSha: identical(beforeSha, sdkOmittedValue)
+            ? this.beforeSha
+            : beforeSha as String?,
+        afterSha: identical(afterSha, sdkOmittedValue)
+            ? this.afterSha
+            : afterSha as String?,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        repositoryName: identical(repositoryName, sdkOmittedValue)
+            ? this.repositoryName
+            : repositoryName as String?,
+        pushedAt: identical(pushedAt, sdkOmittedValue)
+            ? this.pushedAt
+            : pushedAt as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as RuleSuiteResult?,
+        evaluationResult: identical(
+          evaluationResult,
+          sdkOmittedValue,
+        )
+            ? this.evaluationResult
+            : evaluationResult as RuleSuiteEvaluationResult?,
+        ruleEvaluations: identical(
+          ruleEvaluations,
+          sdkOmittedValue,
+        )
+            ? this.ruleEvaluations
+            : ruleEvaluations as List<RuleSuiteRuleEvaluationsItem>?,
+      );
 
-  factory RuleSuite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RuleSuite(
-    id: (json['id'] as num?)?.toInt(),
-    actorId: (json['actor_id'] as num?)?.toInt(),
-    actorName: json['actor_name'] as String?,
-    beforeSha: json['before_sha'] as String?,
-    afterSha: json['after_sha'] as String?,
-    ref: json['ref'] as String?,
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    repositoryName: json['repository_name'] as String?,
-    pushedAt: json['pushed_at'] as String?,
-    result: json['result'] != null ? RuleSuiteResult.fromJson(json['result'] as String) : null,
-    evaluationResult: json['evaluation_result'] != null
-      ? RuleSuiteEvaluationResult.fromJson(json['evaluation_result'] as String)
-      : null,
-    ruleEvaluations: (json['rule_evaluations'] as List?)?.map(
-      (e) => RuleSuiteRuleEvaluationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RuleSuite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RuleSuite(
+        id: (json['id'] as num?)?.toInt(),
+        actorId: (json['actor_id'] as num?)?.toInt(),
+        actorName: json['actor_name'] as String?,
+        beforeSha: json['before_sha'] as String?,
+        afterSha: json['after_sha'] as String?,
+        ref: json['ref'] as String?,
+        repositoryId: (json['repository_id'] as num?)?.toInt(),
+        repositoryName: json['repository_name'] as String?,
+        pushedAt: json['pushed_at'] as String?,
+        result: json['result'] != null
+            ? RuleSuiteResult.fromJson(json['result'] as String)
+            : null,
+        evaluationResult: json['evaluation_result'] != null
+            ? RuleSuiteEvaluationResult.fromJson(
+                json['evaluation_result'] as String)
+            : null,
+        ruleEvaluations: (json['rule_evaluations'] as List?)
+            ?.map((e) => RuleSuiteRuleEvaluationsItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (actorId case final value?) 'actor_id': value,
-    if (actorName case final value?) 'actor_name': value,
-    if (beforeSha case final value?) 'before_sha': value,
-    if (afterSha case final value?) 'after_sha': value,
-    if (ref case final value?) 'ref': value,
-    if (repositoryId case final value?) 'repository_id': value,
-    if (repositoryName case final value?) 'repository_name': value,
-    if (pushedAt case final value?) 'pushed_at': value,
-    if (result case final value?) 'result': value.toJson(),
-    if (evaluationResult case final value?) 'evaluation_result': value.toJson(),
-    if (ruleEvaluations case final value?) 'rule_evaluations': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (actorId case final value?) 'actor_id': value,
+        if (actorName case final value?) 'actor_name': value,
+        if (beforeSha case final value?) 'before_sha': value,
+        if (afterSha case final value?) 'after_sha': value,
+        if (ref case final value?) 'ref': value,
+        if (repositoryId case final value?) 'repository_id': value,
+        if (repositoryName case final value?) 'repository_name': value,
+        if (pushedAt case final value?) 'pushed_at': value,
+        if (result case final value?) 'result': value.toJson(),
+        if (evaluationResult case final value?)
+          'evaluation_result': value.toJson(),
+        if (ruleEvaluations case final value?)
+          'rule_evaluations': value.map((item) => item.toJson()).toList(),
+      };
 }

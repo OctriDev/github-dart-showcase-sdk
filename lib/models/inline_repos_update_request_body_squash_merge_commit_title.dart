@@ -10,73 +10,84 @@ part of 'inline.dart';
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class ReposUpdateRequestBodySquashMergeCommitTitle {
-
   final String value;
 
   const ReposUpdateRequestBodySquashMergeCommitTitle._(this.value);
 
   factory ReposUpdateRequestBodySquashMergeCommitTitle.fromJson(String value) =>
-    ReposUpdateRequestBodySquashMergeCommitTitle._(value);
+      ReposUpdateRequestBodySquashMergeCommitTitle._(value);
 
-  static const prTitle = ReposUpdateRequestBodySquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = ReposUpdateRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      ReposUpdateRequestBodySquashMergeCommitTitle._('PR_TITLE');
+  static const commitOrPrTitle =
+      ReposUpdateRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposUpdateRequestBodySquashMergeCommitTitle && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodySquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The visibility of the repository.
 final class ReposUpdateRequestBodyVisibility {
-
   final String value;
 
   const ReposUpdateRequestBodyVisibility._(this.value);
 
-  factory ReposUpdateRequestBodyVisibility.fromJson(String value) => ReposUpdateRequestBodyVisibility._(value);
+  factory ReposUpdateRequestBodyVisibility.fromJson(String value) =>
+      ReposUpdateRequestBodyVisibility._(value);
 
   static const public = ReposUpdateRequestBodyVisibility._('public');
   static const private = ReposUpdateRequestBodyVisibility._('private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposUpdateRequestBodyVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposUpdateRequestBodyVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether to approve or reject deployment to the specified environments.
 final class ActionsReviewPendingDeploymentsForRunRequestBodyState {
-
   final String value;
 
   const ActionsReviewPendingDeploymentsForRunRequestBodyState._(this.value);
 
-  factory ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(String value) =>
-    ActionsReviewPendingDeploymentsForRunRequestBodyState._(value);
+  factory ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(
+          String value) =>
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._(value);
 
-  static const approved = ActionsReviewPendingDeploymentsForRunRequestBodyState._('approved');
-  static const rejected = ActionsReviewPendingDeploymentsForRunRequestBodyState._('rejected');
+  static const approved =
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._('approved');
+  static const rejected =
+      ActionsReviewPendingDeploymentsForRunRequestBodyState._('rejected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsReviewPendingDeploymentsForRunRequestBodyState && other.value == value;
+      other is ActionsReviewPendingDeploymentsForRunRequestBodyState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ChecksCreateRequestBodyCompletedStatus {
@@ -84,14 +95,18 @@ enum ChecksCreateRequestBodyCompletedStatus {
 
   static ChecksCreateRequestBodyCompletedStatus fromJson(String value) {
     switch (value) {
-      case 'completed': return ChecksCreateRequestBodyCompletedStatus.completed;
-      default: throw ArgumentError('Unknown ChecksCreateRequestBodyCompletedStatus: $value');
+      case 'completed':
+        return ChecksCreateRequestBodyCompletedStatus.completed;
+      default:
+        throw ArgumentError(
+            'Unknown ChecksCreateRequestBodyCompletedStatus: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ChecksCreateRequestBodyCompletedStatus.completed: return 'completed';
+      case ChecksCreateRequestBodyCompletedStatus.completed:
+        return 'completed';
     }
   }
 
@@ -105,16 +120,22 @@ enum ChecksCreateRequestBodyWithStatusQueuedStatus {
 
   static ChecksCreateRequestBodyWithStatusQueuedStatus fromJson(String value) {
     switch (value) {
-      case 'queued': return ChecksCreateRequestBodyWithStatusQueuedStatus.queued;
-      case 'in_progress': return ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress;
-      default: throw ArgumentError('Unknown ChecksCreateRequestBodyWithStatusQueuedStatus: $value');
+      case 'queued':
+        return ChecksCreateRequestBodyWithStatusQueuedStatus.queued;
+      case 'in_progress':
+        return ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress;
+      default:
+        throw ArgumentError(
+            'Unknown ChecksCreateRequestBodyWithStatusQueuedStatus: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ChecksCreateRequestBodyWithStatusQueuedStatus.queued: return 'queued';
-      case ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress: return 'in_progress';
+      case ChecksCreateRequestBodyWithStatusQueuedStatus.queued:
+        return 'queued';
+      case ChecksCreateRequestBodyWithStatusQueuedStatus.inProgress:
+        return 'in_progress';
     }
   }
 
@@ -126,14 +147,15 @@ enum ChecksCreateRequestBodyWithStatusQueuedStatus {
 /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a
 /// check run conclusion to `stale`, only GitHub can set this.
 final class ChecksCreateRequestBodyConclusion {
-
   final String value;
 
   const ChecksCreateRequestBodyConclusion._(this.value);
 
-  factory ChecksCreateRequestBodyConclusion.fromJson(String value) => ChecksCreateRequestBodyConclusion._(value);
+  factory ChecksCreateRequestBodyConclusion.fromJson(String value) =>
+      ChecksCreateRequestBodyConclusion._(value);
 
-  static const actionRequired = ChecksCreateRequestBodyConclusion._('action_required');
+  static const actionRequired =
+      ChecksCreateRequestBodyConclusion._('action_required');
   static const cancelled = ChecksCreateRequestBodyConclusion._('cancelled');
   static const failure = ChecksCreateRequestBodyConclusion._('failure');
   static const neutral = ChecksCreateRequestBodyConclusion._('neutral');
@@ -144,48 +166,57 @@ final class ChecksCreateRequestBodyConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksCreateRequestBodyConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksCreateRequestBodyConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of the annotation.
 final class ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel {
-
   final String value;
 
-  const ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(this.value);
+  const ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(
+      this.value);
 
-  factory ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel.fromJson(String value) =>
-    ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(value);
+  factory ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel.fromJson(
+          String value) =>
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._(value);
 
-  static const notice = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('notice');
-  static const warning = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('warning');
-  static const failure = ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('failure');
+  static const notice =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('notice');
+  static const warning =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('warning');
+  static const failure =
+      ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel._('failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel && other.value == value;
+      other is ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the check run. Only GitHub Actions can set a status of `waiting`, `pending`, or `requested`.
 final class ChecksCreateRequestBodyStatus {
-
   final String value;
 
   const ChecksCreateRequestBodyStatus._(this.value);
 
-  factory ChecksCreateRequestBodyStatus.fromJson(String value) => ChecksCreateRequestBodyStatus._(value);
+  factory ChecksCreateRequestBodyStatus.fromJson(String value) =>
+      ChecksCreateRequestBodyStatus._(value);
 
   static const queued = ChecksCreateRequestBodyStatus._('queued');
   static const inProgress = ChecksCreateRequestBodyStatus._('in_progress');
@@ -196,119 +227,152 @@ final class ChecksCreateRequestBodyStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksCreateRequestBodyStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksCreateRequestBodyStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
 /// `location`, which is closing down.
 final class CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo {
-
   final String value;
 
-  const CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(this.value);
+  const CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(
+      this.value);
 
-  factory CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo.fromJson(String value) =>
-    CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(value);
+  factory CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo.fromJson(
+          String value) =>
+      CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(value);
 
-  static const europewest = CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('EuropeWest');
-  static const southeastasia = CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('SoutheastAsia');
-  static const useast = CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('UsEast');
-  static const uswest = CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('UsWest');
+  static const europewest =
+      CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(
+          'EuropeWest');
+  static const southeastasia =
+      CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._(
+          'SoutheastAsia');
+  static const useast =
+      CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('UsEast');
+  static const uswest =
+      CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo._('UsWest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo && other.value == value;
+      other is CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The [reaction type](https://docs.github.com/rest/reactions/reactions#about-reactions) to add to the commit comment.
 final class ReactionsCreateForCommitCommentRequestBodyContent {
-
   final String value;
 
   const ReactionsCreateForCommitCommentRequestBodyContent._(this.value);
 
-  factory ReactionsCreateForCommitCommentRequestBodyContent.fromJson(String value) =>
-    ReactionsCreateForCommitCommentRequestBodyContent._(value);
+  factory ReactionsCreateForCommitCommentRequestBodyContent.fromJson(
+          String value) =>
+      ReactionsCreateForCommitCommentRequestBodyContent._(value);
 
-  static const plus1 = ReactionsCreateForCommitCommentRequestBodyContent._('+1');
-  static const minus1 = ReactionsCreateForCommitCommentRequestBodyContent._('-1');
-  static const laugh = ReactionsCreateForCommitCommentRequestBodyContent._('laugh');
-  static const confused = ReactionsCreateForCommitCommentRequestBodyContent._('confused');
-  static const heart = ReactionsCreateForCommitCommentRequestBodyContent._('heart');
-  static const hooray = ReactionsCreateForCommitCommentRequestBodyContent._('hooray');
-  static const rocket = ReactionsCreateForCommitCommentRequestBodyContent._('rocket');
-  static const eyes = ReactionsCreateForCommitCommentRequestBodyContent._('eyes');
+  static const plus1 =
+      ReactionsCreateForCommitCommentRequestBodyContent._('+1');
+  static const minus1 =
+      ReactionsCreateForCommitCommentRequestBodyContent._('-1');
+  static const laugh =
+      ReactionsCreateForCommitCommentRequestBodyContent._('laugh');
+  static const confused =
+      ReactionsCreateForCommitCommentRequestBodyContent._('confused');
+  static const heart =
+      ReactionsCreateForCommitCommentRequestBodyContent._('heart');
+  static const hooray =
+      ReactionsCreateForCommitCommentRequestBodyContent._('hooray');
+  static const rocket =
+      ReactionsCreateForCommitCommentRequestBodyContent._('rocket');
+  static const eyes =
+      ReactionsCreateForCommitCommentRequestBodyContent._('eyes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReactionsCreateForCommitCommentRequestBodyContent && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReactionsCreateForCommitCommentRequestBodyContent &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Required when `state` is `dismissed`.** A reason for dismissing the alert.
 final class DependabotUpdateAlertRequestBodyDismissedReason {
-
   final String value;
 
   const DependabotUpdateAlertRequestBodyDismissedReason._(this.value);
 
-  factory DependabotUpdateAlertRequestBodyDismissedReason.fromJson(String value) =>
-    DependabotUpdateAlertRequestBodyDismissedReason._(value);
+  factory DependabotUpdateAlertRequestBodyDismissedReason.fromJson(
+          String value) =>
+      DependabotUpdateAlertRequestBodyDismissedReason._(value);
 
-  static const fixStarted = DependabotUpdateAlertRequestBodyDismissedReason._('fix_started');
-  static const inaccurate = DependabotUpdateAlertRequestBodyDismissedReason._('inaccurate');
-  static const noBandwidth = DependabotUpdateAlertRequestBodyDismissedReason._('no_bandwidth');
-  static const notUsed = DependabotUpdateAlertRequestBodyDismissedReason._('not_used');
-  static const tolerableRisk = DependabotUpdateAlertRequestBodyDismissedReason._('tolerable_risk');
+  static const fixStarted =
+      DependabotUpdateAlertRequestBodyDismissedReason._('fix_started');
+  static const inaccurate =
+      DependabotUpdateAlertRequestBodyDismissedReason._('inaccurate');
+  static const noBandwidth =
+      DependabotUpdateAlertRequestBodyDismissedReason._('no_bandwidth');
+  static const notUsed =
+      DependabotUpdateAlertRequestBodyDismissedReason._('not_used');
+  static const tolerableRisk =
+      DependabotUpdateAlertRequestBodyDismissedReason._('tolerable_risk');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DependabotUpdateAlertRequestBodyDismissedReason && other.value == value;
+  bool operator ==(Object other) =>
+      other is DependabotUpdateAlertRequestBodyDismissedReason &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state of the Dependabot alert.
 /// A `dismissed_reason` must be provided when setting the state to `dismissed`.
 final class DependabotUpdateAlertRequestBodyState {
-
   final String value;
 
   const DependabotUpdateAlertRequestBodyState._(this.value);
 
   factory DependabotUpdateAlertRequestBodyState.fromJson(String value) =>
-    DependabotUpdateAlertRequestBodyState._(value);
+      DependabotUpdateAlertRequestBodyState._(value);
 
   static const dismissed = DependabotUpdateAlertRequestBodyState._('dismissed');
   static const open = DependabotUpdateAlertRequestBodyState._('open');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DependabotUpdateAlertRequestBodyState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DependabotUpdateAlertRequestBodyState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

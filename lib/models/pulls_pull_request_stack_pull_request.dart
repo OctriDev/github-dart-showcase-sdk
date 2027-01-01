@@ -15,6 +15,7 @@ class PullRequestStackPullRequest implements SdkJsonModel {
   final String? mergedAt;
   final bool draft;
   final String htmlUrl;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
 
@@ -61,58 +62,90 @@ class PullRequestStackPullRequest implements SdkJsonModel {
     Object? draft = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => PullRequestStackPullRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    head: identical(head, sdkOmittedValue) ? this.head : head as PullRequestMinimalHead,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestMinimalBase,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as PullRequestStackPullRequestState,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-  );
+  }) =>
+      PullRequestStackPullRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as PullRequestMinimalHead,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestMinimalBase,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as PullRequestStackPullRequestState,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+      );
 
-  factory PullRequestStackPullRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestStackPullRequest(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    head: sdkRequired<PullRequestMinimalHead>(
-      json['head'] != null ? PullRequestMinimalHead.fromJson(json['head'] as Map<String, dynamic>) : null,
-      'head',
-    ),
-    base: sdkRequired<PullRequestMinimalBase>(
-      json['base'] != null ? PullRequestMinimalBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    state: sdkRequired<PullRequestStackPullRequestState>(
-      json['state'] != null ? PullRequestStackPullRequestState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    mergedAt: json['merged_at'] as String?,
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PullRequestStackPullRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackPullRequest(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            head: sdkRequired<PullRequestMinimalHead>(
+              json['head'] != null
+                  ? PullRequestMinimalHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            base: sdkRequired<PullRequestMinimalBase>(
+              json['base'] != null
+                  ? PullRequestMinimalBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            state: sdkRequired<PullRequestStackPullRequestState>(
+              json['state'] != null
+                  ? PullRequestStackPullRequestState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            mergedAt: json['merged_at'] as String?,
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'url': url,
-    'head': head.toJson(),
-    'base': base.toJson(),
-    'node_id': nodeId,
-    'title': title,
-    'state': state.toJson(),
-    'merged_at': mergedAt,
-    'draft': draft,
-    'html_url': htmlUrl,
-    'user': user?.toJson(),
-  };
+        'id': id,
+        'number': number,
+        'url': url,
+        'head': head.toJson(),
+        'base': base.toJson(),
+        'node_id': nodeId,
+        'title': title,
+        'state': state.toJson(),
+        'merged_at': mergedAt,
+        'draft': draft,
+        'html_url': htmlUrl,
+        'user': user?.toJson(),
+      };
 }

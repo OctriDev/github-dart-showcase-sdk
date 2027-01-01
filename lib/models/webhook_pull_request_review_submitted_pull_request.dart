@@ -5,11 +5,16 @@ part of 'webhook_pull_request_review_submitted.dart';
 
 class WebhookPullRequestReviewSubmittedPullRequest implements SdkJsonModel {
   final WebhookPullRequestReviewSubmittedPullRequestLinks links;
-  final WebhookPullRequestReviewSubmittedPullRequestActiveLockReason? activeLockReason;
+  final WebhookPullRequestReviewSubmittedPullRequestActiveLockReason?
+      activeLockReason;
   final WebhookPullRequestReviewSubmittedPullRequestAssignee? assignee;
-  final List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?> assignees;
+  final List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>
+      assignees;
+
   /// How the author is associated with the repository.
-  final WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation authorAssociation;
+  final WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation
+      authorAssociation;
+
   /// The status of auto merging a pull request.
   final WebhookPullRequestReviewSubmittedPullRequestAutoMerge? autoMerge;
   final WebhookPullRequestReviewSubmittedPullRequestBase base;
@@ -28,15 +33,20 @@ class WebhookPullRequestReviewSubmittedPullRequest implements SdkJsonModel {
   final bool locked;
   final String? mergeCommitSha;
   final String? mergedAt;
+
   /// A collection of related issues and pull requests.
   final WebhookPullRequestReviewSubmittedPullRequestMilestone? milestone;
   final String nodeId;
   final int number;
   final String patchUrl;
-  final List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?> requestedReviewers;
-  final List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem> requestedTeams;
+  final List<
+          WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>
+      requestedReviewers;
+  final List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>
+      requestedTeams;
   final String reviewCommentUrl;
   final String reviewCommentsUrl;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
   final WebhookPullRequestReviewSubmittedPullRequestState state;
@@ -88,10 +98,12 @@ class WebhookPullRequestReviewSubmittedPullRequest implements SdkJsonModel {
 
   WebhookPullRequestReviewSubmittedPullRequest Function({
     WebhookPullRequestReviewSubmittedPullRequestLinks links,
-    WebhookPullRequestReviewSubmittedPullRequestActiveLockReason? activeLockReason,
+    WebhookPullRequestReviewSubmittedPullRequestActiveLockReason?
+        activeLockReason,
     WebhookPullRequestReviewSubmittedPullRequestAssignee? assignee,
     List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?> assignees,
-    WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation authorAssociation,
+    WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation
+        authorAssociation,
     WebhookPullRequestReviewSubmittedPullRequestAutoMerge? autoMerge,
     WebhookPullRequestReviewSubmittedPullRequestBase base,
     String? body,
@@ -113,8 +125,10 @@ class WebhookPullRequestReviewSubmittedPullRequest implements SdkJsonModel {
     String nodeId,
     int number,
     String patchUrl,
-    List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?> requestedReviewers,
-    List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem> requestedTeams,
+    List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>
+        requestedReviewers,
+    List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>
+        requestedTeams,
     String reviewCommentUrl,
     String reviewCommentsUrl,
     PullRequestStack? stack,
@@ -164,238 +178,359 @@ class WebhookPullRequestReviewSubmittedPullRequest implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookPullRequestReviewSubmittedPullRequest(
-    links: identical(links, sdkOmittedValue) ? this.links : links as WebhookPullRequestReviewSubmittedPullRequestLinks,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as WebhookPullRequestReviewSubmittedPullRequestActiveLockReason?,
-    assignee: identical(
-      assignee,
-      sdkOmittedValue,
-    ) ? this.assignee : assignee as WebhookPullRequestReviewSubmittedPullRequestAssignee?,
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    ) ? this.assignees : assignees as List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation,
-    autoMerge: identical(
-      autoMerge,
-      sdkOmittedValue,
-    ) ? this.autoMerge : autoMerge as WebhookPullRequestReviewSubmittedPullRequestAutoMerge?,
-    base: identical(base, sdkOmittedValue) ? this.base : base as WebhookPullRequestReviewSubmittedPullRequestBase,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    head: identical(head, sdkOmittedValue) ? this.head : head as WebhookPullRequestReviewSubmittedPullRequestHead,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    labels: identical(
-      labels,
-      sdkOmittedValue,
-    ) ? this.labels : labels as List<WebhookPullRequestReviewSubmittedPullRequestLabelsItem>,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    milestone: identical(
-      milestone,
-      sdkOmittedValue,
-    ) ? this.milestone : milestone as WebhookPullRequestReviewSubmittedPullRequestMilestone?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    )
-      ? this.requestedReviewers
-      : requestedReviewers as List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>,
-    requestedTeams: identical(
-      requestedTeams,
-      sdkOmittedValue,
-    ) ? this.requestedTeams : requestedTeams as List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhookPullRequestReviewSubmittedPullRequestState,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhookPullRequestReviewSubmittedPullRequestUser?,
-  );
+  }) =>
+      WebhookPullRequestReviewSubmittedPullRequest(
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as WebhookPullRequestReviewSubmittedPullRequestLinks,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason
+                as WebhookPullRequestReviewSubmittedPullRequestActiveLockReason?,
+        assignee: identical(
+          assignee,
+          sdkOmittedValue,
+        )
+            ? this.assignee
+            : assignee as WebhookPullRequestReviewSubmittedPullRequestAssignee?,
+        assignees: identical(
+          assignees,
+          sdkOmittedValue,
+        )
+            ? this.assignees
+            : assignees as List<
+                WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation
+                as WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation,
+        autoMerge: identical(
+          autoMerge,
+          sdkOmittedValue,
+        )
+            ? this.autoMerge
+            : autoMerge
+                as WebhookPullRequestReviewSubmittedPullRequestAutoMerge?,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as WebhookPullRequestReviewSubmittedPullRequestBase,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as WebhookPullRequestReviewSubmittedPullRequestHead,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        labels: identical(
+          labels,
+          sdkOmittedValue,
+        )
+            ? this.labels
+            : labels
+                as List<WebhookPullRequestReviewSubmittedPullRequestLabelsItem>,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+            ? this.mergeCommitSha
+            : mergeCommitSha as String?,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        milestone: identical(
+          milestone,
+          sdkOmittedValue,
+        )
+            ? this.milestone
+            : milestone
+                as WebhookPullRequestReviewSubmittedPullRequestMilestone?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        requestedReviewers: identical(
+          requestedReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewers
+            : requestedReviewers as List<
+                WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>,
+        requestedTeams: identical(
+          requestedTeams,
+          sdkOmittedValue,
+        )
+            ? this.requestedTeams
+            : requestedTeams as List<
+                WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>,
+        reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+            ? this.reviewCommentUrl
+            : reviewCommentUrl as String,
+        reviewCommentsUrl: identical(
+          reviewCommentsUrl,
+          sdkOmittedValue,
+        )
+            ? this.reviewCommentsUrl
+            : reviewCommentsUrl as String,
+        stack: identical(stack, sdkOmittedValue)
+            ? this.stack
+            : stack as PullRequestStack?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhookPullRequestReviewSubmittedPullRequestState,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhookPullRequestReviewSubmittedPullRequestUser?,
+      );
 
-  factory WebhookPullRequestReviewSubmittedPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewSubmittedPullRequest(
-    links: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestLinks>(
-      json['_links'] != null
-        ? WebhookPullRequestReviewSubmittedPullRequestLinks.fromJson(json['_links'] as Map<String, dynamic>)
-        : null,
-      '_links',
-    ),
-    activeLockReason: json['active_lock_reason'] != null
-      ? WebhookPullRequestReviewSubmittedPullRequestActiveLockReason.fromJson(json['active_lock_reason'] as String)
-      : null,
-    assignee: json['assignee'] != null ? WebhookPullRequestReviewSubmittedPullRequestAssignee.fromJson(
-      json['assignee'] as Map<String, dynamic>
-    ) : null,
-    assignees: sdkRequired<List<WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>>(
-      (json['assignees'] as List?)?.map(
-        (e) => e == null
-          ? null
-          : WebhookPullRequestReviewSubmittedPullRequestAssigneesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assignees',
-    ),
-    authorAssociation: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation>(
-      json['author_association'] != null
-        ? WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null ? WebhookPullRequestReviewSubmittedPullRequestAutoMerge.fromJson(
-      json['auto_merge'] as Map<String, dynamic>
-    ) : null,
-    base: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestBase>(
-      json['base'] != null
-        ? WebhookPullRequestReviewSubmittedPullRequestBase.fromJson(json['base'] as Map<String, dynamic>)
-        : null,
-      'base',
-    ),
-    body: json['body'] as String?,
-    closedAt: json['closed_at'] as String?,
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    head: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestHead>(
-      json['head'] != null
-        ? WebhookPullRequestReviewSubmittedPullRequestHead.fromJson(json['head'] as Map<String, dynamic>)
-        : null,
-      'head',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    labels: sdkRequired<List<WebhookPullRequestReviewSubmittedPullRequestLabelsItem>>(
-      (json['labels'] as List?)?.map(
-        (e) => WebhookPullRequestReviewSubmittedPullRequestLabelsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'labels',
-    ),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    mergedAt: json['merged_at'] as String?,
-    milestone: json['milestone'] != null ? WebhookPullRequestReviewSubmittedPullRequestMilestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    requestedReviewers: sdkRequired<List<WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>>(
-      (json['requested_reviewers'] as List?)?.map(
-        (e) => e == null ? null : WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem.fromJson(e)
-      ).toList(),
-      'requested_reviewers',
-    ),
-    requestedTeams: sdkRequired<List<WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>>(
-      (json['requested_teams'] as List?)?.map(
-        (e) => WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requested_teams',
-    ),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    state: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestState>(
-      json['state'] != null
-        ? WebhookPullRequestReviewSubmittedPullRequestState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null
-      ? WebhookPullRequestReviewSubmittedPullRequestUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookPullRequestReviewSubmittedPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewSubmittedPullRequest(
+            links:
+                sdkRequired<WebhookPullRequestReviewSubmittedPullRequestLinks>(
+              json['_links'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequestLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            activeLockReason: json['active_lock_reason'] != null
+                ? WebhookPullRequestReviewSubmittedPullRequestActiveLockReason
+                    .fromJson(json['active_lock_reason'] as String)
+                : null,
+            assignee: json['assignee'] != null
+                ? WebhookPullRequestReviewSubmittedPullRequestAssignee.fromJson(
+                    json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: sdkRequired<
+                List<
+                    WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?>>(
+              (json['assignees'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestReviewSubmittedPullRequestAssigneesItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'assignees',
+            ),
+            authorAssociation: sdkRequired<
+                WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation>(
+              json['author_association'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation
+                      .fromJson(json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? WebhookPullRequestReviewSubmittedPullRequestAutoMerge
+                    .fromJson(json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            base: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestBase>(
+              json['base'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequestBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            body: json['body'] as String?,
+            closedAt: json['closed_at'] as String?,
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            head: sdkRequired<WebhookPullRequestReviewSubmittedPullRequestHead>(
+              json['head'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequestHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            labels: sdkRequired<
+                List<WebhookPullRequestReviewSubmittedPullRequestLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestReviewSubmittedPullRequestLabelsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            mergedAt: json['merged_at'] as String?,
+            milestone: json['milestone'] != null
+                ? WebhookPullRequestReviewSubmittedPullRequestMilestone
+                    .fromJson(json['milestone'] as Map<String, dynamic>)
+                : null,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            requestedReviewers: sdkRequired<
+                List<
+                    WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?>>(
+              (json['requested_reviewers'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem
+                          .fromJson(e))
+                  .toList(),
+              'requested_reviewers',
+            ),
+            requestedTeams: sdkRequired<
+                List<
+                    WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem>>(
+              (json['requested_teams'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'requested_teams',
+            ),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            state:
+                sdkRequired<WebhookPullRequestReviewSubmittedPullRequestState>(
+              json['state'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequestState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            user: json['user'] != null
+                ? WebhookPullRequestReviewSubmittedPullRequestUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '_links': links.toJson(),
-    'active_lock_reason': activeLockReason?.toJson(),
-    'assignee': assignee?.toJson(),
-    'assignees': assignees.map((item) => item?.toJson()).toList(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    'base': base.toJson(),
-    'body': body,
-    'closed_at': closedAt,
-    'comments_url': commentsUrl,
-    'commits_url': commitsUrl,
-    'created_at': createdAt,
-    'diff_url': diffUrl,
-    'draft': draft,
-    'head': head.toJson(),
-    'html_url': htmlUrl,
-    'id': id,
-    'issue_url': issueUrl,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'locked': locked,
-    'merge_commit_sha': mergeCommitSha,
-    'merged_at': mergedAt,
-    'milestone': milestone?.toJson(),
-    'node_id': nodeId,
-    'number': number,
-    'patch_url': patchUrl,
-    'requested_reviewers': requestedReviewers.map((item) => item?.toJson()).toList(),
-    'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
-    'review_comment_url': reviewCommentUrl,
-    'review_comments_url': reviewCommentsUrl,
-    if (stack case final value?) 'stack': value.toJson(),
-    'state': state.toJson(),
-    'statuses_url': statusesUrl,
-    'title': title,
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        '_links': links.toJson(),
+        'active_lock_reason': activeLockReason?.toJson(),
+        'assignee': assignee?.toJson(),
+        'assignees': assignees.map((item) => item?.toJson()).toList(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        'base': base.toJson(),
+        'body': body,
+        'closed_at': closedAt,
+        'comments_url': commentsUrl,
+        'commits_url': commitsUrl,
+        'created_at': createdAt,
+        'diff_url': diffUrl,
+        'draft': draft,
+        'head': head.toJson(),
+        'html_url': htmlUrl,
+        'id': id,
+        'issue_url': issueUrl,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'locked': locked,
+        'merge_commit_sha': mergeCommitSha,
+        'merged_at': mergedAt,
+        'milestone': milestone?.toJson(),
+        'node_id': nodeId,
+        'number': number,
+        'patch_url': patchUrl,
+        'requested_reviewers':
+            requestedReviewers.map((item) => item?.toJson()).toList(),
+        'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
+        'review_comment_url': reviewCommentUrl,
+        'review_comments_url': reviewCommentsUrl,
+        if (stack case final value?) 'stack': value.toJson(),
+        'state': state.toJson(),
+        'statuses_url': statusesUrl,
+        'title': title,
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }
 
 class WebhookPullRequestReviewSubmitted implements SdkJsonModel {
   final WebhookPullRequestReviewSubmittedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
   final WebhookPullRequestReviewSubmittedPullRequest pullRequest;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// The review that was affected.
   final WebhooksReview review;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -430,67 +565,103 @@ class WebhookPullRequestReviewSubmitted implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? review = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookPullRequestReviewSubmitted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPullRequestReviewSubmittedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhookPullRequestReviewSubmittedPullRequest,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    review: identical(review, sdkOmittedValue) ? this.review : review as WebhooksReview,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookPullRequestReviewSubmitted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPullRequestReviewSubmittedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest as WebhookPullRequestReviewSubmittedPullRequest,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        review: identical(review, sdkOmittedValue)
+            ? this.review
+            : review as WebhooksReview,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookPullRequestReviewSubmitted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewSubmitted(
-    action: sdkRequired<WebhookPullRequestReviewSubmittedAction>(
-      json['action'] != null ? WebhookPullRequestReviewSubmittedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: sdkRequired<WebhookPullRequestReviewSubmittedPullRequest>(
-      json['pull_request'] != null ? WebhookPullRequestReviewSubmittedPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    review: sdkRequired<WebhooksReview>(
-      json['review'] != null ? WebhooksReview.fromJson(json['review'] as Map<String, dynamic>) : null,
-      'review',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookPullRequestReviewSubmitted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewSubmitted(
+            action: sdkRequired<WebhookPullRequestReviewSubmittedAction>(
+              json['action'] != null
+                  ? WebhookPullRequestReviewSubmittedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            pullRequest:
+                sdkRequired<WebhookPullRequestReviewSubmittedPullRequest>(
+              json['pull_request'] != null
+                  ? WebhookPullRequestReviewSubmittedPullRequest.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            review: sdkRequired<WebhooksReview>(
+              json['review'] != null
+                  ? WebhooksReview.fromJson(
+                      json['review'] as Map<String, dynamic>)
+                  : null,
+              'review',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'repository': repository.toJson(),
-    'review': review.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'repository': repository.toJson(),
+        'review': review.toJson(),
+        'sender': sender.toJson(),
+      };
 }

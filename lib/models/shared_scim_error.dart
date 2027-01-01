@@ -12,7 +12,13 @@ class ScimError implements SdkJsonModel {
   final String? scimType;
   final List<String>? schemas;
 
-  const ScimError({this.message, this.documentationUrl, this.detail, this.status, this.scimType, this.schemas});
+  const ScimError(
+      {this.message,
+      this.documentationUrl,
+      this.detail,
+      this.status,
+      this.scimType,
+      this.schemas});
 
   ScimError Function({
     String? message,
@@ -30,34 +36,48 @@ class ScimError implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? scimType = sdkOmittedValue,
     Object? schemas = sdkOmittedValue,
-  }) => ScimError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-    detail: identical(detail, sdkOmittedValue) ? this.detail : detail as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as int?,
-    scimType: identical(scimType, sdkOmittedValue) ? this.scimType : scimType as String?,
-    schemas: identical(schemas, sdkOmittedValue) ? this.schemas : schemas as List<String>?,
-  );
+  }) =>
+      ScimError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+        detail: identical(detail, sdkOmittedValue)
+            ? this.detail
+            : detail as String?,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as int?,
+        scimType: identical(scimType, sdkOmittedValue)
+            ? this.scimType
+            : scimType as String?,
+        schemas: identical(schemas, sdkOmittedValue)
+            ? this.schemas
+            : schemas as List<String>?,
+      );
 
-  factory ScimError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScimError(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-    detail: json['detail'] as String?,
-    status: (json['status'] as num?)?.toInt(),
-    scimType: json['scimType'] as String?,
-    schemas: (json['schemas'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ScimError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ScimError(
+        message: json['message'] as String?,
+        documentationUrl: json['documentation_url'] as String?,
+        detail: json['detail'] as String?,
+        status: (json['status'] as num?)?.toInt(),
+        scimType: json['scimType'] as String?,
+        schemas: (json['schemas'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-    if (detail case final value?) 'detail': value,
-    if (status case final value?) 'status': value,
-    if (scimType case final value?) 'scimType': value,
-    if (schemas case final value?) 'schemas': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+        if (detail case final value?) 'detail': value,
+        if (status case final value?) 'status': value,
+        if (scimType case final value?) 'scimType': value,
+        if (schemas case final value?) 'schemas': value,
+      };
 }

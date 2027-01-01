@@ -8,20 +8,28 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationWikiCommit implements SdkJsonModel {
   /// The file path of the wiki page
   final String path;
+
   /// Line number at which the secret starts in the file
   final double startLine;
+
   /// Line number at which the secret ends in the file
   final double endLine;
+
   /// The column at which the secret starts within the start line when the file is interpreted as 8-bit ASCII.
   final double startColumn;
+
   /// The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII.
   final double endColumn;
+
   /// SHA-1 hash ID of the associated blob
   final String blobSha;
+
   /// The GitHub URL to get the associated wiki page
   final String pageUrl;
+
   /// SHA-1 hash ID of the associated commit
   final String commitSha;
+
   /// The GitHub URL to get the associated wiki commit
   final String commitUrl;
 
@@ -59,41 +67,69 @@ class SecretScanningLocationWikiCommit implements SdkJsonModel {
     Object? pageUrl = sdkOmittedValue,
     Object? commitSha = sdkOmittedValue,
     Object? commitUrl = sdkOmittedValue,
-  }) => SecretScanningLocationWikiCommit(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as double,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as double,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as double,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as double,
-    blobSha: identical(blobSha, sdkOmittedValue) ? this.blobSha : blobSha as String,
-    pageUrl: identical(pageUrl, sdkOmittedValue) ? this.pageUrl : pageUrl as String,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String,
-  );
+  }) =>
+      SecretScanningLocationWikiCommit(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as double,
+        endLine: identical(endLine, sdkOmittedValue)
+            ? this.endLine
+            : endLine as double,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as double,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as double,
+        blobSha: identical(blobSha, sdkOmittedValue)
+            ? this.blobSha
+            : blobSha as String,
+        pageUrl: identical(pageUrl, sdkOmittedValue)
+            ? this.pageUrl
+            : pageUrl as String,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String,
+      );
 
-  factory SecretScanningLocationWikiCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationWikiCommit(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: sdkRequired<double>((json['start_line'] as num?)?.toDouble(), 'start_line'),
-    endLine: sdkRequired<double>((json['end_line'] as num?)?.toDouble(), 'end_line'),
-    startColumn: sdkRequired<double>((json['start_column'] as num?)?.toDouble(), 'start_column'),
-    endColumn: sdkRequired<double>((json['end_column'] as num?)?.toDouble(), 'end_column'),
-    blobSha: sdkRequired<String>(json['blob_sha'] as String?, 'blob_sha'),
-    pageUrl: sdkRequired<String>(json['page_url'] as String?, 'page_url'),
-    commitSha: sdkRequired<String>(json['commit_sha'] as String?, 'commit_sha'),
-    commitUrl: sdkRequired<String>(json['commit_url'] as String?, 'commit_url'),
-  ), json);
+  factory SecretScanningLocationWikiCommit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationWikiCommit(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            startLine: sdkRequired<double>(
+                (json['start_line'] as num?)?.toDouble(), 'start_line'),
+            endLine: sdkRequired<double>(
+                (json['end_line'] as num?)?.toDouble(), 'end_line'),
+            startColumn: sdkRequired<double>(
+                (json['start_column'] as num?)?.toDouble(), 'start_column'),
+            endColumn: sdkRequired<double>(
+                (json['end_column'] as num?)?.toDouble(), 'end_column'),
+            blobSha:
+                sdkRequired<String>(json['blob_sha'] as String?, 'blob_sha'),
+            pageUrl:
+                sdkRequired<String>(json['page_url'] as String?, 'page_url'),
+            commitSha: sdkRequired<String>(
+                json['commit_sha'] as String?, 'commit_sha'),
+            commitUrl: sdkRequired<String>(
+                json['commit_url'] as String?, 'commit_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'start_line': startLine,
-    'end_line': endLine,
-    'start_column': startColumn,
-    'end_column': endColumn,
-    'blob_sha': blobSha,
-    'page_url': pageUrl,
-    'commit_sha': commitSha,
-    'commit_url': commitUrl,
-  };
+        'path': path,
+        'start_line': startLine,
+        'end_line': endLine,
+        'start_column': startColumn,
+        'end_column': endColumn,
+        'blob_sha': blobSha,
+        'page_url': pageUrl,
+        'commit_sha': commitSha,
+        'commit_url': commitUrl,
+      };
 }

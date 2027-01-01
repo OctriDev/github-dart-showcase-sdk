@@ -8,13 +8,17 @@ class Enterprise implements SdkJsonModel {
   /// A short description of the enterprise.
   final String? description;
   final String htmlUrl;
+
   /// The enterprise's website URL.
   final String? websiteUrl;
+
   /// Unique identifier of the enterprise
   final int id;
   final String nodeId;
+
   /// The name of the enterprise.
   final String name;
+
   /// The slug url identifier for the enterprise.
   final String slug;
   final String? createdAt;
@@ -58,43 +62,60 @@ class Enterprise implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? avatarUrl = sdkOmittedValue,
-  }) => Enterprise(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    websiteUrl: identical(websiteUrl, sdkOmittedValue) ? this.websiteUrl : websiteUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-  );
+  }) =>
+      Enterprise(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        websiteUrl: identical(websiteUrl, sdkOmittedValue)
+            ? this.websiteUrl
+            : websiteUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+      );
 
-  factory Enterprise.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Enterprise(
-    description: json['description'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    websiteUrl: json['website_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-  ), json);
+  factory Enterprise.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Enterprise(
+        description: json['description'] as String?,
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        websiteUrl: json['website_url'] as String?,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        avatarUrl:
+            sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    'html_url': htmlUrl,
-    if (websiteUrl case final value?) 'website_url': value,
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'slug': slug,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'avatar_url': avatarUrl,
-  };
+        if (description case final value?) 'description': value,
+        'html_url': htmlUrl,
+        if (websiteUrl case final value?) 'website_url': value,
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'slug': slug,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'avatar_url': avatarUrl,
+      };
 }

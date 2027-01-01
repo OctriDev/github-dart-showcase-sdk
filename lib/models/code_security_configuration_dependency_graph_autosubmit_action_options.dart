@@ -4,31 +4,37 @@
 part of 'code_security.dart';
 
 /// Feature options for Automatic dependency submission
-class CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions implements SdkJsonModel {
+class CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions
+    implements SdkJsonModel {
   /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
   final bool? labeledRunners;
 
-  const CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions({this.labeledRunners});
+  const CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
+      {this.labeledRunners});
 
   CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions Function(
-    {bool? labeledRunners}
-  ) get copyWith => _copyWith;
+      {bool? labeledRunners}) get copyWith => _copyWith;
 
-  CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions _copyWith({
-    Object? labeledRunners = sdkOmittedValue
-  }) => CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
-    labeledRunners: identical(labeledRunners, sdkOmittedValue) ? this.labeledRunners : labeledRunners as bool?,
-  );
+  CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions _copyWith(
+          {Object? labeledRunners = sdkOmittedValue}) =>
+      CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
+        labeledRunners: identical(labeledRunners, sdkOmittedValue)
+            ? this.labeledRunners
+            : labeledRunners as bool?,
+      );
 
-  factory CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
-    labeledRunners: json['labeled_runners'] as bool?,
-  ), json);
+  factory CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions(
+            labeledRunners: json['labeled_runners'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (labeledRunners case final value?) 'labeled_runners': value,
-  };
+        if (labeledRunners case final value?) 'labeled_runners': value,
+      };
 }
 
 /// Feature options for code scanning
@@ -38,72 +44,99 @@ class CodeSecurityConfigurationCodeScanningOptions implements SdkJsonModel {
 
   const CodeSecurityConfigurationCodeScanningOptions({this.allowAdvanced});
 
-  CodeSecurityConfigurationCodeScanningOptions Function({bool? allowAdvanced}) get copyWith => _copyWith;
+  CodeSecurityConfigurationCodeScanningOptions Function({bool? allowAdvanced})
+      get copyWith => _copyWith;
 
   CodeSecurityConfigurationCodeScanningOptions _copyWith(
-    {Object? allowAdvanced = sdkOmittedValue}
-  ) => CodeSecurityConfigurationCodeScanningOptions(
-    allowAdvanced: identical(allowAdvanced, sdkOmittedValue) ? this.allowAdvanced : allowAdvanced as bool?,
-  );
+          {Object? allowAdvanced = sdkOmittedValue}) =>
+      CodeSecurityConfigurationCodeScanningOptions(
+        allowAdvanced: identical(allowAdvanced, sdkOmittedValue)
+            ? this.allowAdvanced
+            : allowAdvanced as bool?,
+      );
 
-  factory CodeSecurityConfigurationCodeScanningOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationCodeScanningOptions(
-    allowAdvanced: json['allow_advanced'] as bool?,
-  ), json);
+  factory CodeSecurityConfigurationCodeScanningOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationCodeScanningOptions(
+            allowAdvanced: json['allow_advanced'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowAdvanced case final value?) 'allow_advanced': value,
-  };
+        if (allowAdvanced case final value?) 'allow_advanced': value,
+      };
 }
 
 /// Feature options for code scanning default setup
-class CodeSecurityConfigurationCodeScanningDefaultSetupOptions implements SdkJsonModel {
+class CodeSecurityConfigurationCodeScanningDefaultSetupOptions
+    implements SdkJsonModel {
   /// Whether to use labeled runners or standard GitHub runners.
-  final CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType? runnerType;
+  final CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType?
+      runnerType;
+
   /// The label of the runner to use for code scanning when runner_type is 'labeled'.
   final String? runnerLabel;
 
-  const CodeSecurityConfigurationCodeScanningDefaultSetupOptions({this.runnerType, this.runnerLabel});
+  const CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
+      {this.runnerType, this.runnerLabel});
 
   CodeSecurityConfigurationCodeScanningDefaultSetupOptions Function({
-    CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType? runnerType,
+    CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType?
+        runnerType,
     String? runnerLabel,
   }) get copyWith => _copyWith;
 
   CodeSecurityConfigurationCodeScanningDefaultSetupOptions _copyWith({
     Object? runnerType = sdkOmittedValue,
     Object? runnerLabel = sdkOmittedValue,
-  }) => CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
-    runnerType: identical(
-      runnerType,
-      sdkOmittedValue,
-    ) ? this.runnerType : runnerType as CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-  );
+  }) =>
+      CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
+        runnerType: identical(
+          runnerType,
+          sdkOmittedValue,
+        )
+            ? this.runnerType
+            : runnerType
+                as CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+      );
 
-  factory CodeSecurityConfigurationCodeScanningDefaultSetupOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
-    runnerType: json['runner_type'] != null
-      ? CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType.fromJson(json['runner_type'] as String)
-      : null,
-    runnerLabel: json['runner_label'] as String?,
-  ), json);
+  factory CodeSecurityConfigurationCodeScanningDefaultSetupOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationCodeScanningDefaultSetupOptions(
+            runnerType: json['runner_type'] != null
+                ? CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType
+                    .fromJson(json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-  };
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+      };
 }
 
-class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem implements SdkJsonModel {
+class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem
+    implements SdkJsonModel {
   /// The ID of the team or role selected as a bypass reviewer
   final int reviewerId;
+
   /// The type of the bypass reviewer
-  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType;
+  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+      reviewerType;
+
   /// The bypass mode for the reviewer
-  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode? mode;
+  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode?
+      mode;
+
   /// The ID of the security configuration associated with this bypass reviewer
   final int? securityConfigurationId;
 
@@ -114,89 +147,124 @@ class CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem
     this.securityConfigurationId,
   });
 
-  CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem Function({
+  CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem
+      Function({
     int reviewerId,
-    CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType,
-    CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode? mode,
+    CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+        reviewerType,
+    CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode?
+        mode,
     int? securityConfigurationId,
   }) get copyWith => _copyWith;
 
-  CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem _copyWith({
+  CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem
+      _copyWith({
     Object? reviewerId = sdkOmittedValue,
     Object? reviewerType = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
     Object? securityConfigurationId = sdkOmittedValue,
-  }) => CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: identical(reviewerId, sdkOmittedValue) ? this.reviewerId : reviewerId as int,
-    reviewerType: identical(
-      reviewerType,
-      sdkOmittedValue,
-    )
-      ? this.reviewerType
-      : reviewerType as CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
-    mode: identical(
-      mode,
-      sdkOmittedValue,
-    ) ? this.mode : mode as CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode?,
-    securityConfigurationId: identical(
-      securityConfigurationId,
-      sdkOmittedValue,
-    ) ? this.securityConfigurationId : securityConfigurationId as int?,
-  );
+  }) =>
+          CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: identical(reviewerId, sdkOmittedValue)
+                ? this.reviewerId
+                : reviewerId as int,
+            reviewerType: identical(
+              reviewerType,
+              sdkOmittedValue,
+            )
+                ? this.reviewerType
+                : reviewerType
+                    as CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
+            mode: identical(
+              mode,
+              sdkOmittedValue,
+            )
+                ? this.mode
+                : mode
+                    as CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode?,
+            securityConfigurationId: identical(
+              securityConfigurationId,
+              sdkOmittedValue,
+            )
+                ? this.securityConfigurationId
+                : securityConfigurationId as int?,
+          );
 
-  factory CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: sdkRequired<int>((json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
-    reviewerType: sdkRequired<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
-      json['reviewer_type'] != null
-        ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(json['reviewer_type'] as String)
-        : null,
-      'reviewer_type',
-    ),
-    mode: json['mode'] != null
-      ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(json['mode'] as String)
-      : null,
-    securityConfigurationId: (json['security_configuration_id'] as num?)?.toInt(),
-  ), json);
+  factory CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: sdkRequired<int>(
+                (json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
+            reviewerType: sdkRequired<
+                CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
+              json['reviewer_type'] != null
+                  ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+                      .fromJson(json['reviewer_type'] as String)
+                  : null,
+              'reviewer_type',
+            ),
+            mode: json['mode'] != null
+                ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItemMode
+                    .fromJson(json['mode'] as String)
+                : null,
+            securityConfigurationId:
+                (json['security_configuration_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reviewer_id': reviewerId,
-    'reviewer_type': reviewerType.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-    if (securityConfigurationId case final value?) 'security_configuration_id': value,
-  };
+        'reviewer_id': reviewerId,
+        'reviewer_type': reviewerType.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+        if (securityConfigurationId case final value?)
+          'security_configuration_id': value,
+      };
 }
 
 /// Feature options for secret scanning delegated bypass
-class CodeSecurityConfigurationSecretScanningDelegatedBypassOptions implements SdkJsonModel {
+class CodeSecurityConfigurationSecretScanningDelegatedBypassOptions
+    implements SdkJsonModel {
   /// The bypass reviewers for secret scanning delegated bypass
-  final List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers;
+  final List<
+          CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>?
+      reviewers;
 
-  const CodeSecurityConfigurationSecretScanningDelegatedBypassOptions({this.reviewers});
+  const CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
+      {this.reviewers});
 
-  CodeSecurityConfigurationSecretScanningDelegatedBypassOptions Function({
-    List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers
-  }) get copyWith => _copyWith;
+  CodeSecurityConfigurationSecretScanningDelegatedBypassOptions Function(
+      {List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>?
+          reviewers}) get copyWith => _copyWith;
 
   CodeSecurityConfigurationSecretScanningDelegatedBypassOptions _copyWith(
-    {Object? reviewers = sdkOmittedValue}
-  ) => CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
-    reviewers: identical(
-      reviewers,
-      sdkOmittedValue,
-    ) ? this.reviewers : reviewers as List<CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>?,
-  );
+          {Object? reviewers = sdkOmittedValue}) =>
+      CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
+        reviewers: identical(
+          reviewers,
+          sdkOmittedValue,
+        )
+            ? this.reviewers
+            : reviewers as List<
+                CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem>?,
+      );
 
-  factory CodeSecurityConfigurationSecretScanningDelegatedBypassOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
-    reviewers: (json['reviewers'] as List?)?.map(
-      (e) => CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CodeSecurityConfigurationSecretScanningDelegatedBypassOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationSecretScanningDelegatedBypassOptions(
+            reviewers: (json['reviewers'] as List?)
+                ?.map((e) =>
+                    CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewers case final value?) 'reviewers': value.map((item) => item.toJson()).toList(),
-  };
+        if (reviewers case final value?)
+          'reviewers': value.map((item) => item.toJson()).toList(),
+      };
 }

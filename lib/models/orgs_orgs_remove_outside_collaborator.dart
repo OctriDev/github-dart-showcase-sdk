@@ -3,11 +3,13 @@
 
 part of 'orgs_orgs.dart';
 
-class OrgsRemoveOutsideCollaboratorUnprocessableEntityError implements SdkJsonModel {
+class OrgsRemoveOutsideCollaboratorUnprocessableEntityError
+    implements SdkJsonModel {
   final String? message;
   final String? documentationUrl;
 
-  const OrgsRemoveOutsideCollaboratorUnprocessableEntityError({this.message, this.documentationUrl});
+  const OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
+      {this.message, this.documentationUrl});
 
   OrgsRemoveOutsideCollaboratorUnprocessableEntityError Function({
     String? message,
@@ -17,23 +19,31 @@ class OrgsRemoveOutsideCollaboratorUnprocessableEntityError implements SdkJsonMo
   OrgsRemoveOutsideCollaboratorUnprocessableEntityError _copyWith({
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory OrgsRemoveOutsideCollaboratorUnprocessableEntityError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory OrgsRemoveOutsideCollaboratorUnprocessableEntityError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsRemoveOutsideCollaboratorUnprocessableEntityError(
+            message: json['message'] as String?,
+            documentationUrl: json['documentation_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }

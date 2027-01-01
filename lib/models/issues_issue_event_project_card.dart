@@ -37,34 +37,49 @@ class IssueEventProjectCard implements SdkJsonModel {
     Object? projectId = sdkOmittedValue,
     Object? columnName = sdkOmittedValue,
     Object? previousColumnName = sdkOmittedValue,
-  }) => IssueEventProjectCard(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as int,
-    columnName: identical(columnName, sdkOmittedValue) ? this.columnName : columnName as String,
-    previousColumnName: identical(
-      previousColumnName,
-      sdkOmittedValue,
-    ) ? this.previousColumnName : previousColumnName as String?,
-  );
+  }) =>
+      IssueEventProjectCard(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as int,
+        columnName: identical(columnName, sdkOmittedValue)
+            ? this.columnName
+            : columnName as String,
+        previousColumnName: identical(
+          previousColumnName,
+          sdkOmittedValue,
+        )
+            ? this.previousColumnName
+            : previousColumnName as String?,
+      );
 
-  factory IssueEventProjectCard.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEventProjectCard(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    projectUrl: sdkRequired<String>(json['project_url'] as String?, 'project_url'),
-    projectId: sdkRequired<int>((json['project_id'] as num?)?.toInt(), 'project_id'),
-    columnName: sdkRequired<String>(json['column_name'] as String?, 'column_name'),
-    previousColumnName: json['previous_column_name'] as String?,
-  ), json);
+  factory IssueEventProjectCard.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueEventProjectCard(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            projectUrl: sdkRequired<String>(
+                json['project_url'] as String?, 'project_url'),
+            projectId: sdkRequired<int>(
+                (json['project_id'] as num?)?.toInt(), 'project_id'),
+            columnName: sdkRequired<String>(
+                json['column_name'] as String?, 'column_name'),
+            previousColumnName: json['previous_column_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'project_url': projectUrl,
-    'project_id': projectId,
-    'column_name': columnName,
-    if (previousColumnName case final value?) 'previous_column_name': value,
-  };
+        'url': url,
+        'id': id,
+        'project_url': projectUrl,
+        'project_id': projectId,
+        'column_name': columnName,
+        if (previousColumnName case final value?) 'previous_column_name': value,
+      };
 }

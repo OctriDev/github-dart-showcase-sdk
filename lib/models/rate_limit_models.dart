@@ -9,36 +9,47 @@ class RateLimit implements SdkJsonModel {
   final int reset;
   final int used;
 
-  const RateLimit({required this.limit, required this.remaining, required this.reset, required this.used});
+  const RateLimit(
+      {required this.limit,
+      required this.remaining,
+      required this.reset,
+      required this.used});
 
-  RateLimit Function({int limit, int remaining, int reset, int used}) get copyWith => _copyWith;
+  RateLimit Function({int limit, int remaining, int reset, int used})
+      get copyWith => _copyWith;
 
   RateLimit _copyWith({
     Object? limit = sdkOmittedValue,
     Object? remaining = sdkOmittedValue,
     Object? reset = sdkOmittedValue,
     Object? used = sdkOmittedValue,
-  }) => RateLimit(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int,
-    remaining: identical(remaining, sdkOmittedValue) ? this.remaining : remaining as int,
-    reset: identical(reset, sdkOmittedValue) ? this.reset : reset as int,
-    used: identical(used, sdkOmittedValue) ? this.used : used as int,
-  );
+  }) =>
+      RateLimit(
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int,
+        remaining: identical(remaining, sdkOmittedValue)
+            ? this.remaining
+            : remaining as int,
+        reset: identical(reset, sdkOmittedValue) ? this.reset : reset as int,
+        used: identical(used, sdkOmittedValue) ? this.used : used as int,
+      );
 
-  factory RateLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RateLimit(
-    limit: sdkRequired<int>((json['limit'] as num?)?.toInt(), 'limit'),
-    remaining: sdkRequired<int>((json['remaining'] as num?)?.toInt(), 'remaining'),
-    reset: sdkRequired<int>((json['reset'] as num?)?.toInt(), 'reset'),
-    used: sdkRequired<int>((json['used'] as num?)?.toInt(), 'used'),
-  ), json);
+  factory RateLimit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RateLimit(
+        limit: sdkRequired<int>((json['limit'] as num?)?.toInt(), 'limit'),
+        remaining:
+            sdkRequired<int>((json['remaining'] as num?)?.toInt(), 'remaining'),
+        reset: sdkRequired<int>((json['reset'] as num?)?.toInt(), 'reset'),
+        used: sdkRequired<int>((json['used'] as num?)?.toInt(), 'used'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'limit': limit,
-    'remaining': remaining,
-    'reset': reset,
-    'used': used,
-  };
+        'limit': limit,
+        'remaining': remaining,
+        'reset': reset,
+        'used': used,
+      };
 }
 
 class RateLimitOverviewResources implements SdkJsonModel {
@@ -98,86 +109,134 @@ class RateLimitOverviewResources implements SdkJsonModel {
     Object? dependencySbom = sdkOmittedValue,
     Object? codeScanningAutofix = sdkOmittedValue,
     Object? copilotUsageRecords = sdkOmittedValue,
-  }) => RateLimitOverviewResources(
-    core: identical(core, sdkOmittedValue) ? this.core : core as RateLimit,
-    graphql: identical(graphql, sdkOmittedValue) ? this.graphql : graphql as RateLimit?,
-    search: identical(search, sdkOmittedValue) ? this.search : search as RateLimit,
-    codeSearch: identical(codeSearch, sdkOmittedValue) ? this.codeSearch : codeSearch as RateLimit?,
-    sourceImport: identical(sourceImport, sdkOmittedValue) ? this.sourceImport : sourceImport as RateLimit?,
-    integrationManifest: identical(
-      integrationManifest,
-      sdkOmittedValue,
-    ) ? this.integrationManifest : integrationManifest as RateLimit?,
-    actionsRunnerRegistration: identical(
-      actionsRunnerRegistration,
-      sdkOmittedValue,
-    ) ? this.actionsRunnerRegistration : actionsRunnerRegistration as RateLimit?,
-    scim: identical(scim, sdkOmittedValue) ? this.scim : scim as RateLimit?,
-    dependencySnapshots: identical(
-      dependencySnapshots,
-      sdkOmittedValue,
-    ) ? this.dependencySnapshots : dependencySnapshots as RateLimit?,
-    dependencySbom: identical(dependencySbom, sdkOmittedValue) ? this.dependencySbom : dependencySbom as RateLimit?,
-    codeScanningAutofix: identical(
-      codeScanningAutofix,
-      sdkOmittedValue,
-    ) ? this.codeScanningAutofix : codeScanningAutofix as RateLimit?,
-    copilotUsageRecords: identical(
-      copilotUsageRecords,
-      sdkOmittedValue,
-    ) ? this.copilotUsageRecords : copilotUsageRecords as RateLimit?,
-  );
+  }) =>
+      RateLimitOverviewResources(
+        core: identical(core, sdkOmittedValue) ? this.core : core as RateLimit,
+        graphql: identical(graphql, sdkOmittedValue)
+            ? this.graphql
+            : graphql as RateLimit?,
+        search: identical(search, sdkOmittedValue)
+            ? this.search
+            : search as RateLimit,
+        codeSearch: identical(codeSearch, sdkOmittedValue)
+            ? this.codeSearch
+            : codeSearch as RateLimit?,
+        sourceImport: identical(sourceImport, sdkOmittedValue)
+            ? this.sourceImport
+            : sourceImport as RateLimit?,
+        integrationManifest: identical(
+          integrationManifest,
+          sdkOmittedValue,
+        )
+            ? this.integrationManifest
+            : integrationManifest as RateLimit?,
+        actionsRunnerRegistration: identical(
+          actionsRunnerRegistration,
+          sdkOmittedValue,
+        )
+            ? this.actionsRunnerRegistration
+            : actionsRunnerRegistration as RateLimit?,
+        scim: identical(scim, sdkOmittedValue) ? this.scim : scim as RateLimit?,
+        dependencySnapshots: identical(
+          dependencySnapshots,
+          sdkOmittedValue,
+        )
+            ? this.dependencySnapshots
+            : dependencySnapshots as RateLimit?,
+        dependencySbom: identical(dependencySbom, sdkOmittedValue)
+            ? this.dependencySbom
+            : dependencySbom as RateLimit?,
+        codeScanningAutofix: identical(
+          codeScanningAutofix,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningAutofix
+            : codeScanningAutofix as RateLimit?,
+        copilotUsageRecords: identical(
+          copilotUsageRecords,
+          sdkOmittedValue,
+        )
+            ? this.copilotUsageRecords
+            : copilotUsageRecords as RateLimit?,
+      );
 
-  factory RateLimitOverviewResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RateLimitOverviewResources(
-    core: sdkRequired<RateLimit>(
-      json['core'] != null ? RateLimit.fromJson(json['core'] as Map<String, dynamic>) : null,
-      'core',
-    ),
-    graphql: json['graphql'] != null ? RateLimit.fromJson(json['graphql'] as Map<String, dynamic>) : null,
-    search: sdkRequired<RateLimit>(
-      json['search'] != null ? RateLimit.fromJson(json['search'] as Map<String, dynamic>) : null,
-      'search',
-    ),
-    codeSearch: json['code_search'] != null ? RateLimit.fromJson(json['code_search'] as Map<String, dynamic>) : null,
-    sourceImport: json['source_import'] != null ? RateLimit.fromJson(
-      json['source_import'] as Map<String, dynamic>
-    ) : null,
-    integrationManifest: json['integration_manifest'] != null ? RateLimit.fromJson(
-      json['integration_manifest'] as Map<String, dynamic>
-    ) : null,
-    actionsRunnerRegistration: json['actions_runner_registration'] != null ? RateLimit.fromJson(
-      json['actions_runner_registration'] as Map<String, dynamic>
-    ) : null,
-    scim: json['scim'] != null ? RateLimit.fromJson(json['scim'] as Map<String, dynamic>) : null,
-    dependencySnapshots: json['dependency_snapshots'] != null ? RateLimit.fromJson(
-      json['dependency_snapshots'] as Map<String, dynamic>
-    ) : null,
-    dependencySbom: json['dependency_sbom'] != null ? RateLimit.fromJson(
-      json['dependency_sbom'] as Map<String, dynamic>
-    ) : null,
-    codeScanningAutofix: json['code_scanning_autofix'] != null ? RateLimit.fromJson(
-      json['code_scanning_autofix'] as Map<String, dynamic>
-    ) : null,
-    copilotUsageRecords: json['copilot_usage_records'] != null ? RateLimit.fromJson(
-      json['copilot_usage_records'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RateLimitOverviewResources.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RateLimitOverviewResources(
+            core: sdkRequired<RateLimit>(
+              json['core'] != null
+                  ? RateLimit.fromJson(json['core'] as Map<String, dynamic>)
+                  : null,
+              'core',
+            ),
+            graphql: json['graphql'] != null
+                ? RateLimit.fromJson(json['graphql'] as Map<String, dynamic>)
+                : null,
+            search: sdkRequired<RateLimit>(
+              json['search'] != null
+                  ? RateLimit.fromJson(json['search'] as Map<String, dynamic>)
+                  : null,
+              'search',
+            ),
+            codeSearch: json['code_search'] != null
+                ? RateLimit.fromJson(
+                    json['code_search'] as Map<String, dynamic>)
+                : null,
+            sourceImport: json['source_import'] != null
+                ? RateLimit.fromJson(
+                    json['source_import'] as Map<String, dynamic>)
+                : null,
+            integrationManifest: json['integration_manifest'] != null
+                ? RateLimit.fromJson(
+                    json['integration_manifest'] as Map<String, dynamic>)
+                : null,
+            actionsRunnerRegistration: json['actions_runner_registration'] !=
+                    null
+                ? RateLimit.fromJson(
+                    json['actions_runner_registration'] as Map<String, dynamic>)
+                : null,
+            scim: json['scim'] != null
+                ? RateLimit.fromJson(json['scim'] as Map<String, dynamic>)
+                : null,
+            dependencySnapshots: json['dependency_snapshots'] != null
+                ? RateLimit.fromJson(
+                    json['dependency_snapshots'] as Map<String, dynamic>)
+                : null,
+            dependencySbom: json['dependency_sbom'] != null
+                ? RateLimit.fromJson(
+                    json['dependency_sbom'] as Map<String, dynamic>)
+                : null,
+            codeScanningAutofix: json['code_scanning_autofix'] != null
+                ? RateLimit.fromJson(
+                    json['code_scanning_autofix'] as Map<String, dynamic>)
+                : null,
+            copilotUsageRecords: json['copilot_usage_records'] != null
+                ? RateLimit.fromJson(
+                    json['copilot_usage_records'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'core': core.toJson(),
-    if (graphql case final value?) 'graphql': value.toJson(),
-    'search': search.toJson(),
-    if (codeSearch case final value?) 'code_search': value.toJson(),
-    if (sourceImport case final value?) 'source_import': value.toJson(),
-    if (integrationManifest case final value?) 'integration_manifest': value.toJson(),
-    if (actionsRunnerRegistration case final value?) 'actions_runner_registration': value.toJson(),
-    if (scim case final value?) 'scim': value.toJson(),
-    if (dependencySnapshots case final value?) 'dependency_snapshots': value.toJson(),
-    if (dependencySbom case final value?) 'dependency_sbom': value.toJson(),
-    if (codeScanningAutofix case final value?) 'code_scanning_autofix': value.toJson(),
-    if (copilotUsageRecords case final value?) 'copilot_usage_records': value.toJson(),
-  };
+        'core': core.toJson(),
+        if (graphql case final value?) 'graphql': value.toJson(),
+        'search': search.toJson(),
+        if (codeSearch case final value?) 'code_search': value.toJson(),
+        if (sourceImport case final value?) 'source_import': value.toJson(),
+        if (integrationManifest case final value?)
+          'integration_manifest': value.toJson(),
+        if (actionsRunnerRegistration case final value?)
+          'actions_runner_registration': value.toJson(),
+        if (scim case final value?) 'scim': value.toJson(),
+        if (dependencySnapshots case final value?)
+          'dependency_snapshots': value.toJson(),
+        if (dependencySbom case final value?) 'dependency_sbom': value.toJson(),
+        if (codeScanningAutofix case final value?)
+          'code_scanning_autofix': value.toJson(),
+        if (copilotUsageRecords case final value?)
+          'copilot_usage_records': value.toJson(),
+      };
 }
 
 /// Rate limit status for the applicable requester and resource category. Requests
@@ -190,30 +249,43 @@ class RateLimitOverview implements SdkJsonModel {
 
   const RateLimitOverview({required this.resources, required this.rate});
 
-  RateLimitOverview Function({RateLimitOverviewResources resources, RateLimit rate}) get copyWith => _copyWith;
+  RateLimitOverview Function(
+      {RateLimitOverviewResources resources,
+      RateLimit rate}) get copyWith => _copyWith;
 
   RateLimitOverview _copyWith({
     Object? resources = sdkOmittedValue,
     Object? rate = sdkOmittedValue,
-  }) => RateLimitOverview(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as RateLimitOverviewResources,
-    rate: identical(rate, sdkOmittedValue) ? this.rate : rate as RateLimit,
-  );
+  }) =>
+      RateLimitOverview(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as RateLimitOverviewResources,
+        rate: identical(rate, sdkOmittedValue) ? this.rate : rate as RateLimit,
+      );
 
-  factory RateLimitOverview.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RateLimitOverview(
-    resources: sdkRequired<RateLimitOverviewResources>(
-      json['resources'] != null ? RateLimitOverviewResources.fromJson(json['resources'] as Map<String, dynamic>) : null,
-      'resources',
-    ),
-    rate: sdkRequired<RateLimit>(
-      json['rate'] != null ? RateLimit.fromJson(json['rate'] as Map<String, dynamic>) : null,
-      'rate',
-    ),
-  ), json);
+  factory RateLimitOverview.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RateLimitOverview(
+            resources: sdkRequired<RateLimitOverviewResources>(
+              json['resources'] != null
+                  ? RateLimitOverviewResources.fromJson(
+                      json['resources'] as Map<String, dynamic>)
+                  : null,
+              'resources',
+            ),
+            rate: sdkRequired<RateLimit>(
+              json['rate'] != null
+                  ? RateLimit.fromJson(json['rate'] as Map<String, dynamic>)
+                  : null,
+              'rate',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'resources': resources.toJson(),
-    'rate': rate.toJson(),
-  };
+        'resources': resources.toJson(),
+        'rate': rate.toJson(),
+      };
 }

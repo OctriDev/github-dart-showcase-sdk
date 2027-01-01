@@ -5,12 +5,17 @@ part of 'webhook_pull_request_auto_merge_enabled.dart';
 
 class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
   final WebhookPullRequestAutoMergeEnabledPullRequestLinks links;
-  final WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason? activeLockReason;
+  final WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason?
+      activeLockReason;
   final int? additions;
   final WebhookPullRequestAutoMergeEnabledPullRequestAssignee? assignee;
-  final List<WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?> assignees;
+  final List<WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?>
+      assignees;
+
   /// How the author is associated with the repository.
-  final WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation authorAssociation;
+  final WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation
+      authorAssociation;
+
   /// The status of auto merging a pull request.
   final WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge? autoMerge;
   final WebhookPullRequestAutoMergeEnabledPullRequestBase base;
@@ -24,6 +29,7 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
   final String createdAt;
   final int? deletions;
   final String diffUrl;
+
   /// Indicates whether or not the pull request is a draft.
   final bool draft;
   final WebhookPullRequestAutoMergeEnabledPullRequestHead head;
@@ -32,6 +38,7 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
   final String issueUrl;
   final List<WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem> labels;
   final bool locked;
+
   /// Indicates whether maintainers can modify the pull request.
   final bool? maintainerCanModify;
   final String? mergeCommitSha;
@@ -40,23 +47,31 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
   final bool? merged;
   final String? mergedAt;
   final WebhookPullRequestAutoMergeEnabledPullRequestMergedBy? mergedBy;
+
   /// A collection of related issues and pull requests.
   final WebhookPullRequestAutoMergeEnabledPullRequestMilestone? milestone;
   final String nodeId;
+
   /// Number uniquely identifying the pull request within its repository.
   final int number;
   final String patchUrl;
   final bool? rebaseable;
-  final List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?> requestedReviewers;
-  final List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem> requestedTeams;
+  final List<
+          WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>
+      requestedReviewers;
+  final List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>
+      requestedTeams;
   final String reviewCommentUrl;
   final int? reviewComments;
   final String reviewCommentsUrl;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
+
   /// State of this Pull Request. Either `open` or `closed`.
   final WebhookPullRequestAutoMergeEnabledPullRequestState state;
   final String statusesUrl;
+
   /// The title of the pull request.
   final String title;
   final String updatedAt;
@@ -117,11 +132,13 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
 
   WebhookPullRequestAutoMergeEnabledPullRequest Function({
     WebhookPullRequestAutoMergeEnabledPullRequestLinks links,
-    WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason? activeLockReason,
+    WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason?
+        activeLockReason,
     int? additions,
     WebhookPullRequestAutoMergeEnabledPullRequestAssignee? assignee,
     List<WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?> assignees,
-    WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation authorAssociation,
+    WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation
+        authorAssociation,
     WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge? autoMerge,
     WebhookPullRequestAutoMergeEnabledPullRequestBase base,
     String? body,
@@ -153,8 +170,10 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
     int number,
     String patchUrl,
     bool? rebaseable,
-    List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?> requestedReviewers,
-    List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem> requestedTeams,
+    List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>
+        requestedReviewers,
+    List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>
+        requestedTeams,
     String reviewCommentUrl,
     int? reviewComments,
     String reviewCommentsUrl,
@@ -217,283 +236,433 @@ class WebhookPullRequestAutoMergeEnabledPullRequest implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookPullRequestAutoMergeEnabledPullRequest(
-    links: identical(links, sdkOmittedValue) ? this.links : links as WebhookPullRequestAutoMergeEnabledPullRequestLinks,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason?,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    assignee: identical(
-      assignee,
-      sdkOmittedValue,
-    ) ? this.assignee : assignee as WebhookPullRequestAutoMergeEnabledPullRequestAssignee?,
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    ) ? this.assignees : assignees as List<WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?>,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation,
-    autoMerge: identical(
-      autoMerge,
-      sdkOmittedValue,
-    ) ? this.autoMerge : autoMerge as WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge?,
-    base: identical(base, sdkOmittedValue) ? this.base : base as WebhookPullRequestAutoMergeEnabledPullRequestBase,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    changedFiles: identical(changedFiles, sdkOmittedValue) ? this.changedFiles : changedFiles as int?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int?,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as int?,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    head: identical(head, sdkOmittedValue) ? this.head : head as WebhookPullRequestAutoMergeEnabledPullRequestHead,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    labels: identical(
-      labels,
-      sdkOmittedValue,
-    ) ? this.labels : labels as List<WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem>,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    maintainerCanModify: identical(
-      maintainerCanModify,
-      sdkOmittedValue,
-    ) ? this.maintainerCanModify : maintainerCanModify as bool?,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    mergeable: identical(mergeable, sdkOmittedValue) ? this.mergeable : mergeable as bool?,
-    mergeableState: identical(mergeableState, sdkOmittedValue) ? this.mergeableState : mergeableState as String?,
-    merged: identical(merged, sdkOmittedValue) ? this.merged : merged as bool?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    mergedBy: identical(
-      mergedBy,
-      sdkOmittedValue,
-    ) ? this.mergedBy : mergedBy as WebhookPullRequestAutoMergeEnabledPullRequestMergedBy?,
-    milestone: identical(
-      milestone,
-      sdkOmittedValue,
-    ) ? this.milestone : milestone as WebhookPullRequestAutoMergeEnabledPullRequestMilestone?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    rebaseable: identical(rebaseable, sdkOmittedValue) ? this.rebaseable : rebaseable as bool?,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    )
-      ? this.requestedReviewers
-      : requestedReviewers as List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>,
-    requestedTeams: identical(
-      requestedTeams,
-      sdkOmittedValue,
-    ) ? this.requestedTeams : requestedTeams as List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    reviewComments: identical(reviewComments, sdkOmittedValue) ? this.reviewComments : reviewComments as int?,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhookPullRequestAutoMergeEnabledPullRequestState,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhookPullRequestAutoMergeEnabledPullRequestUser?,
-  );
+  }) =>
+      WebhookPullRequestAutoMergeEnabledPullRequest(
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as WebhookPullRequestAutoMergeEnabledPullRequestLinks,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason
+                as WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason?,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int?,
+        assignee: identical(
+          assignee,
+          sdkOmittedValue,
+        )
+            ? this.assignee
+            : assignee
+                as WebhookPullRequestAutoMergeEnabledPullRequestAssignee?,
+        assignees: identical(
+          assignees,
+          sdkOmittedValue,
+        )
+            ? this.assignees
+            : assignees as List<
+                WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?>,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation
+                as WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation,
+        autoMerge: identical(
+          autoMerge,
+          sdkOmittedValue,
+        )
+            ? this.autoMerge
+            : autoMerge
+                as WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge?,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as WebhookPullRequestAutoMergeEnabledPullRequestBase,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        changedFiles: identical(changedFiles, sdkOmittedValue)
+            ? this.changedFiles
+            : changedFiles as int?,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int?,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commits: identical(commits, sdkOmittedValue)
+            ? this.commits
+            : commits as int?,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int?,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as WebhookPullRequestAutoMergeEnabledPullRequestHead,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        labels: identical(
+          labels,
+          sdkOmittedValue,
+        )
+            ? this.labels
+            : labels as List<
+                WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem>,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        maintainerCanModify: identical(
+          maintainerCanModify,
+          sdkOmittedValue,
+        )
+            ? this.maintainerCanModify
+            : maintainerCanModify as bool?,
+        mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+            ? this.mergeCommitSha
+            : mergeCommitSha as String?,
+        mergeable: identical(mergeable, sdkOmittedValue)
+            ? this.mergeable
+            : mergeable as bool?,
+        mergeableState: identical(mergeableState, sdkOmittedValue)
+            ? this.mergeableState
+            : mergeableState as String?,
+        merged:
+            identical(merged, sdkOmittedValue) ? this.merged : merged as bool?,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        mergedBy: identical(
+          mergedBy,
+          sdkOmittedValue,
+        )
+            ? this.mergedBy
+            : mergedBy
+                as WebhookPullRequestAutoMergeEnabledPullRequestMergedBy?,
+        milestone: identical(
+          milestone,
+          sdkOmittedValue,
+        )
+            ? this.milestone
+            : milestone
+                as WebhookPullRequestAutoMergeEnabledPullRequestMilestone?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        rebaseable: identical(rebaseable, sdkOmittedValue)
+            ? this.rebaseable
+            : rebaseable as bool?,
+        requestedReviewers: identical(
+          requestedReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewers
+            : requestedReviewers as List<
+                WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>,
+        requestedTeams: identical(
+          requestedTeams,
+          sdkOmittedValue,
+        )
+            ? this.requestedTeams
+            : requestedTeams as List<
+                WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>,
+        reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+            ? this.reviewCommentUrl
+            : reviewCommentUrl as String,
+        reviewComments: identical(reviewComments, sdkOmittedValue)
+            ? this.reviewComments
+            : reviewComments as int?,
+        reviewCommentsUrl: identical(
+          reviewCommentsUrl,
+          sdkOmittedValue,
+        )
+            ? this.reviewCommentsUrl
+            : reviewCommentsUrl as String,
+        stack: identical(stack, sdkOmittedValue)
+            ? this.stack
+            : stack as PullRequestStack?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhookPullRequestAutoMergeEnabledPullRequestState,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhookPullRequestAutoMergeEnabledPullRequestUser?,
+      );
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestAutoMergeEnabledPullRequest(
-    links: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestLinks>(
-      json['_links'] != null
-        ? WebhookPullRequestAutoMergeEnabledPullRequestLinks.fromJson(json['_links'] as Map<String, dynamic>)
-        : null,
-      '_links',
-    ),
-    activeLockReason: json['active_lock_reason'] != null
-      ? WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason.fromJson(json['active_lock_reason'] as String)
-      : null,
-    additions: (json['additions'] as num?)?.toInt(),
-    assignee: json['assignee'] != null ? WebhookPullRequestAutoMergeEnabledPullRequestAssignee.fromJson(
-      json['assignee'] as Map<String, dynamic>
-    ) : null,
-    assignees: sdkRequired<List<WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?>>(
-      (json['assignees'] as List?)?.map(
-        (e) => e == null
-          ? null
-          : WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assignees',
-    ),
-    authorAssociation: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation>(
-      json['author_association'] != null
-        ? WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null ? WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge.fromJson(
-      json['auto_merge'] as Map<String, dynamic>
-    ) : null,
-    base: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestBase>(
-      json['base'] != null
-        ? WebhookPullRequestAutoMergeEnabledPullRequestBase.fromJson(json['base'] as Map<String, dynamic>)
-        : null,
-      'base',
-    ),
-    body: json['body'] as String?,
-    changedFiles: (json['changed_files'] as num?)?.toInt(),
-    closedAt: json['closed_at'] as String?,
-    comments: (json['comments'] as num?)?.toInt(),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commits: (json['commits'] as num?)?.toInt(),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    deletions: (json['deletions'] as num?)?.toInt(),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    head: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestHead>(
-      json['head'] != null
-        ? WebhookPullRequestAutoMergeEnabledPullRequestHead.fromJson(json['head'] as Map<String, dynamic>)
-        : null,
-      'head',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    labels: sdkRequired<List<WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem>>(
-      (json['labels'] as List?)?.map(
-        (e) => WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'labels',
-    ),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    maintainerCanModify: json['maintainer_can_modify'] as bool?,
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    mergeable: json['mergeable'] as bool?,
-    mergeableState: json['mergeable_state'] as String?,
-    merged: json['merged'] as bool?,
-    mergedAt: json['merged_at'] as String?,
-    mergedBy: json['merged_by'] != null ? WebhookPullRequestAutoMergeEnabledPullRequestMergedBy.fromJson(
-      json['merged_by'] as Map<String, dynamic>
-    ) : null,
-    milestone: json['milestone'] != null ? WebhookPullRequestAutoMergeEnabledPullRequestMilestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    rebaseable: json['rebaseable'] as bool?,
-    requestedReviewers: sdkRequired<List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>>(
-      (json['requested_reviewers'] as List?)?.map(
-        (e) => e == null ? null : WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem.fromJson(e)
-      ).toList(),
-      'requested_reviewers',
-    ),
-    requestedTeams: sdkRequired<List<WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>>(
-      (json['requested_teams'] as List?)?.map(
-        (e) => WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requested_teams',
-    ),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    reviewComments: (json['review_comments'] as num?)?.toInt(),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    state: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestState>(
-      json['state'] != null
-        ? WebhookPullRequestAutoMergeEnabledPullRequestState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null
-      ? WebhookPullRequestAutoMergeEnabledPullRequestUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookPullRequestAutoMergeEnabledPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestAutoMergeEnabledPullRequest(
+            links:
+                sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestLinks>(
+              json['_links'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequestLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            activeLockReason: json['active_lock_reason'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason
+                    .fromJson(json['active_lock_reason'] as String)
+                : null,
+            additions: (json['additions'] as num?)?.toInt(),
+            assignee: json['assignee'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestAssignee
+                    .fromJson(json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: sdkRequired<
+                List<
+                    WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?>>(
+              (json['assignees'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'assignees',
+            ),
+            authorAssociation: sdkRequired<
+                WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation>(
+              json['author_association'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation
+                      .fromJson(json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge
+                    .fromJson(json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            base:
+                sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestBase>(
+              json['base'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequestBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            body: json['body'] as String?,
+            changedFiles: (json['changed_files'] as num?)?.toInt(),
+            closedAt: json['closed_at'] as String?,
+            comments: (json['comments'] as num?)?.toInt(),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commits: (json['commits'] as num?)?.toInt(),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            deletions: (json['deletions'] as num?)?.toInt(),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            head:
+                sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestHead>(
+              json['head'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequestHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            labels: sdkRequired<
+                List<WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            maintainerCanModify: json['maintainer_can_modify'] as bool?,
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            mergeable: json['mergeable'] as bool?,
+            mergeableState: json['mergeable_state'] as String?,
+            merged: json['merged'] as bool?,
+            mergedAt: json['merged_at'] as String?,
+            mergedBy: json['merged_by'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestMergedBy
+                    .fromJson(json['merged_by'] as Map<String, dynamic>)
+                : null,
+            milestone: json['milestone'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestMilestone
+                    .fromJson(json['milestone'] as Map<String, dynamic>)
+                : null,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            rebaseable: json['rebaseable'] as bool?,
+            requestedReviewers: sdkRequired<
+                List<
+                    WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem?>>(
+              (json['requested_reviewers'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersItem
+                          .fromJson(e))
+                  .toList(),
+              'requested_reviewers',
+            ),
+            requestedTeams: sdkRequired<
+                List<
+                    WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem>>(
+              (json['requested_teams'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'requested_teams',
+            ),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            reviewComments: (json['review_comments'] as num?)?.toInt(),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            state:
+                sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequestState>(
+              json['state'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequestState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            user: json['user'] != null
+                ? WebhookPullRequestAutoMergeEnabledPullRequestUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '_links': links.toJson(),
-    'active_lock_reason': activeLockReason?.toJson(),
-    if (additions case final value?) 'additions': value,
-    'assignee': assignee?.toJson(),
-    'assignees': assignees.map((item) => item?.toJson()).toList(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    'base': base.toJson(),
-    'body': body,
-    if (changedFiles case final value?) 'changed_files': value,
-    'closed_at': closedAt,
-    if (comments case final value?) 'comments': value,
-    'comments_url': commentsUrl,
-    if (commits case final value?) 'commits': value,
-    'commits_url': commitsUrl,
-    'created_at': createdAt,
-    if (deletions case final value?) 'deletions': value,
-    'diff_url': diffUrl,
-    'draft': draft,
-    'head': head.toJson(),
-    'html_url': htmlUrl,
-    'id': id,
-    'issue_url': issueUrl,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'locked': locked,
-    if (maintainerCanModify case final value?) 'maintainer_can_modify': value,
-    'merge_commit_sha': mergeCommitSha,
-    if (mergeable case final value?) 'mergeable': value,
-    if (mergeableState case final value?) 'mergeable_state': value,
-    if (merged case final value?) 'merged': value,
-    'merged_at': mergedAt,
-    if (mergedBy case final value?) 'merged_by': value.toJson(),
-    'milestone': milestone?.toJson(),
-    'node_id': nodeId,
-    'number': number,
-    'patch_url': patchUrl,
-    if (rebaseable case final value?) 'rebaseable': value,
-    'requested_reviewers': requestedReviewers.map((item) => item?.toJson()).toList(),
-    'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
-    'review_comment_url': reviewCommentUrl,
-    if (reviewComments case final value?) 'review_comments': value,
-    'review_comments_url': reviewCommentsUrl,
-    if (stack case final value?) 'stack': value.toJson(),
-    'state': state.toJson(),
-    'statuses_url': statusesUrl,
-    'title': title,
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        '_links': links.toJson(),
+        'active_lock_reason': activeLockReason?.toJson(),
+        if (additions case final value?) 'additions': value,
+        'assignee': assignee?.toJson(),
+        'assignees': assignees.map((item) => item?.toJson()).toList(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        'base': base.toJson(),
+        'body': body,
+        if (changedFiles case final value?) 'changed_files': value,
+        'closed_at': closedAt,
+        if (comments case final value?) 'comments': value,
+        'comments_url': commentsUrl,
+        if (commits case final value?) 'commits': value,
+        'commits_url': commitsUrl,
+        'created_at': createdAt,
+        if (deletions case final value?) 'deletions': value,
+        'diff_url': diffUrl,
+        'draft': draft,
+        'head': head.toJson(),
+        'html_url': htmlUrl,
+        'id': id,
+        'issue_url': issueUrl,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'locked': locked,
+        if (maintainerCanModify case final value?)
+          'maintainer_can_modify': value,
+        'merge_commit_sha': mergeCommitSha,
+        if (mergeable case final value?) 'mergeable': value,
+        if (mergeableState case final value?) 'mergeable_state': value,
+        if (merged case final value?) 'merged': value,
+        'merged_at': mergedAt,
+        if (mergedBy case final value?) 'merged_by': value.toJson(),
+        'milestone': milestone?.toJson(),
+        'node_id': nodeId,
+        'number': number,
+        'patch_url': patchUrl,
+        if (rebaseable case final value?) 'rebaseable': value,
+        'requested_reviewers':
+            requestedReviewers.map((item) => item?.toJson()).toList(),
+        'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
+        'review_comment_url': reviewCommentUrl,
+        if (reviewComments case final value?) 'review_comments': value,
+        'review_comments_url': reviewCommentsUrl,
+        if (stack case final value?) 'stack': value.toJson(),
+        'state': state.toJson(),
+        'statuses_url': statusesUrl,
+        'title': title,
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }
 
 class WebhookPullRequestAutoMergeEnabled implements SdkJsonModel {
   final WebhookPullRequestAutoMergeEnabledAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// The pull request number.
   final int number;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
   final WebhookPullRequestAutoMergeEnabledPullRequest pullRequest;
   final String? reason;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -531,67 +700,102 @@ class WebhookPullRequestAutoMergeEnabled implements SdkJsonModel {
     Object? reason = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookPullRequestAutoMergeEnabled(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPullRequestAutoMergeEnabledAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhookPullRequestAutoMergeEnabledPullRequest,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookPullRequestAutoMergeEnabled(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPullRequestAutoMergeEnabledAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest as WebhookPullRequestAutoMergeEnabledPullRequest,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookPullRequestAutoMergeEnabled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestAutoMergeEnabled(
-    action: sdkRequired<WebhookPullRequestAutoMergeEnabledAction>(
-      json['action'] != null ? WebhookPullRequestAutoMergeEnabledAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequest>(
-      json['pull_request'] != null ? WebhookPullRequestAutoMergeEnabledPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    reason: json['reason'] as String?,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookPullRequestAutoMergeEnabled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestAutoMergeEnabled(
+            action: sdkRequired<WebhookPullRequestAutoMergeEnabledAction>(
+              json['action'] != null
+                  ? WebhookPullRequestAutoMergeEnabledAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            pullRequest:
+                sdkRequired<WebhookPullRequestAutoMergeEnabledPullRequest>(
+              json['pull_request'] != null
+                  ? WebhookPullRequestAutoMergeEnabledPullRequest.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            reason: json['reason'] as String?,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'number': number,
-    if (organization case final value?) 'organization': value.toJson(),
-    'pull_request': pullRequest.toJson(),
-    if (reason case final value?) 'reason': value,
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'number': number,
+        if (organization case final value?) 'organization': value.toJson(),
+        'pull_request': pullRequest.toJson(),
+        if (reason case final value?) 'reason': value,
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

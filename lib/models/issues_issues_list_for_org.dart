@@ -4,12 +4,12 @@
 part of 'issues_issues.dart';
 
 final class IssuesListForOrgFilter {
-
   final String value;
 
   const IssuesListForOrgFilter._(this.value);
 
-  factory IssuesListForOrgFilter.fromJson(String value) => IssuesListForOrgFilter._(value);
+  factory IssuesListForOrgFilter.fromJson(String value) =>
+      IssuesListForOrgFilter._(value);
 
   static const assigned = IssuesListForOrgFilter._('assigned');
   static const created = IssuesListForOrgFilter._('created');
@@ -20,21 +20,24 @@ final class IssuesListForOrgFilter {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForOrgFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForOrgFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListForOrgSort {
-
   final String value;
 
   const IssuesListForOrgSort._(this.value);
 
-  factory IssuesListForOrgSort.fromJson(String value) => IssuesListForOrgSort._(value);
+  factory IssuesListForOrgSort.fromJson(String value) =>
+      IssuesListForOrgSort._(value);
 
   static const created = IssuesListForOrgSort._('created');
   static const updated = IssuesListForOrgSort._('updated');
@@ -42,21 +45,24 @@ final class IssuesListForOrgSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForOrgSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForOrgSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListForOrgState {
-
   final String value;
 
   const IssuesListForOrgState._(this.value);
 
-  factory IssuesListForOrgState.fromJson(String value) => IssuesListForOrgState._(value);
+  factory IssuesListForOrgState.fromJson(String value) =>
+      IssuesListForOrgState._(value);
 
   static const open = IssuesListForOrgState._('open');
   static const closed = IssuesListForOrgState._('closed');
@@ -64,10 +70,13 @@ final class IssuesListForOrgState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListForOrgState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListForOrgState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

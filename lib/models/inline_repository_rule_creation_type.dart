@@ -9,14 +9,17 @@ enum RepositoryRuleCreationType {
 
   static RepositoryRuleCreationType fromJson(String value) {
     switch (value) {
-      case 'creation': return RepositoryRuleCreationType.creation;
-      default: throw ArgumentError('Unknown RepositoryRuleCreationType: $value');
+      case 'creation':
+        return RepositoryRuleCreationType.creation;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleCreationType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCreationType.creation: return 'creation';
+      case RepositoryRuleCreationType.creation:
+        return 'creation';
     }
   }
 
@@ -29,14 +32,17 @@ enum RepositoryRuleDeletionType {
 
   static RepositoryRuleDeletionType fromJson(String value) {
     switch (value) {
-      case 'deletion': return RepositoryRuleDeletionType.deletion;
-      default: throw ArgumentError('Unknown RepositoryRuleDeletionType: $value');
+      case 'deletion':
+        return RepositoryRuleDeletionType.deletion;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleDeletionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleDeletionType.deletion: return 'deletion';
+      case RepositoryRuleDeletionType.deletion:
+        return 'deletion';
     }
   }
 
@@ -49,14 +55,19 @@ enum RepositoryRuleFileExtensionRestrictionType {
 
   static RepositoryRuleFileExtensionRestrictionType fromJson(String value) {
     switch (value) {
-      case 'file_extension_restriction': return RepositoryRuleFileExtensionRestrictionType.fileExtensionRestriction;
-      default: throw ArgumentError('Unknown RepositoryRuleFileExtensionRestrictionType: $value');
+      case 'file_extension_restriction':
+        return RepositoryRuleFileExtensionRestrictionType
+            .fileExtensionRestriction;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleFileExtensionRestrictionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleFileExtensionRestrictionType.fileExtensionRestriction: return 'file_extension_restriction';
+      case RepositoryRuleFileExtensionRestrictionType.fileExtensionRestriction:
+        return 'file_extension_restriction';
     }
   }
 
@@ -69,14 +80,18 @@ enum RepositoryRuleFilePathRestrictionType {
 
   static RepositoryRuleFilePathRestrictionType fromJson(String value) {
     switch (value) {
-      case 'file_path_restriction': return RepositoryRuleFilePathRestrictionType.filePathRestriction;
-      default: throw ArgumentError('Unknown RepositoryRuleFilePathRestrictionType: $value');
+      case 'file_path_restriction':
+        return RepositoryRuleFilePathRestrictionType.filePathRestriction;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleFilePathRestrictionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleFilePathRestrictionType.filePathRestriction: return 'file_path_restriction';
+      case RepositoryRuleFilePathRestrictionType.filePathRestriction:
+        return 'file_path_restriction';
     }
   }
 
@@ -89,14 +104,20 @@ enum RepositoryRuleLicenseComplianceScanningType {
 
   static RepositoryRuleLicenseComplianceScanningType fromJson(String value) {
     switch (value) {
-      case 'license_compliance_scanning': return RepositoryRuleLicenseComplianceScanningType.licenseComplianceScanning;
-      default: throw ArgumentError('Unknown RepositoryRuleLicenseComplianceScanningType: $value');
+      case 'license_compliance_scanning':
+        return RepositoryRuleLicenseComplianceScanningType
+            .licenseComplianceScanning;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleLicenseComplianceScanningType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleLicenseComplianceScanningType.licenseComplianceScanning: return 'license_compliance_scanning';
+      case RepositoryRuleLicenseComplianceScanningType
+            .licenseComplianceScanning:
+        return 'license_compliance_scanning';
     }
   }
 
@@ -109,14 +130,18 @@ enum RepositoryRuleMaxFilePathLengthType {
 
   static RepositoryRuleMaxFilePathLengthType fromJson(String value) {
     switch (value) {
-      case 'max_file_path_length': return RepositoryRuleMaxFilePathLengthType.maxFilePathLength;
-      default: throw ArgumentError('Unknown RepositoryRuleMaxFilePathLengthType: $value');
+      case 'max_file_path_length':
+        return RepositoryRuleMaxFilePathLengthType.maxFilePathLength;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleMaxFilePathLengthType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleMaxFilePathLengthType.maxFilePathLength: return 'max_file_path_length';
+      case RepositoryRuleMaxFilePathLengthType.maxFilePathLength:
+        return 'max_file_path_length';
     }
   }
 
@@ -129,14 +154,17 @@ enum RepositoryRuleMaxFileSizeType {
 
   static RepositoryRuleMaxFileSizeType fromJson(String value) {
     switch (value) {
-      case 'max_file_size': return RepositoryRuleMaxFileSizeType.maxFileSize;
-      default: throw ArgumentError('Unknown RepositoryRuleMaxFileSizeType: $value');
+      case 'max_file_size':
+        return RepositoryRuleMaxFileSizeType.maxFileSize;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleMaxFileSizeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleMaxFileSizeType.maxFileSize: return 'max_file_size';
+      case RepositoryRuleMaxFileSizeType.maxFileSize:
+        return 'max_file_size';
     }
   }
 
@@ -148,51 +176,61 @@ enum RepositoryRuleMaxFileSizeType {
 /// to merge. When set to HEADGREEN, only the commit at the head of the merge group, i.e. the commit containing changes
 /// from all of the PRs in the group, must pass its required checks to merge.
 final class RepositoryRuleMergeQueueParametersGroupingStrategy {
-
   final String value;
 
   const RepositoryRuleMergeQueueParametersGroupingStrategy._(this.value);
 
-  factory RepositoryRuleMergeQueueParametersGroupingStrategy.fromJson(String value) =>
-    RepositoryRuleMergeQueueParametersGroupingStrategy._(value);
+  factory RepositoryRuleMergeQueueParametersGroupingStrategy.fromJson(
+          String value) =>
+      RepositoryRuleMergeQueueParametersGroupingStrategy._(value);
 
-  static const allgreen = RepositoryRuleMergeQueueParametersGroupingStrategy._('ALLGREEN');
-  static const headgreen = RepositoryRuleMergeQueueParametersGroupingStrategy._('HEADGREEN');
+  static const allgreen =
+      RepositoryRuleMergeQueueParametersGroupingStrategy._('ALLGREEN');
+  static const headgreen =
+      RepositoryRuleMergeQueueParametersGroupingStrategy._('HEADGREEN');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepositoryRuleMergeQueueParametersGroupingStrategy && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepositoryRuleMergeQueueParametersGroupingStrategy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Method to use when merging changes from queued pull requests.
 final class RepositoryRuleMergeQueueParametersMergeMethod {
-
   final String value;
 
   const RepositoryRuleMergeQueueParametersMergeMethod._(this.value);
 
-  factory RepositoryRuleMergeQueueParametersMergeMethod.fromJson(String value) =>
-    RepositoryRuleMergeQueueParametersMergeMethod._(value);
+  factory RepositoryRuleMergeQueueParametersMergeMethod.fromJson(
+          String value) =>
+      RepositoryRuleMergeQueueParametersMergeMethod._(value);
 
   static const merge = RepositoryRuleMergeQueueParametersMergeMethod._('MERGE');
-  static const squash = RepositoryRuleMergeQueueParametersMergeMethod._('SQUASH');
-  static const rebase = RepositoryRuleMergeQueueParametersMergeMethod._('REBASE');
+  static const squash =
+      RepositoryRuleMergeQueueParametersMergeMethod._('SQUASH');
+  static const rebase =
+      RepositoryRuleMergeQueueParametersMergeMethod._('REBASE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepositoryRuleMergeQueueParametersMergeMethod && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepositoryRuleMergeQueueParametersMergeMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleMergeQueueType {
@@ -200,14 +238,17 @@ enum RepositoryRuleMergeQueueType {
 
   static RepositoryRuleMergeQueueType fromJson(String value) {
     switch (value) {
-      case 'merge_queue': return RepositoryRuleMergeQueueType.mergeQueue;
-      default: throw ArgumentError('Unknown RepositoryRuleMergeQueueType: $value');
+      case 'merge_queue':
+        return RepositoryRuleMergeQueueType.mergeQueue;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleMergeQueueType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleMergeQueueType.mergeQueue: return 'merge_queue';
+      case RepositoryRuleMergeQueueType.mergeQueue:
+        return 'merge_queue';
     }
   }
 
@@ -220,14 +261,17 @@ enum RepositoryRuleNonFastForwardType {
 
   static RepositoryRuleNonFastForwardType fromJson(String value) {
     switch (value) {
-      case 'non_fast_forward': return RepositoryRuleNonFastForwardType.nonFastForward;
-      default: throw ArgumentError('Unknown RepositoryRuleNonFastForwardType: $value');
+      case 'non_fast_forward':
+        return RepositoryRuleNonFastForwardType.nonFastForward;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleNonFastForwardType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleNonFastForwardType.nonFastForward: return 'non_fast_forward';
+      case RepositoryRuleNonFastForwardType.nonFastForward:
+        return 'non_fast_forward';
     }
   }
 
@@ -237,53 +281,65 @@ enum RepositoryRuleNonFastForwardType {
 
 /// The type of the actor
 final class RepositoryRuleParamsActorType {
-
   final String value;
 
   const RepositoryRuleParamsActorType._(this.value);
 
-  factory RepositoryRuleParamsActorType.fromJson(String value) => RepositoryRuleParamsActorType._(value);
+  factory RepositoryRuleParamsActorType.fromJson(String value) =>
+      RepositoryRuleParamsActorType._(value);
 
   static const user = RepositoryRuleParamsActorType._('User');
   static const team = RepositoryRuleParamsActorType._('Team');
-  static const integrationinstallation = RepositoryRuleParamsActorType._('IntegrationInstallation');
-  static const repositoryrole = RepositoryRuleParamsActorType._('RepositoryRole');
+  static const integrationinstallation =
+      RepositoryRuleParamsActorType._('IntegrationInstallation');
+  static const repositoryrole =
+      RepositoryRuleParamsActorType._('RepositoryRole');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RepositoryRuleParamsActorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RepositoryRuleParamsActorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The severity level at which code scanning results that raise alerts block a reference update. For more information
 /// on alert severity levels, see "[About code scanning
 /// alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
 final class RepositoryRuleParamsCodeScanningToolAlertsThreshold {
-
   final String value;
 
   const RepositoryRuleParamsCodeScanningToolAlertsThreshold._(this.value);
 
-  factory RepositoryRuleParamsCodeScanningToolAlertsThreshold.fromJson(String value) =>
-    RepositoryRuleParamsCodeScanningToolAlertsThreshold._(value);
+  factory RepositoryRuleParamsCodeScanningToolAlertsThreshold.fromJson(
+          String value) =>
+      RepositoryRuleParamsCodeScanningToolAlertsThreshold._(value);
 
-  static const none = RepositoryRuleParamsCodeScanningToolAlertsThreshold._('none');
-  static const errors = RepositoryRuleParamsCodeScanningToolAlertsThreshold._('errors');
-  static const errorsAndWarnings = RepositoryRuleParamsCodeScanningToolAlertsThreshold._('errors_and_warnings');
-  static const all = RepositoryRuleParamsCodeScanningToolAlertsThreshold._('all');
+  static const none =
+      RepositoryRuleParamsCodeScanningToolAlertsThreshold._('none');
+  static const errors =
+      RepositoryRuleParamsCodeScanningToolAlertsThreshold._('errors');
+  static const errorsAndWarnings =
+      RepositoryRuleParamsCodeScanningToolAlertsThreshold._(
+          'errors_and_warnings');
+  static const all =
+      RepositoryRuleParamsCodeScanningToolAlertsThreshold._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleParamsCodeScanningToolAlertsThreshold && other.value == value;
+      other is RepositoryRuleParamsCodeScanningToolAlertsThreshold &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

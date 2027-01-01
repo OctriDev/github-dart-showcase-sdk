@@ -10,7 +10,8 @@ class NullableMinimalRepositoryPermissions implements SdkJsonModel {
   final bool? triage;
   final bool? pull;
 
-  const NullableMinimalRepositoryPermissions({this.admin, this.maintain, this.push, this.triage, this.pull});
+  const NullableMinimalRepositoryPermissions(
+      {this.admin, this.maintain, this.push, this.triage, this.pull});
 
   NullableMinimalRepositoryPermissions Function({
     bool? admin,
@@ -26,31 +27,38 @@ class NullableMinimalRepositoryPermissions implements SdkJsonModel {
     Object? push = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
-  }) => NullableMinimalRepositoryPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
-  );
+  }) =>
+      NullableMinimalRepositoryPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
+      );
 
-  factory NullableMinimalRepositoryPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableMinimalRepositoryPermissions(
-    admin: json['admin'] as bool?,
-    maintain: json['maintain'] as bool?,
-    push: json['push'] as bool?,
-    triage: json['triage'] as bool?,
-    pull: json['pull'] as bool?,
-  ), json);
+  factory NullableMinimalRepositoryPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableMinimalRepositoryPermissions(
+            admin: json['admin'] as bool?,
+            maintain: json['maintain'] as bool?,
+            push: json['push'] as bool?,
+            triage: json['triage'] as bool?,
+            pull: json['pull'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (admin case final value?) 'admin': value,
-    if (maintain case final value?) 'maintain': value,
-    if (push case final value?) 'push': value,
-    if (triage case final value?) 'triage': value,
-    if (pull case final value?) 'pull': value,
-  };
+        if (admin case final value?) 'admin': value,
+        if (maintain case final value?) 'maintain': value,
+        if (push case final value?) 'push': value,
+        if (triage case final value?) 'triage': value,
+        if (pull case final value?) 'pull': value,
+      };
 }
 
 class NullableMinimalRepositoryLicense implements SdkJsonModel {
@@ -60,7 +68,8 @@ class NullableMinimalRepositoryLicense implements SdkJsonModel {
   final String? url;
   final String? nodeId;
 
-  const NullableMinimalRepositoryLicense({this.key, this.name, this.spdxId, this.url, this.nodeId});
+  const NullableMinimalRepositoryLicense(
+      {this.key, this.name, this.spdxId, this.url, this.nodeId});
 
   NullableMinimalRepositoryLicense Function({
     String? key,
@@ -76,29 +85,37 @@ class NullableMinimalRepositoryLicense implements SdkJsonModel {
     Object? spdxId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => NullableMinimalRepositoryLicense(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-  );
+  }) =>
+      NullableMinimalRepositoryLicense(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        spdxId: identical(spdxId, sdkOmittedValue)
+            ? this.spdxId
+            : spdxId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+      );
 
-  factory NullableMinimalRepositoryLicense.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableMinimalRepositoryLicense(
-    key: json['key'] as String?,
-    name: json['name'] as String?,
-    spdxId: json['spdx_id'] as String?,
-    url: json['url'] as String?,
-    nodeId: json['node_id'] as String?,
-  ), json);
+  factory NullableMinimalRepositoryLicense.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableMinimalRepositoryLicense(
+            key: json['key'] as String?,
+            name: json['name'] as String?,
+            spdxId: json['spdx_id'] as String?,
+            url: json['url'] as String?,
+            nodeId: json['node_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value,
-    if (name case final value?) 'name': value,
-    if (spdxId case final value?) 'spdx_id': value,
-    if (url case final value?) 'url': value,
-    if (nodeId case final value?) 'node_id': value,
-  };
+        if (key case final value?) 'key': value,
+        if (name case final value?) 'name': value,
+        if (spdxId case final value?) 'spdx_id': value,
+        if (url case final value?) 'url': value,
+        if (nodeId case final value?) 'node_id': value,
+      };
 }

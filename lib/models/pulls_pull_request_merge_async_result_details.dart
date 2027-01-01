@@ -9,8 +9,10 @@ class PullRequestMergeAsyncResultDetailsWithUuid implements SdkJsonModel {
   final String uuid;
   final PullRequestMergeAsyncResultDetailsWithUuidMergeMethod mergeMethod;
   final PullRequestMergeAsyncResultDetailsWithUuidMergeAction mergeAction;
+
   /// SHA that the pull request head must match for the enqueued merge to proceed.
   final String expectedHeadSha;
+
   /// Whether the asynchronous merge request will attempt to bypass repository rules that the authenticated actor is
   /// permitted to bypass.
   final bool? bypassRules;
@@ -40,75 +42,104 @@ class PullRequestMergeAsyncResultDetailsWithUuid implements SdkJsonModel {
     Object? mergeAction = sdkOmittedValue,
     Object? expectedHeadSha = sdkOmittedValue,
     Object? bypassRules = sdkOmittedValue,
-  }) => PullRequestMergeAsyncResultDetailsWithUuid(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    mergeMethod: identical(
-      mergeMethod,
-      sdkOmittedValue,
-    ) ? this.mergeMethod : mergeMethod as PullRequestMergeAsyncResultDetailsWithUuidMergeMethod,
-    mergeAction: identical(
-      mergeAction,
-      sdkOmittedValue,
-    ) ? this.mergeAction : mergeAction as PullRequestMergeAsyncResultDetailsWithUuidMergeAction,
-    expectedHeadSha: identical(expectedHeadSha, sdkOmittedValue) ? this.expectedHeadSha : expectedHeadSha as String,
-    bypassRules: identical(bypassRules, sdkOmittedValue) ? this.bypassRules : bypassRules as bool?,
-  );
+  }) =>
+      PullRequestMergeAsyncResultDetailsWithUuid(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        mergeMethod: identical(
+          mergeMethod,
+          sdkOmittedValue,
+        )
+            ? this.mergeMethod
+            : mergeMethod
+                as PullRequestMergeAsyncResultDetailsWithUuidMergeMethod,
+        mergeAction: identical(
+          mergeAction,
+          sdkOmittedValue,
+        )
+            ? this.mergeAction
+            : mergeAction
+                as PullRequestMergeAsyncResultDetailsWithUuidMergeAction,
+        expectedHeadSha: identical(expectedHeadSha, sdkOmittedValue)
+            ? this.expectedHeadSha
+            : expectedHeadSha as String,
+        bypassRules: identical(bypassRules, sdkOmittedValue)
+            ? this.bypassRules
+            : bypassRules as bool?,
+      );
 
-  factory PullRequestMergeAsyncResultDetailsWithUuid.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestMergeAsyncResultDetailsWithUuid(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    mergeMethod: sdkRequired<PullRequestMergeAsyncResultDetailsWithUuidMergeMethod>(
-      json['merge_method'] != null
-        ? PullRequestMergeAsyncResultDetailsWithUuidMergeMethod.fromJson(json['merge_method'] as String)
-        : null,
-      'merge_method',
-    ),
-    mergeAction: sdkRequired<PullRequestMergeAsyncResultDetailsWithUuidMergeAction>(
-      json['merge_action'] != null
-        ? PullRequestMergeAsyncResultDetailsWithUuidMergeAction.fromJson(json['merge_action'] as String)
-        : null,
-      'merge_action',
-    ),
-    expectedHeadSha: sdkRequired<String>(json['expected_head_sha'] as String?, 'expected_head_sha'),
-    bypassRules: json['bypass_rules'] as bool?,
-  ), json);
+  factory PullRequestMergeAsyncResultDetailsWithUuid.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMergeAsyncResultDetailsWithUuid(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+            mergeMethod: sdkRequired<
+                PullRequestMergeAsyncResultDetailsWithUuidMergeMethod>(
+              json['merge_method'] != null
+                  ? PullRequestMergeAsyncResultDetailsWithUuidMergeMethod
+                      .fromJson(json['merge_method'] as String)
+                  : null,
+              'merge_method',
+            ),
+            mergeAction: sdkRequired<
+                PullRequestMergeAsyncResultDetailsWithUuidMergeAction>(
+              json['merge_action'] != null
+                  ? PullRequestMergeAsyncResultDetailsWithUuidMergeAction
+                      .fromJson(json['merge_action'] as String)
+                  : null,
+              'merge_action',
+            ),
+            expectedHeadSha: sdkRequired<String>(
+                json['expected_head_sha'] as String?, 'expected_head_sha'),
+            bypassRules: json['bypass_rules'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'uuid': uuid,
-    'merge_method': mergeMethod.toJson(),
-    'merge_action': mergeAction.toJson(),
-    'expected_head_sha': expectedHeadSha,
-    if (bypassRules case final value?) 'bypass_rules': value,
-  };
+        'message': message,
+        'uuid': uuid,
+        'merge_method': mergeMethod.toJson(),
+        'merge_action': mergeAction.toJson(),
+        'expected_head_sha': expectedHeadSha,
+        if (bypassRules case final value?) 'bypass_rules': value,
+      };
 }
 
 /// When the pull request is in a merge queue
-class PullRequestMergeAsyncResultDetailsWithOnlyMessage implements SdkJsonModel {
+class PullRequestMergeAsyncResultDetailsWithOnlyMessage
+    implements SdkJsonModel {
   final String message;
 
-  const PullRequestMergeAsyncResultDetailsWithOnlyMessage({required this.message});
+  const PullRequestMergeAsyncResultDetailsWithOnlyMessage(
+      {required this.message});
 
-  PullRequestMergeAsyncResultDetailsWithOnlyMessage Function({String message}) get copyWith => _copyWith;
+  PullRequestMergeAsyncResultDetailsWithOnlyMessage Function({String message})
+      get copyWith => _copyWith;
 
   PullRequestMergeAsyncResultDetailsWithOnlyMessage _copyWith(
-    {Object? message = sdkOmittedValue}
-  ) => PullRequestMergeAsyncResultDetailsWithOnlyMessage(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+          {Object? message = sdkOmittedValue}) =>
+      PullRequestMergeAsyncResultDetailsWithOnlyMessage(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestMergeAsyncResultDetailsWithOnlyMessage(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMergeAsyncResultDetailsWithOnlyMessage(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-  };
+        'message': message,
+      };
 }
 
 /// When the pull request has been merged
@@ -116,64 +147,81 @@ class PullRequestMergeAsyncResultDetailsWithSha implements SdkJsonModel {
   final String message;
   final String sha;
 
-  const PullRequestMergeAsyncResultDetailsWithSha({required this.message, required this.sha});
+  const PullRequestMergeAsyncResultDetailsWithSha(
+      {required this.message, required this.sha});
 
-  PullRequestMergeAsyncResultDetailsWithSha Function({String message, String sha}) get copyWith => _copyWith;
+  PullRequestMergeAsyncResultDetailsWithSha Function(
+      {String message, String sha}) get copyWith => _copyWith;
 
   PullRequestMergeAsyncResultDetailsWithSha _copyWith({
     Object? message = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => PullRequestMergeAsyncResultDetailsWithSha(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      PullRequestMergeAsyncResultDetailsWithSha(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory PullRequestMergeAsyncResultDetailsWithSha.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestMergeAsyncResultDetailsWithSha(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory PullRequestMergeAsyncResultDetailsWithSha.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMergeAsyncResultDetailsWithSha(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'sha': sha,
-  };
+        'message': message,
+        'sha': sha,
+      };
 }
 
 sealed class PullRequestMergeAsyncResultDetails extends SdkUnion {
   const PullRequestMergeAsyncResultDetails();
   factory PullRequestMergeAsyncResultDetails.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<PullRequestMergeAsyncResultDetails>(json, [
+      final closest =
+          sdkClosestMember<PullRequestMergeAsyncResultDetails>(json, [
         () => PullRequestMergeAsyncResultDetailsWithUuidModel(
-          PullRequestMergeAsyncResultDetailsWithUuid.fromJson(json)
-        ),
+            PullRequestMergeAsyncResultDetailsWithUuid.fromJson(json)),
         () => PullRequestMergeAsyncResultDetailsWithOnlyMessageModel(
-          PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(json)
-        ),
-        () => PullRequestMergeAsyncResultDetailsWithShaModel(PullRequestMergeAsyncResultDetailsWithSha.fromJson(json)),
+            PullRequestMergeAsyncResultDetailsWithOnlyMessage.fromJson(json)),
+        () => PullRequestMergeAsyncResultDetailsWithShaModel(
+            PullRequestMergeAsyncResultDetailsWithSha.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for PullRequestMergeAsyncResultDetails");
+    throw FormatException(
+        "No variant matched for PullRequestMergeAsyncResultDetails");
   }
 }
 
-final class PullRequestMergeAsyncResultDetailsWithUuidModel extends PullRequestMergeAsyncResultDetails {
+final class PullRequestMergeAsyncResultDetailsWithUuidModel
+    extends PullRequestMergeAsyncResultDetails {
   final PullRequestMergeAsyncResultDetailsWithUuid value;
   const PullRequestMergeAsyncResultDetailsWithUuidModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PullRequestMergeAsyncResultDetailsWithOnlyMessageModel extends PullRequestMergeAsyncResultDetails {
+final class PullRequestMergeAsyncResultDetailsWithOnlyMessageModel
+    extends PullRequestMergeAsyncResultDetails {
   final PullRequestMergeAsyncResultDetailsWithOnlyMessage value;
   const PullRequestMergeAsyncResultDetailsWithOnlyMessageModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PullRequestMergeAsyncResultDetailsWithShaModel extends PullRequestMergeAsyncResultDetails {
+final class PullRequestMergeAsyncResultDetailsWithShaModel
+    extends PullRequestMergeAsyncResultDetails {
   final PullRequestMergeAsyncResultDetailsWithSha value;
   const PullRequestMergeAsyncResultDetailsWithShaModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

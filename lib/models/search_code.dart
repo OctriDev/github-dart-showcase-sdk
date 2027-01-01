@@ -11,6 +11,7 @@ class CodeSearchResultItem implements SdkJsonModel {
   final String url;
   final String gitUrl;
   final String htmlUrl;
+
   /// Minimal Repository
   final MinimalRepository repository;
   final double score;
@@ -66,66 +67,93 @@ class CodeSearchResultItem implements SdkJsonModel {
     Object? lastModifiedAt = sdkOmittedValue,
     Object? lineNumbers = sdkOmittedValue,
     Object? textMatches = sdkOmittedValue,
-  }) => CodeSearchResultItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    fileSize: identical(fileSize, sdkOmittedValue) ? this.fileSize : fileSize as int?,
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-    lastModifiedAt: identical(lastModifiedAt, sdkOmittedValue) ? this.lastModifiedAt : lastModifiedAt as String?,
-    lineNumbers: identical(lineNumbers, sdkOmittedValue) ? this.lineNumbers : lineNumbers as List<String>?,
-    textMatches: identical(
-      textMatches,
-      sdkOmittedValue,
-    ) ? this.textMatches : textMatches as List<SearchResultTextMatchesItem>?,
-  );
+  }) =>
+      CodeSearchResultItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl:
+            identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        fileSize: identical(fileSize, sdkOmittedValue)
+            ? this.fileSize
+            : fileSize as int?,
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+        lastModifiedAt: identical(lastModifiedAt, sdkOmittedValue)
+            ? this.lastModifiedAt
+            : lastModifiedAt as String?,
+        lineNumbers: identical(lineNumbers, sdkOmittedValue)
+            ? this.lineNumbers
+            : lineNumbers as List<String>?,
+        textMatches: identical(
+          textMatches,
+          sdkOmittedValue,
+        )
+            ? this.textMatches
+            : textMatches as List<SearchResultTextMatchesItem>?,
+      );
 
-  factory CodeSearchResultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeSearchResultItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: sdkRequired<String>(json['git_url'] as String?, 'git_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    fileSize: (json['file_size'] as num?)?.toInt(),
-    language: json['language'] as String?,
-    lastModifiedAt: json['last_modified_at'] as String?,
-    lineNumbers: (json['line_numbers'] as List?)?.map((e) => e as String).toList(),
-    textMatches: (json['text_matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CodeSearchResultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSearchResultItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            gitUrl: sdkRequired<String>(json['git_url'] as String?, 'git_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            repository: sdkRequired<MinimalRepository>(
+              json['repository'] != null
+                  ? MinimalRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            fileSize: (json['file_size'] as num?)?.toInt(),
+            language: json['language'] as String?,
+            lastModifiedAt: json['last_modified_at'] as String?,
+            lineNumbers: (json['line_numbers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            textMatches: (json['text_matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'path': path,
-    'sha': sha,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'repository': repository.toJson(),
-    'score': score,
-    if (fileSize case final value?) 'file_size': value,
-    if (language case final value?) 'language': value,
-    if (lastModifiedAt case final value?) 'last_modified_at': value,
-    if (lineNumbers case final value?) 'line_numbers': value,
-    if (textMatches case final value?) 'text_matches': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'path': path,
+        'sha': sha,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'repository': repository.toJson(),
+        'score': score,
+        if (fileSize case final value?) 'file_size': value,
+        if (language case final value?) 'language': value,
+        if (lastModifiedAt case final value?) 'last_modified_at': value,
+        if (lineNumbers case final value?) 'line_numbers': value,
+        if (textMatches case final value?)
+          'text_matches': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class SearchCodeOrder {
-
   final String value;
 
   const SearchCodeOrder._(this.value);
@@ -137,16 +165,18 @@ final class SearchCodeOrder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchCodeOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchCodeOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SearchCodeSort {
-
   final String value;
 
   const SearchCodeSort._(this.value);
@@ -157,10 +187,13 @@ final class SearchCodeSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchCodeSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchCodeSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

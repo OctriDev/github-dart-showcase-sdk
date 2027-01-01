@@ -6,61 +6,79 @@ part of 'shared.dart';
 class CvssSeveritiesCvssV3 implements SdkJsonModel {
   /// The CVSS 3 vector string.
   final String? vectorString;
+
   /// The CVSS 3 score.
   final double? score;
 
   const CvssSeveritiesCvssV3({required this.vectorString, required this.score});
 
-  CvssSeveritiesCvssV3 Function({String? vectorString, double? score}) get copyWith => _copyWith;
+  CvssSeveritiesCvssV3 Function({String? vectorString, double? score})
+      get copyWith => _copyWith;
 
   CvssSeveritiesCvssV3 _copyWith({
     Object? vectorString = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => CvssSeveritiesCvssV3(
-    vectorString: identical(vectorString, sdkOmittedValue) ? this.vectorString : vectorString as String?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-  );
+  }) =>
+      CvssSeveritiesCvssV3(
+        vectorString: identical(vectorString, sdkOmittedValue)
+            ? this.vectorString
+            : vectorString as String?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+      );
 
-  factory CvssSeveritiesCvssV3.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CvssSeveritiesCvssV3(
-    vectorString: json['vector_string'] as String?,
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+  factory CvssSeveritiesCvssV3.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CvssSeveritiesCvssV3(
+            vectorString: json['vector_string'] as String?,
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vector_string': vectorString,
-    'score': score,
-  };
+        'vector_string': vectorString,
+        'score': score,
+      };
 }
 
 class CvssSeveritiesCvssV4 implements SdkJsonModel {
   /// The CVSS 4 vector string.
   final String? vectorString;
+
   /// The CVSS 4 score.
   final double? score;
 
   const CvssSeveritiesCvssV4({required this.vectorString, required this.score});
 
-  CvssSeveritiesCvssV4 Function({String? vectorString, double? score}) get copyWith => _copyWith;
+  CvssSeveritiesCvssV4 Function({String? vectorString, double? score})
+      get copyWith => _copyWith;
 
   CvssSeveritiesCvssV4 _copyWith({
     Object? vectorString = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => CvssSeveritiesCvssV4(
-    vectorString: identical(vectorString, sdkOmittedValue) ? this.vectorString : vectorString as String?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-  );
+  }) =>
+      CvssSeveritiesCvssV4(
+        vectorString: identical(vectorString, sdkOmittedValue)
+            ? this.vectorString
+            : vectorString as String?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+      );
 
-  factory CvssSeveritiesCvssV4.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CvssSeveritiesCvssV4(
-    vectorString: json['vector_string'] as String?,
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+  factory CvssSeveritiesCvssV4.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CvssSeveritiesCvssV4(
+            vectorString: json['vector_string'] as String?,
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vector_string': vectorString,
-    'score': score,
-  };
+        'vector_string': vectorString,
+        'score': score,
+      };
 }
 
 class CvssSeverities implements SdkJsonModel {
@@ -69,21 +87,38 @@ class CvssSeverities implements SdkJsonModel {
 
   const CvssSeverities({this.cvssV3, this.cvssV4});
 
-  CvssSeverities Function({CvssSeveritiesCvssV3? cvssV3, CvssSeveritiesCvssV4? cvssV4}) get copyWith => _copyWith;
+  CvssSeverities Function(
+      {CvssSeveritiesCvssV3? cvssV3,
+      CvssSeveritiesCvssV4? cvssV4}) get copyWith => _copyWith;
 
-  CvssSeverities _copyWith({Object? cvssV3 = sdkOmittedValue, Object? cvssV4 = sdkOmittedValue}) => CvssSeverities(
-    cvssV3: identical(cvssV3, sdkOmittedValue) ? this.cvssV3 : cvssV3 as CvssSeveritiesCvssV3?,
-    cvssV4: identical(cvssV4, sdkOmittedValue) ? this.cvssV4 : cvssV4 as CvssSeveritiesCvssV4?,
-  );
+  CvssSeverities _copyWith(
+          {Object? cvssV3 = sdkOmittedValue,
+          Object? cvssV4 = sdkOmittedValue}) =>
+      CvssSeverities(
+        cvssV3: identical(cvssV3, sdkOmittedValue)
+            ? this.cvssV3
+            : cvssV3 as CvssSeveritiesCvssV3?,
+        cvssV4: identical(cvssV4, sdkOmittedValue)
+            ? this.cvssV4
+            : cvssV4 as CvssSeveritiesCvssV4?,
+      );
 
-  factory CvssSeverities.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CvssSeverities(
-    cvssV3: json['cvss_v3'] != null ? CvssSeveritiesCvssV3.fromJson(json['cvss_v3'] as Map<String, dynamic>) : null,
-    cvssV4: json['cvss_v4'] != null ? CvssSeveritiesCvssV4.fromJson(json['cvss_v4'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CvssSeverities.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CvssSeverities(
+        cvssV3: json['cvss_v3'] != null
+            ? CvssSeveritiesCvssV3.fromJson(
+                json['cvss_v3'] as Map<String, dynamic>)
+            : null,
+        cvssV4: json['cvss_v4'] != null
+            ? CvssSeveritiesCvssV4.fromJson(
+                json['cvss_v4'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cvssV3 case final value?) 'cvss_v3': value.toJson(),
-    if (cvssV4 case final value?) 'cvss_v4': value.toJson(),
-  };
+        if (cvssV3 case final value?) 'cvss_v3': value.toJson(),
+        if (cvssV4 case final value?) 'cvss_v4': value.toJson(),
+      };
 }

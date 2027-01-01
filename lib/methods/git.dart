@@ -21,19 +21,25 @@ Future<ShortBlob> gitCreateBlob(ClientConfig config,
     required String content,
     String? encoding,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ShortBlob>('POST',
+  return (await sdkRequest<ShortBlob>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/blobs',
           config: config,
           body: {'content': content, 'encoding': SdkUtils.optional(encoding)},
           operationId: 'gitCreateBlob',
-          fromJsonRaw: (value) => ShortBlob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ShortBlob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => GitCreateBlobUnprocessableEntityError.fromJson(value),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                GitCreateBlobUnprocessableEntityError.fromJson(value),
           }))
       .data;
 }
@@ -56,7 +62,8 @@ Future<Blob> gitGetBlob(ClientConfig config,
     required String repo,
     required String fileSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Blob>('GET',
+  return (await sdkRequest<Blob>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/blobs'
               '/${SdkUtils.pathSegment('file_sha', fileSha)}',
@@ -65,11 +72,12 @@ Future<Blob> gitGetBlob(ClientConfig config,
           fromJsonRaw: (value) => Blob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -127,7 +135,8 @@ Future<GitCommit> gitCreateCommit(ClientConfig config,
     GitCreateCommitRequestBodyCommitter? committer,
     String? signature,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitCommit>('POST',
+  return (await sdkRequest<GitCommit>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/commits',
           config: config,
@@ -140,12 +149,16 @@ Future<GitCommit> gitCreateCommit(ClientConfig config,
             'signature': SdkUtils.optional(signature)
           },
           operationId: 'gitCreateCommit',
-          fromJsonRaw: (value) => GitCommit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitCommit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -178,18 +191,20 @@ Future<GitCommit> gitGetCommit(ClientConfig config,
     required String repo,
     required String commitSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitCommit>('GET',
+  return (await sdkRequest<GitCommit>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/commits'
               '/${SdkUtils.pathSegment('commit_sha', commitSha)}',
           config: config,
           operationId: 'gitGetCommit',
-          fromJsonRaw: (value) => GitCommit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitCommit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -216,15 +231,20 @@ Future<List<GitRef>> gitListMatchingRefs(ClientConfig config,
     required String repo,
     required String ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<GitRef>>('GET',
+  return (await sdkRequest<List<GitRef>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/matching-refs'
               '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           operationId: 'gitListMatchingRefs',
-          fromJsonRaw: (value) => (value as List).map((item) => GitRef.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GitRef.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -246,18 +266,20 @@ Future<GitRef> gitGetRef(ClientConfig config,
     required String repo,
     required String ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitRef>('GET',
+  return (await sdkRequest<GitRef>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/ref'
               '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           operationId: 'gitGetRef',
-          fromJsonRaw: (value) => GitRef.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitRef.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -277,17 +299,21 @@ Future<GitRef> gitCreateRef(ClientConfig config,
     required String ref,
     required String sha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitRef>('POST',
+  return (await sdkRequest<GitRef>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/refs',
           config: config,
           body: {'ref': ref, 'sha': sha},
           operationId: 'gitCreateRef',
-          fromJsonRaw: (value) => GitRef.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitRef.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -312,18 +338,22 @@ Future<GitRef> gitUpdateRef(ClientConfig config,
     required String sha,
     bool? force,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitRef>('PATCH',
+  return (await sdkRequest<GitRef>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/refs'
               '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           body: {'sha': sha, 'force': SdkUtils.optional(force)},
           operationId: 'gitUpdateRef',
-          fromJsonRaw: (value) => GitRef.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitRef.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -344,7 +374,8 @@ Future<void> gitDeleteRef(ClientConfig config,
     required String repo,
     required String ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/refs'
               '/${SdkUtils.pathSegment('ref', ref)}',
@@ -352,7 +383,9 @@ Future<void> gitDeleteRef(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'gitDeleteRef',
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -393,7 +426,8 @@ Future<GitTag> gitCreateTag(ClientConfig config,
     required GitCreateTagRequestBodyType type,
     GitCreateTagRequestBodyTagger? tagger,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitTag>('POST',
+  return (await sdkRequest<GitTag>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/tags',
           config: config,
@@ -405,11 +439,14 @@ Future<GitTag> gitCreateTag(ClientConfig config,
             'tagger': SdkUtils.optional(tagger)
           },
           operationId: 'gitCreateTag',
-          fromJsonRaw: (value) => GitTag.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitTag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -445,18 +482,20 @@ Future<GitTag> gitGetTag(ClientConfig config,
     required String repo,
     required String tagSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitTag>('GET',
+  return (await sdkRequest<GitTag>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/tags'
               '/${SdkUtils.pathSegment('tag_sha', tagSha)}',
           config: config,
           operationId: 'gitGetTag',
-          fromJsonRaw: (value) => GitTag.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitTag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -491,19 +530,25 @@ Future<GitTree> gitCreateTree(ClientConfig config,
     required List<GitCreateTreeRequestBodyTreeItem> tree,
     String? baseTree,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitTree>('POST',
+  return (await sdkRequest<GitTree>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/trees',
           config: config,
           body: {'tree': tree, 'base_tree': SdkUtils.optional(baseTree)},
           operationId: 'gitCreateTree',
-          fromJsonRaw: (value) => GitTree.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitTree.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -528,19 +573,24 @@ Future<GitTree> gitGetTree(ClientConfig config,
     required String treeSha,
     String? recursive,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GitTree>('GET',
+  return (await sdkRequest<GitTree>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/git/trees'
               '/${SdkUtils.pathSegment('tree_sha', treeSha)}',
           config: config,
           query: {'recursive': recursive},
           operationId: 'gitGetTree',
-          fromJsonRaw: (value) => GitTree.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitTree.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -15,7 +15,8 @@ class WebhookDeploymentReviewRequestedWorkflowRun implements SdkJsonModel {
   final String event;
   final String headBranch;
   final Map<String, dynamic>? headCommit;
-  final WebhookDeploymentReviewRequestedWorkflowRunHeadRepository? headRepository;
+  final WebhookDeploymentReviewRequestedWorkflowRunHeadRepository?
+      headRepository;
   final String headSha;
   final String htmlUrl;
   final int id;
@@ -25,15 +26,19 @@ class WebhookDeploymentReviewRequestedWorkflowRun implements SdkJsonModel {
   final String nodeId;
   final String path;
   final String? previousAttemptUrl;
-  final List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem> pullRequests;
-  final List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>? referencedWorkflows;
+  final List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>
+      pullRequests;
+  final List<
+          WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>?
+      referencedWorkflows;
   final WebhookDeploymentReviewRequestedWorkflowRunRepository? repository;
   final String? rerunUrl;
   final int runAttempt;
   final int runNumber;
   final String runStartedAt;
   final WebhookDeploymentReviewRequestedWorkflowRunStatus status;
-  final WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor? triggeringActor;
+  final WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?
+      triggeringActor;
   final String updatedAt;
   final String url;
   final int workflowId;
@@ -100,8 +105,10 @@ class WebhookDeploymentReviewRequestedWorkflowRun implements SdkJsonModel {
     String nodeId,
     String path,
     String? previousAttemptUrl,
-    List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem> pullRequests,
-    List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>? referencedWorkflows,
+    List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>
+        pullRequests,
+    List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>?
+        referencedWorkflows,
     WebhookDeploymentReviewRequestedWorkflowRunRepository? repository,
     String? rerunUrl,
     int runAttempt,
@@ -152,174 +159,268 @@ class WebhookDeploymentReviewRequestedWorkflowRun implements SdkJsonModel {
     Object? workflowId = sdkOmittedValue,
     Object? workflowUrl = sdkOmittedValue,
     Object? displayTitle = sdkOmittedValue,
-  }) => WebhookDeploymentReviewRequestedWorkflowRun(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as WebhookDeploymentReviewRequestedWorkflowRunActor?,
-    artifactsUrl: identical(artifactsUrl, sdkOmittedValue) ? this.artifactsUrl : artifactsUrl as String?,
-    cancelUrl: identical(cancelUrl, sdkOmittedValue) ? this.cancelUrl : cancelUrl as String?,
-    checkSuiteId: identical(checkSuiteId, sdkOmittedValue) ? this.checkSuiteId : checkSuiteId as int,
-    checkSuiteNodeId: identical(checkSuiteNodeId, sdkOmittedValue) ? this.checkSuiteNodeId : checkSuiteNodeId as String,
-    checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue) ? this.checkSuiteUrl : checkSuiteUrl as String?,
-    conclusion: identical(
-      conclusion,
-      sdkOmittedValue,
-    ) ? this.conclusion : conclusion as WebhookDeploymentReviewRequestedWorkflowRunConclusion?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String,
-    headCommit: identical(headCommit, sdkOmittedValue) ? this.headCommit : headCommit as Map<String, dynamic>?,
-    headRepository: identical(
-      headRepository,
-      sdkOmittedValue,
-    ) ? this.headRepository : headRepository as WebhookDeploymentReviewRequestedWorkflowRunHeadRepository?,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    jobsUrl: identical(jobsUrl, sdkOmittedValue) ? this.jobsUrl : jobsUrl as String?,
-    logsUrl: identical(logsUrl, sdkOmittedValue) ? this.logsUrl : logsUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    previousAttemptUrl: identical(
-      previousAttemptUrl,
-      sdkOmittedValue,
-    ) ? this.previousAttemptUrl : previousAttemptUrl as String?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>,
-    referencedWorkflows: identical(
-      referencedWorkflows,
-      sdkOmittedValue,
-    )
-      ? this.referencedWorkflows
-      : referencedWorkflows as List<WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>?,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as WebhookDeploymentReviewRequestedWorkflowRunRepository?,
-    rerunUrl: identical(rerunUrl, sdkOmittedValue) ? this.rerunUrl : rerunUrl as String?,
-    runAttempt: identical(runAttempt, sdkOmittedValue) ? this.runAttempt : runAttempt as int,
-    runNumber: identical(runNumber, sdkOmittedValue) ? this.runNumber : runNumber as int,
-    runStartedAt: identical(runStartedAt, sdkOmittedValue) ? this.runStartedAt : runStartedAt as String,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as WebhookDeploymentReviewRequestedWorkflowRunStatus,
-    triggeringActor: identical(
-      triggeringActor,
-      sdkOmittedValue,
-    ) ? this.triggeringActor : triggeringActor as WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    workflowId: identical(workflowId, sdkOmittedValue) ? this.workflowId : workflowId as int,
-    workflowUrl: identical(workflowUrl, sdkOmittedValue) ? this.workflowUrl : workflowUrl as String?,
-    displayTitle: identical(displayTitle, sdkOmittedValue) ? this.displayTitle : displayTitle as String,
-  );
+  }) =>
+      WebhookDeploymentReviewRequestedWorkflowRun(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as WebhookDeploymentReviewRequestedWorkflowRunActor?,
+        artifactsUrl: identical(artifactsUrl, sdkOmittedValue)
+            ? this.artifactsUrl
+            : artifactsUrl as String?,
+        cancelUrl: identical(cancelUrl, sdkOmittedValue)
+            ? this.cancelUrl
+            : cancelUrl as String?,
+        checkSuiteId: identical(checkSuiteId, sdkOmittedValue)
+            ? this.checkSuiteId
+            : checkSuiteId as int,
+        checkSuiteNodeId: identical(checkSuiteNodeId, sdkOmittedValue)
+            ? this.checkSuiteNodeId
+            : checkSuiteNodeId as String,
+        checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue)
+            ? this.checkSuiteUrl
+            : checkSuiteUrl as String?,
+        conclusion: identical(
+          conclusion,
+          sdkOmittedValue,
+        )
+            ? this.conclusion
+            : conclusion
+                as WebhookDeploymentReviewRequestedWorkflowRunConclusion?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String,
+        headCommit: identical(headCommit, sdkOmittedValue)
+            ? this.headCommit
+            : headCommit as Map<String, dynamic>?,
+        headRepository: identical(
+          headRepository,
+          sdkOmittedValue,
+        )
+            ? this.headRepository
+            : headRepository
+                as WebhookDeploymentReviewRequestedWorkflowRunHeadRepository?,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        jobsUrl: identical(jobsUrl, sdkOmittedValue)
+            ? this.jobsUrl
+            : jobsUrl as String?,
+        logsUrl: identical(logsUrl, sdkOmittedValue)
+            ? this.logsUrl
+            : logsUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        previousAttemptUrl: identical(
+          previousAttemptUrl,
+          sdkOmittedValue,
+        )
+            ? this.previousAttemptUrl
+            : previousAttemptUrl as String?,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<
+                WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>,
+        referencedWorkflows: identical(
+          referencedWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.referencedWorkflows
+            : referencedWorkflows as List<
+                WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem>?,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository
+                as WebhookDeploymentReviewRequestedWorkflowRunRepository?,
+        rerunUrl: identical(rerunUrl, sdkOmittedValue)
+            ? this.rerunUrl
+            : rerunUrl as String?,
+        runAttempt: identical(runAttempt, sdkOmittedValue)
+            ? this.runAttempt
+            : runAttempt as int,
+        runNumber: identical(runNumber, sdkOmittedValue)
+            ? this.runNumber
+            : runNumber as int,
+        runStartedAt: identical(runStartedAt, sdkOmittedValue)
+            ? this.runStartedAt
+            : runStartedAt as String,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as WebhookDeploymentReviewRequestedWorkflowRunStatus,
+        triggeringActor: identical(
+          triggeringActor,
+          sdkOmittedValue,
+        )
+            ? this.triggeringActor
+            : triggeringActor
+                as WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        workflowId: identical(workflowId, sdkOmittedValue)
+            ? this.workflowId
+            : workflowId as int,
+        workflowUrl: identical(workflowUrl, sdkOmittedValue)
+            ? this.workflowUrl
+            : workflowUrl as String?,
+        displayTitle: identical(displayTitle, sdkOmittedValue)
+            ? this.displayTitle
+            : displayTitle as String,
+      );
 
-  factory WebhookDeploymentReviewRequestedWorkflowRun.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentReviewRequestedWorkflowRun(
-    actor: json['actor'] != null
-      ? WebhookDeploymentReviewRequestedWorkflowRunActor.fromJson(json['actor'] as Map<String, dynamic>)
-      : null,
-    artifactsUrl: json['artifacts_url'] as String?,
-    cancelUrl: json['cancel_url'] as String?,
-    checkSuiteId: sdkRequired<int>((json['check_suite_id'] as num?)?.toInt(), 'check_suite_id'),
-    checkSuiteNodeId: sdkRequired<String>(json['check_suite_node_id'] as String?, 'check_suite_node_id'),
-    checkSuiteUrl: json['check_suite_url'] as String?,
-    conclusion: json['conclusion'] != null
-      ? WebhookDeploymentReviewRequestedWorkflowRunConclusion.fromJson(json['conclusion'] as String)
-      : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    headBranch: sdkRequired<String>(json['head_branch'] as String?, 'head_branch'),
-    headCommit: json['head_commit'] == null ? null : json['head_commit'] as Map<String, dynamic>,
-    headRepository: json['head_repository'] != null
-      ? WebhookDeploymentReviewRequestedWorkflowRunHeadRepository.fromJson(
-      json['head_repository'] as Map<String, dynamic>
-    ) : null,
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    jobsUrl: json['jobs_url'] as String?,
-    logsUrl: json['logs_url'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    previousAttemptUrl: json['previous_attempt_url'] as String?,
-    pullRequests: sdkRequired<List<WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-    referencedWorkflows: (json['referenced_workflows'] as List?)?.map(
-      (e) => WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    repository: json['repository'] != null ? WebhookDeploymentReviewRequestedWorkflowRunRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    rerunUrl: json['rerun_url'] as String?,
-    runAttempt: sdkRequired<int>((json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
-    runNumber: sdkRequired<int>((json['run_number'] as num?)?.toInt(), 'run_number'),
-    runStartedAt: sdkRequired<String>(json['run_started_at'] as String?, 'run_started_at'),
-    status: sdkRequired<WebhookDeploymentReviewRequestedWorkflowRunStatus>(
-      json['status'] != null
-        ? WebhookDeploymentReviewRequestedWorkflowRunStatus.fromJson(json['status'] as String)
-        : null,
-      'status',
-    ),
-    triggeringActor: json['triggering_actor'] != null
-      ? WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor.fromJson(
-      json['triggering_actor'] as Map<String, dynamic>
-    ) : null,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    workflowId: sdkRequired<int>((json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
-    workflowUrl: json['workflow_url'] as String?,
-    displayTitle: sdkRequired<String>(json['display_title'] as String?, 'display_title'),
-  ), json);
+  factory WebhookDeploymentReviewRequestedWorkflowRun.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentReviewRequestedWorkflowRun(
+            actor: json['actor'] != null
+                ? WebhookDeploymentReviewRequestedWorkflowRunActor.fromJson(
+                    json['actor'] as Map<String, dynamic>)
+                : null,
+            artifactsUrl: json['artifacts_url'] as String?,
+            cancelUrl: json['cancel_url'] as String?,
+            checkSuiteId: sdkRequired<int>(
+                (json['check_suite_id'] as num?)?.toInt(), 'check_suite_id'),
+            checkSuiteNodeId: sdkRequired<String>(
+                json['check_suite_node_id'] as String?, 'check_suite_node_id'),
+            checkSuiteUrl: json['check_suite_url'] as String?,
+            conclusion: json['conclusion'] != null
+                ? WebhookDeploymentReviewRequestedWorkflowRunConclusion
+                    .fromJson(json['conclusion'] as String)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            headBranch: sdkRequired<String>(
+                json['head_branch'] as String?, 'head_branch'),
+            headCommit: json['head_commit'] == null
+                ? null
+                : json['head_commit'] as Map<String, dynamic>,
+            headRepository: json['head_repository'] != null
+                ? WebhookDeploymentReviewRequestedWorkflowRunHeadRepository
+                    .fromJson(json['head_repository'] as Map<String, dynamic>)
+                : null,
+            headSha:
+                sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            jobsUrl: json['jobs_url'] as String?,
+            logsUrl: json['logs_url'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            previousAttemptUrl: json['previous_attempt_url'] as String?,
+            pullRequests: sdkRequired<
+                List<
+                    WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) =>
+                      WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+            referencedWorkflows: (json['referenced_workflows'] as List?)
+                ?.map((e) =>
+                    WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            repository: json['repository'] != null
+                ? WebhookDeploymentReviewRequestedWorkflowRunRepository
+                    .fromJson(json['repository'] as Map<String, dynamic>)
+                : null,
+            rerunUrl: json['rerun_url'] as String?,
+            runAttempt: sdkRequired<int>(
+                (json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
+            runNumber: sdkRequired<int>(
+                (json['run_number'] as num?)?.toInt(), 'run_number'),
+            runStartedAt: sdkRequired<String>(
+                json['run_started_at'] as String?, 'run_started_at'),
+            status:
+                sdkRequired<WebhookDeploymentReviewRequestedWorkflowRunStatus>(
+              json['status'] != null
+                  ? WebhookDeploymentReviewRequestedWorkflowRunStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            triggeringActor: json['triggering_actor'] != null
+                ? WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor
+                    .fromJson(json['triggering_actor'] as Map<String, dynamic>)
+                : null,
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            workflowId: sdkRequired<int>(
+                (json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
+            workflowUrl: json['workflow_url'] as String?,
+            displayTitle: sdkRequired<String>(
+                json['display_title'] as String?, 'display_title'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor?.toJson(),
-    if (artifactsUrl case final value?) 'artifacts_url': value,
-    if (cancelUrl case final value?) 'cancel_url': value,
-    'check_suite_id': checkSuiteId,
-    'check_suite_node_id': checkSuiteNodeId,
-    if (checkSuiteUrl case final value?) 'check_suite_url': value,
-    'conclusion': conclusion?.toJson(),
-    'created_at': createdAt,
-    'event': event,
-    'head_branch': headBranch,
-    if (headCommit case final value?) 'head_commit': value,
-    if (headRepository case final value?) 'head_repository': value.toJson(),
-    'head_sha': headSha,
-    'html_url': htmlUrl,
-    'id': id,
-    if (jobsUrl case final value?) 'jobs_url': value,
-    if (logsUrl case final value?) 'logs_url': value,
-    'name': name,
-    'node_id': nodeId,
-    'path': path,
-    if (previousAttemptUrl case final value?) 'previous_attempt_url': value,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-    if (referencedWorkflows case final value?) 'referenced_workflows': value.map((item) => item.toJson()).toList(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (rerunUrl case final value?) 'rerun_url': value,
-    'run_attempt': runAttempt,
-    'run_number': runNumber,
-    'run_started_at': runStartedAt,
-    'status': status.toJson(),
-    'triggering_actor': triggeringActor?.toJson(),
-    'updated_at': updatedAt,
-    'url': url,
-    'workflow_id': workflowId,
-    if (workflowUrl case final value?) 'workflow_url': value,
-    'display_title': displayTitle,
-  };
+        'actor': actor?.toJson(),
+        if (artifactsUrl case final value?) 'artifacts_url': value,
+        if (cancelUrl case final value?) 'cancel_url': value,
+        'check_suite_id': checkSuiteId,
+        'check_suite_node_id': checkSuiteNodeId,
+        if (checkSuiteUrl case final value?) 'check_suite_url': value,
+        'conclusion': conclusion?.toJson(),
+        'created_at': createdAt,
+        'event': event,
+        'head_branch': headBranch,
+        if (headCommit case final value?) 'head_commit': value,
+        if (headRepository case final value?) 'head_repository': value.toJson(),
+        'head_sha': headSha,
+        'html_url': htmlUrl,
+        'id': id,
+        if (jobsUrl case final value?) 'jobs_url': value,
+        if (logsUrl case final value?) 'logs_url': value,
+        'name': name,
+        'node_id': nodeId,
+        'path': path,
+        if (previousAttemptUrl case final value?) 'previous_attempt_url': value,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+        if (referencedWorkflows case final value?)
+          'referenced_workflows': value.map((item) => item.toJson()).toList(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (rerunUrl case final value?) 'rerun_url': value,
+        'run_attempt': runAttempt,
+        'run_number': runNumber,
+        'run_started_at': runStartedAt,
+        'status': status.toJson(),
+        'triggering_actor': triggeringActor?.toJson(),
+        'updated_at': updatedAt,
+        'url': url,
+        'workflow_id': workflowId,
+        if (workflowUrl case final value?) 'workflow_url': value,
+        'display_title': displayTitle,
+      };
 }
 
-class WebhookDeploymentReviewRequestedReviewersItemReviewer implements SdkJsonModel {
+class WebhookDeploymentReviewRequestedReviewersItemReviewer
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -416,103 +517,146 @@ class WebhookDeploymentReviewRequestedReviewersItemReviewer implements SdkJsonMo
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookDeploymentReviewRequestedReviewersItemReviewer(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as WebhookDeploymentReviewRequestedReviewersItemReviewerType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookDeploymentReviewRequestedReviewersItemReviewer(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as WebhookDeploymentReviewRequestedReviewersItemReviewerType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookDeploymentReviewRequestedReviewersItemReviewer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentReviewRequestedReviewersItemReviewer(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: json['login'] as String?,
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookDeploymentReviewRequestedReviewersItemReviewerType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookDeploymentReviewRequestedReviewersItemReviewer.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentReviewRequestedReviewersItemReviewer(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: json['login'] as String?,
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookDeploymentReviewRequestedReviewersItemReviewerType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    if (login case final value?) 'login': value,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        if (login case final value?) 'login': value,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class WebhookDeploymentReviewRequestedReviewersItem implements SdkJsonModel {
   final WebhookDeploymentReviewRequestedReviewersItemReviewer? reviewer;
   final WebhookDeploymentReviewRequestedReviewersItemType? type;
 
-  const WebhookDeploymentReviewRequestedReviewersItem({this.reviewer, this.type});
+  const WebhookDeploymentReviewRequestedReviewersItem(
+      {this.reviewer, this.type});
 
   WebhookDeploymentReviewRequestedReviewersItem Function({
     WebhookDeploymentReviewRequestedReviewersItemReviewer? reviewer,
@@ -522,27 +666,38 @@ class WebhookDeploymentReviewRequestedReviewersItem implements SdkJsonModel {
   WebhookDeploymentReviewRequestedReviewersItem _copyWith({
     Object? reviewer = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookDeploymentReviewRequestedReviewersItem(
-    reviewer: identical(
-      reviewer,
-      sdkOmittedValue,
-    ) ? this.reviewer : reviewer as WebhookDeploymentReviewRequestedReviewersItemReviewer?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookDeploymentReviewRequestedReviewersItemType?,
-  );
+  }) =>
+      WebhookDeploymentReviewRequestedReviewersItem(
+        reviewer: identical(
+          reviewer,
+          sdkOmittedValue,
+        )
+            ? this.reviewer
+            : reviewer
+                as WebhookDeploymentReviewRequestedReviewersItemReviewer?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookDeploymentReviewRequestedReviewersItemType?,
+      );
 
-  factory WebhookDeploymentReviewRequestedReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentReviewRequestedReviewersItem(
-    reviewer: json['reviewer'] != null ? WebhookDeploymentReviewRequestedReviewersItemReviewer.fromJson(
-      json['reviewer'] as Map<String, dynamic>
-    ) : null,
-    type: json['type'] != null
-      ? WebhookDeploymentReviewRequestedReviewersItemType.fromJson(json['type'] as String)
-      : null,
-  ), json);
+  factory WebhookDeploymentReviewRequestedReviewersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentReviewRequestedReviewersItem(
+            reviewer: json['reviewer'] != null
+                ? WebhookDeploymentReviewRequestedReviewersItemReviewer
+                    .fromJson(json['reviewer'] as Map<String, dynamic>)
+                : null,
+            type: json['type'] != null
+                ? WebhookDeploymentReviewRequestedReviewersItemType.fromJson(
+                    json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewer case final value?) 'reviewer': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (reviewer case final value?) 'reviewer': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+      };
 }

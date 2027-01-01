@@ -9,21 +9,25 @@ class WebhookReleaseEditedChangesBody implements SdkJsonModel {
 
   const WebhookReleaseEditedChangesBody({required this.from});
 
-  WebhookReleaseEditedChangesBody Function({String from}) get copyWith => _copyWith;
+  WebhookReleaseEditedChangesBody Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookReleaseEditedChangesBody _copyWith({Object? from = sdkOmittedValue}) => WebhookReleaseEditedChangesBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookReleaseEditedChangesBody _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookReleaseEditedChangesBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookReleaseEditedChangesBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookReleaseEditedChangesBody(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookReleaseEditedChangesBody(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookReleaseEditedChangesName implements SdkJsonModel {
@@ -32,21 +36,25 @@ class WebhookReleaseEditedChangesName implements SdkJsonModel {
 
   const WebhookReleaseEditedChangesName({required this.from});
 
-  WebhookReleaseEditedChangesName Function({String from}) get copyWith => _copyWith;
+  WebhookReleaseEditedChangesName Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookReleaseEditedChangesName _copyWith({Object? from = sdkOmittedValue}) => WebhookReleaseEditedChangesName(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookReleaseEditedChangesName _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookReleaseEditedChangesName(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookReleaseEditedChangesName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookReleaseEditedChangesName(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookReleaseEditedChangesName(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookReleaseEditedChangesTagName implements SdkJsonModel {
@@ -55,21 +63,27 @@ class WebhookReleaseEditedChangesTagName implements SdkJsonModel {
 
   const WebhookReleaseEditedChangesTagName({required this.from});
 
-  WebhookReleaseEditedChangesTagName Function({String from}) get copyWith => _copyWith;
+  WebhookReleaseEditedChangesTagName Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookReleaseEditedChangesTagName _copyWith({Object? from = sdkOmittedValue}) => WebhookReleaseEditedChangesTagName(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookReleaseEditedChangesTagName _copyWith(
+          {Object? from = sdkOmittedValue}) =>
+      WebhookReleaseEditedChangesTagName(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookReleaseEditedChangesTagName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookReleaseEditedChangesTagName(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookReleaseEditedChangesTagName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookReleaseEditedChangesTagName(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookReleaseEditedChangesMakeLatest implements SdkJsonModel {
@@ -78,23 +92,27 @@ class WebhookReleaseEditedChangesMakeLatest implements SdkJsonModel {
 
   const WebhookReleaseEditedChangesMakeLatest({required this.to});
 
-  WebhookReleaseEditedChangesMakeLatest Function({bool to}) get copyWith => _copyWith;
+  WebhookReleaseEditedChangesMakeLatest Function({bool to}) get copyWith =>
+      _copyWith;
 
   WebhookReleaseEditedChangesMakeLatest _copyWith(
-    {Object? to = sdkOmittedValue}
-  ) => WebhookReleaseEditedChangesMakeLatest(
-    to: identical(to, sdkOmittedValue) ? this.to : to as bool,
-  );
+          {Object? to = sdkOmittedValue}) =>
+      WebhookReleaseEditedChangesMakeLatest(
+        to: identical(to, sdkOmittedValue) ? this.to : to as bool,
+      );
 
-  factory WebhookReleaseEditedChangesMakeLatest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookReleaseEditedChangesMakeLatest(
-    to: sdkRequired<bool>(json['to'] as bool?, 'to'),
-  ), json);
+  factory WebhookReleaseEditedChangesMakeLatest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookReleaseEditedChangesMakeLatest(
+            to: sdkRequired<bool>(json['to'] as bool?, 'to'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'to': to,
-  };
+        'to': to,
+      };
 }
 
 class WebhookReleaseEditedChanges implements SdkJsonModel {
@@ -103,7 +121,8 @@ class WebhookReleaseEditedChanges implements SdkJsonModel {
   final WebhookReleaseEditedChangesTagName? tagName;
   final WebhookReleaseEditedChangesMakeLatest? makeLatest;
 
-  const WebhookReleaseEditedChanges({this.body, this.name, this.tagName, this.makeLatest});
+  const WebhookReleaseEditedChanges(
+      {this.body, this.name, this.tagName, this.makeLatest});
 
   WebhookReleaseEditedChanges Function({
     WebhookReleaseEditedChangesBody? body,
@@ -117,56 +136,82 @@ class WebhookReleaseEditedChanges implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? tagName = sdkOmittedValue,
     Object? makeLatest = sdkOmittedValue,
-  }) => WebhookReleaseEditedChanges(
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhookReleaseEditedChangesBody?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as WebhookReleaseEditedChangesName?,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as WebhookReleaseEditedChangesTagName?,
-    makeLatest: identical(
-      makeLatest,
-      sdkOmittedValue,
-    ) ? this.makeLatest : makeLatest as WebhookReleaseEditedChangesMakeLatest?,
-  );
+  }) =>
+      WebhookReleaseEditedChanges(
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhookReleaseEditedChangesBody?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as WebhookReleaseEditedChangesName?,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as WebhookReleaseEditedChangesTagName?,
+        makeLatest: identical(
+          makeLatest,
+          sdkOmittedValue,
+        )
+            ? this.makeLatest
+            : makeLatest as WebhookReleaseEditedChangesMakeLatest?,
+      );
 
-  factory WebhookReleaseEditedChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookReleaseEditedChanges(
-    body: json['body'] != null ? WebhookReleaseEditedChangesBody.fromJson(json['body'] as Map<String, dynamic>) : null,
-    name: json['name'] != null ? WebhookReleaseEditedChangesName.fromJson(json['name'] as Map<String, dynamic>) : null,
-    tagName: json['tag_name'] != null ? WebhookReleaseEditedChangesTagName.fromJson(
-      json['tag_name'] as Map<String, dynamic>
-    ) : null,
-    makeLatest: json['make_latest'] != null ? WebhookReleaseEditedChangesMakeLatest.fromJson(
-      json['make_latest'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookReleaseEditedChanges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookReleaseEditedChanges(
+            body: json['body'] != null
+                ? WebhookReleaseEditedChangesBody.fromJson(
+                    json['body'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] != null
+                ? WebhookReleaseEditedChangesName.fromJson(
+                    json['name'] as Map<String, dynamic>)
+                : null,
+            tagName: json['tag_name'] != null
+                ? WebhookReleaseEditedChangesTagName.fromJson(
+                    json['tag_name'] as Map<String, dynamic>)
+                : null,
+            makeLatest: json['make_latest'] != null
+                ? WebhookReleaseEditedChangesMakeLatest.fromJson(
+                    json['make_latest'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'body': value.toJson(),
-    if (name case final value?) 'name': value.toJson(),
-    if (tagName case final value?) 'tag_name': value.toJson(),
-    if (makeLatest case final value?) 'make_latest': value.toJson(),
-  };
+        if (body case final value?) 'body': value.toJson(),
+        if (name case final value?) 'name': value.toJson(),
+        if (tagName case final value?) 'tag_name': value.toJson(),
+        if (makeLatest case final value?) 'make_latest': value.toJson(),
+      };
 }
 
 class WebhookReleaseEdited implements SdkJsonModel {
   final WebhookReleaseEditedAction action;
   final WebhookReleaseEditedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
   final WebhooksRelease release;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -201,58 +246,95 @@ class WebhookReleaseEdited implements SdkJsonModel {
     Object? release = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookReleaseEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookReleaseEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookReleaseEditedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    release: identical(release, sdkOmittedValue) ? this.release : release as WebhooksRelease,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookReleaseEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookReleaseEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookReleaseEditedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        release: identical(release, sdkOmittedValue)
+            ? this.release
+            : release as WebhooksRelease,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookReleaseEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookReleaseEdited(
-    action: sdkRequired<WebhookReleaseEditedAction>(
-      json['action'] != null ? WebhookReleaseEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookReleaseEditedChanges>(
-      json['changes'] != null ? WebhookReleaseEditedChanges.fromJson(json['changes'] as Map<String, dynamic>) : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    release: sdkRequired<WebhooksRelease>(
-      json['release'] != null ? WebhooksRelease.fromJson(json['release'] as Map<String, dynamic>) : null,
-      'release',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookReleaseEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookReleaseEdited(
+            action: sdkRequired<WebhookReleaseEditedAction>(
+              json['action'] != null
+                  ? WebhookReleaseEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookReleaseEditedChanges>(
+              json['changes'] != null
+                  ? WebhookReleaseEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            release: sdkRequired<WebhooksRelease>(
+              json['release'] != null
+                  ? WebhooksRelease.fromJson(
+                      json['release'] as Map<String, dynamic>)
+                  : null,
+              'release',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'release': release.toJson(),
-    'repository': repository.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'release': release.toJson(),
+        'repository': repository.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

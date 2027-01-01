@@ -8,27 +8,34 @@ class NullableIssueComment implements SdkJsonModel {
   /// Unique identifier of the issue comment
   final int id;
   final String nodeId;
+
   /// URL for the issue comment
   final String url;
+
   /// Contents of the issue comment
   final String? body;
   final String? bodyText;
   final String? bodyHtml;
   final String htmlUrl;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String createdAt;
   final String updatedAt;
   final String issueUrl;
+
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
   final ReactionRollup? reactions;
+
   /// Context around who pinned an issue comment and when it was pinned.
   final NullablePinnedIssueComment? pin;
+
   /// Details about why an issue comment was minimized.
   final NullableIssueCommentMinimized? minimized;
 
@@ -87,73 +94,120 @@ class NullableIssueComment implements SdkJsonModel {
     Object? reactions = sdkOmittedValue,
     Object? pin = sdkOmittedValue,
     Object? minimized = sdkOmittedValue,
-  }) => NullableIssueComment(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as ReactionRollup?,
-    pin: identical(pin, sdkOmittedValue) ? this.pin : pin as NullablePinnedIssueComment?,
-    minimized: identical(minimized, sdkOmittedValue) ? this.minimized : minimized as NullableIssueCommentMinimized?,
-  );
+  }) =>
+      NullableIssueComment(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as ReactionRollup?,
+        pin: identical(pin, sdkOmittedValue)
+            ? this.pin
+            : pin as NullablePinnedIssueComment?,
+        minimized: identical(minimized, sdkOmittedValue)
+            ? this.minimized
+            : minimized as NullableIssueCommentMinimized?,
+      );
 
-  factory NullableIssueComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableIssueComment(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    body: json['body'] as String?,
-    bodyText: json['body_text'] as String?,
-    bodyHtml: json['body_html'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    authorAssociation: json['author_association'] != null
-      ? AuthorAssociation.fromJson(json['author_association'] as String)
-      : null,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    reactions: json['reactions'] != null ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-    pin: json['pin'] != null ? NullablePinnedIssueComment.fromJson(json['pin'] as Map<String, dynamic>) : null,
-    minimized: json['minimized'] != null ? NullableIssueCommentMinimized.fromJson(
-      json['minimized'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory NullableIssueComment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableIssueComment(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            body: json['body'] as String?,
+            bodyText: json['body_text'] as String?,
+            bodyHtml: json['body_html'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            authorAssociation: json['author_association'] != null
+                ? AuthorAssociation.fromJson(
+                    json['author_association'] as String)
+                : null,
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            reactions: json['reactions'] != null
+                ? ReactionRollup.fromJson(
+                    json['reactions'] as Map<String, dynamic>)
+                : null,
+            pin: json['pin'] != null
+                ? NullablePinnedIssueComment.fromJson(
+                    json['pin'] as Map<String, dynamic>)
+                : null,
+            minimized: json['minimized'] != null
+                ? NullableIssueCommentMinimized.fromJson(
+                    json['minimized'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    if (body case final value?) 'body': value,
-    if (bodyText case final value?) 'body_text': value,
-    if (bodyHtml case final value?) 'body_html': value,
-    'html_url': htmlUrl,
-    'user': user?.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'issue_url': issueUrl,
-    if (authorAssociation case final value?) 'author_association': value.toJson(),
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-    if (reactions case final value?) 'reactions': value.toJson(),
-    if (pin case final value?) 'pin': value.toJson(),
-    if (minimized case final value?) 'minimized': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        if (body case final value?) 'body': value,
+        if (bodyText case final value?) 'body_text': value,
+        if (bodyHtml case final value?) 'body_html': value,
+        'html_url': htmlUrl,
+        'user': user?.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'issue_url': issueUrl,
+        if (authorAssociation case final value?)
+          'author_association': value.toJson(),
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+        if (reactions case final value?) 'reactions': value.toJson(),
+        if (pin case final value?) 'pin': value.toJson(),
+        if (minimized case final value?) 'minimized': value.toJson(),
+      };
 }

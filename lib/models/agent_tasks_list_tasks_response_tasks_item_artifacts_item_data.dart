@@ -4,13 +4,16 @@
 part of 'agent_tasks.dart';
 
 /// A GitHub resource (pull request, issue, etc.)
-class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId implements SdkJsonModel {
+class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId
+    implements SdkJsonModel {
   /// GitHub resource ID
   final int id;
+
   /// GraphQL global ID
   final String? globalId;
 
-  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId({required this.id, this.globalId});
+  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId(
+      {required this.id, this.globalId});
 
   AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId Function({
     int id,
@@ -20,28 +23,36 @@ class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId implements Sdk
   AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId _copyWith({
     Object? id = sdkOmittedValue,
     Object? globalId = sdkOmittedValue,
-  }) => AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    globalId: identical(globalId, sdkOmittedValue) ? this.globalId : globalId as String?,
-  );
+  }) =>
+      AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        globalId: identical(globalId, sdkOmittedValue)
+            ? this.globalId
+            : globalId as String?,
+      );
 
-  factory AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    globalId: json['global_id'] as String?,
-  ), json);
+  factory AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            globalId: json['global_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (globalId case final value?) 'global_id': value,
-  };
+        'id': id,
+        if (globalId case final value?) 'global_id': value,
+      };
 }
 
 /// A Git branch reference
-class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef implements SdkJsonModel {
+class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef
+    implements SdkJsonModel {
   /// Head branch name
   final String headRef;
+
   /// Base branch name
   final String baseRef;
 
@@ -58,52 +69,73 @@ class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef implement
   AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef _copyWith({
     Object? headRef = sdkOmittedValue,
     Object? baseRef = sdkOmittedValue,
-  }) => AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef(
-    headRef: identical(headRef, sdkOmittedValue) ? this.headRef : headRef as String,
-    baseRef: identical(baseRef, sdkOmittedValue) ? this.baseRef : baseRef as String,
-  );
+  }) =>
+      AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef(
+        headRef: identical(headRef, sdkOmittedValue)
+            ? this.headRef
+            : headRef as String,
+        baseRef: identical(baseRef, sdkOmittedValue)
+            ? this.baseRef
+            : baseRef as String,
+      );
 
-  factory AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef(
-    headRef: sdkRequired<String>(json['head_ref'] as String?, 'head_ref'),
-    baseRef: sdkRequired<String>(json['base_ref'] as String?, 'base_ref'),
-  ), json);
+  factory AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef(
+            headRef:
+                sdkRequired<String>(json['head_ref'] as String?, 'head_ref'),
+            baseRef:
+                sdkRequired<String>(json['base_ref'] as String?, 'base_ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'head_ref': headRef,
-    'base_ref': baseRef,
-  };
+        'head_ref': headRef,
+        'base_ref': baseRef,
+      };
 }
 
-sealed class AgentTasksListTasksResponseTasksItemArtifactsItemData extends SdkUnion {
+sealed class AgentTasksListTasksResponseTasksItemArtifactsItemData
+    extends SdkUnion {
   const AgentTasksListTasksResponseTasksItemArtifactsItemData();
-  factory AgentTasksListTasksResponseTasksItemArtifactsItemData.fromJson(Object? json) {
+  factory AgentTasksListTasksResponseTasksItemArtifactsItemData.fromJson(
+      Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<AgentTasksListTasksResponseTasksItemArtifactsItemData>(json, [
+      final closest = sdkClosestMember<
+          AgentTasksListTasksResponseTasksItemArtifactsItemData>(json, [
         () => AgentTasksListTasksResponseTasksItemArtifactsItemDataWithIdModel(
-          AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId.fromJson(json)
-        ),
-        () => AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRefModel(
-          AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef.fromJson(json)
-        ),
+            AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId
+                .fromJson(json)),
+        () =>
+            AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRefModel(
+                AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef
+                    .fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for AgentTasksListTasksResponseTasksItemArtifactsItemData");
+    throw FormatException(
+        "No variant matched for AgentTasksListTasksResponseTasksItemArtifactsItemData");
   }
 }
 
 final class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithIdModel
-  extends AgentTasksListTasksResponseTasksItemArtifactsItemData {
+    extends AgentTasksListTasksResponseTasksItemArtifactsItemData {
   final AgentTasksListTasksResponseTasksItemArtifactsItemDataWithId value;
-  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithIdModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithIdModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRefModel
-  extends AgentTasksListTasksResponseTasksItemArtifactsItemData {
+    extends AgentTasksListTasksResponseTasksItemArtifactsItemData {
   final AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRef value;
-  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRefModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const AgentTasksListTasksResponseTasksItemArtifactsItemDataWithHeadRefModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

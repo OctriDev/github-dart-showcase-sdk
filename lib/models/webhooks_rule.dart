@@ -9,8 +9,10 @@ part of 'webhooks.dart';
 /// `non_admins`, or `everyone`. Actor and build lists are arrays of strings.
 class WebhooksRule implements SdkJsonModel {
   final bool adminEnforced;
-  final WebhooksRuleAllowDeletionsEnforcementLevel allowDeletionsEnforcementLevel;
-  final WebhooksRuleAllowForcePushesEnforcementLevel allowForcePushesEnforcementLevel;
+  final WebhooksRuleAllowDeletionsEnforcementLevel
+      allowDeletionsEnforcementLevel;
+  final WebhooksRuleAllowForcePushesEnforcementLevel
+      allowForcePushesEnforcementLevel;
   final List<String> authorizedActorNames;
   final bool authorizedActorsOnly;
   final bool authorizedDismissalActorsOnly;
@@ -19,26 +21,35 @@ class WebhooksRule implements SdkJsonModel {
   final bool dismissStaleReviewsOnPush;
   final int id;
   final bool ignoreApprovalsFromContributors;
-  final WebhooksRuleLinearHistoryRequirementEnforcementLevel linearHistoryRequirementEnforcementLevel;
+  final WebhooksRuleLinearHistoryRequirementEnforcementLevel
+      linearHistoryRequirementEnforcementLevel;
+
   /// The enforcement level of the branch lock setting. `off` means the branch is not locked, `non_admins` means the
   /// branch is read-only for non_admins, and `everyone` means the branch is read-only for everyone.
   final WebhooksRuleLockBranchEnforcementLevel lockBranchEnforcementLevel;
+
   /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow users to pull
   /// changes from upstream when the branch is locked. This setting is only applicable for forks.
   final bool? lockAllowsForkSync;
   final WebhooksRuleMergeQueueEnforcementLevel mergeQueueEnforcementLevel;
   final String name;
-  final WebhooksRulePullRequestReviewsEnforcementLevel pullRequestReviewsEnforcementLevel;
+  final WebhooksRulePullRequestReviewsEnforcementLevel
+      pullRequestReviewsEnforcementLevel;
   final int repositoryId;
   final bool requireCodeOwnerReview;
+
   /// Whether the most recent push must be approved by someone other than the person who pushed it
   final bool? requireLastPushApproval;
   final int requiredApprovingReviewCount;
-  final WebhooksRuleRequiredConversationResolutionLevel requiredConversationResolutionLevel;
-  final WebhooksRuleRequiredDeploymentsEnforcementLevel requiredDeploymentsEnforcementLevel;
+  final WebhooksRuleRequiredConversationResolutionLevel
+      requiredConversationResolutionLevel;
+  final WebhooksRuleRequiredDeploymentsEnforcementLevel
+      requiredDeploymentsEnforcementLevel;
   final List<String> requiredStatusChecks;
-  final WebhooksRuleRequiredStatusChecksEnforcementLevel requiredStatusChecksEnforcementLevel;
-  final WebhooksRuleSignatureRequirementEnforcementLevel signatureRequirementEnforcementLevel;
+  final WebhooksRuleRequiredStatusChecksEnforcementLevel
+      requiredStatusChecksEnforcementLevel;
+  final WebhooksRuleSignatureRequirementEnforcementLevel
+      signatureRequirementEnforcementLevel;
   final bool strictRequiredStatusChecksPolicy;
   final String updatedAt;
 
@@ -76,7 +87,8 @@ class WebhooksRule implements SdkJsonModel {
   WebhooksRule Function({
     bool adminEnforced,
     WebhooksRuleAllowDeletionsEnforcementLevel allowDeletionsEnforcementLevel,
-    WebhooksRuleAllowForcePushesEnforcementLevel allowForcePushesEnforcementLevel,
+    WebhooksRuleAllowForcePushesEnforcementLevel
+        allowForcePushesEnforcementLevel,
     List<String> authorizedActorNames,
     bool authorizedActorsOnly,
     bool authorizedDismissalActorsOnly,
@@ -85,21 +97,27 @@ class WebhooksRule implements SdkJsonModel {
     bool dismissStaleReviewsOnPush,
     int id,
     bool ignoreApprovalsFromContributors,
-    WebhooksRuleLinearHistoryRequirementEnforcementLevel linearHistoryRequirementEnforcementLevel,
+    WebhooksRuleLinearHistoryRequirementEnforcementLevel
+        linearHistoryRequirementEnforcementLevel,
     WebhooksRuleLockBranchEnforcementLevel lockBranchEnforcementLevel,
     bool? lockAllowsForkSync,
     WebhooksRuleMergeQueueEnforcementLevel mergeQueueEnforcementLevel,
     String name,
-    WebhooksRulePullRequestReviewsEnforcementLevel pullRequestReviewsEnforcementLevel,
+    WebhooksRulePullRequestReviewsEnforcementLevel
+        pullRequestReviewsEnforcementLevel,
     int repositoryId,
     bool requireCodeOwnerReview,
     bool? requireLastPushApproval,
     int requiredApprovingReviewCount,
-    WebhooksRuleRequiredConversationResolutionLevel requiredConversationResolutionLevel,
-    WebhooksRuleRequiredDeploymentsEnforcementLevel requiredDeploymentsEnforcementLevel,
+    WebhooksRuleRequiredConversationResolutionLevel
+        requiredConversationResolutionLevel,
+    WebhooksRuleRequiredDeploymentsEnforcementLevel
+        requiredDeploymentsEnforcementLevel,
     List<String> requiredStatusChecks,
-    WebhooksRuleRequiredStatusChecksEnforcementLevel requiredStatusChecksEnforcementLevel,
-    WebhooksRuleSignatureRequirementEnforcementLevel signatureRequirementEnforcementLevel,
+    WebhooksRuleRequiredStatusChecksEnforcementLevel
+        requiredStatusChecksEnforcementLevel,
+    WebhooksRuleSignatureRequirementEnforcementLevel
+        signatureRequirementEnforcementLevel,
     bool strictRequiredStatusChecksPolicy,
     String updatedAt,
   }) get copyWith => _copyWith;
@@ -133,253 +151,339 @@ class WebhooksRule implements SdkJsonModel {
     Object? signatureRequirementEnforcementLevel = sdkOmittedValue,
     Object? strictRequiredStatusChecksPolicy = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhooksRule(
-    adminEnforced: identical(adminEnforced, sdkOmittedValue) ? this.adminEnforced : adminEnforced as bool,
-    allowDeletionsEnforcementLevel: identical(
-      allowDeletionsEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.allowDeletionsEnforcementLevel
-      : allowDeletionsEnforcementLevel as WebhooksRuleAllowDeletionsEnforcementLevel,
-    allowForcePushesEnforcementLevel: identical(
-      allowForcePushesEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.allowForcePushesEnforcementLevel
-      : allowForcePushesEnforcementLevel as WebhooksRuleAllowForcePushesEnforcementLevel,
-    authorizedActorNames: identical(
-      authorizedActorNames,
-      sdkOmittedValue,
-    ) ? this.authorizedActorNames : authorizedActorNames as List<String>,
-    authorizedActorsOnly: identical(
-      authorizedActorsOnly,
-      sdkOmittedValue,
-    ) ? this.authorizedActorsOnly : authorizedActorsOnly as bool,
-    authorizedDismissalActorsOnly: identical(
-      authorizedDismissalActorsOnly,
-      sdkOmittedValue,
-    ) ? this.authorizedDismissalActorsOnly : authorizedDismissalActorsOnly as bool,
-    createProtected: identical(createProtected, sdkOmittedValue) ? this.createProtected : createProtected as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    dismissStaleReviewsOnPush: identical(
-      dismissStaleReviewsOnPush,
-      sdkOmittedValue,
-    ) ? this.dismissStaleReviewsOnPush : dismissStaleReviewsOnPush as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    ignoreApprovalsFromContributors: identical(
-      ignoreApprovalsFromContributors,
-      sdkOmittedValue,
-    ) ? this.ignoreApprovalsFromContributors : ignoreApprovalsFromContributors as bool,
-    linearHistoryRequirementEnforcementLevel: identical(
-      linearHistoryRequirementEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.linearHistoryRequirementEnforcementLevel
-      : linearHistoryRequirementEnforcementLevel as WebhooksRuleLinearHistoryRequirementEnforcementLevel,
-    lockBranchEnforcementLevel: identical(
-      lockBranchEnforcementLevel,
-      sdkOmittedValue,
-    ) ? this.lockBranchEnforcementLevel : lockBranchEnforcementLevel as WebhooksRuleLockBranchEnforcementLevel,
-    lockAllowsForkSync: identical(
-      lockAllowsForkSync,
-      sdkOmittedValue,
-    ) ? this.lockAllowsForkSync : lockAllowsForkSync as bool?,
-    mergeQueueEnforcementLevel: identical(
-      mergeQueueEnforcementLevel,
-      sdkOmittedValue,
-    ) ? this.mergeQueueEnforcementLevel : mergeQueueEnforcementLevel as WebhooksRuleMergeQueueEnforcementLevel,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    pullRequestReviewsEnforcementLevel: identical(
-      pullRequestReviewsEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewsEnforcementLevel
-      : pullRequestReviewsEnforcementLevel as WebhooksRulePullRequestReviewsEnforcementLevel,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int,
-    requireCodeOwnerReview: identical(
-      requireCodeOwnerReview,
-      sdkOmittedValue,
-    ) ? this.requireCodeOwnerReview : requireCodeOwnerReview as bool,
-    requireLastPushApproval: identical(
-      requireLastPushApproval,
-      sdkOmittedValue,
-    ) ? this.requireLastPushApproval : requireLastPushApproval as bool?,
-    requiredApprovingReviewCount: identical(
-      requiredApprovingReviewCount,
-      sdkOmittedValue,
-    ) ? this.requiredApprovingReviewCount : requiredApprovingReviewCount as int,
-    requiredConversationResolutionLevel: identical(
-      requiredConversationResolutionLevel,
-      sdkOmittedValue,
-    )
-      ? this.requiredConversationResolutionLevel
-      : requiredConversationResolutionLevel as WebhooksRuleRequiredConversationResolutionLevel,
-    requiredDeploymentsEnforcementLevel: identical(
-      requiredDeploymentsEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.requiredDeploymentsEnforcementLevel
-      : requiredDeploymentsEnforcementLevel as WebhooksRuleRequiredDeploymentsEnforcementLevel,
-    requiredStatusChecks: identical(
-      requiredStatusChecks,
-      sdkOmittedValue,
-    ) ? this.requiredStatusChecks : requiredStatusChecks as List<String>,
-    requiredStatusChecksEnforcementLevel: identical(
-      requiredStatusChecksEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.requiredStatusChecksEnforcementLevel
-      : requiredStatusChecksEnforcementLevel as WebhooksRuleRequiredStatusChecksEnforcementLevel,
-    signatureRequirementEnforcementLevel: identical(
-      signatureRequirementEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.signatureRequirementEnforcementLevel
-      : signatureRequirementEnforcementLevel as WebhooksRuleSignatureRequirementEnforcementLevel,
-    strictRequiredStatusChecksPolicy: identical(
-      strictRequiredStatusChecksPolicy,
-      sdkOmittedValue,
-    ) ? this.strictRequiredStatusChecksPolicy : strictRequiredStatusChecksPolicy as bool,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhooksRule(
+        adminEnforced: identical(adminEnforced, sdkOmittedValue)
+            ? this.adminEnforced
+            : adminEnforced as bool,
+        allowDeletionsEnforcementLevel: identical(
+          allowDeletionsEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.allowDeletionsEnforcementLevel
+            : allowDeletionsEnforcementLevel
+                as WebhooksRuleAllowDeletionsEnforcementLevel,
+        allowForcePushesEnforcementLevel: identical(
+          allowForcePushesEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.allowForcePushesEnforcementLevel
+            : allowForcePushesEnforcementLevel
+                as WebhooksRuleAllowForcePushesEnforcementLevel,
+        authorizedActorNames: identical(
+          authorizedActorNames,
+          sdkOmittedValue,
+        )
+            ? this.authorizedActorNames
+            : authorizedActorNames as List<String>,
+        authorizedActorsOnly: identical(
+          authorizedActorsOnly,
+          sdkOmittedValue,
+        )
+            ? this.authorizedActorsOnly
+            : authorizedActorsOnly as bool,
+        authorizedDismissalActorsOnly: identical(
+          authorizedDismissalActorsOnly,
+          sdkOmittedValue,
+        )
+            ? this.authorizedDismissalActorsOnly
+            : authorizedDismissalActorsOnly as bool,
+        createProtected: identical(createProtected, sdkOmittedValue)
+            ? this.createProtected
+            : createProtected as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        dismissStaleReviewsOnPush: identical(
+          dismissStaleReviewsOnPush,
+          sdkOmittedValue,
+        )
+            ? this.dismissStaleReviewsOnPush
+            : dismissStaleReviewsOnPush as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        ignoreApprovalsFromContributors: identical(
+          ignoreApprovalsFromContributors,
+          sdkOmittedValue,
+        )
+            ? this.ignoreApprovalsFromContributors
+            : ignoreApprovalsFromContributors as bool,
+        linearHistoryRequirementEnforcementLevel: identical(
+          linearHistoryRequirementEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.linearHistoryRequirementEnforcementLevel
+            : linearHistoryRequirementEnforcementLevel
+                as WebhooksRuleLinearHistoryRequirementEnforcementLevel,
+        lockBranchEnforcementLevel: identical(
+          lockBranchEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.lockBranchEnforcementLevel
+            : lockBranchEnforcementLevel
+                as WebhooksRuleLockBranchEnforcementLevel,
+        lockAllowsForkSync: identical(
+          lockAllowsForkSync,
+          sdkOmittedValue,
+        )
+            ? this.lockAllowsForkSync
+            : lockAllowsForkSync as bool?,
+        mergeQueueEnforcementLevel: identical(
+          mergeQueueEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.mergeQueueEnforcementLevel
+            : mergeQueueEnforcementLevel
+                as WebhooksRuleMergeQueueEnforcementLevel,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        pullRequestReviewsEnforcementLevel: identical(
+          pullRequestReviewsEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewsEnforcementLevel
+            : pullRequestReviewsEnforcementLevel
+                as WebhooksRulePullRequestReviewsEnforcementLevel,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int,
+        requireCodeOwnerReview: identical(
+          requireCodeOwnerReview,
+          sdkOmittedValue,
+        )
+            ? this.requireCodeOwnerReview
+            : requireCodeOwnerReview as bool,
+        requireLastPushApproval: identical(
+          requireLastPushApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireLastPushApproval
+            : requireLastPushApproval as bool?,
+        requiredApprovingReviewCount: identical(
+          requiredApprovingReviewCount,
+          sdkOmittedValue,
+        )
+            ? this.requiredApprovingReviewCount
+            : requiredApprovingReviewCount as int,
+        requiredConversationResolutionLevel: identical(
+          requiredConversationResolutionLevel,
+          sdkOmittedValue,
+        )
+            ? this.requiredConversationResolutionLevel
+            : requiredConversationResolutionLevel
+                as WebhooksRuleRequiredConversationResolutionLevel,
+        requiredDeploymentsEnforcementLevel: identical(
+          requiredDeploymentsEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.requiredDeploymentsEnforcementLevel
+            : requiredDeploymentsEnforcementLevel
+                as WebhooksRuleRequiredDeploymentsEnforcementLevel,
+        requiredStatusChecks: identical(
+          requiredStatusChecks,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecks
+            : requiredStatusChecks as List<String>,
+        requiredStatusChecksEnforcementLevel: identical(
+          requiredStatusChecksEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecksEnforcementLevel
+            : requiredStatusChecksEnforcementLevel
+                as WebhooksRuleRequiredStatusChecksEnforcementLevel,
+        signatureRequirementEnforcementLevel: identical(
+          signatureRequirementEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.signatureRequirementEnforcementLevel
+            : signatureRequirementEnforcementLevel
+                as WebhooksRuleSignatureRequirementEnforcementLevel,
+        strictRequiredStatusChecksPolicy: identical(
+          strictRequiredStatusChecksPolicy,
+          sdkOmittedValue,
+        )
+            ? this.strictRequiredStatusChecksPolicy
+            : strictRequiredStatusChecksPolicy as bool,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory WebhooksRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRule(
-    adminEnforced: sdkRequired<bool>(json['admin_enforced'] as bool?, 'admin_enforced'),
-    allowDeletionsEnforcementLevel: sdkRequired<WebhooksRuleAllowDeletionsEnforcementLevel>(
-      json['allow_deletions_enforcement_level'] != null ? WebhooksRuleAllowDeletionsEnforcementLevel.fromJson(
-        json['allow_deletions_enforcement_level'] as String
-      ) : null,
-      'allow_deletions_enforcement_level',
-    ),
-    allowForcePushesEnforcementLevel: sdkRequired<WebhooksRuleAllowForcePushesEnforcementLevel>(
-      json['allow_force_pushes_enforcement_level'] != null ? WebhooksRuleAllowForcePushesEnforcementLevel.fromJson(
-        json['allow_force_pushes_enforcement_level'] as String
-      ) : null,
-      'allow_force_pushes_enforcement_level',
-    ),
-    authorizedActorNames: sdkRequired<List<String>>(
-      (json['authorized_actor_names'] as List?)?.map((e) => e as String).toList(),
-      'authorized_actor_names',
-    ),
-    authorizedActorsOnly: sdkRequired<bool>(json['authorized_actors_only'] as bool?, 'authorized_actors_only'),
-    authorizedDismissalActorsOnly: sdkRequired<bool>(
-      json['authorized_dismissal_actors_only'] as bool?,
-      'authorized_dismissal_actors_only',
-    ),
-    createProtected: json['create_protected'] as bool?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    dismissStaleReviewsOnPush: sdkRequired<bool>(
-      json['dismiss_stale_reviews_on_push'] as bool?,
-      'dismiss_stale_reviews_on_push',
-    ),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    ignoreApprovalsFromContributors: sdkRequired<bool>(
-      json['ignore_approvals_from_contributors'] as bool?,
-      'ignore_approvals_from_contributors',
-    ),
-    linearHistoryRequirementEnforcementLevel: sdkRequired<WebhooksRuleLinearHistoryRequirementEnforcementLevel>(
-      json[
-        'linear_history_requirement_enforcement_level'
-      ] != null ? WebhooksRuleLinearHistoryRequirementEnforcementLevel.fromJson(
-        json['linear_history_requirement_enforcement_level'] as String
-      ) : null,
-      'linear_history_requirement_enforcement_level',
-    ),
-    lockBranchEnforcementLevel: sdkRequired<WebhooksRuleLockBranchEnforcementLevel>(
-      json['lock_branch_enforcement_level'] != null ? WebhooksRuleLockBranchEnforcementLevel.fromJson(
-        json['lock_branch_enforcement_level'] as String
-      ) : null,
-      'lock_branch_enforcement_level',
-    ),
-    lockAllowsForkSync: json['lock_allows_fork_sync'] as bool?,
-    mergeQueueEnforcementLevel: sdkRequired<WebhooksRuleMergeQueueEnforcementLevel>(
-      json['merge_queue_enforcement_level'] != null ? WebhooksRuleMergeQueueEnforcementLevel.fromJson(
-        json['merge_queue_enforcement_level'] as String
-      ) : null,
-      'merge_queue_enforcement_level',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    pullRequestReviewsEnforcementLevel: sdkRequired<WebhooksRulePullRequestReviewsEnforcementLevel>(
-      json['pull_request_reviews_enforcement_level'] != null ? WebhooksRulePullRequestReviewsEnforcementLevel.fromJson(
-        json['pull_request_reviews_enforcement_level'] as String
-      ) : null,
-      'pull_request_reviews_enforcement_level',
-    ),
-    repositoryId: sdkRequired<int>((json['repository_id'] as num?)?.toInt(), 'repository_id'),
-    requireCodeOwnerReview: sdkRequired<bool>(json['require_code_owner_review'] as bool?, 'require_code_owner_review'),
-    requireLastPushApproval: json['require_last_push_approval'] as bool?,
-    requiredApprovingReviewCount: sdkRequired<int>(
-      (json['required_approving_review_count'] as num?)?.toInt(),
-      'required_approving_review_count',
-    ),
-    requiredConversationResolutionLevel: sdkRequired<WebhooksRuleRequiredConversationResolutionLevel>(
-      json['required_conversation_resolution_level'] != null ? WebhooksRuleRequiredConversationResolutionLevel.fromJson(
-        json['required_conversation_resolution_level'] as String
-      ) : null,
-      'required_conversation_resolution_level',
-    ),
-    requiredDeploymentsEnforcementLevel: sdkRequired<WebhooksRuleRequiredDeploymentsEnforcementLevel>(
-      json['required_deployments_enforcement_level'] != null ? WebhooksRuleRequiredDeploymentsEnforcementLevel.fromJson(
-        json['required_deployments_enforcement_level'] as String
-      ) : null,
-      'required_deployments_enforcement_level',
-    ),
-    requiredStatusChecks: sdkRequired<List<String>>(
-      (json['required_status_checks'] as List?)?.map((e) => e as String).toList(),
-      'required_status_checks',
-    ),
-    requiredStatusChecksEnforcementLevel: sdkRequired<WebhooksRuleRequiredStatusChecksEnforcementLevel>(
-      json[
-        'required_status_checks_enforcement_level'
-      ] != null ? WebhooksRuleRequiredStatusChecksEnforcementLevel.fromJson(
-        json['required_status_checks_enforcement_level'] as String
-      ) : null,
-      'required_status_checks_enforcement_level',
-    ),
-    signatureRequirementEnforcementLevel: sdkRequired<WebhooksRuleSignatureRequirementEnforcementLevel>(
-      json[
-        'signature_requirement_enforcement_level'
-      ] != null ? WebhooksRuleSignatureRequirementEnforcementLevel.fromJson(
-        json['signature_requirement_enforcement_level'] as String
-      ) : null,
-      'signature_requirement_enforcement_level',
-    ),
-    strictRequiredStatusChecksPolicy: sdkRequired<bool>(
-      json['strict_required_status_checks_policy'] as bool?,
-      'strict_required_status_checks_policy',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory WebhooksRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksRule(
+        adminEnforced: sdkRequired<bool>(
+            json['admin_enforced'] as bool?, 'admin_enforced'),
+        allowDeletionsEnforcementLevel:
+            sdkRequired<WebhooksRuleAllowDeletionsEnforcementLevel>(
+          json['allow_deletions_enforcement_level'] != null
+              ? WebhooksRuleAllowDeletionsEnforcementLevel.fromJson(
+                  json['allow_deletions_enforcement_level'] as String)
+              : null,
+          'allow_deletions_enforcement_level',
+        ),
+        allowForcePushesEnforcementLevel:
+            sdkRequired<WebhooksRuleAllowForcePushesEnforcementLevel>(
+          json['allow_force_pushes_enforcement_level'] != null
+              ? WebhooksRuleAllowForcePushesEnforcementLevel.fromJson(
+                  json['allow_force_pushes_enforcement_level'] as String)
+              : null,
+          'allow_force_pushes_enforcement_level',
+        ),
+        authorizedActorNames: sdkRequired<List<String>>(
+          (json['authorized_actor_names'] as List?)
+              ?.map((e) => e as String)
+              .toList(),
+          'authorized_actor_names',
+        ),
+        authorizedActorsOnly: sdkRequired<bool>(
+            json['authorized_actors_only'] as bool?, 'authorized_actors_only'),
+        authorizedDismissalActorsOnly: sdkRequired<bool>(
+          json['authorized_dismissal_actors_only'] as bool?,
+          'authorized_dismissal_actors_only',
+        ),
+        createProtected: json['create_protected'] as bool?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        dismissStaleReviewsOnPush: sdkRequired<bool>(
+          json['dismiss_stale_reviews_on_push'] as bool?,
+          'dismiss_stale_reviews_on_push',
+        ),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        ignoreApprovalsFromContributors: sdkRequired<bool>(
+          json['ignore_approvals_from_contributors'] as bool?,
+          'ignore_approvals_from_contributors',
+        ),
+        linearHistoryRequirementEnforcementLevel:
+            sdkRequired<WebhooksRuleLinearHistoryRequirementEnforcementLevel>(
+          json['linear_history_requirement_enforcement_level'] != null
+              ? WebhooksRuleLinearHistoryRequirementEnforcementLevel.fromJson(
+                  json['linear_history_requirement_enforcement_level']
+                      as String)
+              : null,
+          'linear_history_requirement_enforcement_level',
+        ),
+        lockBranchEnforcementLevel:
+            sdkRequired<WebhooksRuleLockBranchEnforcementLevel>(
+          json['lock_branch_enforcement_level'] != null
+              ? WebhooksRuleLockBranchEnforcementLevel.fromJson(
+                  json['lock_branch_enforcement_level'] as String)
+              : null,
+          'lock_branch_enforcement_level',
+        ),
+        lockAllowsForkSync: json['lock_allows_fork_sync'] as bool?,
+        mergeQueueEnforcementLevel:
+            sdkRequired<WebhooksRuleMergeQueueEnforcementLevel>(
+          json['merge_queue_enforcement_level'] != null
+              ? WebhooksRuleMergeQueueEnforcementLevel.fromJson(
+                  json['merge_queue_enforcement_level'] as String)
+              : null,
+          'merge_queue_enforcement_level',
+        ),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        pullRequestReviewsEnforcementLevel:
+            sdkRequired<WebhooksRulePullRequestReviewsEnforcementLevel>(
+          json['pull_request_reviews_enforcement_level'] != null
+              ? WebhooksRulePullRequestReviewsEnforcementLevel.fromJson(
+                  json['pull_request_reviews_enforcement_level'] as String)
+              : null,
+          'pull_request_reviews_enforcement_level',
+        ),
+        repositoryId: sdkRequired<int>(
+            (json['repository_id'] as num?)?.toInt(), 'repository_id'),
+        requireCodeOwnerReview: sdkRequired<bool>(
+            json['require_code_owner_review'] as bool?,
+            'require_code_owner_review'),
+        requireLastPushApproval: json['require_last_push_approval'] as bool?,
+        requiredApprovingReviewCount: sdkRequired<int>(
+          (json['required_approving_review_count'] as num?)?.toInt(),
+          'required_approving_review_count',
+        ),
+        requiredConversationResolutionLevel:
+            sdkRequired<WebhooksRuleRequiredConversationResolutionLevel>(
+          json['required_conversation_resolution_level'] != null
+              ? WebhooksRuleRequiredConversationResolutionLevel.fromJson(
+                  json['required_conversation_resolution_level'] as String)
+              : null,
+          'required_conversation_resolution_level',
+        ),
+        requiredDeploymentsEnforcementLevel:
+            sdkRequired<WebhooksRuleRequiredDeploymentsEnforcementLevel>(
+          json['required_deployments_enforcement_level'] != null
+              ? WebhooksRuleRequiredDeploymentsEnforcementLevel.fromJson(
+                  json['required_deployments_enforcement_level'] as String)
+              : null,
+          'required_deployments_enforcement_level',
+        ),
+        requiredStatusChecks: sdkRequired<List<String>>(
+          (json['required_status_checks'] as List?)
+              ?.map((e) => e as String)
+              .toList(),
+          'required_status_checks',
+        ),
+        requiredStatusChecksEnforcementLevel:
+            sdkRequired<WebhooksRuleRequiredStatusChecksEnforcementLevel>(
+          json['required_status_checks_enforcement_level'] != null
+              ? WebhooksRuleRequiredStatusChecksEnforcementLevel.fromJson(
+                  json['required_status_checks_enforcement_level'] as String)
+              : null,
+          'required_status_checks_enforcement_level',
+        ),
+        signatureRequirementEnforcementLevel:
+            sdkRequired<WebhooksRuleSignatureRequirementEnforcementLevel>(
+          json['signature_requirement_enforcement_level'] != null
+              ? WebhooksRuleSignatureRequirementEnforcementLevel.fromJson(
+                  json['signature_requirement_enforcement_level'] as String)
+              : null,
+          'signature_requirement_enforcement_level',
+        ),
+        strictRequiredStatusChecksPolicy: sdkRequired<bool>(
+          json['strict_required_status_checks_policy'] as bool?,
+          'strict_required_status_checks_policy',
+        ),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin_enforced': adminEnforced,
-    'allow_deletions_enforcement_level': allowDeletionsEnforcementLevel.toJson(),
-    'allow_force_pushes_enforcement_level': allowForcePushesEnforcementLevel.toJson(),
-    'authorized_actor_names': authorizedActorNames,
-    'authorized_actors_only': authorizedActorsOnly,
-    'authorized_dismissal_actors_only': authorizedDismissalActorsOnly,
-    if (createProtected case final value?) 'create_protected': value,
-    'created_at': createdAt,
-    'dismiss_stale_reviews_on_push': dismissStaleReviewsOnPush,
-    'id': id,
-    'ignore_approvals_from_contributors': ignoreApprovalsFromContributors,
-    'linear_history_requirement_enforcement_level': linearHistoryRequirementEnforcementLevel.toJson(),
-    'lock_branch_enforcement_level': lockBranchEnforcementLevel.toJson(),
-    if (lockAllowsForkSync case final value?) 'lock_allows_fork_sync': value,
-    'merge_queue_enforcement_level': mergeQueueEnforcementLevel.toJson(),
-    'name': name,
-    'pull_request_reviews_enforcement_level': pullRequestReviewsEnforcementLevel.toJson(),
-    'repository_id': repositoryId,
-    'require_code_owner_review': requireCodeOwnerReview,
-    if (requireLastPushApproval case final value?) 'require_last_push_approval': value,
-    'required_approving_review_count': requiredApprovingReviewCount,
-    'required_conversation_resolution_level': requiredConversationResolutionLevel.toJson(),
-    'required_deployments_enforcement_level': requiredDeploymentsEnforcementLevel.toJson(),
-    'required_status_checks': requiredStatusChecks,
-    'required_status_checks_enforcement_level': requiredStatusChecksEnforcementLevel.toJson(),
-    'signature_requirement_enforcement_level': signatureRequirementEnforcementLevel.toJson(),
-    'strict_required_status_checks_policy': strictRequiredStatusChecksPolicy,
-    'updated_at': updatedAt,
-  };
+        'admin_enforced': adminEnforced,
+        'allow_deletions_enforcement_level':
+            allowDeletionsEnforcementLevel.toJson(),
+        'allow_force_pushes_enforcement_level':
+            allowForcePushesEnforcementLevel.toJson(),
+        'authorized_actor_names': authorizedActorNames,
+        'authorized_actors_only': authorizedActorsOnly,
+        'authorized_dismissal_actors_only': authorizedDismissalActorsOnly,
+        if (createProtected case final value?) 'create_protected': value,
+        'created_at': createdAt,
+        'dismiss_stale_reviews_on_push': dismissStaleReviewsOnPush,
+        'id': id,
+        'ignore_approvals_from_contributors': ignoreApprovalsFromContributors,
+        'linear_history_requirement_enforcement_level':
+            linearHistoryRequirementEnforcementLevel.toJson(),
+        'lock_branch_enforcement_level': lockBranchEnforcementLevel.toJson(),
+        if (lockAllowsForkSync case final value?)
+          'lock_allows_fork_sync': value,
+        'merge_queue_enforcement_level': mergeQueueEnforcementLevel.toJson(),
+        'name': name,
+        'pull_request_reviews_enforcement_level':
+            pullRequestReviewsEnforcementLevel.toJson(),
+        'repository_id': repositoryId,
+        'require_code_owner_review': requireCodeOwnerReview,
+        if (requireLastPushApproval case final value?)
+          'require_last_push_approval': value,
+        'required_approving_review_count': requiredApprovingReviewCount,
+        'required_conversation_resolution_level':
+            requiredConversationResolutionLevel.toJson(),
+        'required_deployments_enforcement_level':
+            requiredDeploymentsEnforcementLevel.toJson(),
+        'required_status_checks': requiredStatusChecks,
+        'required_status_checks_enforcement_level':
+            requiredStatusChecksEnforcementLevel.toJson(),
+        'signature_requirement_enforcement_level':
+            signatureRequirementEnforcementLevel.toJson(),
+        'strict_required_status_checks_policy':
+            strictRequiredStatusChecksPolicy,
+        'updated_at': updatedAt,
+      };
 }

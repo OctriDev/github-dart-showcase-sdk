@@ -30,19 +30,19 @@ import '../types.dart';
 ///   `false`.
 /// [since] Only show tasks updated at or after this time (ISO 8601 timestamp)
 /// [creatorId] Filter tasks by creator user ID. Accepts one or more user IDs.
-Future<AgentTasksListTasksForRepoResponse>
-    agentTasksListTasksForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        AgentTasksListTasksForRepoSort? sort,
-        AgentTasksListTasksForRepoDirection? direction,
-        String? state,
-        bool? isArchived,
-        String? since,
-        List<int>? creatorId,
-        RequestOptions? requestOptions}) async {
+Future<AgentTasksListTasksForRepoResponse> agentTasksListTasksForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    AgentTasksListTasksForRepoSort? sort,
+    AgentTasksListTasksForRepoDirection? direction,
+    String? state,
+    bool? isArchived,
+    String? since,
+    List<int>? creatorId,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
@@ -53,7 +53,8 @@ Future<AgentTasksListTasksForRepoResponse>
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<AgentTasksListTasksForRepoResponse>('GET',
+  return (await sdkRequest<AgentTasksListTasksForRepoResponse>(
+          'GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/tasks',
           config: config,
@@ -68,14 +69,24 @@ Future<AgentTasksListTasksForRepoResponse>
             'creator_id': creatorId
           },
           operationId: 'agentTasksListTasksForRepo',
-          fromJsonRaw: (value) => AgentTasksListTasksForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentTasksListTasksForRepoResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentTasksListTasksForRepoBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentTasksListTasksForRepoUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentTasksListTasksForRepoPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentTasksListTasksForRepoNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentTasksListTasksForRepoUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentTasksListTasksForRepoBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentTasksListTasksForRepoUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '403': (value) =>
+                AgentTasksListTasksForRepoPermissionDeniedError.fromJson(
+                    value as Map<String, dynamic>),
+            '404': (value) => AgentTasksListTasksForRepoNotFoundError.fromJson(
+                value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentTasksListTasksForRepoUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -107,18 +118,19 @@ Future<AgentTasksListTasksForRepoResponse>
 /// [headRef] Head ref for existing branch/PR. If provided with `base_ref`, the
 ///   agent looks up open PR context for `head_ref` targeting `base_ref` and
 ///   commits to `head_ref` instead of creating a new branch.
-Future<AgentTasksCreateTaskInRepoResponse>
-    agentTasksCreateTaskInRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String prompt,
-        String? model,
-        String? customAgent,
-        bool? createPullRequest,
-        String? baseRef,
-        String? headRef,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentTasksCreateTaskInRepoResponse>('POST',
+Future<AgentTasksCreateTaskInRepoResponse> agentTasksCreateTaskInRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String prompt,
+    String? model,
+    String? customAgent,
+    bool? createPullRequest,
+    String? baseRef,
+    String? headRef,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AgentTasksCreateTaskInRepoResponse>(
+          'POST',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/tasks',
           config: config,
@@ -131,13 +143,22 @@ Future<AgentTasksCreateTaskInRepoResponse>
             'head_ref': SdkUtils.optional(headRef)
           },
           operationId: 'agentTasksCreateTaskInRepo',
-          fromJsonRaw: (value) => AgentTasksCreateTaskInRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentTasksCreateTaskInRepoResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentTasksCreateTaskInRepoBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentTasksCreateTaskInRepoUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentTasksCreateTaskInRepoPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentTasksCreateTaskInRepoUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                AgentTasksCreateTaskInRepoBadRequestError.fromJson(
+                    value as Map<String, dynamic>),
+            '401': (value) =>
+                AgentTasksCreateTaskInRepoUnauthorizedError.fromJson(
+                    value as Map<String, dynamic>),
+            '403': (value) =>
+                AgentTasksCreateTaskInRepoPermissionDeniedError.fromJson(
+                    value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentTasksCreateTaskInRepoUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -154,27 +175,37 @@ Future<AgentTasksCreateTaskInRepoResponse>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository. The name is not case sensitive.
 /// [taskId] The unique identifier of the task.
-Future<AgentTasksGetTaskByRepoAndIdResponse>
-    agentTasksGetTaskByRepoAndId(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String taskId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentTasksGetTaskByRepoAndIdResponse>('GET',
+Future<AgentTasksGetTaskByRepoAndIdResponse> agentTasksGetTaskByRepoAndId(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String taskId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AgentTasksGetTaskByRepoAndIdResponse>(
+          'GET',
           '/agents/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/tasks'
               '/${SdkUtils.pathSegment('task_id', taskId)}',
           config: config,
           operationId: 'agentTasksGetTaskByRepoAndId',
-          fromJsonRaw: (value) => AgentTasksGetTaskByRepoAndIdResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentTasksGetTaskByRepoAndIdResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentTasksGetTaskByRepoAndIdBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentTasksGetTaskByRepoAndIdUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentTasksGetTaskByRepoAndIdPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentTasksGetTaskByRepoAndIdNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentTasksGetTaskByRepoAndIdUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => AgentTasksGetTaskByRepoAndIdBadRequestError.fromJson(
+            value as Map<String, dynamic>),
+        '401': (value) =>
+            AgentTasksGetTaskByRepoAndIdUnauthorizedError.fromJson(
+                value as Map<String, dynamic>),
+        '403': (value) =>
+            AgentTasksGetTaskByRepoAndIdPermissionDeniedError.fromJson(
+                value as Map<String, dynamic>),
+        '404': (value) => AgentTasksGetTaskByRepoAndIdNotFoundError.fromJson(
+            value as Map<String, dynamic>),
+        '422': (value) =>
+            AgentTasksGetTaskByRepoAndIdUnprocessableEntityError.fromJson(
+                value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -229,13 +260,19 @@ Future<AgentTasksListTasksResponse> agentTasksListTasks(ClientConfig config,
             'since': since
           },
           operationId: 'agentTasksListTasks',
-          fromJsonRaw: (value) => AgentTasksListTasksResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentTasksListTasksResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentTasksListTasksBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentTasksListTasksUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentTasksListTasksPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentTasksListTasksUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) => AgentTasksListTasksBadRequestError.fromJson(
+                value as Map<String, dynamic>),
+            '401': (value) => AgentTasksListTasksUnauthorizedError.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) => AgentTasksListTasksPermissionDeniedError.fromJson(
+                value as Map<String, dynamic>),
+            '422': (value) =>
+                AgentTasksListTasksUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -256,14 +293,21 @@ Future<AgentTasksGetTaskByIdResponse> agentTasksGetTaskById(ClientConfig config,
           'GET', '/agents/tasks/${SdkUtils.pathSegment('task_id', taskId)}',
           config: config,
           operationId: 'agentTasksGetTaskById',
-          fromJsonRaw: (value) => AgentTasksGetTaskByIdResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentTasksGetTaskByIdResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => AgentTasksGetTaskByIdBadRequestError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => AgentTasksGetTaskByIdUnauthorizedError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => AgentTasksGetTaskByIdPermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => AgentTasksGetTaskByIdNotFoundError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => AgentTasksGetTaskByIdUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => AgentTasksGetTaskByIdBadRequestError.fromJson(
+            value as Map<String, dynamic>),
+        '401': (value) => AgentTasksGetTaskByIdUnauthorizedError.fromJson(
+            value as Map<String, dynamic>),
+        '403': (value) => AgentTasksGetTaskByIdPermissionDeniedError.fromJson(
+            value as Map<String, dynamic>),
+        '404': (value) => AgentTasksGetTaskByIdNotFoundError.fromJson(
+            value as Map<String, dynamic>),
+        '422': (value) =>
+            AgentTasksGetTaskByIdUnprocessableEntityError.fromJson(
+                value as Map<String, dynamic>),
+      }))
       .data;
 }

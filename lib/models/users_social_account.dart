@@ -10,21 +10,29 @@ class SocialAccount implements SdkJsonModel {
 
   const SocialAccount({required this.provider, required this.url});
 
-  SocialAccount Function({String provider, String url}) get copyWith => _copyWith;
+  SocialAccount Function({String provider, String url}) get copyWith =>
+      _copyWith;
 
-  SocialAccount _copyWith({Object? provider = sdkOmittedValue, Object? url = sdkOmittedValue}) => SocialAccount(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  SocialAccount _copyWith(
+          {Object? provider = sdkOmittedValue,
+          Object? url = sdkOmittedValue}) =>
+      SocialAccount(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory SocialAccount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SocialAccount(
-    provider: sdkRequired<String>(json['provider'] as String?, 'provider'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory SocialAccount.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SocialAccount(
+        provider: sdkRequired<String>(json['provider'] as String?, 'provider'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'provider': provider,
-    'url': url,
-  };
+        'provider': provider,
+        'url': url,
+      };
 }

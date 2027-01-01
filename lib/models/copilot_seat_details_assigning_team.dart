@@ -9,22 +9,30 @@ sealed class CopilotSeatDetailsAssigningTeam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CopilotSeatDetailsAssigningTeam>(json, [
         () => CopilotSeatDetailsAssigningTeamTeam(Team.fromJson(json)),
-        () => CopilotSeatDetailsAssigningTeamEnterprise(EnterpriseTeam.fromJson(json)),
+        () => CopilotSeatDetailsAssigningTeamEnterprise(
+            EnterpriseTeam.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for CopilotSeatDetailsAssigningTeam");
+    throw FormatException(
+        "No variant matched for CopilotSeatDetailsAssigningTeam");
   }
 }
 
-final class CopilotSeatDetailsAssigningTeamTeam extends CopilotSeatDetailsAssigningTeam {
+final class CopilotSeatDetailsAssigningTeamTeam
+    extends CopilotSeatDetailsAssigningTeam {
   final Team value;
   const CopilotSeatDetailsAssigningTeamTeam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CopilotSeatDetailsAssigningTeamEnterprise extends CopilotSeatDetailsAssigningTeam {
+final class CopilotSeatDetailsAssigningTeamEnterprise
+    extends CopilotSeatDetailsAssigningTeam {
   final EnterpriseTeam value;
   const CopilotSeatDetailsAssigningTeamEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

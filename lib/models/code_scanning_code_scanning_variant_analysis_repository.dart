@@ -7,10 +7,13 @@ part of 'code_scanning_code_scanning_variant.dart';
 class CodeScanningVariantAnalysisRepository implements SdkJsonModel {
   /// A unique identifier of the repository.
   final int id;
+
   /// The name of the repository.
   final String name;
+
   /// The full, globally unique, name of the repository.
   final String fullName;
+
   /// Whether the repository is private.
   final bool private;
   final int stargazersCount;
@@ -41,32 +44,47 @@ class CodeScanningVariantAnalysisRepository implements SdkJsonModel {
     Object? private = sdkOmittedValue,
     Object? stargazersCount = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisRepository(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool,
-    stargazersCount: identical(stargazersCount, sdkOmittedValue) ? this.stargazersCount : stargazersCount as int,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      CodeScanningVariantAnalysisRepository(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool,
+        stargazersCount: identical(stargazersCount, sdkOmittedValue)
+            ? this.stargazersCount
+            : stargazersCount as int,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory CodeScanningVariantAnalysisRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisRepository(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    private: sdkRequired<bool>(json['private'] as bool?, 'private'),
-    stargazersCount: sdkRequired<int>((json['stargazers_count'] as num?)?.toInt(), 'stargazers_count'),
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory CodeScanningVariantAnalysisRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisRepository(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            private: sdkRequired<bool>(json['private'] as bool?, 'private'),
+            stargazersCount: sdkRequired<int>(
+                (json['stargazers_count'] as num?)?.toInt(),
+                'stargazers_count'),
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'full_name': fullName,
-    'private': private,
-    'stargazers_count': stargazersCount,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'name': name,
+        'full_name': fullName,
+        'private': private,
+        'stargazers_count': stargazersCount,
+        'updated_at': updatedAt,
+      };
 }

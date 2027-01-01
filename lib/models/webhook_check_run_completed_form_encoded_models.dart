@@ -10,21 +10,27 @@ class WebhookCheckRunCompletedFormEncoded implements SdkJsonModel {
 
   const WebhookCheckRunCompletedFormEncoded({required this.payload});
 
-  WebhookCheckRunCompletedFormEncoded Function({String payload}) get copyWith => _copyWith;
+  WebhookCheckRunCompletedFormEncoded Function({String payload}) get copyWith =>
+      _copyWith;
 
   WebhookCheckRunCompletedFormEncoded _copyWith(
-    {Object? payload = sdkOmittedValue}
-  ) => WebhookCheckRunCompletedFormEncoded(
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String,
-  );
+          {Object? payload = sdkOmittedValue}) =>
+      WebhookCheckRunCompletedFormEncoded(
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String,
+      );
 
-  factory WebhookCheckRunCompletedFormEncoded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckRunCompletedFormEncoded(
-    payload: sdkRequired<String>(json['payload'] as String?, 'payload'),
-  ), json);
+  factory WebhookCheckRunCompletedFormEncoded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckRunCompletedFormEncoded(
+            payload: sdkRequired<String>(json['payload'] as String?, 'payload'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'payload': payload,
-  };
+        'payload': payload,
+      };
 }

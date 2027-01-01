@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/packages.dart' as packages_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -12,18 +13,23 @@ void main() {
     test('packagesDeletePackageForAuthenticatedUser', () async {
       await packages_methods.packagesDeletePackageForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
       );
     });
 
-    test('packagesDeletePackageForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesDeletePackageForAuthenticatedUser', '401');
+    test(
+        'packagesDeletePackageForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesDeletePackageForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageForAuthenticatedUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
         ),
       );
@@ -32,19 +38,22 @@ void main() {
     test('packagesDeletePackageForOrg', () async {
       await packages_methods.packagesDeletePackageForOrg(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
       );
     });
 
-    test('packagesDeletePackageForOrg answers 401 with its declared error body', () async {
+    test('packagesDeletePackageForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('packagesDeletePackageForOrg', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageForOrg(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           org: 'org',
         ),
@@ -54,19 +63,23 @@ void main() {
     test('packagesDeletePackageForUser', () async {
       await packages_methods.packagesDeletePackageForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
       );
     });
 
-    test('packagesDeletePackageForUser answers 401 with its declared error body', () async {
+    test(
+        'packagesDeletePackageForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('packagesDeletePackageForUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageForUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           username: 'Example Name',
         ),
@@ -76,19 +89,24 @@ void main() {
     test('packagesDeletePackageVersionForAuthenticatedUser', () async {
       await packages_methods.packagesDeletePackageVersionForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         packageVersionId: 30,
       );
     });
 
-    test('packagesDeletePackageVersionForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesDeletePackageVersionForAuthenticatedUser', '401');
+    test(
+        'packagesDeletePackageVersionForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesDeletePackageVersionForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageVersionForAuthenticatedUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           packageVersionId: 30,
         ),
@@ -98,20 +116,25 @@ void main() {
     test('packagesDeletePackageVersionForOrg', () async {
       await packages_methods.packagesDeletePackageVersionForOrg(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
         packageVersionId: 30,
       );
     });
 
-    test('packagesDeletePackageVersionForOrg answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesDeletePackageVersionForOrg', '401');
+    test(
+        'packagesDeletePackageVersionForOrg answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesDeletePackageVersionForOrg', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageVersionForOrg(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           org: 'org',
           packageVersionId: 30,
@@ -122,20 +145,25 @@ void main() {
     test('packagesDeletePackageVersionForUser', () async {
       await packages_methods.packagesDeletePackageVersionForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
         packageVersionId: 30,
       );
     });
 
-    test('packagesDeletePackageVersionForUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesDeletePackageVersionForUser', '401');
+    test(
+        'packagesDeletePackageVersionForUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesDeletePackageVersionForUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesDeletePackageVersionForUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           username: 'Example Name',
           packageVersionId: 30,
@@ -143,84 +171,115 @@ void main() {
       );
     });
 
-    test('packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser', () async {
-      final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser');
-      final actual = await packages_methods.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+    test('packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser',
+        () async {
+      final example = MethodExample(
+          'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser');
+      final actual = await packages_methods
+          .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         page: 1,
         perPage: 30,
-        state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState.fromJson('active'),
+        state:
+            PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState
+                .fromJson('active'),
       );
       example.expectAnswer(actual);
     });
 
     test(
-      'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser', '401');
-        await example.expectError(
-          401,
-          () => packages_methods.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
-            config,
-            packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
-            packageName: 'Example Name',
-            page: 1,
-            perPage: 30,
-            state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState.fromJson('active'),
-          ),
-        );
-      });
+        'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser',
+          '401');
+      await example.expectError(
+        401,
+        () => packages_methods
+            .packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+          config,
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageName: 'Example Name',
+          page: 1,
+          perPage: 30,
+          state:
+              PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState
+                  .fromJson('active'),
+        ),
+      );
+    });
 
     test('packagesGetAllPackageVersionsForPackageOwnedByOrg', () async {
-      final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByOrg');
-      final actual = await packages_methods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
+      final example =
+          MethodExample('packagesGetAllPackageVersionsForPackageOwnedByOrg');
+      final actual = await packages_methods
+          .packagesGetAllPackageVersionsForPackageOwnedByOrg(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
         page: 1,
         perPage: 30,
-        state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson('active'),
+        state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson(
+            'active'),
       );
       example.expectAnswer(actual);
     });
 
-    test('packagesGetAllPackageVersionsForPackageOwnedByOrg answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByOrg', '401');
+    test(
+        'packagesGetAllPackageVersionsForPackageOwnedByOrg answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesGetAllPackageVersionsForPackageOwnedByOrg', '401');
       await example.expectError(
         401,
-        () => packages_methods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
+        () =>
+            packages_methods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           org: 'org',
           page: 1,
           perPage: 30,
-          state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson('active'),
+          state:
+              PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson(
+                  'active'),
         ),
       );
     });
 
     test('packagesGetAllPackageVersionsForPackageOwnedByUser', () async {
-      final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByUser');
-      final actual = await packages_methods.packagesGetAllPackageVersionsForPackageOwnedByUser(
+      final example =
+          MethodExample('packagesGetAllPackageVersionsForPackageOwnedByUser');
+      final actual = await packages_methods
+          .packagesGetAllPackageVersionsForPackageOwnedByUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('packagesGetAllPackageVersionsForPackageOwnedByUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesGetAllPackageVersionsForPackageOwnedByUser', '401');
+    test(
+        'packagesGetAllPackageVersionsForPackageOwnedByUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesGetAllPackageVersionsForPackageOwnedByUser', '401');
       await example.expectError(
         401,
-        () => packages_methods.packagesGetAllPackageVersionsForPackageOwnedByUser(
+        () =>
+            packages_methods.packagesGetAllPackageVersionsForPackageOwnedByUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           username: 'Example Name',
         ),
@@ -229,9 +288,11 @@ void main() {
 
     test('packagesGetPackageForAuthenticatedUser', () async {
       final example = MethodExample('packagesGetPackageForAuthenticatedUser');
-      final actual = await packages_methods.packagesGetPackageForAuthenticatedUser(
+      final actual =
+          await packages_methods.packagesGetPackageForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
       );
       example.expectAnswer(actual);
@@ -241,7 +302,8 @@ void main() {
       final example = MethodExample('packagesGetPackageForOrganization');
       final actual = await packages_methods.packagesGetPackageForOrganization(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
       );
@@ -252,7 +314,8 @@ void main() {
       final example = MethodExample('packagesGetPackageForUser');
       final actual = await packages_methods.packagesGetPackageForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
       );
@@ -260,10 +323,13 @@ void main() {
     });
 
     test('packagesGetPackageVersionForAuthenticatedUser', () async {
-      final example = MethodExample('packagesGetPackageVersionForAuthenticatedUser');
-      final actual = await packages_methods.packagesGetPackageVersionForAuthenticatedUser(
+      final example =
+          MethodExample('packagesGetPackageVersionForAuthenticatedUser');
+      final actual =
+          await packages_methods.packagesGetPackageVersionForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         packageVersionId: 30,
       );
@@ -272,9 +338,11 @@ void main() {
 
     test('packagesGetPackageVersionForOrganization', () async {
       final example = MethodExample('packagesGetPackageVersionForOrganization');
-      final actual = await packages_methods.packagesGetPackageVersionForOrganization(
+      final actual =
+          await packages_methods.packagesGetPackageVersionForOrganization(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
         packageVersionId: 30,
@@ -286,7 +354,8 @@ void main() {
       final example = MethodExample('packagesGetPackageVersionForUser');
       final actual = await packages_methods.packagesGetPackageVersionForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         packageVersionId: 30,
         username: 'Example Name',
@@ -294,15 +363,22 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('packagesListDockerMigrationConflictingPackagesForAuthenticatedUser', () async {
-      final example = MethodExample('packagesListDockerMigrationConflictingPackagesForAuthenticatedUser');
-      final actual = await packages_methods.packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(config);
+    test('packagesListDockerMigrationConflictingPackagesForAuthenticatedUser',
+        () async {
+      final example = MethodExample(
+          'packagesListDockerMigrationConflictingPackagesForAuthenticatedUser');
+      final actual = await packages_methods
+          .packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+              config);
       example.expectAnswer(actual);
     });
 
-    test('packagesListDockerMigrationConflictingPackagesForOrganization', () async {
-      final example = MethodExample('packagesListDockerMigrationConflictingPackagesForOrganization');
-      final actual = await packages_methods.packagesListDockerMigrationConflictingPackagesForOrganization(
+    test('packagesListDockerMigrationConflictingPackagesForOrganization',
+        () async {
+      final example = MethodExample(
+          'packagesListDockerMigrationConflictingPackagesForOrganization');
+      final actual = await packages_methods
+          .packagesListDockerMigrationConflictingPackagesForOrganization(
         config,
         org: 'org',
       );
@@ -310,38 +386,53 @@ void main() {
     });
 
     test(
-      'packagesListDockerMigrationConflictingPackagesForOrganization answers 401 with its declared error body',
-      () async {
-        final example = MethodExample('packagesListDockerMigrationConflictingPackagesForOrganization', '401');
-        await example.expectError(
-          401,
-          () => packages_methods.packagesListDockerMigrationConflictingPackagesForOrganization(config, org: 'org'),
-        );
-      });
+        'packagesListDockerMigrationConflictingPackagesForOrganization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesListDockerMigrationConflictingPackagesForOrganization',
+          '401');
+      await example.expectError(
+        401,
+        () => packages_methods
+            .packagesListDockerMigrationConflictingPackagesForOrganization(
+                config,
+                org: 'org'),
+      );
+    });
 
     test('packagesListDockerMigrationConflictingPackagesForUser', () async {
-      final example = MethodExample('packagesListDockerMigrationConflictingPackagesForUser');
-      final actual = await packages_methods.packagesListDockerMigrationConflictingPackagesForUser(
+      final example = MethodExample(
+          'packagesListDockerMigrationConflictingPackagesForUser');
+      final actual = await packages_methods
+          .packagesListDockerMigrationConflictingPackagesForUser(
         config,
         username: 'Example Name',
       );
       example.expectAnswer(actual);
     });
 
-    test('packagesListDockerMigrationConflictingPackagesForUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesListDockerMigrationConflictingPackagesForUser', '401');
+    test(
+        'packagesListDockerMigrationConflictingPackagesForUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesListDockerMigrationConflictingPackagesForUser', '401');
       await example.expectError(
         401,
-        () => packages_methods.packagesListDockerMigrationConflictingPackagesForUser(config, username: 'Example Name'),
+        () => packages_methods
+            .packagesListDockerMigrationConflictingPackagesForUser(config,
+                username: 'Example Name'),
       );
     });
 
     test('packagesListPackagesForAuthenticatedUser', () async {
       final example = MethodExample('packagesListPackagesForAuthenticatedUser');
-      final actual = await packages_methods.packagesListPackagesForAuthenticatedUser(
+      final actual =
+          await packages_methods.packagesListPackagesForAuthenticatedUser(
         config,
-        packageType: PackagesListPackagesForAuthenticatedUserPackageType.fromJson('npm'),
-        visibility: PackagesListPackagesForOrganizationVisibility.fromJson('public'),
+        packageType:
+            PackagesListPackagesForAuthenticatedUserPackageType.fromJson('npm'),
+        visibility:
+            PackagesListPackagesForOrganizationVisibility.fromJson('public'),
         page: 1,
         perPage: 30,
       );
@@ -353,23 +444,30 @@ void main() {
       final actual = await packages_methods.packagesListPackagesForOrganization(
         config,
         org: 'org',
-        packageType: PackagesListPackagesForOrganizationPackageType.fromJson('npm'),
-        visibility: PackagesListPackagesForOrganizationVisibility.fromJson('public'),
+        packageType:
+            PackagesListPackagesForOrganizationPackageType.fromJson('npm'),
+        visibility:
+            PackagesListPackagesForOrganizationVisibility.fromJson('public'),
         page: 1,
         perPage: 30,
       );
       example.expectAnswer(actual);
     });
 
-    test('packagesListPackagesForOrganization answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesListPackagesForOrganization', '401');
+    test(
+        'packagesListPackagesForOrganization answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesListPackagesForOrganization', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesListPackagesForOrganization(
           config,
           org: 'org',
-          packageType: PackagesListPackagesForOrganizationPackageType.fromJson('npm'),
-          visibility: PackagesListPackagesForOrganizationVisibility.fromJson('public'),
+          packageType:
+              PackagesListPackagesForOrganizationPackageType.fromJson('npm'),
+          visibility:
+              PackagesListPackagesForOrganizationVisibility.fromJson('public'),
           page: 1,
           perPage: 30,
         ),
@@ -382,14 +480,16 @@ void main() {
         config,
         username: 'Example Name',
         packageType: PackagesListPackagesForUserPackageType.fromJson('npm'),
-        visibility: PackagesListPackagesForOrganizationVisibility.fromJson('public'),
+        visibility:
+            PackagesListPackagesForOrganizationVisibility.fromJson('public'),
         page: 1,
         perPage: 30,
       );
       example.expectAnswer(actual);
     });
 
-    test('packagesListPackagesForUser answers 401 with its declared error body', () async {
+    test('packagesListPackagesForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('packagesListPackagesForUser', '401');
       await example.expectError(
         401,
@@ -397,7 +497,8 @@ void main() {
           config,
           username: 'Example Name',
           packageType: PackagesListPackagesForUserPackageType.fromJson('npm'),
-          visibility: PackagesListPackagesForOrganizationVisibility.fromJson('public'),
+          visibility:
+              PackagesListPackagesForOrganizationVisibility.fromJson('public'),
           page: 1,
           perPage: 30,
         ),
@@ -407,19 +508,24 @@ void main() {
     test('packagesRestorePackageForAuthenticatedUser', () async {
       await packages_methods.packagesRestorePackageForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         token: 'token',
       );
     });
 
-    test('packagesRestorePackageForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesRestorePackageForAuthenticatedUser', '401');
+    test(
+        'packagesRestorePackageForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesRestorePackageForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesRestorePackageForAuthenticatedUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           token: 'token',
         ),
@@ -429,20 +535,24 @@ void main() {
     test('packagesRestorePackageForOrg', () async {
       await packages_methods.packagesRestorePackageForOrg(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
         token: 'token',
       );
     });
 
-    test('packagesRestorePackageForOrg answers 401 with its declared error body', () async {
+    test(
+        'packagesRestorePackageForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('packagesRestorePackageForOrg', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesRestorePackageForOrg(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           org: 'org',
           token: 'token',
@@ -453,20 +563,24 @@ void main() {
     test('packagesRestorePackageForUser', () async {
       await packages_methods.packagesRestorePackageForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
         token: 'token',
       );
     });
 
-    test('packagesRestorePackageForUser answers 401 with its declared error body', () async {
+    test(
+        'packagesRestorePackageForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('packagesRestorePackageForUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesRestorePackageForUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           username: 'Example Name',
           token: 'token',
@@ -477,19 +591,25 @@ void main() {
     test('packagesRestorePackageVersionForAuthenticatedUser', () async {
       await packages_methods.packagesRestorePackageVersionForAuthenticatedUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         packageVersionId: 30,
       );
     });
 
-    test('packagesRestorePackageVersionForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesRestorePackageVersionForAuthenticatedUser', '401');
+    test(
+        'packagesRestorePackageVersionForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'packagesRestorePackageVersionForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => packages_methods.packagesRestorePackageVersionForAuthenticatedUser(
+        () =>
+            packages_methods.packagesRestorePackageVersionForAuthenticatedUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           packageVersionId: 30,
         ),
@@ -499,20 +619,25 @@ void main() {
     test('packagesRestorePackageVersionForOrg', () async {
       await packages_methods.packagesRestorePackageVersionForOrg(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         org: 'org',
         packageVersionId: 30,
       );
     });
 
-    test('packagesRestorePackageVersionForOrg answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesRestorePackageVersionForOrg', '401');
+    test(
+        'packagesRestorePackageVersionForOrg answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesRestorePackageVersionForOrg', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesRestorePackageVersionForOrg(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           org: 'org',
           packageVersionId: 30,
@@ -523,20 +648,25 @@ void main() {
     test('packagesRestorePackageVersionForUser', () async {
       await packages_methods.packagesRestorePackageVersionForUser(
         config,
-        packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+        packageType:
+            PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
         packageName: 'Example Name',
         username: 'Example Name',
         packageVersionId: 30,
       );
     });
 
-    test('packagesRestorePackageVersionForUser answers 401 with its declared error body', () async {
-      final example = MethodExample('packagesRestorePackageVersionForUser', '401');
+    test(
+        'packagesRestorePackageVersionForUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('packagesRestorePackageVersionForUser', '401');
       await example.expectError(
         401,
         () => packages_methods.packagesRestorePackageVersionForUser(
           config,
-          packageType: PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
+          packageType:
+              PackagesGetPackageForOrganizationPackageType.fromJson('npm'),
           packageName: 'Example Name',
           username: 'Example Name',
           packageVersionId: 30,

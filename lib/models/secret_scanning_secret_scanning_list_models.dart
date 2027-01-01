@@ -4,78 +4,88 @@
 part of 'secret_scanning_secret_scanning_list.dart';
 
 final class SecretScanningListAlertsForOrgSort {
-
   final String value;
 
   const SecretScanningListAlertsForOrgSort._(this.value);
 
-  factory SecretScanningListAlertsForOrgSort.fromJson(String value) => SecretScanningListAlertsForOrgSort._(value);
+  factory SecretScanningListAlertsForOrgSort.fromJson(String value) =>
+      SecretScanningListAlertsForOrgSort._(value);
 
   static const created = SecretScanningListAlertsForOrgSort._('created');
   static const updated = SecretScanningListAlertsForOrgSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningListAlertsForOrgSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningListAlertsForOrgSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SecretScanningListAlertsForOrgState {
-
   final String value;
 
   const SecretScanningListAlertsForOrgState._(this.value);
 
-  factory SecretScanningListAlertsForOrgState.fromJson(String value) => SecretScanningListAlertsForOrgState._(value);
+  factory SecretScanningListAlertsForOrgState.fromJson(String value) =>
+      SecretScanningListAlertsForOrgState._(value);
 
   static const open = SecretScanningListAlertsForOrgState._('open');
   static const resolved = SecretScanningListAlertsForOrgState._('resolved');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningListAlertsForOrgState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningListAlertsForOrgState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SecretScanningListOrgCustomPatternsPushProtection {
-
   final String value;
 
   const SecretScanningListOrgCustomPatternsPushProtection._(this.value);
 
-  factory SecretScanningListOrgCustomPatternsPushProtection.fromJson(String value) =>
-    SecretScanningListOrgCustomPatternsPushProtection._(value);
+  factory SecretScanningListOrgCustomPatternsPushProtection.fromJson(
+          String value) =>
+      SecretScanningListOrgCustomPatternsPushProtection._(value);
 
-  static const enabled = SecretScanningListOrgCustomPatternsPushProtection._('enabled');
-  static const disabled = SecretScanningListOrgCustomPatternsPushProtection._('disabled');
+  static const enabled =
+      SecretScanningListOrgCustomPatternsPushProtection._('enabled');
+  static const disabled =
+      SecretScanningListOrgCustomPatternsPushProtection._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SecretScanningListOrgCustomPatternsPushProtection && other.value == value;
+  bool operator ==(Object other) =>
+      other is SecretScanningListOrgCustomPatternsPushProtection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SecretScanningListOrgCustomPatternsSort {
-
   final String value;
 
   const SecretScanningListOrgCustomPatternsSort._(this.value);
 
   factory SecretScanningListOrgCustomPatternsSort.fromJson(String value) =>
-    SecretScanningListOrgCustomPatternsSort._(value);
+      SecretScanningListOrgCustomPatternsSort._(value);
 
   static const created = SecretScanningListOrgCustomPatternsSort._('created');
   static const updated = SecretScanningListOrgCustomPatternsSort._('updated');
@@ -83,32 +93,39 @@ final class SecretScanningListOrgCustomPatternsSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningListOrgCustomPatternsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningListOrgCustomPatternsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SecretScanningListOrgCustomPatternsState {
-
   final String value;
 
   const SecretScanningListOrgCustomPatternsState._(this.value);
 
   factory SecretScanningListOrgCustomPatternsState.fromJson(String value) =>
-    SecretScanningListOrgCustomPatternsState._(value);
+      SecretScanningListOrgCustomPatternsState._(value);
 
-  static const published = SecretScanningListOrgCustomPatternsState._('published');
-  static const unpublished = SecretScanningListOrgCustomPatternsState._('unpublished');
+  static const published =
+      SecretScanningListOrgCustomPatternsState._('published');
+  static const unpublished =
+      SecretScanningListOrgCustomPatternsState._('unpublished');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningListOrgCustomPatternsState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningListOrgCustomPatternsState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

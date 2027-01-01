@@ -86,30 +86,30 @@ import '../types.dart';
 ///   hex-encoded SHA-256 hash of the email address to match (for example, the
 ///   SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
 ///   metadata value whose SHA-256 hash equals this parameter are returned.
-Future<List<OrganizationSecretScanningAlert>>
-    secretScanningListAlertsForOrg(ClientConfig config,
-        {required String org,
-        SecretScanningListAlertsForOrgState? state,
-        String? secretType,
-        String? excludeSecretTypes,
-        String? excludeProviders,
-        String? providers,
-        String? resolution,
-        String? assignee,
-        SecretScanningListAlertsForOrgSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? page,
-        int? perPage,
-        String? before,
-        String? after,
-        String? validity,
-        bool? isPubliclyLeaked,
-        bool? isMultiRepo,
-        bool? hideSecret,
-        bool? isBypassed,
-        String? includedMetadata,
-        String? ownerEmailHash,
-        RequestOptions? requestOptions}) async {
+Future<List<OrganizationSecretScanningAlert>> secretScanningListAlertsForOrg(
+    ClientConfig config,
+    {required String org,
+    SecretScanningListAlertsForOrgState? state,
+    String? secretType,
+    String? excludeSecretTypes,
+    String? excludeProviders,
+    String? providers,
+    String? resolution,
+    String? assignee,
+    SecretScanningListAlertsForOrgSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? page,
+    int? perPage,
+    String? before,
+    String? after,
+    String? validity,
+    bool? isPubliclyLeaked,
+    bool? isMultiRepo,
+    bool? hideSecret,
+    bool? isBypassed,
+    String? includedMetadata,
+    String? ownerEmailHash,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationSecretScanningAlert>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning/alerts',
           config: config,
@@ -136,13 +136,16 @@ Future<List<OrganizationSecretScanningAlert>>
             'owner_email_hash': ownerEmailHash
           },
           operationId: 'secretScanningListAlertsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationSecretScanningAlert.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => OrganizationSecretScanningAlert.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -167,17 +170,18 @@ Future<List<OrganizationSecretScanningAlert>>
 ///   If specified, the query only searches for results after this cursor. For
 ///   more information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SecretScanningCustomPattern>>
-    secretScanningListOrgCustomPatterns(ClientConfig config,
-        {required String org,
-        SecretScanningListOrgCustomPatternsState? state,
-        SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
-        SecretScanningListOrgCustomPatternsSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SecretScanningCustomPattern>>('GET',
+Future<List<SecretScanningCustomPattern>> secretScanningListOrgCustomPatterns(
+    ClientConfig config,
+    {required String org,
+    SecretScanningListOrgCustomPatternsState? state,
+    SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
+    SecretScanningListOrgCustomPatternsSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SecretScanningCustomPattern>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/custom-patterns',
           config: config,
@@ -190,13 +194,16 @@ Future<List<SecretScanningCustomPattern>>
             'after': after
           },
           operationId: 'secretScanningListOrgCustomPatterns',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SecretScanningCustomPattern.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SecretScanningCustomPattern.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -213,19 +220,27 @@ Future<SecretScanningBulkCreateOrgCustomPatternsResponse>
         RequestOptions? requestOptions}) async {
   validateItems('patterns', patterns, max: 100);
 
-  return (await sdkRequest<SecretScanningBulkCreateOrgCustomPatternsResponse>('POST',
+  return (await sdkRequest<SecretScanningBulkCreateOrgCustomPatternsResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/custom-patterns',
           config: config,
           body: {'patterns': patterns},
           operationId: 'secretScanningBulkCreateOrgCustomPatterns',
-          fromJsonRaw: (value) => SecretScanningBulkCreateOrgCustomPatternsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SecretScanningBulkCreateOrgCustomPatternsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError
+                    .fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -242,11 +257,13 @@ Future<SecretScanningBulkCreateOrgCustomPatternsResponse>
 Future<void> secretScanningBulkDeleteOrgCustomPatterns(ClientConfig config,
     {required String org,
     required List<SecretScanningCustomPatternToDelete> patterns,
-    SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction? postDeleteAction,
+    SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction?
+        postDeleteAction,
     RequestOptions? requestOptions}) async {
   validateItems('patterns', patterns, max: 500);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/custom-patterns',
           config: config,
@@ -258,10 +275,14 @@ Future<void> secretScanningBulkDeleteOrgCustomPatterns(ClientConfig config,
           operationId: 'secretScanningBulkDeleteOrgCustomPatterns',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -279,18 +300,19 @@ Future<void> secretScanningBulkDeleteOrgCustomPatterns(ClientConfig config,
 /// [endDelimiter] The updated end delimiter regex for the custom pattern.
 /// [mustMatch] Updated list of regexes that the secret must match.
 /// [mustNotMatch] Updated list of regexes that the secret must not match.
-Future<SecretScanningCustomPattern>
-    secretScanningUpdateOrgCustomPattern(ClientConfig config,
-        {required String org,
-        required int patternId,
-        required String? customPatternVersion,
-        String? pattern,
-        String? startDelimiter,
-        String? endDelimiter,
-        List<String>? mustMatch,
-        List<String>? mustNotMatch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningCustomPattern>('PATCH',
+Future<SecretScanningCustomPattern> secretScanningUpdateOrgCustomPattern(
+    ClientConfig config,
+    {required String org,
+    required int patternId,
+    required String? customPatternVersion,
+    String? pattern,
+    String? startDelimiter,
+    String? endDelimiter,
+    List<String>? mustMatch,
+    List<String>? mustNotMatch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningCustomPattern>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
           config: config,
@@ -303,14 +325,20 @@ Future<SecretScanningCustomPattern>
             'must_not_match': SdkUtils.optional(mustNotMatch)
           },
           operationId: 'secretScanningUpdateOrgCustomPattern',
-          fromJsonRaw: (value) => SecretScanningCustomPattern.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningCustomPattern.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -319,19 +347,23 @@ Future<SecretScanningCustomPattern>
 /// `read:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<SecretScanningPatternConfiguration> secretScanningListOrgPatternConfigs(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningPatternConfiguration>('GET',
+Future<SecretScanningPatternConfiguration> secretScanningListOrgPatternConfigs(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningPatternConfiguration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/pattern-configurations',
           config: config,
           operationId: 'secretScanningListOrgPatternConfigs',
-          fromJsonRaw: (value) => SecretScanningPatternConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningPatternConfiguration.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -348,27 +380,38 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
     secretScanningUpdateOrgPatternConfigs(ClientConfig config,
         {required String org,
         String? patternConfigVersion,
-        List<SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem>? providerPatternSettings,
-        List<SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem>? customPatternSettings,
+        List<SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem>?
+            providerPatternSettings,
+        List<SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem>?
+            customPatternSettings,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningUpdateOrgPatternConfigsResponse>('PATCH',
+  return (await sdkRequest<SecretScanningUpdateOrgPatternConfigsResponse>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/secret-scanning'
               '/pattern-configurations',
           config: config,
           body: {
             'pattern_config_version': SdkUtils.optional(patternConfigVersion),
-            'provider_pattern_settings': SdkUtils.optional(providerPatternSettings),
+            'provider_pattern_settings':
+                SdkUtils.optional(providerPatternSettings),
             'custom_pattern_settings': SdkUtils.optional(customPatternSettings)
           },
           operationId: 'secretScanningUpdateOrgPatternConfigs',
-          fromJsonRaw: (value) => SecretScanningUpdateOrgPatternConfigsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SecretScanningUpdateOrgPatternConfigsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -454,32 +497,33 @@ Future<SecretScanningUpdateOrgPatternConfigsResponse>
 ///   hex-encoded SHA-256 hash of the email address to match (for example, the
 ///   SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
 ///   metadata value whose SHA-256 hash equals this parameter are returned.
-Future<List<SecretScanningAlert>>
-    secretScanningListAlertsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        SecretScanningListAlertsForOrgState? state,
-        String? secretType,
-        String? excludeSecretTypes,
-        String? excludeProviders,
-        String? providers,
-        String? resolution,
-        String? assignee,
-        SecretScanningListAlertsForOrgSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? page,
-        int? perPage,
-        String? before,
-        String? after,
-        String? validity,
-        bool? isPubliclyLeaked,
-        bool? isMultiRepo,
-        bool? hideSecret,
-        bool? isBypassed,
-        String? includedMetadata,
-        String? ownerEmailHash,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SecretScanningAlert>>('GET',
+Future<List<SecretScanningAlert>> secretScanningListAlertsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    SecretScanningListAlertsForOrgState? state,
+    String? secretType,
+    String? excludeSecretTypes,
+    String? excludeProviders,
+    String? providers,
+    String? resolution,
+    String? assignee,
+    SecretScanningListAlertsForOrgSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? page,
+    int? perPage,
+    String? before,
+    String? after,
+    String? validity,
+    bool? isPubliclyLeaked,
+    bool? isMultiRepo,
+    bool? hideSecret,
+    bool? isBypassed,
+    String? includedMetadata,
+    String? ownerEmailHash,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SecretScanningAlert>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts',
           config: config,
@@ -506,11 +550,15 @@ Future<List<SecretScanningAlert>>
             'owner_email_hash': ownerEmailHash
           },
           operationId: 'secretScanningListAlertsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SecretScanningAlert.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SecretScanningAlert.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -528,23 +576,28 @@ Future<List<SecretScanningAlert>>
 ///   /repos/{owner}/{repo}/code-scanning/alerts` operation.
 /// [hideSecret] A boolean value representing whether or not to hide literal
 ///   secrets in the results.
-Future<SecretScanningAlertWithMetadata>
-    secretScanningGetAlert(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int alertNumber,
-        bool? hideSecret,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningAlertWithMetadata>('GET',
+Future<SecretScanningAlertWithMetadata> secretScanningGetAlert(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int alertNumber,
+    bool? hideSecret,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningAlertWithMetadata>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
               '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
           config: config,
           query: {'hide_secret': hideSecret},
           operationId: 'secretScanningGetAlert',
-          fromJsonRaw: (value) => SecretScanningAlertWithMetadata.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningAlertWithMetadata.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -571,18 +624,19 @@ Future<SecretScanningAlertWithMetadata>
 ///   unassign the alert.
 /// [validity] Sets the validity of the secret scanning alert. Can be `active`,
 ///   `inactive`, or `null` to clear the override.
-Future<SecretScanningAlertWithMetadata>
-    secretScanningUpdateAlert(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int alertNumber,
-        SecretScanningAlertState? state,
-        SecretScanningAlertResolution? resolution,
-        String? resolutionComment,
-        String? assignee,
-        SecretScanningUpdateAlertRequestBodyValidity? validity,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningAlertWithMetadata>('PATCH',
+Future<SecretScanningAlertWithMetadata> secretScanningUpdateAlert(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int alertNumber,
+    SecretScanningAlertState? state,
+    SecretScanningAlertResolution? resolution,
+    String? resolutionComment,
+    String? assignee,
+    SecretScanningUpdateAlertRequestBodyValidity? validity,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningAlertWithMetadata>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
               '/${SdkUtils.pathSegment('alert_number', alertNumber)}',
@@ -595,9 +649,13 @@ Future<SecretScanningAlertWithMetadata>
             'validity': SdkUtils.optional(validity)
           },
           operationId: 'secretScanningUpdateAlert',
-          fromJsonRaw: (value) => SecretScanningAlertWithMetadata.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningAlertWithMetadata.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -619,26 +677,31 @@ Future<SecretScanningAlertWithMetadata>
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SecretScanningLocation>>
-    secretScanningListLocationsForAlert(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int alertNumber,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SecretScanningLocation>>('GET',
+Future<List<SecretScanningLocation>> secretScanningListLocationsForAlert(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int alertNumber,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SecretScanningLocation>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/alerts'
               '/${SdkUtils.pathSegment('alert_number', alertNumber)}/locations',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'secretScanningListLocationsForAlert',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SecretScanningLocation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SecretScanningLocation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -665,18 +728,19 @@ Future<List<SecretScanningLocation>>
 ///   If specified, the query only searches for results after this cursor. For
 ///   more information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SecretScanningCustomPattern>>
-    secretScanningListRepoCustomPatterns(ClientConfig config,
-        {required String owner,
-        required String repo,
-        SecretScanningListOrgCustomPatternsState? state,
-        SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
-        SecretScanningListOrgCustomPatternsSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SecretScanningCustomPattern>>('GET',
+Future<List<SecretScanningCustomPattern>> secretScanningListRepoCustomPatterns(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    SecretScanningListOrgCustomPatternsState? state,
+    SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
+    SecretScanningListOrgCustomPatternsSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SecretScanningCustomPattern>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
               '/custom-patterns',
@@ -690,13 +754,16 @@ Future<List<SecretScanningCustomPattern>>
             'after': after
           },
           operationId: 'secretScanningListRepoCustomPatterns',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SecretScanningCustomPattern.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SecretScanningCustomPattern.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -718,20 +785,28 @@ Future<SecretScanningBulkCreateRepoCustomPatternsResponse>
         RequestOptions? requestOptions}) async {
   validateItems('patterns', patterns, max: 100);
 
-  return (await sdkRequest<SecretScanningBulkCreateRepoCustomPatternsResponse>('POST',
+  return (await sdkRequest<SecretScanningBulkCreateRepoCustomPatternsResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
               '/custom-patterns',
           config: config,
           body: {'patterns': patterns},
           operationId: 'secretScanningBulkCreateRepoCustomPatterns',
-          fromJsonRaw: (value) => SecretScanningBulkCreateRepoCustomPatternsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SecretScanningBulkCreateRepoCustomPatternsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError
+                    .fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -753,11 +828,13 @@ Future<void> secretScanningBulkDeleteRepoCustomPatterns(ClientConfig config,
     {required String owner,
     required String repo,
     required List<SecretScanningCustomPatternToDelete> patterns,
-    SecretScanningBulkDeleteRepoCustomPatternsRequestBodyPostDeleteAction? postDeleteAction,
+    SecretScanningBulkDeleteRepoCustomPatternsRequestBodyPostDeleteAction?
+        postDeleteAction,
     RequestOptions? requestOptions}) async {
   validateItems('patterns', patterns, max: 500);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
               '/custom-patterns',
@@ -770,10 +847,14 @@ Future<void> secretScanningBulkDeleteRepoCustomPatterns(ClientConfig config,
           operationId: 'secretScanningBulkDeleteRepoCustomPatterns',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -795,19 +876,20 @@ Future<void> secretScanningBulkDeleteRepoCustomPatterns(ClientConfig config,
 /// [endDelimiter] The updated end delimiter regex for the custom pattern.
 /// [mustMatch] Updated list of regexes that the secret must match.
 /// [mustNotMatch] Updated list of regexes that the secret must not match.
-Future<SecretScanningCustomPattern>
-    secretScanningUpdateRepoCustomPattern(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int patternId,
-        required String? customPatternVersion,
-        String? pattern,
-        String? startDelimiter,
-        String? endDelimiter,
-        List<String>? mustMatch,
-        List<String>? mustNotMatch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningCustomPattern>('PATCH',
+Future<SecretScanningCustomPattern> secretScanningUpdateRepoCustomPattern(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int patternId,
+    required String? customPatternVersion,
+    String? pattern,
+    String? startDelimiter,
+    String? endDelimiter,
+    List<String>? mustMatch,
+    List<String>? mustNotMatch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningCustomPattern>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
               '/custom-patterns/${SdkUtils.pathSegment('pattern_id', patternId)}',
@@ -821,14 +903,20 @@ Future<SecretScanningCustomPattern>
             'must_not_match': SdkUtils.optional(mustNotMatch)
           },
           operationId: 'secretScanningUpdateRepoCustomPattern',
-          fromJsonRaw: (value) => SecretScanningCustomPattern.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningCustomPattern.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -849,16 +937,21 @@ Future<SecretScanningPushProtectionBypass>
         required SecretScanningPushProtectionBypassReason reason,
         required String placeholderId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningPushProtectionBypass>('POST',
+  return (await sdkRequest<SecretScanningPushProtectionBypass>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning'
               '/push-protection-bypasses',
           config: config,
           body: {'reason': reason, 'placeholder_id': placeholderId},
           operationId: 'secretScanningCreatePushProtectionBypass',
-          fromJsonRaw: (value) => SecretScanningPushProtectionBypass.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SecretScanningPushProtectionBypass.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -871,18 +964,23 @@ Future<SecretScanningPushProtectionBypass>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<SecretScanningScanHistory>
-    secretScanningGetScanHistory(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SecretScanningScanHistory>('GET',
+Future<SecretScanningScanHistory> secretScanningGetScanHistory(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SecretScanningScanHistory>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/secret-scanning/scan-history',
           config: config,
           operationId: 'secretScanningGetScanHistory',
-          fromJsonRaw: (value) => SecretScanningScanHistory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SecretScanningScanHistory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

@@ -11,28 +11,33 @@ class GitUser implements SdkJsonModel {
 
   const GitUser({this.name, this.email, this.date});
 
-  GitUser Function({String? name, String? email, String? date}) get copyWith => _copyWith;
+  GitUser Function({String? name, String? email, String? date}) get copyWith =>
+      _copyWith;
 
   GitUser _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => GitUser(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      GitUser(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory GitUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitUser(
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-    date: json['date'] as String?,
-  ), json);
+  factory GitUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitUser(
+        name: json['name'] as String?,
+        email: json['email'] as String?,
+        date: json['date'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-    if (date case final value?) 'date': value,
-  };
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+        if (date case final value?) 'date': value,
+      };
 }

@@ -6,10 +6,13 @@ part of 'repos.dart';
 /// An autolink reference.
 class Autolink implements SdkJsonModel {
   final int id;
+
   /// The prefix of a key that is linkified.
   final String keyPrefix;
+
   /// A template for the target URL that is generated if a key was found.
   final String urlTemplate;
+
   /// Whether this autolink reference matches alphanumeric characters. If false, this autolink reference only matches
   /// numeric characters.
   final bool isAlphanumeric;
@@ -37,28 +40,42 @@ class Autolink implements SdkJsonModel {
     Object? urlTemplate = sdkOmittedValue,
     Object? isAlphanumeric = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Autolink(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    keyPrefix: identical(keyPrefix, sdkOmittedValue) ? this.keyPrefix : keyPrefix as String,
-    urlTemplate: identical(urlTemplate, sdkOmittedValue) ? this.urlTemplate : urlTemplate as String,
-    isAlphanumeric: identical(isAlphanumeric, sdkOmittedValue) ? this.isAlphanumeric : isAlphanumeric as bool,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      Autolink(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        keyPrefix: identical(keyPrefix, sdkOmittedValue)
+            ? this.keyPrefix
+            : keyPrefix as String,
+        urlTemplate: identical(urlTemplate, sdkOmittedValue)
+            ? this.urlTemplate
+            : urlTemplate as String,
+        isAlphanumeric: identical(isAlphanumeric, sdkOmittedValue)
+            ? this.isAlphanumeric
+            : isAlphanumeric as bool,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory Autolink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Autolink(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    keyPrefix: sdkRequired<String>(json['key_prefix'] as String?, 'key_prefix'),
-    urlTemplate: sdkRequired<String>(json['url_template'] as String?, 'url_template'),
-    isAlphanumeric: sdkRequired<bool>(json['is_alphanumeric'] as bool?, 'is_alphanumeric'),
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory Autolink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Autolink(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        keyPrefix:
+            sdkRequired<String>(json['key_prefix'] as String?, 'key_prefix'),
+        urlTemplate: sdkRequired<String>(
+            json['url_template'] as String?, 'url_template'),
+        isAlphanumeric: sdkRequired<bool>(
+            json['is_alphanumeric'] as bool?, 'is_alphanumeric'),
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'key_prefix': keyPrefix,
-    'url_template': urlTemplate,
-    'is_alphanumeric': isAlphanumeric,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'key_prefix': keyPrefix,
+        'url_template': urlTemplate,
+        'is_alphanumeric': isAlphanumeric,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

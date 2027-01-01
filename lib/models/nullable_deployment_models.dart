@@ -6,29 +6,37 @@ part of 'nullable_deployment.dart';
 /// A request for a specific ref(branch,sha,tag) to be deployed
 class NullableDeployment implements SdkJsonModel {
   final String url;
+
   /// Unique identifier of the deployment
   final int id;
   final String nodeId;
   final String sha;
+
   /// The ref to deploy. This can be a branch, tag, or sha.
   final String ref;
+
   /// Parameter to specify a task to execute
   final String task;
   final NullableDeploymentPayload payload;
   final String? originalEnvironment;
+
   /// Name for the target deployment environment.
   final String environment;
   final String? description;
+
   /// A GitHub user.
   final NullableSimpleUser? creator;
   final String createdAt;
   final String updatedAt;
   final String statusesUrl;
   final String repositoryUrl;
+
   /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.
   final bool? transientEnvironment;
+
   /// Specifies if the given environment is one that end-users directly interact with. Default: false.
   final bool? productionEnvironment;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -95,93 +103,141 @@ class NullableDeployment implements SdkJsonModel {
     Object? transientEnvironment = sdkOmittedValue,
     Object? productionEnvironment = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
-  }) => NullableDeployment(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    task: identical(task, sdkOmittedValue) ? this.task : task as String,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as NullableDeploymentPayload,
-    originalEnvironment: identical(
-      originalEnvironment,
-      sdkOmittedValue,
-    ) ? this.originalEnvironment : originalEnvironment as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as NullableSimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    transientEnvironment: identical(
-      transientEnvironment,
-      sdkOmittedValue,
-    ) ? this.transientEnvironment : transientEnvironment as bool?,
-    productionEnvironment: identical(
-      productionEnvironment,
-      sdkOmittedValue,
-    ) ? this.productionEnvironment : productionEnvironment as bool?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-  );
+  }) =>
+      NullableDeployment(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        task: identical(task, sdkOmittedValue) ? this.task : task as String,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as NullableDeploymentPayload,
+        originalEnvironment: identical(
+          originalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.originalEnvironment
+            : originalEnvironment as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as NullableSimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        transientEnvironment: identical(
+          transientEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.transientEnvironment
+            : transientEnvironment as bool?,
+        productionEnvironment: identical(
+          productionEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.productionEnvironment
+            : productionEnvironment as bool?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+      );
 
-  factory NullableDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableDeployment(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    task: sdkRequired<String>(json['task'] as String?, 'task'),
-    payload: sdkRequired<NullableDeploymentPayload>(
-      json['payload'] != null ? NullableDeploymentPayload.fromJson(json['payload']) : null,
-      'payload',
-    ),
-    originalEnvironment: json['original_environment'] as String?,
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    description: json['description'] as String?,
-    creator: json['creator'] != null ? NullableSimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    transientEnvironment: json['transient_environment'] as bool?,
-    productionEnvironment: json['production_environment'] as bool?,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory NullableDeployment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableDeployment(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            task: sdkRequired<String>(json['task'] as String?, 'task'),
+            payload: sdkRequired<NullableDeploymentPayload>(
+              json['payload'] != null
+                  ? NullableDeploymentPayload.fromJson(json['payload'])
+                  : null,
+              'payload',
+            ),
+            originalEnvironment: json['original_environment'] as String?,
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            description: json['description'] as String?,
+            creator: json['creator'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['creator'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+            transientEnvironment: json['transient_environment'] as bool?,
+            productionEnvironment: json['production_environment'] as bool?,
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'node_id': nodeId,
-    'sha': sha,
-    'ref': ref,
-    'task': task,
-    'payload': payload.toJson(),
-    if (originalEnvironment case final value?) 'original_environment': value,
-    'environment': environment,
-    'description': description,
-    'creator': creator?.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'statuses_url': statusesUrl,
-    'repository_url': repositoryUrl,
-    if (transientEnvironment case final value?) 'transient_environment': value,
-    if (productionEnvironment case final value?) 'production_environment': value,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-  };
+        'url': url,
+        'id': id,
+        'node_id': nodeId,
+        'sha': sha,
+        'ref': ref,
+        'task': task,
+        'payload': payload.toJson(),
+        if (originalEnvironment case final value?)
+          'original_environment': value,
+        'environment': environment,
+        'description': description,
+        'creator': creator?.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'statuses_url': statusesUrl,
+        'repository_url': repositoryUrl,
+        if (transientEnvironment case final value?)
+          'transient_environment': value,
+        if (productionEnvironment case final value?)
+          'production_environment': value,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+      };
 }
 
 sealed class NullableDeploymentPayload extends SdkUnion {
   const NullableDeploymentPayload();
   factory NullableDeploymentPayload.fromJson(Object? json) {
-    if (json is String) { return NullableDeploymentPayloadString(json); }
-    if (json is Map) { return NullableDeploymentPayloadMap(Map<String, Object?>.from(json)); }
+    if (json is String) {
+      return NullableDeploymentPayloadString(json);
+    }
+    if (json is Map) {
+      return NullableDeploymentPayloadMap(Map<String, Object?>.from(json));
+    }
     throw FormatException("No variant matched for NullableDeploymentPayload");
   }
 }
@@ -189,11 +245,13 @@ sealed class NullableDeploymentPayload extends SdkUnion {
 final class NullableDeploymentPayloadMap extends NullableDeploymentPayload {
   final Map<String, Object?> value;
   const NullableDeploymentPayloadMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class NullableDeploymentPayloadString extends NullableDeploymentPayload {
   final String value;
   const NullableDeploymentPayloadString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

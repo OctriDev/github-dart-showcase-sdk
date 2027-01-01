@@ -28,7 +28,8 @@ Future<ApiOverview> metaGet(ClientConfig config,
   return (await sdkRequest<ApiOverview>('GET', '/meta',
           config: config,
           operationId: 'metaGet',
-          fromJsonRaw: (value) => ApiOverview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiOverview.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -58,9 +59,12 @@ Future<List<String>> metaGetAllVersions(ClientConfig config,
   return (await sdkRequest<List<String>>('GET', '/versions',
           config: config,
           operationId: 'metaGetAllVersions',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 

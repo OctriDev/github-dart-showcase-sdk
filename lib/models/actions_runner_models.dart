@@ -7,17 +7,22 @@ part of 'actions_runner.dart';
 class Runner implements SdkJsonModel {
   /// The ID of the runner.
   final int id;
+
   /// The ID of the runner group.
   final int? runnerGroupId;
+
   /// The name of the runner.
   final String name;
+
   /// The Operating System of the runner.
   final String os;
+
   /// The status of the runner.
   final String status;
   final bool busy;
   final List<RunnerLabel> labels;
   final bool? ephemeral;
+
   /// The version of the GitHub Actions Runner software. This is only set if the runner has connected to the service at
   /// least once.
   final String? version;
@@ -56,45 +61,59 @@ class Runner implements SdkJsonModel {
     Object? labels = sdkOmittedValue,
     Object? ephemeral = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => Runner(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    runnerGroupId: identical(runnerGroupId, sdkOmittedValue) ? this.runnerGroupId : runnerGroupId as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    os: identical(os, sdkOmittedValue) ? this.os : os as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    busy: identical(busy, sdkOmittedValue) ? this.busy : busy as bool,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<RunnerLabel>,
-    ephemeral: identical(ephemeral, sdkOmittedValue) ? this.ephemeral : ephemeral as bool?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      Runner(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        runnerGroupId: identical(runnerGroupId, sdkOmittedValue)
+            ? this.runnerGroupId
+            : runnerGroupId as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        os: identical(os, sdkOmittedValue) ? this.os : os as String,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        busy: identical(busy, sdkOmittedValue) ? this.busy : busy as bool,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<RunnerLabel>,
+        ephemeral: identical(ephemeral, sdkOmittedValue)
+            ? this.ephemeral
+            : ephemeral as bool?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory Runner.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Runner(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    os: sdkRequired<String>(json['os'] as String?, 'os'),
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    busy: sdkRequired<bool>(json['busy'] as bool?, 'busy'),
-    labels: sdkRequired<List<RunnerLabel>>(
-      (json['labels'] as List?)?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-    ephemeral: json['ephemeral'] as bool?,
-    version: json['version'] as String?,
-  ), json);
+  factory Runner.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Runner(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        os: sdkRequired<String>(json['os'] as String?, 'os'),
+        status: sdkRequired<String>(json['status'] as String?, 'status'),
+        busy: sdkRequired<bool>(json['busy'] as bool?, 'busy'),
+        labels: sdkRequired<List<RunnerLabel>>(
+          (json['labels'] as List?)
+              ?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'labels',
+        ),
+        ephemeral: json['ephemeral'] as bool?,
+        version: json['version'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (runnerGroupId case final value?) 'runner_group_id': value,
-    'name': name,
-    'os': os,
-    'status': status,
-    'busy': busy,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    if (ephemeral case final value?) 'ephemeral': value,
-    if (version case final value?) 'version': value,
-  };
+        'id': id,
+        if (runnerGroupId case final value?) 'runner_group_id': value,
+        'name': name,
+        'os': os,
+        'status': status,
+        'busy': busy,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        if (ephemeral case final value?) 'ephemeral': value,
+        if (version case final value?) 'version': value,
+      };
 }
 
 /// Runner Application
@@ -103,6 +122,7 @@ class RunnerApplication implements SdkJsonModel {
   final String architecture;
   final String downloadUrl;
   final String filename;
+
   /// A short lived bearer token used to download the runner, if needed.
   final String? tempDownloadToken;
   final String? sha256Checksum;
@@ -132,36 +152,53 @@ class RunnerApplication implements SdkJsonModel {
     Object? filename = sdkOmittedValue,
     Object? tempDownloadToken = sdkOmittedValue,
     Object? sha256Checksum = sdkOmittedValue,
-  }) => RunnerApplication(
-    os: identical(os, sdkOmittedValue) ? this.os : os as String,
-    architecture: identical(architecture, sdkOmittedValue) ? this.architecture : architecture as String,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-    tempDownloadToken: identical(
-      tempDownloadToken,
-      sdkOmittedValue,
-    ) ? this.tempDownloadToken : tempDownloadToken as String?,
-    sha256Checksum: identical(sha256Checksum, sdkOmittedValue) ? this.sha256Checksum : sha256Checksum as String?,
-  );
+  }) =>
+      RunnerApplication(
+        os: identical(os, sdkOmittedValue) ? this.os : os as String,
+        architecture: identical(architecture, sdkOmittedValue)
+            ? this.architecture
+            : architecture as String,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+        tempDownloadToken: identical(
+          tempDownloadToken,
+          sdkOmittedValue,
+        )
+            ? this.tempDownloadToken
+            : tempDownloadToken as String?,
+        sha256Checksum: identical(sha256Checksum, sdkOmittedValue)
+            ? this.sha256Checksum
+            : sha256Checksum as String?,
+      );
 
-  factory RunnerApplication.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunnerApplication(
-    os: sdkRequired<String>(json['os'] as String?, 'os'),
-    architecture: sdkRequired<String>(json['architecture'] as String?, 'architecture'),
-    downloadUrl: sdkRequired<String>(json['download_url'] as String?, 'download_url'),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-    tempDownloadToken: json['temp_download_token'] as String?,
-    sha256Checksum: json['sha256_checksum'] as String?,
-  ), json);
+  factory RunnerApplication.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RunnerApplication(
+            os: sdkRequired<String>(json['os'] as String?, 'os'),
+            architecture: sdkRequired<String>(
+                json['architecture'] as String?, 'architecture'),
+            downloadUrl: sdkRequired<String>(
+                json['download_url'] as String?, 'download_url'),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+            tempDownloadToken: json['temp_download_token'] as String?,
+            sha256Checksum: json['sha256_checksum'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'os': os,
-    'architecture': architecture,
-    'download_url': downloadUrl,
-    'filename': filename,
-    if (tempDownloadToken case final value?) 'temp_download_token': value,
-    if (sha256Checksum case final value?) 'sha256_checksum': value,
-  };
+        'os': os,
+        'architecture': architecture,
+        'download_url': downloadUrl,
+        'filename': filename,
+        if (tempDownloadToken case final value?) 'temp_download_token': value,
+        if (sha256Checksum case final value?) 'sha256_checksum': value,
+      };
 }
 
 class RunnerGroupsOrg implements SdkJsonModel {
@@ -169,21 +206,26 @@ class RunnerGroupsOrg implements SdkJsonModel {
   final String name;
   final String visibility;
   final bool default_;
+
   /// Link to the selected repositories resource for this runner group. Not present unless visibility was set to
   /// `selected`
   final String? selectedRepositoriesUrl;
   final String runnersUrl;
   final String? hostedRunnersUrl;
+
   /// The identifier of a hosted compute network configuration.
   final String? networkConfigurationId;
   final bool inherited;
   final bool? inheritedAllowsPublicRepositories;
   final bool allowsPublicRepositories;
+
   /// If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified.
   final bool? workflowRestrictionsReadOnly;
+
   /// If `true`, the runner group will be restricted to running only the workflows specified in the `selected_workflows`
   /// array.
   final bool? restrictedToWorkflows;
+
   /// List of workflows the runner group should be allowed to run. This setting will be ignored unless
   /// `restricted_to_workflows` is set to `true`.
   final List<String>? selectedWorkflows;
@@ -237,119 +279,167 @@ class RunnerGroupsOrg implements SdkJsonModel {
     Object? workflowRestrictionsReadOnly = sdkOmittedValue,
     Object? restrictedToWorkflows = sdkOmittedValue,
     Object? selectedWorkflows = sdkOmittedValue,
-  }) => RunnerGroupsOrg(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    selectedRepositoriesUrl: identical(
-      selectedRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoriesUrl : selectedRepositoriesUrl as String?,
-    runnersUrl: identical(runnersUrl, sdkOmittedValue) ? this.runnersUrl : runnersUrl as String,
-    hostedRunnersUrl: identical(
-      hostedRunnersUrl,
-      sdkOmittedValue,
-    ) ? this.hostedRunnersUrl : hostedRunnersUrl as String?,
-    networkConfigurationId: identical(
-      networkConfigurationId,
-      sdkOmittedValue,
-    ) ? this.networkConfigurationId : networkConfigurationId as String?,
-    inherited: identical(inherited, sdkOmittedValue) ? this.inherited : inherited as bool,
-    inheritedAllowsPublicRepositories: identical(
-      inheritedAllowsPublicRepositories,
-      sdkOmittedValue,
-    ) ? this.inheritedAllowsPublicRepositories : inheritedAllowsPublicRepositories as bool?,
-    allowsPublicRepositories: identical(
-      allowsPublicRepositories,
-      sdkOmittedValue,
-    ) ? this.allowsPublicRepositories : allowsPublicRepositories as bool,
-    workflowRestrictionsReadOnly: identical(
-      workflowRestrictionsReadOnly,
-      sdkOmittedValue,
-    ) ? this.workflowRestrictionsReadOnly : workflowRestrictionsReadOnly as bool?,
-    restrictedToWorkflows: identical(
-      restrictedToWorkflows,
-      sdkOmittedValue,
-    ) ? this.restrictedToWorkflows : restrictedToWorkflows as bool?,
-    selectedWorkflows: identical(
-      selectedWorkflows,
-      sdkOmittedValue,
-    ) ? this.selectedWorkflows : selectedWorkflows as List<String>?,
-  );
+  }) =>
+      RunnerGroupsOrg(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        selectedRepositoriesUrl: identical(
+          selectedRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoriesUrl
+            : selectedRepositoriesUrl as String?,
+        runnersUrl: identical(runnersUrl, sdkOmittedValue)
+            ? this.runnersUrl
+            : runnersUrl as String,
+        hostedRunnersUrl: identical(
+          hostedRunnersUrl,
+          sdkOmittedValue,
+        )
+            ? this.hostedRunnersUrl
+            : hostedRunnersUrl as String?,
+        networkConfigurationId: identical(
+          networkConfigurationId,
+          sdkOmittedValue,
+        )
+            ? this.networkConfigurationId
+            : networkConfigurationId as String?,
+        inherited: identical(inherited, sdkOmittedValue)
+            ? this.inherited
+            : inherited as bool,
+        inheritedAllowsPublicRepositories: identical(
+          inheritedAllowsPublicRepositories,
+          sdkOmittedValue,
+        )
+            ? this.inheritedAllowsPublicRepositories
+            : inheritedAllowsPublicRepositories as bool?,
+        allowsPublicRepositories: identical(
+          allowsPublicRepositories,
+          sdkOmittedValue,
+        )
+            ? this.allowsPublicRepositories
+            : allowsPublicRepositories as bool,
+        workflowRestrictionsReadOnly: identical(
+          workflowRestrictionsReadOnly,
+          sdkOmittedValue,
+        )
+            ? this.workflowRestrictionsReadOnly
+            : workflowRestrictionsReadOnly as bool?,
+        restrictedToWorkflows: identical(
+          restrictedToWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.restrictedToWorkflows
+            : restrictedToWorkflows as bool?,
+        selectedWorkflows: identical(
+          selectedWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.selectedWorkflows
+            : selectedWorkflows as List<String>?,
+      );
 
-  factory RunnerGroupsOrg.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunnerGroupsOrg(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    visibility: sdkRequired<String>(json['visibility'] as String?, 'visibility'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
-    runnersUrl: sdkRequired<String>(json['runners_url'] as String?, 'runners_url'),
-    hostedRunnersUrl: json['hosted_runners_url'] as String?,
-    networkConfigurationId: json['network_configuration_id'] as String?,
-    inherited: sdkRequired<bool>(json['inherited'] as bool?, 'inherited'),
-    inheritedAllowsPublicRepositories: json['inherited_allows_public_repositories'] as bool?,
-    allowsPublicRepositories: sdkRequired<bool>(
-      json['allows_public_repositories'] as bool?,
-      'allows_public_repositories',
-    ),
-    workflowRestrictionsReadOnly: json['workflow_restrictions_read_only'] as bool?,
-    restrictedToWorkflows: json['restricted_to_workflows'] as bool?,
-    selectedWorkflows: (json['selected_workflows'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory RunnerGroupsOrg.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RunnerGroupsOrg(
+        id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        visibility:
+            sdkRequired<String>(json['visibility'] as String?, 'visibility'),
+        default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+        selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
+        runnersUrl:
+            sdkRequired<String>(json['runners_url'] as String?, 'runners_url'),
+        hostedRunnersUrl: json['hosted_runners_url'] as String?,
+        networkConfigurationId: json['network_configuration_id'] as String?,
+        inherited: sdkRequired<bool>(json['inherited'] as bool?, 'inherited'),
+        inheritedAllowsPublicRepositories:
+            json['inherited_allows_public_repositories'] as bool?,
+        allowsPublicRepositories: sdkRequired<bool>(
+          json['allows_public_repositories'] as bool?,
+          'allows_public_repositories',
+        ),
+        workflowRestrictionsReadOnly:
+            json['workflow_restrictions_read_only'] as bool?,
+        restrictedToWorkflows: json['restricted_to_workflows'] as bool?,
+        selectedWorkflows: (json['selected_workflows'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'visibility': visibility,
-    'default': default_,
-    if (selectedRepositoriesUrl case final value?) 'selected_repositories_url': value,
-    'runners_url': runnersUrl,
-    if (hostedRunnersUrl case final value?) 'hosted_runners_url': value,
-    if (networkConfigurationId case final value?) 'network_configuration_id': value,
-    'inherited': inherited,
-    if (inheritedAllowsPublicRepositories case final value?) 'inherited_allows_public_repositories': value,
-    'allows_public_repositories': allowsPublicRepositories,
-    if (workflowRestrictionsReadOnly case final value?) 'workflow_restrictions_read_only': value,
-    if (restrictedToWorkflows case final value?) 'restricted_to_workflows': value,
-    if (selectedWorkflows case final value?) 'selected_workflows': value,
-  };
+        'id': id,
+        'name': name,
+        'visibility': visibility,
+        'default': default_,
+        if (selectedRepositoriesUrl case final value?)
+          'selected_repositories_url': value,
+        'runners_url': runnersUrl,
+        if (hostedRunnersUrl case final value?) 'hosted_runners_url': value,
+        if (networkConfigurationId case final value?)
+          'network_configuration_id': value,
+        'inherited': inherited,
+        if (inheritedAllowsPublicRepositories case final value?)
+          'inherited_allows_public_repositories': value,
+        'allows_public_repositories': allowsPublicRepositories,
+        if (workflowRestrictionsReadOnly case final value?)
+          'workflow_restrictions_read_only': value,
+        if (restrictedToWorkflows case final value?)
+          'restricted_to_workflows': value,
+        if (selectedWorkflows case final value?) 'selected_workflows': value,
+      };
 }
 
 /// A label for a self hosted runner
 class RunnerLabel implements SdkJsonModel {
   /// Unique identifier of the label.
   final int? id;
+
   /// Name of the label.
   final String name;
+
   /// The type of label. Read-only labels are applied automatically when the runner is configured.
   final RunnerLabelType? type;
 
   const RunnerLabel({this.id, required this.name, this.type});
 
-  RunnerLabel Function({int? id, String name, RunnerLabelType? type}) get copyWith => _copyWith;
+  RunnerLabel Function({int? id, String name, RunnerLabelType? type})
+      get copyWith => _copyWith;
 
   RunnerLabel _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => RunnerLabel(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RunnerLabelType?,
-  );
+  }) =>
+      RunnerLabel(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RunnerLabelType?,
+      );
 
-  factory RunnerLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RunnerLabel(
-    id: (json['id'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] != null ? RunnerLabelType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RunnerLabel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RunnerLabel(
+        id: (json['id'] as num?)?.toInt(),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        type: json['type'] != null
+            ? RunnerLabelType.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'name': name,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        'name': name,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }

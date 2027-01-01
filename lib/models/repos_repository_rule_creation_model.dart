@@ -8,63 +8,89 @@ sealed class RepositoryRule extends SdkUnion {
   factory RepositoryRule.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RepositoryRule>(json, [
-        () => RepositoryRuleCreationModel(RepositoryRuleCreation.fromJson(json)),
+        () =>
+            RepositoryRuleCreationModel(RepositoryRuleCreation.fromJson(json)),
         () => RepositoryRuleUpdateModel(RepositoryRuleUpdate.fromJson(json)),
-        () => RepositoryRuleDeletionModel(RepositoryRuleDeletion.fromJson(json)),
-        () => RepositoryRuleRequiredLinearHistoryModel(RepositoryRuleRequiredLinearHistory.fromJson(json)),
-        () => RepositoryRuleMergeQueueModel(RepositoryRuleMergeQueue.fromJson(json)),
-        () => RepositoryRuleRequiredDeploymentsModel(RepositoryRuleRequiredDeployments.fromJson(json)),
-        () => RepositoryRuleRequiredSignaturesModel(RepositoryRuleRequiredSignatures.fromJson(json)),
-        () => RepositoryRulePullRequestModel(RepositoryRulePullRequest.fromJson(json)),
-        () => RepositoryRuleRequiredStatusChecksModel(RepositoryRuleRequiredStatusChecks.fromJson(json)),
-        () => RepositoryRuleNonFastForwardModel(RepositoryRuleNonFastForward.fromJson(json)),
-        () => RepositoryRuleCommitMessagePatternModel(RepositoryRuleCommitMessagePattern.fromJson(json)),
-        () => RepositoryRuleCommitAuthorEmailPatternModel(RepositoryRuleCommitAuthorEmailPattern.fromJson(json)),
-        () => RepositoryRuleCommitterEmailPatternModel(RepositoryRuleCommitterEmailPattern.fromJson(json)),
-        () => RepositoryRuleBranchNamePatternModel(RepositoryRuleBranchNamePattern.fromJson(json)),
-        () => RepositoryRuleTagNamePatternModel(RepositoryRuleTagNamePattern.fromJson(json)),
-        () => RepositoryRuleWorkflowsModel(RepositoryRuleWorkflows.fromJson(json)),
-        () => RepositoryRuleCodeScanningModel(RepositoryRuleCodeScanning.fromJson(json)),
-        () => RepositoryRuleCodeQualityModel(RepositoryRuleCodeQuality.fromJson(json)),
-        () => RepositoryRuleCodeCoverageModel(RepositoryRuleCodeCoverage.fromJson(json)),
-        () => RepositoryRuleCopilotCodeReviewModel(RepositoryRuleCopilotCodeReview.fromJson(json)),
-        () => RepositoryRuleLicenseComplianceScanningModel(RepositoryRuleLicenseComplianceScanning.fromJson(json)),
-        () => RepositoryRuleFilePathRestrictionModel(RepositoryRuleFilePathRestriction.fromJson(json)),
-        () => RepositoryRuleMaxFilePathLengthModel(RepositoryRuleMaxFilePathLength.fromJson(json)),
-        () => RepositoryRuleFileExtensionRestrictionModel(RepositoryRuleFileExtensionRestriction.fromJson(json)),
-        () => RepositoryRuleMaxFileSizeModel(RepositoryRuleMaxFileSize.fromJson(json)),
+        () =>
+            RepositoryRuleDeletionModel(RepositoryRuleDeletion.fromJson(json)),
+        () => RepositoryRuleRequiredLinearHistoryModel(
+            RepositoryRuleRequiredLinearHistory.fromJson(json)),
+        () => RepositoryRuleMergeQueueModel(
+            RepositoryRuleMergeQueue.fromJson(json)),
+        () => RepositoryRuleRequiredDeploymentsModel(
+            RepositoryRuleRequiredDeployments.fromJson(json)),
+        () => RepositoryRuleRequiredSignaturesModel(
+            RepositoryRuleRequiredSignatures.fromJson(json)),
+        () => RepositoryRulePullRequestModel(
+            RepositoryRulePullRequest.fromJson(json)),
+        () => RepositoryRuleRequiredStatusChecksModel(
+            RepositoryRuleRequiredStatusChecks.fromJson(json)),
+        () => RepositoryRuleNonFastForwardModel(
+            RepositoryRuleNonFastForward.fromJson(json)),
+        () => RepositoryRuleCommitMessagePatternModel(
+            RepositoryRuleCommitMessagePattern.fromJson(json)),
+        () => RepositoryRuleCommitAuthorEmailPatternModel(
+            RepositoryRuleCommitAuthorEmailPattern.fromJson(json)),
+        () => RepositoryRuleCommitterEmailPatternModel(
+            RepositoryRuleCommitterEmailPattern.fromJson(json)),
+        () => RepositoryRuleBranchNamePatternModel(
+            RepositoryRuleBranchNamePattern.fromJson(json)),
+        () => RepositoryRuleTagNamePatternModel(
+            RepositoryRuleTagNamePattern.fromJson(json)),
+        () => RepositoryRuleWorkflowsModel(
+            RepositoryRuleWorkflows.fromJson(json)),
+        () => RepositoryRuleCodeScanningModel(
+            RepositoryRuleCodeScanning.fromJson(json)),
+        () => RepositoryRuleCodeQualityModel(
+            RepositoryRuleCodeQuality.fromJson(json)),
+        () => RepositoryRuleCodeCoverageModel(
+            RepositoryRuleCodeCoverage.fromJson(json)),
+        () => RepositoryRuleCopilotCodeReviewModel(
+            RepositoryRuleCopilotCodeReview.fromJson(json)),
+        () => RepositoryRuleLicenseComplianceScanningModel(
+            RepositoryRuleLicenseComplianceScanning.fromJson(json)),
+        () => RepositoryRuleFilePathRestrictionModel(
+            RepositoryRuleFilePathRestriction.fromJson(json)),
+        () => RepositoryRuleMaxFilePathLengthModel(
+            RepositoryRuleMaxFilePathLength.fromJson(json)),
+        () => RepositoryRuleFileExtensionRestrictionModel(
+            RepositoryRuleFileExtensionRestriction.fromJson(json)),
+        () => RepositoryRuleMaxFileSizeModel(
+            RepositoryRuleMaxFileSize.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "creation",
-        "update",
-        "deletion",
-        "required_linear_history",
-        "merge_queue",
-        "required_deployments",
-        "required_signatures",
-        "pull_request",
-        "required_status_checks",
-        "non_fast_forward",
-        "commit_message_pattern",
-        "commit_author_email_pattern",
-        "committer_email_pattern",
-        "branch_name_pattern",
-        "tag_name_pattern",
-        "workflows",
-        "code_scanning",
-        "code_quality",
-        "code_coverage",
-        "copilot_code_review",
-        "license_compliance_scanning",
-        "file_path_restriction",
-        "max_file_path_length",
-        "file_extension_restriction",
-        "max_file_size",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "creation",
+          "update",
+          "deletion",
+          "required_linear_history",
+          "merge_queue",
+          "required_deployments",
+          "required_signatures",
+          "pull_request",
+          "required_status_checks",
+          "non_fast_forward",
+          "commit_message_pattern",
+          "commit_author_email_pattern",
+          "committer_email_pattern",
+          "branch_name_pattern",
+          "tag_name_pattern",
+          "workflows",
+          "code_scanning",
+          "code_quality",
+          "code_coverage",
+          "copilot_code_review",
+          "license_compliance_scanning",
+          "file_path_restriction",
+          "max_file_path_length",
+          "file_extension_restriction",
+          "max_file_size",
+        }.contains(json["type"])) {
       return UnknownRepositoryRule(json);
     }
     throw FormatException("No variant matched for RepositoryRule");
@@ -74,157 +100,185 @@ sealed class RepositoryRule extends SdkUnion {
 final class RepositoryRuleCreationModel extends RepositoryRule {
   final RepositoryRuleCreation value;
   const RepositoryRuleCreationModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleUpdateModel extends RepositoryRule {
   final RepositoryRuleUpdate value;
   const RepositoryRuleUpdateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleDeletionModel extends RepositoryRule {
   final RepositoryRuleDeletion value;
   const RepositoryRuleDeletionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleRequiredLinearHistoryModel extends RepositoryRule {
   final RepositoryRuleRequiredLinearHistory value;
   const RepositoryRuleRequiredLinearHistoryModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleMergeQueueModel extends RepositoryRule {
   final RepositoryRuleMergeQueue value;
   const RepositoryRuleMergeQueueModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleRequiredDeploymentsModel extends RepositoryRule {
   final RepositoryRuleRequiredDeployments value;
   const RepositoryRuleRequiredDeploymentsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleRequiredSignaturesModel extends RepositoryRule {
   final RepositoryRuleRequiredSignatures value;
   const RepositoryRuleRequiredSignaturesModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRulePullRequestModel extends RepositoryRule {
   final RepositoryRulePullRequest value;
   const RepositoryRulePullRequestModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleRequiredStatusChecksModel extends RepositoryRule {
   final RepositoryRuleRequiredStatusChecks value;
   const RepositoryRuleRequiredStatusChecksModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleNonFastForwardModel extends RepositoryRule {
   final RepositoryRuleNonFastForward value;
   const RepositoryRuleNonFastForwardModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCommitMessagePatternModel extends RepositoryRule {
   final RepositoryRuleCommitMessagePattern value;
   const RepositoryRuleCommitMessagePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCommitAuthorEmailPatternModel extends RepositoryRule {
   final RepositoryRuleCommitAuthorEmailPattern value;
   const RepositoryRuleCommitAuthorEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCommitterEmailPatternModel extends RepositoryRule {
   final RepositoryRuleCommitterEmailPattern value;
   const RepositoryRuleCommitterEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleBranchNamePatternModel extends RepositoryRule {
   final RepositoryRuleBranchNamePattern value;
   const RepositoryRuleBranchNamePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleTagNamePatternModel extends RepositoryRule {
   final RepositoryRuleTagNamePattern value;
   const RepositoryRuleTagNamePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleWorkflowsModel extends RepositoryRule {
   final RepositoryRuleWorkflows value;
   const RepositoryRuleWorkflowsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCodeScanningModel extends RepositoryRule {
   final RepositoryRuleCodeScanning value;
   const RepositoryRuleCodeScanningModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCodeQualityModel extends RepositoryRule {
   final RepositoryRuleCodeQuality value;
   const RepositoryRuleCodeQualityModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCodeCoverageModel extends RepositoryRule {
   final RepositoryRuleCodeCoverage value;
   const RepositoryRuleCodeCoverageModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleCopilotCodeReviewModel extends RepositoryRule {
   final RepositoryRuleCopilotCodeReview value;
   const RepositoryRuleCopilotCodeReviewModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleLicenseComplianceScanningModel extends RepositoryRule {
+final class RepositoryRuleLicenseComplianceScanningModel
+    extends RepositoryRule {
   final RepositoryRuleLicenseComplianceScanning value;
   const RepositoryRuleLicenseComplianceScanningModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleFilePathRestrictionModel extends RepositoryRule {
   final RepositoryRuleFilePathRestriction value;
   const RepositoryRuleFilePathRestrictionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleMaxFilePathLengthModel extends RepositoryRule {
   final RepositoryRuleMaxFilePathLength value;
   const RepositoryRuleMaxFilePathLengthModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleFileExtensionRestrictionModel extends RepositoryRule {
   final RepositoryRuleFileExtensionRestriction value;
   const RepositoryRuleFileExtensionRestrictionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleMaxFileSizeModel extends RepositoryRule {
   final RepositoryRuleMaxFileSize value;
   const RepositoryRuleMaxFileSizeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RepositoryRule] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownRepositoryRule extends RepositoryRule {
   final Map<String, dynamic> raw;
   const UnknownRepositoryRule(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

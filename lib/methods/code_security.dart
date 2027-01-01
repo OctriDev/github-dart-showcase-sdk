@@ -32,19 +32,23 @@ Future<List<CodeSecurityConfiguration>>
         String? before,
         String? after,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeSecurityConfiguration>>('GET',
+  return (await sdkRequest<List<CodeSecurityConfiguration>>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations',
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'codeSecurityGetConfigurationsForEnterprise',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeSecurityConfiguration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityConfiguration.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -97,38 +101,58 @@ Future<List<CodeSecurityConfiguration>>
 /// [privateVulnerabilityReporting] The enablement status of private
 ///   vulnerability reporting
 /// [enforcement] The enforcement status for a security configuration
-Future<CodeSecurityConfiguration>
-    codeSecurityCreateConfigurationForEnterprise(ClientConfig config,
-        {required String enterprise,
-        required String name,
-        String? description,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity? advancedSecurity,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeSecurity? codeSecurity,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph? dependencyGraph,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts? dependabotAlerts,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-        CodeScanningOptions? codeScanningOptions,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
-        CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection? secretProtection,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning? secretScanning,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-        CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement? enforcement,
-        RequestOptions? requestOptions}) async {
+Future<CodeSecurityConfiguration> codeSecurityCreateConfigurationForEnterprise(
+    ClientConfig config,
+    {required String enterprise,
+    required String name,
+    String? description,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity?
+        advancedSecurity,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeSecurity?
+        codeSecurity,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraph?
+        dependencyGraph,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitAction?
+        dependencyGraphAutosubmitAction,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions?
+        dependencyGraphAutosubmitActionOptions,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts?
+        dependabotAlerts,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates?
+        dependabotSecurityUpdates,
+    CodeScanningOptions? codeScanningOptions,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDefaultSetup?
+        codeScanningDefaultSetup,
+    CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal?
+        codeScanningDelegatedAlertDismissal,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretProtection?
+        secretProtection,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning?
+        secretScanning,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningPushProtection?
+        secretScanningPushProtection,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningValidityChecks?
+        secretScanningValidityChecks,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningGenericSecrets?
+        secretScanningGenericSecrets,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningExtendedMetadata?
+        secretScanningExtendedMetadata,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyPrivateVulnerabilityReporting?
+        privateVulnerabilityReporting,
+    CodeSecurityCreateConfigurationForEnterpriseRequestBodyEnforcement?
+        enforcement,
+    RequestOptions? requestOptions}) async {
   if (description != null) {
     validateLength('description', description, max: 255);
   }
 
-  return (await sdkRequest<CodeSecurityConfiguration>('POST',
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations',
           config: config,
@@ -138,33 +162,51 @@ Future<CodeSecurityConfiguration>
             'advanced_security': SdkUtils.optional(advancedSecurity),
             'code_security': SdkUtils.optional(codeSecurity),
             'dependency_graph': SdkUtils.optional(dependencyGraph),
-            'dependency_graph_autosubmit_action': SdkUtils.optional(dependencyGraphAutosubmitAction),
-            'dependency_graph_autosubmit_action_options': SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
+            'dependency_graph_autosubmit_action':
+                SdkUtils.optional(dependencyGraphAutosubmitAction),
+            'dependency_graph_autosubmit_action_options':
+                SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
             'dependabot_alerts': SdkUtils.optional(dependabotAlerts),
-            'dependabot_security_updates': SdkUtils.optional(dependabotSecurityUpdates),
+            'dependabot_security_updates':
+                SdkUtils.optional(dependabotSecurityUpdates),
             'code_scanning_options': SdkUtils.optional(codeScanningOptions),
-            'code_scanning_default_setup': SdkUtils.optional(codeScanningDefaultSetup),
-            'code_scanning_default_setup_options': SdkUtils.optional(codeScanningDefaultSetupOptions),
-            'code_scanning_delegated_alert_dismissal': SdkUtils.optional(codeScanningDelegatedAlertDismissal),
+            'code_scanning_default_setup':
+                SdkUtils.optional(codeScanningDefaultSetup),
+            'code_scanning_default_setup_options':
+                SdkUtils.optional(codeScanningDefaultSetupOptions),
+            'code_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(codeScanningDelegatedAlertDismissal),
             'secret_protection': SdkUtils.optional(secretProtection),
             'secret_scanning': SdkUtils.optional(secretScanning),
-            'secret_scanning_push_protection': SdkUtils.optional(secretScanningPushProtection),
-            'secret_scanning_validity_checks': SdkUtils.optional(secretScanningValidityChecks),
-            'secret_scanning_non_provider_patterns': SdkUtils.optional(secretScanningNonProviderPatterns),
-            'secret_scanning_generic_secrets': SdkUtils.optional(secretScanningGenericSecrets),
-            'secret_scanning_delegated_alert_dismissal': SdkUtils.optional(secretScanningDelegatedAlertDismissal),
-            'secret_scanning_extended_metadata': SdkUtils.optional(secretScanningExtendedMetadata),
-            'private_vulnerability_reporting': SdkUtils.optional(privateVulnerabilityReporting),
+            'secret_scanning_push_protection':
+                SdkUtils.optional(secretScanningPushProtection),
+            'secret_scanning_validity_checks':
+                SdkUtils.optional(secretScanningValidityChecks),
+            'secret_scanning_non_provider_patterns':
+                SdkUtils.optional(secretScanningNonProviderPatterns),
+            'secret_scanning_generic_secrets':
+                SdkUtils.optional(secretScanningGenericSecrets),
+            'secret_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(secretScanningDelegatedAlertDismissal),
+            'secret_scanning_extended_metadata':
+                SdkUtils.optional(secretScanningExtendedMetadata),
+            'private_vulnerability_reporting':
+                SdkUtils.optional(privateVulnerabilityReporting),
             'enforcement': SdkUtils.optional(enforcement)
           },
           operationId: 'codeSecurityCreateConfigurationForEnterprise',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -174,20 +216,22 @@ Future<CodeSecurityConfiguration>
 /// `read:enterprise` scope to use this endpoint.
 ///
 /// [enterprise] The slug version of the enterprise name.
-Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfigurationsForEnterprise(
-  ClientConfig config,
-      {required String enterprise, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>('GET',
-            '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
-                '/code-security/configurations/defaults',
-            config: config,
-            operationId: 'codeSecurityGetDefaultConfigurationsForEnterprise',
-            fromJsonRaw: (value) => (value as List).map(
-              (item) => CodeSecurityDefaultConfigurationsItem.fromJson(item as Map<String, dynamic>)
-            ).toList(),
-            options: requestOptions))
-        .data;
-  }
+Future<List<CodeSecurityDefaultConfigurationsItem>>
+    codeSecurityGetDefaultConfigurationsForEnterprise(ClientConfig config,
+        {required String enterprise, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>(
+          'GET',
+          '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
+              '/code-security/configurations/defaults',
+          config: config,
+          operationId: 'codeSecurityGetDefaultConfigurationsForEnterprise',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityDefaultConfigurationsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
+          options: requestOptions))
+      .data;
+}
 
 /// Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
 /// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
@@ -200,18 +244,20 @@ Future<CodeSecurityConfiguration>
         {required String enterprise,
         required int configurationId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeSecurityConfiguration>('GET',
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           operationId: 'codeSecurityGetSingleConfigurationForEnterprise',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -264,39 +310,59 @@ Future<CodeSecurityConfiguration>
 /// [privateVulnerabilityReporting] The enablement status of private
 ///   vulnerability reporting
 /// [enforcement] The enforcement status for a security configuration
-Future<CodeSecurityConfiguration>
-    codeSecurityUpdateEnterpriseConfiguration(ClientConfig config,
-        {required String enterprise,
-        required int configurationId,
-        String? name,
-        String? description,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeSecurity? codeSecurity,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraph? dependencyGraph,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
-        CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-        CodeScanningOptions? codeScanningOptions,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretProtection? secretProtection,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning? secretScanning,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-        CodeSecurityUpdateEnterpriseConfigurationRequestBodyEnforcement? enforcement,
-        RequestOptions? requestOptions}) async {
+Future<CodeSecurityConfiguration> codeSecurityUpdateEnterpriseConfiguration(
+    ClientConfig config,
+    {required String enterprise,
+    required int configurationId,
+    String? name,
+    String? description,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyAdvancedSecurity?
+        advancedSecurity,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeSecurity?
+        codeSecurity,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraph?
+        dependencyGraph,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitAction?
+        dependencyGraphAutosubmitAction,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+        dependencyGraphAutosubmitActionOptions,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotAlerts?
+        dependabotAlerts,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependabotSecurityUpdates?
+        dependabotSecurityUpdates,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup?
+        codeScanningDefaultSetup,
+    CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
+    CodeScanningOptions? codeScanningOptions,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+        codeScanningDelegatedAlertDismissal,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretProtection?
+        secretProtection,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning?
+        secretScanning,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningPushProtection?
+        secretScanningPushProtection,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningValidityChecks?
+        secretScanningValidityChecks,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningGenericSecrets?
+        secretScanningGenericSecrets,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningExtendedMetadata?
+        secretScanningExtendedMetadata,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyPrivateVulnerabilityReporting?
+        privateVulnerabilityReporting,
+    CodeSecurityUpdateEnterpriseConfigurationRequestBodyEnforcement?
+        enforcement,
+    RequestOptions? requestOptions}) async {
   if (description != null) {
     validateLength('description', description, max: 255);
   }
 
-  return (await sdkRequest<CodeSecurityConfiguration>('PATCH',
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'PATCH',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
@@ -307,34 +373,53 @@ Future<CodeSecurityConfiguration>
             'advanced_security': SdkUtils.optional(advancedSecurity),
             'code_security': SdkUtils.optional(codeSecurity),
             'dependency_graph': SdkUtils.optional(dependencyGraph),
-            'dependency_graph_autosubmit_action': SdkUtils.optional(dependencyGraphAutosubmitAction),
-            'dependency_graph_autosubmit_action_options': SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
+            'dependency_graph_autosubmit_action':
+                SdkUtils.optional(dependencyGraphAutosubmitAction),
+            'dependency_graph_autosubmit_action_options':
+                SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
             'dependabot_alerts': SdkUtils.optional(dependabotAlerts),
-            'dependabot_security_updates': SdkUtils.optional(dependabotSecurityUpdates),
-            'code_scanning_default_setup': SdkUtils.optional(codeScanningDefaultSetup),
-            'code_scanning_default_setup_options': SdkUtils.optional(codeScanningDefaultSetupOptions),
+            'dependabot_security_updates':
+                SdkUtils.optional(dependabotSecurityUpdates),
+            'code_scanning_default_setup':
+                SdkUtils.optional(codeScanningDefaultSetup),
+            'code_scanning_default_setup_options':
+                SdkUtils.optional(codeScanningDefaultSetupOptions),
             'code_scanning_options': SdkUtils.optional(codeScanningOptions),
-            'code_scanning_delegated_alert_dismissal': SdkUtils.optional(codeScanningDelegatedAlertDismissal),
+            'code_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(codeScanningDelegatedAlertDismissal),
             'secret_protection': SdkUtils.optional(secretProtection),
             'secret_scanning': SdkUtils.optional(secretScanning),
-            'secret_scanning_push_protection': SdkUtils.optional(secretScanningPushProtection),
-            'secret_scanning_validity_checks': SdkUtils.optional(secretScanningValidityChecks),
-            'secret_scanning_non_provider_patterns': SdkUtils.optional(secretScanningNonProviderPatterns),
-            'secret_scanning_generic_secrets': SdkUtils.optional(secretScanningGenericSecrets),
-            'secret_scanning_delegated_alert_dismissal': SdkUtils.optional(secretScanningDelegatedAlertDismissal),
-            'secret_scanning_extended_metadata': SdkUtils.optional(secretScanningExtendedMetadata),
-            'private_vulnerability_reporting': SdkUtils.optional(privateVulnerabilityReporting),
+            'secret_scanning_push_protection':
+                SdkUtils.optional(secretScanningPushProtection),
+            'secret_scanning_validity_checks':
+                SdkUtils.optional(secretScanningValidityChecks),
+            'secret_scanning_non_provider_patterns':
+                SdkUtils.optional(secretScanningNonProviderPatterns),
+            'secret_scanning_generic_secrets':
+                SdkUtils.optional(secretScanningGenericSecrets),
+            'secret_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(secretScanningDelegatedAlertDismissal),
+            'secret_scanning_extended_metadata':
+                SdkUtils.optional(secretScanningExtendedMetadata),
+            'private_vulnerability_reporting':
+                SdkUtils.optional(privateVulnerabilityReporting),
             'enforcement': SdkUtils.optional(enforcement)
           },
           operationId: 'codeSecurityUpdateEnterpriseConfiguration',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -350,7 +435,8 @@ Future<void> codeSecurityDeleteConfigurationForEnterprise(ClientConfig config,
     {required String enterprise,
     required int configurationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
@@ -359,11 +445,11 @@ Future<void> codeSecurityDeleteConfigurationForEnterprise(ClientConfig config,
           operationId: 'codeSecurityDeleteConfigurationForEnterprise',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -376,13 +462,14 @@ Future<void> codeSecurityDeleteConfigurationForEnterprise(ClientConfig config,
 /// [enterprise] The slug version of the enterprise name.
 /// [configurationId] The unique identifier of the code security configuration.
 /// [scope] The type of repositories to attach the configuration to.
-Future<Map<String, dynamic>>
-    codeSecurityAttachEnterpriseConfiguration(ClientConfig config,
-        {required String enterprise,
-        required int configurationId,
-        required CodeSecurityAttachEnterpriseConfigurationRequestBodyScope scope,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+Future<Map<String, dynamic>> codeSecurityAttachEnterpriseConfiguration(
+    ClientConfig config,
+    {required String enterprise,
+    required int configurationId,
+    required CodeSecurityAttachEnterpriseConfigurationRequestBodyScope scope,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
@@ -392,10 +479,14 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -414,9 +505,12 @@ Future<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>
     codeSecuritySetConfigurationAsDefaultForEnterprise(ClientConfig config,
         {required String enterprise,
         required int configurationId,
-        CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos? defaultForNewRepos,
+        CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos?
+            defaultForNewRepos,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>('PUT',
+  return (await sdkRequest<
+              CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>(
+          'PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
@@ -426,12 +520,17 @@ Future<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse>
             'default_for_new_repos': SdkUtils.optional(defaultForNewRepos)
           },
           operationId: 'codeSecuritySetConfigurationAsDefaultForEnterprise',
-          fromJsonRaw: (value) => CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -468,7 +567,8 @@ Future<List<CodeSecurityConfigurationRepositories>>
         String? after,
         String? status,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>('GET',
+  return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/code-security/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
@@ -481,14 +581,18 @@ Future<List<CodeSecurityConfigurationRepositories>>
             'status': status
           },
           operationId: 'codeSecurityGetRepositoriesForEnterpriseConfiguration',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeSecurityConfigurationRepositories.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityConfigurationRepositories.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -512,15 +616,16 @@ Future<List<CodeSecurityConfigurationRepositories>>
 ///   If specified, the query only searches for results after this cursor. For
 ///   more information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<CodeSecurityConfiguration>>
-    codeSecurityGetConfigurationsForOrg(ClientConfig config,
-        {required String org,
-        CodeSecurityGetConfigurationsForOrgTargetType? targetType,
-        int? perPage,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeSecurityConfiguration>>('GET',
+Future<List<CodeSecurityConfiguration>> codeSecurityGetConfigurationsForOrg(
+    ClientConfig config,
+    {required String org,
+    CodeSecurityGetConfigurationsForOrgTargetType? targetType,
+    int? perPage,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeSecurityConfiguration>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations',
           config: config,
@@ -531,13 +636,16 @@ Future<List<CodeSecurityConfiguration>>
             'after': after
           },
           operationId: 'codeSecurityGetConfigurationsForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeSecurityConfiguration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityConfiguration.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -596,41 +704,60 @@ Future<List<CodeSecurityConfiguration>>
 /// [privateVulnerabilityReporting] The enablement status of private
 ///   vulnerability reporting
 /// [enforcement] The enforcement status for a security configuration
-Future<CodeSecurityConfiguration>
-    codeSecurityCreateConfiguration(ClientConfig config,
-        {required String org,
-        required String name,
-        String? description,
-        CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
-        CodeSecurityCreateConfigurationRequestBodyCodeSecurity? codeSecurity,
-        CodeSecurityCreateConfigurationRequestBodyDependencyGraph? dependencyGraph,
-        CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-        CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-        CodeSecurityCreateConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-        CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-        CodeSecurityCreateConfigurationRequestBodyDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal,
-        CodeScanningOptions? codeScanningOptions,
-        CodeSecurityCreateConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
-        CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-        CodeSecurityCreateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-        CodeSecurityCreateConfigurationRequestBodySecretProtection? secretProtection,
-        CodeSecurityCreateConfigurationRequestBodySecretScanning? secretScanning,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-        CodeSecurityCreateConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-        CodeSecurityCreateConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-        CodeSecurityCreateConfigurationRequestBodyEnforcement? enforcement,
-        RequestOptions? requestOptions}) async {
+Future<CodeSecurityConfiguration> codeSecurityCreateConfiguration(
+    ClientConfig config,
+    {required String org,
+    required String name,
+    String? description,
+    CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity?
+        advancedSecurity,
+    CodeSecurityCreateConfigurationRequestBodyCodeSecurity? codeSecurity,
+    CodeSecurityCreateConfigurationRequestBodyDependencyGraph? dependencyGraph,
+    CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitAction?
+        dependencyGraphAutosubmitAction,
+    CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+        dependencyGraphAutosubmitActionOptions,
+    CodeSecurityCreateConfigurationRequestBodyDependabotAlerts?
+        dependabotAlerts,
+    CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates?
+        dependabotSecurityUpdates,
+    CodeSecurityCreateConfigurationRequestBodyDependabotDelegatedAlertDismissal?
+        dependabotDelegatedAlertDismissal,
+    CodeScanningOptions? codeScanningOptions,
+    CodeSecurityCreateConfigurationRequestBodyCodeScanningDefaultSetup?
+        codeScanningDefaultSetup,
+    CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
+    CodeSecurityCreateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+        codeScanningDelegatedAlertDismissal,
+    CodeSecurityCreateConfigurationRequestBodySecretProtection?
+        secretProtection,
+    CodeSecurityCreateConfigurationRequestBodySecretScanning? secretScanning,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningPushProtection?
+        secretScanningPushProtection,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypass?
+        secretScanningDelegatedBypass,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions?
+        secretScanningDelegatedBypassOptions,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningValidityChecks?
+        secretScanningValidityChecks,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningGenericSecrets?
+        secretScanningGenericSecrets,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    CodeSecurityCreateConfigurationRequestBodySecretScanningExtendedMetadata?
+        secretScanningExtendedMetadata,
+    CodeSecurityCreateConfigurationRequestBodyPrivateVulnerabilityReporting?
+        privateVulnerabilityReporting,
+    CodeSecurityCreateConfigurationRequestBodyEnforcement? enforcement,
+    RequestOptions? requestOptions}) async {
   if (description != null) {
     validateLength('description', description, max: 255);
   }
 
-  return (await sdkRequest<CodeSecurityConfiguration>('POST',
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations',
           config: config,
@@ -640,36 +767,57 @@ Future<CodeSecurityConfiguration>
             'advanced_security': SdkUtils.optional(advancedSecurity),
             'code_security': SdkUtils.optional(codeSecurity),
             'dependency_graph': SdkUtils.optional(dependencyGraph),
-            'dependency_graph_autosubmit_action': SdkUtils.optional(dependencyGraphAutosubmitAction),
-            'dependency_graph_autosubmit_action_options': SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
+            'dependency_graph_autosubmit_action':
+                SdkUtils.optional(dependencyGraphAutosubmitAction),
+            'dependency_graph_autosubmit_action_options':
+                SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
             'dependabot_alerts': SdkUtils.optional(dependabotAlerts),
-            'dependabot_security_updates': SdkUtils.optional(dependabotSecurityUpdates),
-            'dependabot_delegated_alert_dismissal': SdkUtils.optional(dependabotDelegatedAlertDismissal),
+            'dependabot_security_updates':
+                SdkUtils.optional(dependabotSecurityUpdates),
+            'dependabot_delegated_alert_dismissal':
+                SdkUtils.optional(dependabotDelegatedAlertDismissal),
             'code_scanning_options': SdkUtils.optional(codeScanningOptions),
-            'code_scanning_default_setup': SdkUtils.optional(codeScanningDefaultSetup),
-            'code_scanning_default_setup_options': SdkUtils.optional(codeScanningDefaultSetupOptions),
-            'code_scanning_delegated_alert_dismissal': SdkUtils.optional(codeScanningDelegatedAlertDismissal),
+            'code_scanning_default_setup':
+                SdkUtils.optional(codeScanningDefaultSetup),
+            'code_scanning_default_setup_options':
+                SdkUtils.optional(codeScanningDefaultSetupOptions),
+            'code_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(codeScanningDelegatedAlertDismissal),
             'secret_protection': SdkUtils.optional(secretProtection),
             'secret_scanning': SdkUtils.optional(secretScanning),
-            'secret_scanning_push_protection': SdkUtils.optional(secretScanningPushProtection),
-            'secret_scanning_delegated_bypass': SdkUtils.optional(secretScanningDelegatedBypass),
-            'secret_scanning_delegated_bypass_options': SdkUtils.optional(secretScanningDelegatedBypassOptions),
-            'secret_scanning_validity_checks': SdkUtils.optional(secretScanningValidityChecks),
-            'secret_scanning_non_provider_patterns': SdkUtils.optional(secretScanningNonProviderPatterns),
-            'secret_scanning_generic_secrets': SdkUtils.optional(secretScanningGenericSecrets),
-            'secret_scanning_delegated_alert_dismissal': SdkUtils.optional(secretScanningDelegatedAlertDismissal),
-            'secret_scanning_extended_metadata': SdkUtils.optional(secretScanningExtendedMetadata),
-            'private_vulnerability_reporting': SdkUtils.optional(privateVulnerabilityReporting),
+            'secret_scanning_push_protection':
+                SdkUtils.optional(secretScanningPushProtection),
+            'secret_scanning_delegated_bypass':
+                SdkUtils.optional(secretScanningDelegatedBypass),
+            'secret_scanning_delegated_bypass_options':
+                SdkUtils.optional(secretScanningDelegatedBypassOptions),
+            'secret_scanning_validity_checks':
+                SdkUtils.optional(secretScanningValidityChecks),
+            'secret_scanning_non_provider_patterns':
+                SdkUtils.optional(secretScanningNonProviderPatterns),
+            'secret_scanning_generic_secrets':
+                SdkUtils.optional(secretScanningGenericSecrets),
+            'secret_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(secretScanningDelegatedAlertDismissal),
+            'secret_scanning_extended_metadata':
+                SdkUtils.optional(secretScanningExtendedMetadata),
+            'private_vulnerability_reporting':
+                SdkUtils.optional(privateVulnerabilityReporting),
             'enforcement': SdkUtils.optional(enforcement)
           },
           operationId: 'codeSecurityCreateConfiguration',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -679,21 +827,24 @@ Future<CodeSecurityConfiguration>
 /// need the `read:org` scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<CodeSecurityDefaultConfigurationsItem>> codeSecurityGetDefaultConfigurations(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>('GET',
+Future<List<CodeSecurityDefaultConfigurationsItem>>
+    codeSecurityGetDefaultConfigurations(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<CodeSecurityDefaultConfigurationsItem>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations/defaults',
           config: config,
           operationId: 'codeSecurityGetDefaultConfigurations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeSecurityDefaultConfigurationsItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityDefaultConfigurationsItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -713,9 +864,11 @@ Future<void> codeSecurityDetachConfiguration(ClientConfig config,
     {required String org,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  validateItems('selected_repository_ids', selectedRepositoryIds, min: 1, max: 250);
+  validateItems('selected_repository_ids', selectedRepositoryIds,
+      min: 1, max: 250);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations/detach',
           config: config,
@@ -724,10 +877,14 @@ Future<void> codeSecurityDetachConfiguration(ClientConfig config,
           operationId: 'codeSecurityDetachConfiguration',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -738,23 +895,25 @@ Future<void> codeSecurityDetachConfiguration(ClientConfig config,
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [configurationId] The unique identifier of the code security configuration.
-Future<CodeSecurityConfiguration>
-    codeSecurityGetConfiguration(ClientConfig config,
-        {required String org,
-        required int configurationId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeSecurityConfiguration>('GET',
+Future<CodeSecurityConfiguration> codeSecurityGetConfiguration(
+    ClientConfig config,
+    {required String org,
+    required int configurationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
           config: config,
           operationId: 'codeSecurityGetConfiguration',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -813,42 +972,61 @@ Future<CodeSecurityConfiguration>
 /// [privateVulnerabilityReporting] The enablement status of private
 ///   vulnerability reporting
 /// [enforcement] The enforcement status for a security configuration
-Future<CodeSecurityConfiguration>
-    codeSecurityUpdateConfiguration(ClientConfig config,
-        {required String org,
-        required int configurationId,
-        String? name,
-        String? description,
-        CodeSecurityUpdateConfigurationRequestBodyAdvancedSecurity? advancedSecurity,
-        CodeSecurityUpdateConfigurationRequestBodyCodeSecurity? codeSecurity,
-        CodeSecurityUpdateConfigurationRequestBodyDependencyGraph? dependencyGraph,
-        CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-        CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
-        CodeSecurityUpdateConfigurationRequestBodyDependabotAlerts? dependabotAlerts,
-        CodeSecurityUpdateConfigurationRequestBodyDependabotSecurityUpdates? dependabotSecurityUpdates,
-        CodeSecurityUpdateConfigurationRequestBodyDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal,
-        CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup? codeScanningDefaultSetup,
-        CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-        CodeScanningOptions? codeScanningOptions,
-        CodeSecurityUpdateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
-        CodeSecurityUpdateConfigurationRequestBodySecretProtection? secretProtection,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanning? secretScanning,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningPushProtection? secretScanningPushProtection,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningValidityChecks? secretScanningValidityChecks,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningGenericSecrets? secretScanningGenericSecrets,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-        CodeSecurityUpdateConfigurationRequestBodySecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-        CodeSecurityUpdateConfigurationRequestBodyPrivateVulnerabilityReporting? privateVulnerabilityReporting,
-        CodeSecurityUpdateConfigurationRequestBodyEnforcement? enforcement,
-        RequestOptions? requestOptions}) async {
+Future<CodeSecurityConfiguration> codeSecurityUpdateConfiguration(
+    ClientConfig config,
+    {required String org,
+    required int configurationId,
+    String? name,
+    String? description,
+    CodeSecurityUpdateConfigurationRequestBodyAdvancedSecurity?
+        advancedSecurity,
+    CodeSecurityUpdateConfigurationRequestBodyCodeSecurity? codeSecurity,
+    CodeSecurityUpdateConfigurationRequestBodyDependencyGraph? dependencyGraph,
+    CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitAction?
+        dependencyGraphAutosubmitAction,
+    CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions?
+        dependencyGraphAutosubmitActionOptions,
+    CodeSecurityUpdateConfigurationRequestBodyDependabotAlerts?
+        dependabotAlerts,
+    CodeSecurityUpdateConfigurationRequestBodyDependabotSecurityUpdates?
+        dependabotSecurityUpdates,
+    CodeSecurityUpdateConfigurationRequestBodyDependabotDelegatedAlertDismissal?
+        dependabotDelegatedAlertDismissal,
+    CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup?
+        codeScanningDefaultSetup,
+    CodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
+    CodeScanningOptions? codeScanningOptions,
+    CodeSecurityUpdateConfigurationRequestBodyCodeScanningDelegatedAlertDismissal?
+        codeScanningDelegatedAlertDismissal,
+    CodeSecurityUpdateConfigurationRequestBodySecretProtection?
+        secretProtection,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanning? secretScanning,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningPushProtection?
+        secretScanningPushProtection,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypass?
+        secretScanningDelegatedBypass,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions?
+        secretScanningDelegatedBypassOptions,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningValidityChecks?
+        secretScanningValidityChecks,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningGenericSecrets?
+        secretScanningGenericSecrets,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    CodeSecurityUpdateConfigurationRequestBodySecretScanningExtendedMetadata?
+        secretScanningExtendedMetadata,
+    CodeSecurityUpdateConfigurationRequestBodyPrivateVulnerabilityReporting?
+        privateVulnerabilityReporting,
+    CodeSecurityUpdateConfigurationRequestBodyEnforcement? enforcement,
+    RequestOptions? requestOptions}) async {
   if (description != null) {
     validateLength('description', description, max: 255);
   }
 
-  return (await sdkRequest<CodeSecurityConfiguration>('PATCH',
+  return (await sdkRequest<CodeSecurityConfiguration>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
@@ -859,37 +1037,59 @@ Future<CodeSecurityConfiguration>
             'advanced_security': SdkUtils.optional(advancedSecurity),
             'code_security': SdkUtils.optional(codeSecurity),
             'dependency_graph': SdkUtils.optional(dependencyGraph),
-            'dependency_graph_autosubmit_action': SdkUtils.optional(dependencyGraphAutosubmitAction),
-            'dependency_graph_autosubmit_action_options': SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
+            'dependency_graph_autosubmit_action':
+                SdkUtils.optional(dependencyGraphAutosubmitAction),
+            'dependency_graph_autosubmit_action_options':
+                SdkUtils.optional(dependencyGraphAutosubmitActionOptions),
             'dependabot_alerts': SdkUtils.optional(dependabotAlerts),
-            'dependabot_security_updates': SdkUtils.optional(dependabotSecurityUpdates),
-            'dependabot_delegated_alert_dismissal': SdkUtils.optional(dependabotDelegatedAlertDismissal),
-            'code_scanning_default_setup': SdkUtils.optional(codeScanningDefaultSetup),
-            'code_scanning_default_setup_options': SdkUtils.optional(codeScanningDefaultSetupOptions),
+            'dependabot_security_updates':
+                SdkUtils.optional(dependabotSecurityUpdates),
+            'dependabot_delegated_alert_dismissal':
+                SdkUtils.optional(dependabotDelegatedAlertDismissal),
+            'code_scanning_default_setup':
+                SdkUtils.optional(codeScanningDefaultSetup),
+            'code_scanning_default_setup_options':
+                SdkUtils.optional(codeScanningDefaultSetupOptions),
             'code_scanning_options': SdkUtils.optional(codeScanningOptions),
-            'code_scanning_delegated_alert_dismissal': SdkUtils.optional(codeScanningDelegatedAlertDismissal),
+            'code_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(codeScanningDelegatedAlertDismissal),
             'secret_protection': SdkUtils.optional(secretProtection),
             'secret_scanning': SdkUtils.optional(secretScanning),
-            'secret_scanning_push_protection': SdkUtils.optional(secretScanningPushProtection),
-            'secret_scanning_delegated_bypass': SdkUtils.optional(secretScanningDelegatedBypass),
-            'secret_scanning_delegated_bypass_options': SdkUtils.optional(secretScanningDelegatedBypassOptions),
-            'secret_scanning_validity_checks': SdkUtils.optional(secretScanningValidityChecks),
-            'secret_scanning_non_provider_patterns': SdkUtils.optional(secretScanningNonProviderPatterns),
-            'secret_scanning_generic_secrets': SdkUtils.optional(secretScanningGenericSecrets),
-            'secret_scanning_delegated_alert_dismissal': SdkUtils.optional(secretScanningDelegatedAlertDismissal),
-            'secret_scanning_extended_metadata': SdkUtils.optional(secretScanningExtendedMetadata),
-            'private_vulnerability_reporting': SdkUtils.optional(privateVulnerabilityReporting),
+            'secret_scanning_push_protection':
+                SdkUtils.optional(secretScanningPushProtection),
+            'secret_scanning_delegated_bypass':
+                SdkUtils.optional(secretScanningDelegatedBypass),
+            'secret_scanning_delegated_bypass_options':
+                SdkUtils.optional(secretScanningDelegatedBypassOptions),
+            'secret_scanning_validity_checks':
+                SdkUtils.optional(secretScanningValidityChecks),
+            'secret_scanning_non_provider_patterns':
+                SdkUtils.optional(secretScanningNonProviderPatterns),
+            'secret_scanning_generic_secrets':
+                SdkUtils.optional(secretScanningGenericSecrets),
+            'secret_scanning_delegated_alert_dismissal':
+                SdkUtils.optional(secretScanningDelegatedAlertDismissal),
+            'secret_scanning_extended_metadata':
+                SdkUtils.optional(secretScanningExtendedMetadata),
+            'private_vulnerability_reporting':
+                SdkUtils.optional(privateVulnerabilityReporting),
             'enforcement': SdkUtils.optional(enforcement)
           },
           operationId: 'codeSecurityUpdateConfiguration',
-          fromJsonRaw: (value) => CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfiguration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -905,7 +1105,8 @@ Future<void> codeSecurityDeleteConfiguration(ClientConfig config,
     {required String org,
     required int configurationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}',
@@ -914,11 +1115,11 @@ Future<void> codeSecurityDeleteConfiguration(ClientConfig config,
           operationId: 'codeSecurityDeleteConfiguration',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -942,14 +1143,15 @@ Future<void> codeSecurityDeleteConfiguration(ClientConfig config,
 /// [selectedRepositoryIds] An array of repository IDs to attach the
 ///   configuration to. You can only provide a list of repository ids when the
 ///   `scope` is set to `selected`.
-Future<Map<String, dynamic>>
-    codeSecurityAttachConfiguration(ClientConfig config,
-        {required String org,
-        required int configurationId,
-        required CodeSecurityAttachConfigurationRequestBodyScope scope,
-        List<int>? selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+Future<Map<String, dynamic>> codeSecurityAttachConfiguration(
+    ClientConfig config,
+    {required String org,
+    required int configurationId,
+    required CodeSecurityAttachConfigurationRequestBodyScope scope,
+    List<int>? selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}/attach',
@@ -962,11 +1164,16 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -989,9 +1196,11 @@ Future<CodeSecuritySetConfigurationAsDefaultResponse>
     codeSecuritySetConfigurationAsDefault(ClientConfig config,
         {required String org,
         required int configurationId,
-        CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos? defaultForNewRepos,
+        CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos?
+            defaultForNewRepos,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeSecuritySetConfigurationAsDefaultResponse>('PUT',
+  return (await sdkRequest<CodeSecuritySetConfigurationAsDefaultResponse>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
@@ -1001,12 +1210,17 @@ Future<CodeSecuritySetConfigurationAsDefaultResponse>
             'default_for_new_repos': SdkUtils.optional(defaultForNewRepos)
           },
           operationId: 'codeSecuritySetConfigurationAsDefault',
-          fromJsonRaw: (value) => CodeSecuritySetConfigurationAsDefaultResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecuritySetConfigurationAsDefaultResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1043,7 +1257,8 @@ Future<List<CodeSecurityConfigurationRepositories>>
         String? after,
         String? status,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>('GET',
+  return (await sdkRequest<List<CodeSecurityConfigurationRepositories>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/code-security'
               '/configurations'
               '/${SdkUtils.pathSegment('configuration_id', configurationId)}'
@@ -1056,15 +1271,20 @@ Future<List<CodeSecurityConfigurationRepositories>>
             'status': status
           },
           operationId: 'codeSecurityGetRepositoriesForConfiguration',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CodeSecurityConfigurationRepositories.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => CodeSecurityConfigurationRepositories.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1081,16 +1301,19 @@ Future<CodeSecurityConfigurationForRepository>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeSecurityConfigurationForRepository>('GET',
+  return (await sdkRequest<CodeSecurityConfigurationForRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/code-security-configuration',
           config: config,
           operationId: 'codeSecurityGetConfigurationForRepository',
-          fromJsonRaw: (value) => CodeSecurityConfigurationForRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeSecurityConfigurationForRepository.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

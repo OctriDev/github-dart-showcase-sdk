@@ -7,11 +7,13 @@ part of 'webhook_push.dart';
 class WebhookPushHeadCommitAuthor implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
 
-  const WebhookPushHeadCommitAuthor({this.date, required this.email, required this.name, this.username});
+  const WebhookPushHeadCommitAuthor(
+      {this.date, required this.email, required this.name, this.username});
 
   WebhookPushHeadCommitAuthor Function({
     String? date,
@@ -25,38 +27,47 @@ class WebhookPushHeadCommitAuthor implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookPushHeadCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookPushHeadCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookPushHeadCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPushHeadCommitAuthor(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookPushHeadCommitAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPushHeadCommitAuthor(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
 class WebhookPushHeadCommitCommitter implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
 
-  const WebhookPushHeadCommitCommitter({this.date, required this.email, required this.name, this.username});
+  const WebhookPushHeadCommitCommitter(
+      {this.date, required this.email, required this.name, this.username});
 
   WebhookPushHeadCommitCommitter Function({
     String? date,
@@ -70,49 +81,63 @@ class WebhookPushHeadCommitCommitter implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookPushHeadCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookPushHeadCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
   factory WebhookPushHeadCommitCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPushHeadCommitCommitter(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhookPushHeadCommitCommitter(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 class WebhookPushHeadCommit implements SdkJsonModel {
   /// An array of files added in the commit.
   final List<String>? added;
+
   /// Metaproperties for Git author/committer information.
   final WebhookPushHeadCommitAuthor author;
+
   /// Metaproperties for Git author/committer information.
   final WebhookPushHeadCommitCommitter committer;
+
   /// Whether this commit is distinct from any that have been pushed before.
   final bool distinct;
   final String id;
+
   /// The commit message.
   final String message;
+
   /// An array of files modified by the commit.
   final List<String>? modified;
+
   /// An array of files removed in the commit.
   final List<String>? removed;
+
   /// The ISO 8601 timestamp of the commit.
   final String timestamp;
   final String treeId;
+
   /// URL that points to the commit API resource.
   final String url;
 
@@ -156,96 +181,137 @@ class WebhookPushHeadCommit implements SdkJsonModel {
     Object? timestamp = sdkOmittedValue,
     Object? treeId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPushHeadCommit(
-    added: identical(added, sdkOmittedValue) ? this.added : added as List<String>?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as WebhookPushHeadCommitAuthor,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as WebhookPushHeadCommitCommitter,
-    distinct: identical(distinct, sdkOmittedValue) ? this.distinct : distinct as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    modified: identical(modified, sdkOmittedValue) ? this.modified : modified as List<String>?,
-    removed: identical(removed, sdkOmittedValue) ? this.removed : removed as List<String>?,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    treeId: identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookPushHeadCommit(
+        added: identical(added, sdkOmittedValue)
+            ? this.added
+            : added as List<String>?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as WebhookPushHeadCommitAuthor,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as WebhookPushHeadCommitCommitter,
+        distinct: identical(distinct, sdkOmittedValue)
+            ? this.distinct
+            : distinct as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        modified: identical(modified, sdkOmittedValue)
+            ? this.modified
+            : modified as List<String>?,
+        removed: identical(removed, sdkOmittedValue)
+            ? this.removed
+            : removed as List<String>?,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        treeId:
+            identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookPushHeadCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPushHeadCommit(
-    added: (json['added'] as List?)?.map((e) => e as String).toList(),
-    author: sdkRequired<WebhookPushHeadCommitAuthor>(
-      json['author'] != null ? WebhookPushHeadCommitAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-      'author',
-    ),
-    committer: sdkRequired<WebhookPushHeadCommitCommitter>(
-      json['committer'] != null ? WebhookPushHeadCommitCommitter.fromJson(
-        json['committer'] as Map<String, dynamic>
-      ) : null,
-      'committer',
-    ),
-    distinct: sdkRequired<bool>(json['distinct'] as bool?, 'distinct'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    modified: (json['modified'] as List?)?.map((e) => e as String).toList(),
-    removed: (json['removed'] as List?)?.map((e) => e as String).toList(),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookPushHeadCommit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPushHeadCommit(
+            added: (json['added'] as List?)?.map((e) => e as String).toList(),
+            author: sdkRequired<WebhookPushHeadCommitAuthor>(
+              json['author'] != null
+                  ? WebhookPushHeadCommitAuthor.fromJson(
+                      json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            committer: sdkRequired<WebhookPushHeadCommitCommitter>(
+              json['committer'] != null
+                  ? WebhookPushHeadCommitCommitter.fromJson(
+                      json['committer'] as Map<String, dynamic>)
+                  : null,
+              'committer',
+            ),
+            distinct: sdkRequired<bool>(json['distinct'] as bool?, 'distinct'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            modified:
+                (json['modified'] as List?)?.map((e) => e as String).toList(),
+            removed:
+                (json['removed'] as List?)?.map((e) => e as String).toList(),
+            timestamp:
+                sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+            treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (added case final value?) 'added': value,
-    'author': author.toJson(),
-    'committer': committer.toJson(),
-    'distinct': distinct,
-    'id': id,
-    'message': message,
-    if (modified case final value?) 'modified': value,
-    if (removed case final value?) 'removed': value,
-    'timestamp': timestamp,
-    'tree_id': treeId,
-    'url': url,
-  };
+        if (added case final value?) 'added': value,
+        'author': author.toJson(),
+        'committer': committer.toJson(),
+        'distinct': distinct,
+        'id': id,
+        'message': message,
+        if (modified case final value?) 'modified': value,
+        if (removed case final value?) 'removed': value,
+        'timestamp': timestamp,
+        'tree_id': treeId,
+        'url': url,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
 class WebhookPushPusher implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
 
-  const WebhookPushPusher({this.date, this.email, required this.name, this.username});
+  const WebhookPushPusher(
+      {this.date, this.email, required this.name, this.username});
 
-  WebhookPushPusher Function({String? date, String? email, String name, String? username}) get copyWith => _copyWith;
+  WebhookPushPusher Function(
+      {String? date,
+      String? email,
+      String name,
+      String? username}) get copyWith => _copyWith;
 
   WebhookPushPusher _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookPushPusher(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookPushPusher(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookPushPusher.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPushPusher(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookPushPusher.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPushPusher(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    if (email case final value?) 'email': value,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        if (email case final value?) 'email': value,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 class WebhookPushRepositoryLicense implements SdkJsonModel {
@@ -277,29 +343,34 @@ class WebhookPushRepositoryLicense implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? spdxId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPushRepositoryLicense(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookPushRepositoryLicense(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        spdxId:
+            identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
   factory WebhookPushRepositoryLicense.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPushRepositoryLicense(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    spdxId: sdkRequired<String>(json['spdx_id'] as String?, 'spdx_id'),
-    url: json['url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhookPushRepositoryLicense(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            spdxId: sdkRequired<String>(json['spdx_id'] as String?, 'spdx_id'),
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'node_id': nodeId,
-    'spdx_id': spdxId,
-    'url': url,
-  };
+        'key': key,
+        'name': name,
+        'node_id': nodeId,
+        'spdx_id': spdxId,
+        'url': url,
+      };
 }

@@ -7,6 +7,7 @@ class WebhookWorkflowJobCompletedWorkflowJob implements SdkJsonModel {
   final String checkRunUrl;
   final String completedAt;
   final WebhookWorkflowJobCompletedWorkflowJobConclusion conclusion;
+
   /// The time that the job created.
   final String createdAt;
   final String headSha;
@@ -24,8 +25,10 @@ class WebhookWorkflowJobCompletedWorkflowJob implements SdkJsonModel {
   final String? runnerName;
   final String startedAt;
   final String status;
+
   /// The name of the current branch.
   final String? headBranch;
+
   /// The name of the workflow.
   final String? workflowName;
   final List<Map<String, dynamic>?> steps;
@@ -107,121 +110,180 @@ class WebhookWorkflowJobCompletedWorkflowJob implements SdkJsonModel {
     Object? workflowName = sdkOmittedValue,
     Object? steps = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookWorkflowJobCompletedWorkflowJob(
-    checkRunUrl: identical(checkRunUrl, sdkOmittedValue) ? this.checkRunUrl : checkRunUrl as String,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String,
-    conclusion: identical(
-      conclusion,
-      sdkOmittedValue,
-    ) ? this.conclusion : conclusion as WebhookWorkflowJobCompletedWorkflowJobConclusion,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String?>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    runAttempt: identical(runAttempt, sdkOmittedValue) ? this.runAttempt : runAttempt as int,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
-    runnerGroupId: identical(runnerGroupId, sdkOmittedValue) ? this.runnerGroupId : runnerGroupId as double?,
-    runnerGroupName: identical(runnerGroupName, sdkOmittedValue) ? this.runnerGroupName : runnerGroupName as String?,
-    runnerId: identical(runnerId, sdkOmittedValue) ? this.runnerId : runnerId as double?,
-    runnerName: identical(runnerName, sdkOmittedValue) ? this.runnerName : runnerName as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-    workflowName: identical(workflowName, sdkOmittedValue) ? this.workflowName : workflowName as String?,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<Map<String, dynamic>?>,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookWorkflowJobCompletedWorkflowJob(
+        checkRunUrl: identical(checkRunUrl, sdkOmittedValue)
+            ? this.checkRunUrl
+            : checkRunUrl as String,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String,
+        conclusion: identical(
+          conclusion,
+          sdkOmittedValue,
+        )
+            ? this.conclusion
+            : conclusion as WebhookWorkflowJobCompletedWorkflowJobConclusion,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String?>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        runAttempt: identical(runAttempt, sdkOmittedValue)
+            ? this.runAttempt
+            : runAttempt as int,
+        runId: identical(runId, sdkOmittedValue) ? this.runId : runId as int,
+        runUrl:
+            identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
+        runnerGroupId: identical(runnerGroupId, sdkOmittedValue)
+            ? this.runnerGroupId
+            : runnerGroupId as double?,
+        runnerGroupName: identical(runnerGroupName, sdkOmittedValue)
+            ? this.runnerGroupName
+            : runnerGroupName as String?,
+        runnerId: identical(runnerId, sdkOmittedValue)
+            ? this.runnerId
+            : runnerId as double?,
+        runnerName: identical(runnerName, sdkOmittedValue)
+            ? this.runnerName
+            : runnerName as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+        workflowName: identical(workflowName, sdkOmittedValue)
+            ? this.workflowName
+            : workflowName as String?,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<Map<String, dynamic>?>,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookWorkflowJobCompletedWorkflowJob.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowJobCompletedWorkflowJob(
-    checkRunUrl: sdkRequired<String>(json['check_run_url'] as String?, 'check_run_url'),
-    completedAt: sdkRequired<String>(json['completed_at'] as String?, 'completed_at'),
-    conclusion: sdkRequired<WebhookWorkflowJobCompletedWorkflowJobConclusion>(
-      json['conclusion'] != null
-        ? WebhookWorkflowJobCompletedWorkflowJobConclusion.fromJson(json['conclusion'] as String)
-        : null,
-      'conclusion',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    labels: sdkRequired<List<String?>>(
-      (json['labels'] as List?)?.map((e) => e == null ? null : e as String).toList(),
-      'labels',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    runAttempt: sdkRequired<int>((json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
-    runId: sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
-    runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
-    runnerGroupId: (json['runner_group_id'] as num?)?.toDouble(),
-    runnerGroupName: json['runner_group_name'] as String?,
-    runnerId: (json['runner_id'] as num?)?.toDouble(),
-    runnerName: json['runner_name'] as String?,
-    startedAt: sdkRequired<String>(json['started_at'] as String?, 'started_at'),
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    headBranch: json['head_branch'] as String?,
-    workflowName: json['workflow_name'] as String?,
-    steps: sdkRequired<List<Map<String, dynamic>?>>(
-      (json['steps'] as List?)?.map((e) => e == null ? null : e as Map<String, dynamic>).toList(),
-      'steps',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookWorkflowJobCompletedWorkflowJob.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowJobCompletedWorkflowJob(
+            checkRunUrl: sdkRequired<String>(
+                json['check_run_url'] as String?, 'check_run_url'),
+            completedAt: sdkRequired<String>(
+                json['completed_at'] as String?, 'completed_at'),
+            conclusion:
+                sdkRequired<WebhookWorkflowJobCompletedWorkflowJobConclusion>(
+              json['conclusion'] != null
+                  ? WebhookWorkflowJobCompletedWorkflowJobConclusion.fromJson(
+                      json['conclusion'] as String)
+                  : null,
+              'conclusion',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            headSha:
+                sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            labels: sdkRequired<List<String?>>(
+              (json['labels'] as List?)
+                  ?.map((e) => e == null ? null : e as String)
+                  .toList(),
+              'labels',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            runAttempt: sdkRequired<int>(
+                (json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
+            runId:
+                sdkRequired<int>((json['run_id'] as num?)?.toInt(), 'run_id'),
+            runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
+            runnerGroupId: (json['runner_group_id'] as num?)?.toDouble(),
+            runnerGroupName: json['runner_group_name'] as String?,
+            runnerId: (json['runner_id'] as num?)?.toDouble(),
+            runnerName: json['runner_name'] as String?,
+            startedAt: sdkRequired<String>(
+                json['started_at'] as String?, 'started_at'),
+            status: sdkRequired<String>(json['status'] as String?, 'status'),
+            headBranch: json['head_branch'] as String?,
+            workflowName: json['workflow_name'] as String?,
+            steps: sdkRequired<List<Map<String, dynamic>?>>(
+              (json['steps'] as List?)
+                  ?.map((e) => e == null ? null : e as Map<String, dynamic>)
+                  .toList(),
+              'steps',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'check_run_url': checkRunUrl,
-    'completed_at': completedAt,
-    'conclusion': conclusion.toJson(),
-    'created_at': createdAt,
-    'head_sha': headSha,
-    'html_url': htmlUrl,
-    'id': id,
-    'labels': labels,
-    'name': name,
-    'node_id': nodeId,
-    'run_attempt': runAttempt,
-    'run_id': runId,
-    'run_url': runUrl,
-    'runner_group_id': runnerGroupId,
-    'runner_group_name': runnerGroupName,
-    'runner_id': runnerId,
-    'runner_name': runnerName,
-    'started_at': startedAt,
-    'status': status,
-    'head_branch': headBranch,
-    'workflow_name': workflowName,
-    'steps': steps,
-    'url': url,
-  };
+        'check_run_url': checkRunUrl,
+        'completed_at': completedAt,
+        'conclusion': conclusion.toJson(),
+        'created_at': createdAt,
+        'head_sha': headSha,
+        'html_url': htmlUrl,
+        'id': id,
+        'labels': labels,
+        'name': name,
+        'node_id': nodeId,
+        'run_attempt': runAttempt,
+        'run_id': runId,
+        'run_url': runUrl,
+        'runner_group_id': runnerGroupId,
+        'runner_group_name': runnerGroupName,
+        'runner_id': runnerId,
+        'runner_name': runnerName,
+        'started_at': startedAt,
+        'status': status,
+        'head_branch': headBranch,
+        'workflow_name': workflowName,
+        'steps': steps,
+        'url': url,
+      };
 }
 
 class WebhookWorkflowJobCompleted implements SdkJsonModel {
   final WebhookWorkflowJobCompletedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
   final WebhookWorkflowJobCompletedWorkflowJob workflowJob;
+
   /// A request for a specific ref(branch,sha,tag) to be deployed
   final Deployment? deployment;
 
@@ -256,63 +318,98 @@ class WebhookWorkflowJobCompleted implements SdkJsonModel {
     Object? sender = sdkOmittedValue,
     Object? workflowJob = sdkOmittedValue,
     Object? deployment = sdkOmittedValue,
-  }) => WebhookWorkflowJobCompleted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookWorkflowJobCompletedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    workflowJob: identical(
-      workflowJob,
-      sdkOmittedValue,
-    ) ? this.workflowJob : workflowJob as WebhookWorkflowJobCompletedWorkflowJob,
-    deployment: identical(deployment, sdkOmittedValue) ? this.deployment : deployment as Deployment?,
-  );
+  }) =>
+      WebhookWorkflowJobCompleted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookWorkflowJobCompletedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        workflowJob: identical(
+          workflowJob,
+          sdkOmittedValue,
+        )
+            ? this.workflowJob
+            : workflowJob as WebhookWorkflowJobCompletedWorkflowJob,
+        deployment: identical(deployment, sdkOmittedValue)
+            ? this.deployment
+            : deployment as Deployment?,
+      );
 
-  factory WebhookWorkflowJobCompleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookWorkflowJobCompleted(
-    action: sdkRequired<WebhookWorkflowJobCompletedAction>(
-      json['action'] != null ? WebhookWorkflowJobCompletedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    workflowJob: sdkRequired<WebhookWorkflowJobCompletedWorkflowJob>(
-      json['workflow_job'] != null ? WebhookWorkflowJobCompletedWorkflowJob.fromJson(
-        json['workflow_job'] as Map<String, dynamic>
-      ) : null,
-      'workflow_job',
-    ),
-    deployment: json['deployment'] != null ? Deployment.fromJson(json['deployment'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookWorkflowJobCompleted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowJobCompleted(
+            action: sdkRequired<WebhookWorkflowJobCompletedAction>(
+              json['action'] != null
+                  ? WebhookWorkflowJobCompletedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            workflowJob: sdkRequired<WebhookWorkflowJobCompletedWorkflowJob>(
+              json['workflow_job'] != null
+                  ? WebhookWorkflowJobCompletedWorkflowJob.fromJson(
+                      json['workflow_job'] as Map<String, dynamic>)
+                  : null,
+              'workflow_job',
+            ),
+            deployment: json['deployment'] != null
+                ? Deployment.fromJson(
+                    json['deployment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-    'workflow_job': workflowJob.toJson(),
-    if (deployment case final value?) 'deployment': value.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+        'workflow_job': workflowJob.toJson(),
+        if (deployment case final value?) 'deployment': value.toJson(),
+      };
 }

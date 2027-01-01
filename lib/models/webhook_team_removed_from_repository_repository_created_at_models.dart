@@ -3,25 +3,35 @@
 
 part of 'webhook_team_removed_from_repository_repository_created_at.dart';
 
-sealed class WebhookTeamRemovedFromRepositoryRepositoryCreatedAt extends SdkUnion {
+sealed class WebhookTeamRemovedFromRepositoryRepositoryCreatedAt
+    extends SdkUnion {
   const WebhookTeamRemovedFromRepositoryRepositoryCreatedAt();
-  factory WebhookTeamRemovedFromRepositoryRepositoryCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookTeamRemovedFromRepositoryRepositoryCreatedAtString(json); }
-    if (json is num) { return WebhookTeamRemovedFromRepositoryRepositoryCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookTeamRemovedFromRepositoryRepositoryCreatedAt");
+  factory WebhookTeamRemovedFromRepositoryRepositoryCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookTeamRemovedFromRepositoryRepositoryCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookTeamRemovedFromRepositoryRepositoryCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookTeamRemovedFromRepositoryRepositoryCreatedAt");
   }
 }
 
 final class WebhookTeamRemovedFromRepositoryRepositoryCreatedAtInt
-  extends WebhookTeamRemovedFromRepositoryRepositoryCreatedAt {
+    extends WebhookTeamRemovedFromRepositoryRepositoryCreatedAt {
   final int value;
   const WebhookTeamRemovedFromRepositoryRepositoryCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookTeamRemovedFromRepositoryRepositoryCreatedAtString
-  extends WebhookTeamRemovedFromRepositoryRepositoryCreatedAt {
+    extends WebhookTeamRemovedFromRepositoryRepositoryCreatedAt {
   final String value;
   const WebhookTeamRemovedFromRepositoryRepositoryCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -7,29 +7,41 @@ part of 'secret_scanning_secret_scanning_custom.dart';
 class SecretScanningCustomPattern implements SdkJsonModel {
   /// The ID of the custom pattern.
   final int id;
+
   /// The name of the custom pattern.
   final String name;
+
   /// The regular expression of the custom pattern.
   final String pattern;
+
   /// A URL-friendly identifier for the custom pattern, derived from its name.
   final String slug;
+
   /// The state of the custom pattern.
   final SecretScanningCustomPatternState state;
+
   /// Whether push protection is enabled for this custom pattern.
   final bool pushProtectionEnabled;
+
   /// The start delimiter regex for the custom pattern.
   final String? startDelimiter;
+
   /// The end delimiter regex for the custom pattern.
   final String? endDelimiter;
+
   /// List of regexes that the secret must match.
   final List<String>? mustMatch;
+
   /// List of regexes that the secret must not match.
   final List<String>? mustNotMatch;
+
   /// The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
   /// unintentionally overriding someone else's update.
   final String? customPatternVersion;
+
   /// The date and time the custom pattern was created in ISO 8601 format.
   final String? createdAt;
+
   /// The date and time the custom pattern was last updated in ISO 8601 format.
   final String? updatedAt;
 
@@ -79,79 +91,117 @@ class SecretScanningCustomPattern implements SdkJsonModel {
     Object? customPatternVersion = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => SecretScanningCustomPattern(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as SecretScanningCustomPatternState,
-    pushProtectionEnabled: identical(
-      pushProtectionEnabled,
-      sdkOmittedValue,
-    ) ? this.pushProtectionEnabled : pushProtectionEnabled as bool,
-    startDelimiter: identical(startDelimiter, sdkOmittedValue) ? this.startDelimiter : startDelimiter as String?,
-    endDelimiter: identical(endDelimiter, sdkOmittedValue) ? this.endDelimiter : endDelimiter as String?,
-    mustMatch: identical(mustMatch, sdkOmittedValue) ? this.mustMatch : mustMatch as List<String>?,
-    mustNotMatch: identical(mustNotMatch, sdkOmittedValue) ? this.mustNotMatch : mustNotMatch as List<String>?,
-    customPatternVersion: identical(
-      customPatternVersion,
-      sdkOmittedValue,
-    ) ? this.customPatternVersion : customPatternVersion as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      SecretScanningCustomPattern(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as SecretScanningCustomPatternState,
+        pushProtectionEnabled: identical(
+          pushProtectionEnabled,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionEnabled
+            : pushProtectionEnabled as bool,
+        startDelimiter: identical(startDelimiter, sdkOmittedValue)
+            ? this.startDelimiter
+            : startDelimiter as String?,
+        endDelimiter: identical(endDelimiter, sdkOmittedValue)
+            ? this.endDelimiter
+            : endDelimiter as String?,
+        mustMatch: identical(mustMatch, sdkOmittedValue)
+            ? this.mustMatch
+            : mustMatch as List<String>?,
+        mustNotMatch: identical(mustNotMatch, sdkOmittedValue)
+            ? this.mustNotMatch
+            : mustNotMatch as List<String>?,
+        customPatternVersion: identical(
+          customPatternVersion,
+          sdkOmittedValue,
+        )
+            ? this.customPatternVersion
+            : customPatternVersion as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory SecretScanningCustomPattern.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecretScanningCustomPattern(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    state: sdkRequired<SecretScanningCustomPatternState>(
-      json['state'] != null ? SecretScanningCustomPatternState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    pushProtectionEnabled: sdkRequired<bool>(json['push_protection_enabled'] as bool?, 'push_protection_enabled'),
-    startDelimiter: json['start_delimiter'] as String?,
-    endDelimiter: json['end_delimiter'] as String?,
-    mustMatch: (json['must_match'] as List?)?.map((e) => e as String).toList(),
-    mustNotMatch: (json['must_not_match'] as List?)?.map((e) => e as String).toList(),
-    customPatternVersion: json['custom_pattern_version'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory SecretScanningCustomPattern.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningCustomPattern(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            state: sdkRequired<SecretScanningCustomPatternState>(
+              json['state'] != null
+                  ? SecretScanningCustomPatternState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            pushProtectionEnabled: sdkRequired<bool>(
+                json['push_protection_enabled'] as bool?,
+                'push_protection_enabled'),
+            startDelimiter: json['start_delimiter'] as String?,
+            endDelimiter: json['end_delimiter'] as String?,
+            mustMatch:
+                (json['must_match'] as List?)?.map((e) => e as String).toList(),
+            mustNotMatch: (json['must_not_match'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            customPatternVersion: json['custom_pattern_version'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'pattern': pattern,
-    'slug': slug,
-    'state': state.toJson(),
-    'push_protection_enabled': pushProtectionEnabled,
-    if (startDelimiter case final value?) 'start_delimiter': value,
-    if (endDelimiter case final value?) 'end_delimiter': value,
-    if (mustMatch case final value?) 'must_match': value,
-    if (mustNotMatch case final value?) 'must_not_match': value,
-    if (customPatternVersion case final value?) 'custom_pattern_version': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'name': name,
+        'pattern': pattern,
+        'slug': slug,
+        'state': state.toJson(),
+        'push_protection_enabled': pushProtectionEnabled,
+        if (startDelimiter case final value?) 'start_delimiter': value,
+        if (endDelimiter case final value?) 'end_delimiter': value,
+        if (mustMatch case final value?) 'must_match': value,
+        if (mustNotMatch case final value?) 'must_not_match': value,
+        if (customPatternVersion case final value?)
+          'custom_pattern_version': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// A custom pattern to create in a bulk operation.
 class SecretScanningCustomPatternToCreate implements SdkJsonModel {
   /// The name of the custom pattern.
   final String name;
+
   /// The regular expression of the custom pattern.
   final String pattern;
+
   /// The start delimiter regex for the custom pattern.
   /// Defaults to `\A|[^0-9A-Za-z]` when not specified.
   final String? startDelimiter;
+
   /// The end delimiter regex for the custom pattern.
   /// Defaults to `\z|[^0-9A-Za-z]` when not specified.
   final String? endDelimiter;
+
   /// List of regexes that the secret must match.
   final List<String>? mustMatch;
+
   /// List of regexes that the secret must not match.
   final List<String>? mustNotMatch;
 
@@ -180,43 +230,62 @@ class SecretScanningCustomPatternToCreate implements SdkJsonModel {
     Object? endDelimiter = sdkOmittedValue,
     Object? mustMatch = sdkOmittedValue,
     Object? mustNotMatch = sdkOmittedValue,
-  }) => SecretScanningCustomPatternToCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-    startDelimiter: identical(startDelimiter, sdkOmittedValue) ? this.startDelimiter : startDelimiter as String?,
-    endDelimiter: identical(endDelimiter, sdkOmittedValue) ? this.endDelimiter : endDelimiter as String?,
-    mustMatch: identical(mustMatch, sdkOmittedValue) ? this.mustMatch : mustMatch as List<String>?,
-    mustNotMatch: identical(mustNotMatch, sdkOmittedValue) ? this.mustNotMatch : mustNotMatch as List<String>?,
-  );
+  }) =>
+      SecretScanningCustomPatternToCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+        startDelimiter: identical(startDelimiter, sdkOmittedValue)
+            ? this.startDelimiter
+            : startDelimiter as String?,
+        endDelimiter: identical(endDelimiter, sdkOmittedValue)
+            ? this.endDelimiter
+            : endDelimiter as String?,
+        mustMatch: identical(mustMatch, sdkOmittedValue)
+            ? this.mustMatch
+            : mustMatch as List<String>?,
+        mustNotMatch: identical(mustNotMatch, sdkOmittedValue)
+            ? this.mustNotMatch
+            : mustNotMatch as List<String>?,
+      );
 
-  factory SecretScanningCustomPatternToCreate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningCustomPatternToCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-    startDelimiter: json['start_delimiter'] as String?,
-    endDelimiter: json['end_delimiter'] as String?,
-    mustMatch: (json['must_match'] as List?)?.map((e) => e as String).toList(),
-    mustNotMatch: (json['must_not_match'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory SecretScanningCustomPatternToCreate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningCustomPatternToCreate(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+            startDelimiter: json['start_delimiter'] as String?,
+            endDelimiter: json['end_delimiter'] as String?,
+            mustMatch:
+                (json['must_match'] as List?)?.map((e) => e as String).toList(),
+            mustNotMatch: (json['must_not_match'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'pattern': pattern,
-    if (startDelimiter case final value?) 'start_delimiter': value,
-    if (endDelimiter case final value?) 'end_delimiter': value,
-    if (mustMatch case final value?) 'must_match': value,
-    if (mustNotMatch case final value?) 'must_not_match': value,
-  };
+        'name': name,
+        'pattern': pattern,
+        if (startDelimiter case final value?) 'start_delimiter': value,
+        if (endDelimiter case final value?) 'end_delimiter': value,
+        if (mustMatch case final value?) 'must_match': value,
+        if (mustNotMatch case final value?) 'must_not_match': value,
+      };
 }
 
 /// A custom pattern to delete in a bulk operation.
 class SecretScanningCustomPatternToDelete implements SdkJsonModel {
   /// The ID of the custom pattern to delete.
   final int patternId;
+
   /// The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
   /// unintentionally overriding someone else's update.
   final String? customPatternVersion;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -226,32 +295,43 @@ class SecretScanningCustomPatternToDelete implements SdkJsonModel {
     this.clear = const {},
   });
 
-  SecretScanningCustomPatternToDelete Function({int patternId, String? customPatternVersion}) get copyWith => _copyWith;
+  SecretScanningCustomPatternToDelete Function(
+      {int patternId, String? customPatternVersion}) get copyWith => _copyWith;
 
   SecretScanningCustomPatternToDelete _copyWith({
     Object? patternId = sdkOmittedValue,
     Object? customPatternVersion = sdkOmittedValue,
-  }) => SecretScanningCustomPatternToDelete(
-    patternId: identical(patternId, sdkOmittedValue) ? this.patternId : patternId as int,
-    customPatternVersion: identical(
-      customPatternVersion,
-      sdkOmittedValue,
-    ) ? this.customPatternVersion : customPatternVersion as String?,
-    clear: clear,
-  );
+  }) =>
+      SecretScanningCustomPatternToDelete(
+        patternId: identical(patternId, sdkOmittedValue)
+            ? this.patternId
+            : patternId as int,
+        customPatternVersion: identical(
+          customPatternVersion,
+          sdkOmittedValue,
+        )
+            ? this.customPatternVersion
+            : customPatternVersion as String?,
+        clear: clear,
+      );
 
-  factory SecretScanningCustomPatternToDelete.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningCustomPatternToDelete(
-    patternId: sdkRequired<int>((json['pattern_id'] as num?)?.toInt(), 'pattern_id'),
-    customPatternVersion: json['custom_pattern_version'] as String?,
-  ), json);
+  factory SecretScanningCustomPatternToDelete.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningCustomPatternToDelete(
+            patternId: sdkRequired<int>(
+                (json['pattern_id'] as num?)?.toInt(), 'pattern_id'),
+            customPatternVersion: json['custom_pattern_version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'custom_pattern_version'}),
-    'pattern_id': patternId,
-    if (customPatternVersion case final value?) 'custom_pattern_version': value,
-  };
+        ...sdkClearedFields(clear, const {'custom_pattern_version'}),
+        'pattern_id': patternId,
+        if (customPatternVersion case final value?)
+          'custom_pattern_version': value,
+      };
 }
 
 /// Fields to update on a custom pattern. At least one updatable field (`pattern`, `start_delimiter`, `end_delimiter`,
@@ -259,14 +339,19 @@ class SecretScanningCustomPatternToDelete implements SdkJsonModel {
 class SecretScanningCustomPatternToUpdate implements SdkJsonModel {
   /// The updated regular expression of the custom pattern.
   final String? pattern;
+
   /// The updated start delimiter regex for the custom pattern.
   final String? startDelimiter;
+
   /// The updated end delimiter regex for the custom pattern.
   final String? endDelimiter;
+
   /// Updated list of regexes that the secret must match.
   final List<String>? mustMatch;
+
   /// Updated list of regexes that the secret must not match.
   final List<String>? mustNotMatch;
+
   /// The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate
   /// unintentionally overriding someone else's update.
   final String? customPatternVersion;
@@ -296,43 +381,63 @@ class SecretScanningCustomPatternToUpdate implements SdkJsonModel {
     Object? mustMatch = sdkOmittedValue,
     Object? mustNotMatch = sdkOmittedValue,
     Object? customPatternVersion = sdkOmittedValue,
-  }) => SecretScanningCustomPatternToUpdate(
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String?,
-    startDelimiter: identical(startDelimiter, sdkOmittedValue) ? this.startDelimiter : startDelimiter as String?,
-    endDelimiter: identical(endDelimiter, sdkOmittedValue) ? this.endDelimiter : endDelimiter as String?,
-    mustMatch: identical(mustMatch, sdkOmittedValue) ? this.mustMatch : mustMatch as List<String>?,
-    mustNotMatch: identical(mustNotMatch, sdkOmittedValue) ? this.mustNotMatch : mustNotMatch as List<String>?,
-    customPatternVersion: identical(
-      customPatternVersion,
-      sdkOmittedValue,
-    ) ? this.customPatternVersion : customPatternVersion as String?,
-  );
+  }) =>
+      SecretScanningCustomPatternToUpdate(
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String?,
+        startDelimiter: identical(startDelimiter, sdkOmittedValue)
+            ? this.startDelimiter
+            : startDelimiter as String?,
+        endDelimiter: identical(endDelimiter, sdkOmittedValue)
+            ? this.endDelimiter
+            : endDelimiter as String?,
+        mustMatch: identical(mustMatch, sdkOmittedValue)
+            ? this.mustMatch
+            : mustMatch as List<String>?,
+        mustNotMatch: identical(mustNotMatch, sdkOmittedValue)
+            ? this.mustNotMatch
+            : mustNotMatch as List<String>?,
+        customPatternVersion: identical(
+          customPatternVersion,
+          sdkOmittedValue,
+        )
+            ? this.customPatternVersion
+            : customPatternVersion as String?,
+      );
 
-  factory SecretScanningCustomPatternToUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningCustomPatternToUpdate(
-    pattern: json['pattern'] as String?,
-    startDelimiter: json['start_delimiter'] as String?,
-    endDelimiter: json['end_delimiter'] as String?,
-    mustMatch: (json['must_match'] as List?)?.map((e) => e as String).toList(),
-    mustNotMatch: (json['must_not_match'] as List?)?.map((e) => e as String).toList(),
-    customPatternVersion: json['custom_pattern_version'] as String?,
-  ), json);
+  factory SecretScanningCustomPatternToUpdate.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningCustomPatternToUpdate(
+            pattern: json['pattern'] as String?,
+            startDelimiter: json['start_delimiter'] as String?,
+            endDelimiter: json['end_delimiter'] as String?,
+            mustMatch:
+                (json['must_match'] as List?)?.map((e) => e as String).toList(),
+            mustNotMatch: (json['must_not_match'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            customPatternVersion: json['custom_pattern_version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pattern case final value?) 'pattern': value,
-    if (startDelimiter case final value?) 'start_delimiter': value,
-    if (endDelimiter case final value?) 'end_delimiter': value,
-    if (mustMatch case final value?) 'must_match': value,
-    if (mustNotMatch case final value?) 'must_not_match': value,
-    'custom_pattern_version': customPatternVersion,
-  };
+        if (pattern case final value?) 'pattern': value,
+        if (startDelimiter case final value?) 'start_delimiter': value,
+        if (endDelimiter case final value?) 'end_delimiter': value,
+        if (mustMatch case final value?) 'must_match': value,
+        if (mustNotMatch case final value?) 'must_not_match': value,
+        'custom_pattern_version': customPatternVersion,
+      };
 }
 
 /// A validation error for a custom pattern in a batch operation.
 class SecretScanningCustomPatternValidationError implements SdkJsonModel {
   /// A machine-readable code describing the error.
   final SecretScanningCustomPatternValidationErrorCode? code;
+
   /// A human-readable description of the error.
   final String? message;
 
@@ -346,20 +451,31 @@ class SecretScanningCustomPatternValidationError implements SdkJsonModel {
   SecretScanningCustomPatternValidationError _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => SecretScanningCustomPatternValidationError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as SecretScanningCustomPatternValidationErrorCode?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      SecretScanningCustomPatternValidationError(
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as SecretScanningCustomPatternValidationErrorCode?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory SecretScanningCustomPatternValidationError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningCustomPatternValidationError(
-    code: json['code'] != null ? SecretScanningCustomPatternValidationErrorCode.fromJson(json['code'] as String) : null,
-    message: json['message'] as String?,
-  ), json);
+  factory SecretScanningCustomPatternValidationError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningCustomPatternValidationError(
+            code: json['code'] != null
+                ? SecretScanningCustomPatternValidationErrorCode.fromJson(
+                    json['code'] as String)
+                : null,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        if (code case final value?) 'code': value.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }

@@ -4,12 +4,12 @@
 part of 'teams.dart';
 
 final class TeamsListTeamType {
-
   final String value;
 
   const TeamsListTeamType._(this.value);
 
-  factory TeamsListTeamType.fromJson(String value) => TeamsListTeamType._(value);
+  factory TeamsListTeamType.fromJson(String value) =>
+      TeamsListTeamType._(value);
 
   static const all = TeamsListTeamType._('all');
   static const enterprise = TeamsListTeamType._('enterprise');
@@ -17,10 +17,13 @@ final class TeamsListTeamType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsListTeamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsListTeamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

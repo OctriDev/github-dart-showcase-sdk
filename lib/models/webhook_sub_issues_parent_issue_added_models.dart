@@ -5,27 +5,36 @@ part of 'webhook_sub_issues_parent_issue_added.dart';
 
 class WebhookSubIssuesParentIssueAdded implements SdkJsonModel {
   final WebhookSubIssuesParentIssueAddedAction action;
+
   /// The ID of the parent issue.
   final double? parentIssueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? parentIssue;
+
   /// A repository on GitHub.
   final Repository? parentIssueRepo;
+
   /// The ID of the sub-issue.
   final double subIssueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue subIssue;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -66,68 +75,109 @@ class WebhookSubIssuesParentIssueAdded implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookSubIssuesParentIssueAdded(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookSubIssuesParentIssueAddedAction,
-    parentIssueId: identical(parentIssueId, sdkOmittedValue) ? this.parentIssueId : parentIssueId as double?,
-    parentIssue: identical(parentIssue, sdkOmittedValue) ? this.parentIssue : parentIssue as Issue?,
-    parentIssueRepo: identical(
-      parentIssueRepo,
-      sdkOmittedValue,
-    ) ? this.parentIssueRepo : parentIssueRepo as Repository?,
-    subIssueId: identical(subIssueId, sdkOmittedValue) ? this.subIssueId : subIssueId as double,
-    subIssue: identical(subIssue, sdkOmittedValue) ? this.subIssue : subIssue as Issue,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookSubIssuesParentIssueAdded(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookSubIssuesParentIssueAddedAction,
+        parentIssueId: identical(parentIssueId, sdkOmittedValue)
+            ? this.parentIssueId
+            : parentIssueId as double?,
+        parentIssue: identical(parentIssue, sdkOmittedValue)
+            ? this.parentIssue
+            : parentIssue as Issue?,
+        parentIssueRepo: identical(
+          parentIssueRepo,
+          sdkOmittedValue,
+        )
+            ? this.parentIssueRepo
+            : parentIssueRepo as Repository?,
+        subIssueId: identical(subIssueId, sdkOmittedValue)
+            ? this.subIssueId
+            : subIssueId as double,
+        subIssue: identical(subIssue, sdkOmittedValue)
+            ? this.subIssue
+            : subIssue as Issue,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookSubIssuesParentIssueAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSubIssuesParentIssueAdded(
-    action: sdkRequired<WebhookSubIssuesParentIssueAddedAction>(
-      json['action'] != null ? WebhookSubIssuesParentIssueAddedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    parentIssueId: (json['parent_issue_id'] as num?)?.toDouble(),
-    parentIssue: json['parent_issue'] != null ? Issue.fromJson(json['parent_issue'] as Map<String, dynamic>) : null,
-    parentIssueRepo: json['parent_issue_repo'] != null ? Repository.fromJson(
-      json['parent_issue_repo'] as Map<String, dynamic>
-    ) : null,
-    subIssueId: sdkRequired<double>((json['sub_issue_id'] as num?)?.toDouble(), 'sub_issue_id'),
-    subIssue: sdkRequired<Issue>(
-      json['sub_issue'] != null ? Issue.fromJson(json['sub_issue'] as Map<String, dynamic>) : null,
-      'sub_issue',
-    ),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookSubIssuesParentIssueAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSubIssuesParentIssueAdded(
+            action: sdkRequired<WebhookSubIssuesParentIssueAddedAction>(
+              json['action'] != null
+                  ? WebhookSubIssuesParentIssueAddedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            parentIssueId: (json['parent_issue_id'] as num?)?.toDouble(),
+            parentIssue: json['parent_issue'] != null
+                ? Issue.fromJson(json['parent_issue'] as Map<String, dynamic>)
+                : null,
+            parentIssueRepo: json['parent_issue_repo'] != null
+                ? Repository.fromJson(
+                    json['parent_issue_repo'] as Map<String, dynamic>)
+                : null,
+            subIssueId: sdkRequired<double>(
+                (json['sub_issue_id'] as num?)?.toDouble(), 'sub_issue_id'),
+            subIssue: sdkRequired<Issue>(
+              json['sub_issue'] != null
+                  ? Issue.fromJson(json['sub_issue'] as Map<String, dynamic>)
+                  : null,
+              'sub_issue',
+            ),
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (parentIssueId case final value?) 'parent_issue_id': value,
-    if (parentIssue case final value?) 'parent_issue': value.toJson(),
-    if (parentIssueRepo case final value?) 'parent_issue_repo': value.toJson(),
-    'sub_issue_id': subIssueId,
-    'sub_issue': subIssue.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (parentIssueId case final value?) 'parent_issue_id': value,
+        if (parentIssue case final value?) 'parent_issue': value.toJson(),
+        if (parentIssueRepo case final value?)
+          'parent_issue_repo': value.toJson(),
+        'sub_issue_id': subIssueId,
+        'sub_issue': subIssue.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

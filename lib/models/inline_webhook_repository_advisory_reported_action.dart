@@ -5,113 +5,127 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhookRepositoryAdvisoryReportedAction {
-
   final String value;
 
   const WebhookRepositoryAdvisoryReportedAction._(this.value);
 
   factory WebhookRepositoryAdvisoryReportedAction.fromJson(String value) =>
-    WebhookRepositoryAdvisoryReportedAction._(value);
+      WebhookRepositoryAdvisoryReportedAction._(value);
 
   static const reported = WebhookRepositoryAdvisoryReportedAction._('reported');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryAdvisoryReportedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryAdvisoryReportedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryArchivedAction {
-
   final String value;
 
   const WebhookRepositoryArchivedAction._(this.value);
 
-  factory WebhookRepositoryArchivedAction.fromJson(String value) => WebhookRepositoryArchivedAction._(value);
+  factory WebhookRepositoryArchivedAction.fromJson(String value) =>
+      WebhookRepositoryArchivedAction._(value);
 
   static const archived = WebhookRepositoryArchivedAction._('archived');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryArchivedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryArchivedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryCreatedAction {
-
   final String value;
 
   const WebhookRepositoryCreatedAction._(this.value);
 
-  factory WebhookRepositoryCreatedAction.fromJson(String value) => WebhookRepositoryCreatedAction._(value);
+  factory WebhookRepositoryCreatedAction.fromJson(String value) =>
+      WebhookRepositoryCreatedAction._(value);
 
   static const created = WebhookRepositoryCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryDeletedAction {
-
   final String value;
 
   const WebhookRepositoryDeletedAction._(this.value);
 
-  factory WebhookRepositoryDeletedAction.fromJson(String value) => WebhookRepositoryDeletedAction._(value);
+  factory WebhookRepositoryDeletedAction.fromJson(String value) =>
+      WebhookRepositoryDeletedAction._(value);
 
   static const deleted = WebhookRepositoryDeletedAction._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryDeletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryDeletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryEditedAction {
-
   final String value;
 
   const WebhookRepositoryEditedAction._(this.value);
 
-  factory WebhookRepositoryEditedAction.fromJson(String value) => WebhookRepositoryEditedAction._(value);
+  factory WebhookRepositoryEditedAction.fromJson(String value) =>
+      WebhookRepositoryEditedAction._(value);
 
   static const edited = WebhookRepositoryEditedAction._('edited');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryEditedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryEditedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryImportStatus {
-
   final String value;
 
   const WebhookRepositoryImportStatus._(this.value);
 
-  factory WebhookRepositoryImportStatus.fromJson(String value) => WebhookRepositoryImportStatus._(value);
+  factory WebhookRepositoryImportStatus.fromJson(String value) =>
+      WebhookRepositoryImportStatus._(value);
 
   static const success = WebhookRepositoryImportStatus._('success');
   static const cancelled = WebhookRepositoryImportStatus._('cancelled');
@@ -119,177 +133,205 @@ final class WebhookRepositoryImportStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryImportStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryImportStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryPrivatizedAction {
-
   final String value;
 
   const WebhookRepositoryPrivatizedAction._(this.value);
 
-  factory WebhookRepositoryPrivatizedAction.fromJson(String value) => WebhookRepositoryPrivatizedAction._(value);
+  factory WebhookRepositoryPrivatizedAction.fromJson(String value) =>
+      WebhookRepositoryPrivatizedAction._(value);
 
   static const privatized = WebhookRepositoryPrivatizedAction._('privatized');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryPrivatizedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryPrivatizedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryPublicizedAction {
-
   final String value;
 
   const WebhookRepositoryPublicizedAction._(this.value);
 
-  factory WebhookRepositoryPublicizedAction.fromJson(String value) => WebhookRepositoryPublicizedAction._(value);
+  factory WebhookRepositoryPublicizedAction.fromJson(String value) =>
+      WebhookRepositoryPublicizedAction._(value);
 
   static const publicized = WebhookRepositoryPublicizedAction._('publicized');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryPublicizedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryPublicizedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryRenamedAction {
-
   final String value;
 
   const WebhookRepositoryRenamedAction._(this.value);
 
-  factory WebhookRepositoryRenamedAction.fromJson(String value) => WebhookRepositoryRenamedAction._(value);
+  factory WebhookRepositoryRenamedAction.fromJson(String value) =>
+      WebhookRepositoryRenamedAction._(value);
 
   static const renamed = WebhookRepositoryRenamedAction._('renamed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryRenamedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryRenamedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryRulesetCreatedAction {
-
   final String value;
 
   const WebhookRepositoryRulesetCreatedAction._(this.value);
 
   factory WebhookRepositoryRulesetCreatedAction.fromJson(String value) =>
-    WebhookRepositoryRulesetCreatedAction._(value);
+      WebhookRepositoryRulesetCreatedAction._(value);
 
   static const created = WebhookRepositoryRulesetCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryRulesetCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryRulesetCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryRulesetDeletedAction {
-
   final String value;
 
   const WebhookRepositoryRulesetDeletedAction._(this.value);
 
   factory WebhookRepositoryRulesetDeletedAction.fromJson(String value) =>
-    WebhookRepositoryRulesetDeletedAction._(value);
+      WebhookRepositoryRulesetDeletedAction._(value);
 
   static const deleted = WebhookRepositoryRulesetDeletedAction._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryRulesetDeletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryRulesetDeletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryRulesetEditedAction {
-
   final String value;
 
   const WebhookRepositoryRulesetEditedAction._(this.value);
 
-  factory WebhookRepositoryRulesetEditedAction.fromJson(String value) => WebhookRepositoryRulesetEditedAction._(value);
+  factory WebhookRepositoryRulesetEditedAction.fromJson(String value) =>
+      WebhookRepositoryRulesetEditedAction._(value);
 
   static const edited = WebhookRepositoryRulesetEditedAction._('edited');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryRulesetEditedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryRulesetEditedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryTransferredAction {
-
   final String value;
 
   const WebhookRepositoryTransferredAction._(this.value);
 
-  factory WebhookRepositoryTransferredAction.fromJson(String value) => WebhookRepositoryTransferredAction._(value);
+  factory WebhookRepositoryTransferredAction.fromJson(String value) =>
+      WebhookRepositoryTransferredAction._(value);
 
-  static const transferred = WebhookRepositoryTransferredAction._('transferred');
+  static const transferred =
+      WebhookRepositoryTransferredAction._('transferred');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryTransferredAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryTransferredAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryTransferredChangesOwnerFromUserType {
-
   final String value;
 
   const WebhookRepositoryTransferredChangesOwnerFromUserType._(this.value);
 
-  factory WebhookRepositoryTransferredChangesOwnerFromUserType.fromJson(String value) =>
-    WebhookRepositoryTransferredChangesOwnerFromUserType._(value);
+  factory WebhookRepositoryTransferredChangesOwnerFromUserType.fromJson(
+          String value) =>
+      WebhookRepositoryTransferredChangesOwnerFromUserType._(value);
 
-  static const bot = WebhookRepositoryTransferredChangesOwnerFromUserType._('Bot');
-  static const user = WebhookRepositoryTransferredChangesOwnerFromUserType._('User');
-  static const organization = WebhookRepositoryTransferredChangesOwnerFromUserType._('Organization');
+  static const bot =
+      WebhookRepositoryTransferredChangesOwnerFromUserType._('Bot');
+  static const user =
+      WebhookRepositoryTransferredChangesOwnerFromUserType._('User');
+  static const organization =
+      WebhookRepositoryTransferredChangesOwnerFromUserType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookRepositoryTransferredChangesOwnerFromUserType && other.value == value;
+      other is WebhookRepositoryTransferredChangesOwnerFromUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

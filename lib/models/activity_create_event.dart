@@ -36,31 +36,46 @@ class CreateEvent implements SdkJsonModel {
     Object? masterBranch = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? pusherType = sdkOmittedValue,
-  }) => CreateEvent(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    refType: identical(refType, sdkOmittedValue) ? this.refType : refType as String,
-    fullRef: identical(fullRef, sdkOmittedValue) ? this.fullRef : fullRef as String,
-    masterBranch: identical(masterBranch, sdkOmittedValue) ? this.masterBranch : masterBranch as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    pusherType: identical(pusherType, sdkOmittedValue) ? this.pusherType : pusherType as String,
-  );
+  }) =>
+      CreateEvent(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        refType: identical(refType, sdkOmittedValue)
+            ? this.refType
+            : refType as String,
+        fullRef: identical(fullRef, sdkOmittedValue)
+            ? this.fullRef
+            : fullRef as String,
+        masterBranch: identical(masterBranch, sdkOmittedValue)
+            ? this.masterBranch
+            : masterBranch as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        pusherType: identical(pusherType, sdkOmittedValue)
+            ? this.pusherType
+            : pusherType as String,
+      );
 
-  factory CreateEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateEvent(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    refType: sdkRequired<String>(json['ref_type'] as String?, 'ref_type'),
-    fullRef: sdkRequired<String>(json['full_ref'] as String?, 'full_ref'),
-    masterBranch: sdkRequired<String>(json['master_branch'] as String?, 'master_branch'),
-    description: json['description'] as String?,
-    pusherType: sdkRequired<String>(json['pusher_type'] as String?, 'pusher_type'),
-  ), json);
+  factory CreateEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateEvent(
+        ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+        refType: sdkRequired<String>(json['ref_type'] as String?, 'ref_type'),
+        fullRef: sdkRequired<String>(json['full_ref'] as String?, 'full_ref'),
+        masterBranch: sdkRequired<String>(
+            json['master_branch'] as String?, 'master_branch'),
+        description: json['description'] as String?,
+        pusherType:
+            sdkRequired<String>(json['pusher_type'] as String?, 'pusher_type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'ref_type': refType,
-    'full_ref': fullRef,
-    'master_branch': masterBranch,
-    if (description case final value?) 'description': value,
-    'pusher_type': pusherType,
-  };
+        'ref': ref,
+        'ref_type': refType,
+        'full_ref': fullRef,
+        'master_branch': masterBranch,
+        if (description case final value?) 'description': value,
+        'pusher_type': pusherType,
+      };
 }

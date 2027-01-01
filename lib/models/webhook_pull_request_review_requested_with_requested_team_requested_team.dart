@@ -4,23 +4,31 @@
 part of 'webhook_pull_request_review_requested.dart';
 
 /// Groups of organization members that gives permissions on specified repositories.
-class WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam implements SdkJsonModel {
+class WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam
+    implements SdkJsonModel {
   final bool? deleted;
+
   /// Description of the team
   final String? description;
   final String? htmlUrl;
+
   /// Unique identifier of the team
   final int id;
   final String? membersUrl;
+
   /// Name of the team
   final String name;
   final String? nodeId;
-  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent? parent;
+  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent?
+      parent;
+
   /// Permission that the team will have for its repositories
   final String? permission;
-  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy? privacy;
+  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy?
+      privacy;
   final String? repositoriesUrl;
   final String? slug;
+
   /// URL for the team
   final String? url;
 
@@ -48,9 +56,11 @@ class WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam implements
     String? membersUrl,
     String name,
     String? nodeId,
-    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent? parent,
+    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent?
+        parent,
     String? permission,
-    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy? privacy,
+    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy?
+        privacy,
     String? repositoriesUrl,
     String? slug,
     String? url,
@@ -70,89 +80,125 @@ class WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam implements
     Object? repositoriesUrl = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam(
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    parent: identical(
-      parent,
-      sdkOmittedValue,
-    ) ? this.parent : parent as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent?,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String?,
-    privacy: identical(
-      privacy,
-      sdkOmittedValue,
-    ) ? this.privacy : privacy as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy?,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam(
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        parent: identical(
+          parent,
+          sdkOmittedValue,
+        )
+            ? this.parent
+            : parent
+                as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent?,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String?,
+        privacy: identical(
+          privacy,
+          sdkOmittedValue,
+        )
+            ? this.privacy
+            : privacy
+                as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy?,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam(
-    deleted: json['deleted'] as bool?,
-    description: json['description'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    membersUrl: json['members_url'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: json['node_id'] as String?,
-    parent: json['parent'] != null
-      ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent.fromJson(json['parent'] as Map<String, dynamic>)
-      : null,
-    permission: json['permission'] as String?,
-    privacy: json['privacy'] != null
-      ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy.fromJson(json['privacy'] as String)
-      : null,
-    repositoriesUrl: json['repositories_url'] as String?,
-    slug: json['slug'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam(
+            deleted: json['deleted'] as bool?,
+            description: json['description'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            membersUrl: json['members_url'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: json['node_id'] as String?,
+            parent: json['parent'] != null
+                ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent
+                    .fromJson(json['parent'] as Map<String, dynamic>)
+                : null,
+            permission: json['permission'] as String?,
+            privacy: json['privacy'] != null
+                ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamPrivacy
+                    .fromJson(json['privacy'] as String)
+                : null,
+            repositoriesUrl: json['repositories_url'] as String?,
+            slug: json['slug'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deleted case final value?) 'deleted': value,
-    if (description case final value?) 'description': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    if (membersUrl case final value?) 'members_url': value,
-    'name': name,
-    if (nodeId case final value?) 'node_id': value,
-    if (parent case final value?) 'parent': value.toJson(),
-    if (permission case final value?) 'permission': value,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (repositoriesUrl case final value?) 'repositories_url': value,
-    if (slug case final value?) 'slug': value,
-    if (url case final value?) 'url': value,
-  };
+        if (deleted case final value?) 'deleted': value,
+        if (description case final value?) 'description': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        if (membersUrl case final value?) 'members_url': value,
+        'name': name,
+        if (nodeId case final value?) 'node_id': value,
+        if (parent case final value?) 'parent': value.toJson(),
+        if (permission case final value?) 'permission': value,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (repositoriesUrl case final value?) 'repositories_url': value,
+        if (slug case final value?) 'slug': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
-class WebhookPullRequestReviewRequestedWithRequestedTeam implements SdkJsonModel {
+class WebhookPullRequestReviewRequestedWithRequestedTeam
+    implements SdkJsonModel {
   final WebhookPullRequestReviewRequestedWithRequestedTeamAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// The pull request number.
   final int number;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  final WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest pullRequest;
+  final WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest
+      pullRequest;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// Groups of organization members that gives permissions on specified repositories.
-  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam requestedTeam;
+  final WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam
+      requestedTeam;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -176,7 +222,8 @@ class WebhookPullRequestReviewRequestedWithRequestedTeam implements SdkJsonModel
     OrganizationSimpleWebhooks? organization,
     WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest pullRequest,
     RepositoryWebhooks repository,
-    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam requestedTeam,
+    WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam
+        requestedTeam,
     SimpleUser sender,
   }) get copyWith => _copyWith;
 
@@ -190,110 +237,156 @@ class WebhookPullRequestReviewRequestedWithRequestedTeam implements SdkJsonModel
     Object? repository = sdkOmittedValue,
     Object? requestedTeam = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestedWithRequestedTeam(
-    action: identical(
-      action,
-      sdkOmittedValue,
-    ) ? this.action : action as WebhookPullRequestReviewRequestedWithRequestedTeamAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    requestedTeam: identical(
-      requestedTeam,
-      sdkOmittedValue,
-    ) ? this.requestedTeam : requestedTeam as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookPullRequestReviewRequestedWithRequestedTeam(
+        action: identical(
+          action,
+          sdkOmittedValue,
+        )
+            ? this.action
+            : action
+                as WebhookPullRequestReviewRequestedWithRequestedTeamAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest
+                as WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        requestedTeam: identical(
+          requestedTeam,
+          sdkOmittedValue,
+        )
+            ? this.requestedTeam
+            : requestedTeam
+                as WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestedWithRequestedTeam(
-    action: sdkRequired<WebhookPullRequestReviewRequestedWithRequestedTeamAction>(
-      json['action'] != null
-        ? WebhookPullRequestReviewRequestedWithRequestedTeamAction.fromJson(json['action'] as String)
-        : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: sdkRequired<WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest>(
-      json['pull_request'] != null ? WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    requestedTeam: sdkRequired<WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam>(
-      json['requested_team'] != null ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam.fromJson(
-        json['requested_team'] as Map<String, dynamic>
-      ) : null,
-      'requested_team',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestedWithRequestedTeam(
+            action: sdkRequired<
+                WebhookPullRequestReviewRequestedWithRequestedTeamAction>(
+              json['action'] != null
+                  ? WebhookPullRequestReviewRequestedWithRequestedTeamAction
+                      .fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            pullRequest: sdkRequired<
+                WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest>(
+              json['pull_request'] != null
+                  ? WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest
+                      .fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            requestedTeam: sdkRequired<
+                WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam>(
+              json['requested_team'] != null
+                  ? WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam
+                      .fromJson(json['requested_team'] as Map<String, dynamic>)
+                  : null,
+              'requested_team',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'number': number,
-    if (organization case final value?) 'organization': value.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'repository': repository.toJson(),
-    'requested_team': requestedTeam.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'number': number,
+        if (organization case final value?) 'organization': value.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'repository': repository.toJson(),
+        'requested_team': requestedTeam.toJson(),
+        'sender': sender.toJson(),
+      };
 }
 
 sealed class WebhookPullRequestReviewRequested extends SdkUnion {
   const WebhookPullRequestReviewRequested();
   factory WebhookPullRequestReviewRequested.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<WebhookPullRequestReviewRequested>(json, [
+      final closest =
+          sdkClosestMember<WebhookPullRequestReviewRequested>(json, [
         () => WebhookPullRequestReviewRequestedWithReviewer(
-          WebhookPullRequestReviewRequestedWithRequestedReviewer.fromJson(json)
-        ),
+            WebhookPullRequestReviewRequestedWithRequestedReviewer.fromJson(
+                json)),
         () => WebhookPullRequestReviewRequestedWithTeam(
-          WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(json)
-        ),
+            WebhookPullRequestReviewRequestedWithRequestedTeam.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for WebhookPullRequestReviewRequested");
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewRequested");
   }
 }
 
-final class WebhookPullRequestReviewRequestedWithReviewer extends WebhookPullRequestReviewRequested {
+final class WebhookPullRequestReviewRequestedWithReviewer
+    extends WebhookPullRequestReviewRequested {
   final WebhookPullRequestReviewRequestedWithRequestedReviewer value;
   const WebhookPullRequestReviewRequestedWithReviewer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class WebhookPullRequestReviewRequestedWithTeam extends WebhookPullRequestReviewRequested {
+final class WebhookPullRequestReviewRequestedWithTeam
+    extends WebhookPullRequestReviewRequested {
   final WebhookPullRequestReviewRequestedWithRequestedTeam value;
   const WebhookPullRequestReviewRequestedWithTeam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

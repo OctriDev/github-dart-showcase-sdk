@@ -13,47 +13,58 @@ class IssuesSetLabelsBodyWithStringListLabels implements SdkJsonModel {
 
   const IssuesSetLabelsBodyWithStringListLabels({this.labels});
 
-  IssuesSetLabelsBodyWithStringListLabels Function({List<String>? labels}) get copyWith => _copyWith;
+  IssuesSetLabelsBodyWithStringListLabels Function({List<String>? labels})
+      get copyWith => _copyWith;
 
   IssuesSetLabelsBodyWithStringListLabels _copyWith(
-    {Object? labels = sdkOmittedValue}
-  ) => IssuesSetLabelsBodyWithStringListLabels(
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>?,
-  );
+          {Object? labels = sdkOmittedValue}) =>
+      IssuesSetLabelsBodyWithStringListLabels(
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>?,
+      );
 
-  factory IssuesSetLabelsBodyWithStringListLabels.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetLabelsBodyWithStringListLabels(
-    labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory IssuesSetLabelsBodyWithStringListLabels.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetLabelsBodyWithStringListLabels(
+            labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (labels case final value?) 'labels': value,
-  };
+        if (labels case final value?) 'labels': value,
+      };
 }
 
-class IssuesSetLabelsBodyWithObjectListLabelsLabelsItem implements SdkJsonModel {
+class IssuesSetLabelsBodyWithObjectListLabelsLabelsItem
+    implements SdkJsonModel {
   final String name;
 
   const IssuesSetLabelsBodyWithObjectListLabelsLabelsItem({required this.name});
 
-  IssuesSetLabelsBodyWithObjectListLabelsLabelsItem Function({String name}) get copyWith => _copyWith;
+  IssuesSetLabelsBodyWithObjectListLabelsLabelsItem Function({String name})
+      get copyWith => _copyWith;
 
   IssuesSetLabelsBodyWithObjectListLabelsLabelsItem _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => IssuesSetLabelsBodyWithObjectListLabelsLabelsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      IssuesSetLabelsBodyWithObjectListLabelsLabelsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory IssuesSetLabelsBodyWithObjectListLabelsLabelsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetLabelsBodyWithObjectListLabelsLabelsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory IssuesSetLabelsBodyWithObjectListLabelsLabelsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetLabelsBodyWithObjectListLabelsLabelsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class IssuesSetLabelsBodyWithObjectListLabels implements SdkJsonModel {
@@ -61,30 +72,39 @@ class IssuesSetLabelsBodyWithObjectListLabels implements SdkJsonModel {
 
   const IssuesSetLabelsBodyWithObjectListLabels({this.labels});
 
-  IssuesSetLabelsBodyWithObjectListLabels Function({
-    List<IssuesSetLabelsBodyWithObjectListLabelsLabelsItem>? labels
-  }) get copyWith => _copyWith;
+  IssuesSetLabelsBodyWithObjectListLabels Function(
+          {List<IssuesSetLabelsBodyWithObjectListLabelsLabelsItem>? labels})
+      get copyWith => _copyWith;
 
   IssuesSetLabelsBodyWithObjectListLabels _copyWith(
-    {Object? labels = sdkOmittedValue}
-  ) => IssuesSetLabelsBodyWithObjectListLabels(
-    labels: identical(
-      labels,
-      sdkOmittedValue,
-    ) ? this.labels : labels as List<IssuesSetLabelsBodyWithObjectListLabelsLabelsItem>?,
-  );
+          {Object? labels = sdkOmittedValue}) =>
+      IssuesSetLabelsBodyWithObjectListLabels(
+        labels: identical(
+          labels,
+          sdkOmittedValue,
+        )
+            ? this.labels
+            : labels
+                as List<IssuesSetLabelsBodyWithObjectListLabelsLabelsItem>?,
+      );
 
-  factory IssuesSetLabelsBodyWithObjectListLabels.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetLabelsBodyWithObjectListLabels(
-    labels: (json['labels'] as List?)?.map(
-      (e) => IssuesSetLabelsBodyWithObjectListLabelsLabelsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory IssuesSetLabelsBodyWithObjectListLabels.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetLabelsBodyWithObjectListLabels(
+            labels: (json['labels'] as List?)
+                ?.map((e) =>
+                    IssuesSetLabelsBodyWithObjectListLabelsLabelsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-  };
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class IssuesSetLabelsBodyObjectListItem implements SdkJsonModel {
@@ -92,41 +112,57 @@ class IssuesSetLabelsBodyObjectListItem implements SdkJsonModel {
 
   const IssuesSetLabelsBodyObjectListItem({required this.name});
 
-  IssuesSetLabelsBodyObjectListItem Function({String name}) get copyWith => _copyWith;
+  IssuesSetLabelsBodyObjectListItem Function({String name}) get copyWith =>
+      _copyWith;
 
-  IssuesSetLabelsBodyObjectListItem _copyWith({Object? name = sdkOmittedValue}) => IssuesSetLabelsBodyObjectListItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  IssuesSetLabelsBodyObjectListItem _copyWith(
+          {Object? name = sdkOmittedValue}) =>
+      IssuesSetLabelsBodyObjectListItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory IssuesSetLabelsBodyObjectListItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesSetLabelsBodyObjectListItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory IssuesSetLabelsBodyObjectListItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesSetLabelsBodyObjectListItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 sealed class IssuesSetLabelsBody extends SdkUnion {
   const IssuesSetLabelsBody();
   factory IssuesSetLabelsBody.fromJson(Object? json) {
-    if (json is String) { return IssuesSetLabelsBodyString(json); }
-    if (json is List) {
-      try { return IssuesSetLabelsBodyListString(json.map((item) => item as String).toList()); } catch (_) {}
+    if (json is String) {
+      return IssuesSetLabelsBodyString(json);
     }
     if (json is List) {
       try {
-        return IssuesSetLabelsBodyListMapStringdynamic(json.map((item) => item as Map<String, dynamic>).toList());
+        return IssuesSetLabelsBodyListString(
+            json.map((item) => item as String).toList());
+      } catch (_) {}
+    }
+    if (json is List) {
+      try {
+        return IssuesSetLabelsBodyListMapStringdynamic(
+            json.map((item) => item as Map<String, dynamic>).toList());
       } catch (_) {}
     }
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<IssuesSetLabelsBody>(json, [
-        () => IssuesSetLabelsBodyWithStringList(IssuesSetLabelsBodyWithStringListLabels.fromJson(json)),
-        () => IssuesSetLabelsBodyWithObjectList(IssuesSetLabelsBodyWithObjectListLabels.fromJson(json)),
+        () => IssuesSetLabelsBodyWithStringList(
+            IssuesSetLabelsBodyWithStringListLabels.fromJson(json)),
+        () => IssuesSetLabelsBodyWithObjectList(
+            IssuesSetLabelsBodyWithObjectListLabels.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for IssuesSetLabelsBody");
   }
@@ -135,29 +171,35 @@ sealed class IssuesSetLabelsBody extends SdkUnion {
 final class IssuesSetLabelsBodyWithStringList extends IssuesSetLabelsBody {
   final IssuesSetLabelsBodyWithStringListLabels value;
   const IssuesSetLabelsBodyWithStringList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssuesSetLabelsBodyListString extends IssuesSetLabelsBody {
   final List<String> value;
   const IssuesSetLabelsBodyListString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesSetLabelsBodyWithObjectList extends IssuesSetLabelsBody {
   final IssuesSetLabelsBodyWithObjectListLabels value;
   const IssuesSetLabelsBodyWithObjectList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class IssuesSetLabelsBodyListMapStringdynamic extends IssuesSetLabelsBody {
+final class IssuesSetLabelsBodyListMapStringdynamic
+    extends IssuesSetLabelsBody {
   final List<Map<String, dynamic>> value;
   const IssuesSetLabelsBodyListMapStringdynamic(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesSetLabelsBodyString extends IssuesSetLabelsBody {
   final String value;
   const IssuesSetLabelsBodyString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

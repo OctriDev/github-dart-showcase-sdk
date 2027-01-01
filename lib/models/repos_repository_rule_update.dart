@@ -7,31 +7,37 @@ class RepositoryRuleUpdateParameters implements SdkJsonModel {
   /// Branch can pull changes from its upstream repository
   final bool updateAllowsFetchAndMerge;
 
-  const RepositoryRuleUpdateParameters({required this.updateAllowsFetchAndMerge});
+  const RepositoryRuleUpdateParameters(
+      {required this.updateAllowsFetchAndMerge});
 
-  RepositoryRuleUpdateParameters Function({bool updateAllowsFetchAndMerge}) get copyWith => _copyWith;
+  RepositoryRuleUpdateParameters Function({bool updateAllowsFetchAndMerge})
+      get copyWith => _copyWith;
 
-  RepositoryRuleUpdateParameters _copyWith({
-    Object? updateAllowsFetchAndMerge = sdkOmittedValue
-  }) => RepositoryRuleUpdateParameters(
-    updateAllowsFetchAndMerge: identical(
-      updateAllowsFetchAndMerge,
-      sdkOmittedValue,
-    ) ? this.updateAllowsFetchAndMerge : updateAllowsFetchAndMerge as bool,
-  );
+  RepositoryRuleUpdateParameters _copyWith(
+          {Object? updateAllowsFetchAndMerge = sdkOmittedValue}) =>
+      RepositoryRuleUpdateParameters(
+        updateAllowsFetchAndMerge: identical(
+          updateAllowsFetchAndMerge,
+          sdkOmittedValue,
+        )
+            ? this.updateAllowsFetchAndMerge
+            : updateAllowsFetchAndMerge as bool,
+      );
 
   factory RepositoryRuleUpdateParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleUpdateParameters(
-    updateAllowsFetchAndMerge: sdkRequired<bool>(
-      json['update_allows_fetch_and_merge'] as bool?,
-      'update_allows_fetch_and_merge',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleUpdateParameters(
+            updateAllowsFetchAndMerge: sdkRequired<bool>(
+              json['update_allows_fetch_and_merge'] as bool?,
+              'update_allows_fetch_and_merge',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'update_allows_fetch_and_merge': updateAllowsFetchAndMerge,
-  };
+        'update_allows_fetch_and_merge': updateAllowsFetchAndMerge,
+      };
 }
 
 /// Only allow users with bypass permission to update matching refs.
@@ -49,27 +55,38 @@ class RepositoryRuleUpdate implements SdkJsonModel {
   RepositoryRuleUpdate _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleUpdate(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleUpdateType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleUpdateParameters?,
-  );
+  }) =>
+      RepositoryRuleUpdate(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleUpdateType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleUpdateParameters?,
+      );
 
-  factory RepositoryRuleUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleUpdate(
-    type: sdkRequired<RepositoryRuleUpdateType>(
-      json['type'] != null ? RepositoryRuleUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleUpdateParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleUpdate(
+            type: sdkRequired<RepositoryRuleUpdateType>(
+              json['type'] != null
+                  ? RepositoryRuleUpdateType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleUpdateParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

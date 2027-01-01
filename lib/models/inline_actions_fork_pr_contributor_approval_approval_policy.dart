@@ -6,38 +6,46 @@ part of 'inline.dart';
 // Inline operation models
 /// The policy that controls when fork PR workflows require approval from a maintainer.
 final class ActionsForkPrContributorApprovalApprovalPolicy {
-
   final String value;
 
   const ActionsForkPrContributorApprovalApprovalPolicy._(this.value);
 
-  factory ActionsForkPrContributorApprovalApprovalPolicy.fromJson(String value) =>
-    ActionsForkPrContributorApprovalApprovalPolicy._(value);
+  factory ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+          String value) =>
+      ActionsForkPrContributorApprovalApprovalPolicy._(value);
 
   static const firstTimeContributorsNewToGithub =
-    ActionsForkPrContributorApprovalApprovalPolicy._('first_time_contributors_new_to_github');
-  static const firstTimeContributors = ActionsForkPrContributorApprovalApprovalPolicy._('first_time_contributors');
-  static const allExternalContributors = ActionsForkPrContributorApprovalApprovalPolicy._('all_external_contributors');
+      ActionsForkPrContributorApprovalApprovalPolicy._(
+          'first_time_contributors_new_to_github');
+  static const firstTimeContributors =
+      ActionsForkPrContributorApprovalApprovalPolicy._(
+          'first_time_contributors');
+  static const allExternalContributors =
+      ActionsForkPrContributorApprovalApprovalPolicy._(
+          'all_external_contributors');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsForkPrContributorApprovalApprovalPolicy && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsForkPrContributorApprovalApprovalPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the runner.
 final class ActionsHostedRunnerStatus {
-
   final String value;
 
   const ActionsHostedRunnerStatus._(this.value);
 
-  factory ActionsHostedRunnerStatus.fromJson(String value) => ActionsHostedRunnerStatus._(value);
+  factory ActionsHostedRunnerStatus.fromJson(String value) =>
+      ActionsHostedRunnerStatus._(value);
 
   static const ready = ActionsHostedRunnerStatus._('Ready');
   static const provisioning = ActionsHostedRunnerStatus._('Provisioning');
@@ -47,23 +55,25 @@ final class ActionsHostedRunnerStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsHostedRunnerStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsHostedRunnerStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The image provider.
 final class ActionsHostedRunnerCuratedImageSource {
-
   final String value;
 
   const ActionsHostedRunnerCuratedImageSource._(this.value);
 
   factory ActionsHostedRunnerCuratedImageSource.fromJson(String value) =>
-    ActionsHostedRunnerCuratedImageSource._(value);
+      ActionsHostedRunnerCuratedImageSource._(value);
 
   static const github = ActionsHostedRunnerCuratedImageSource._('github');
   static const partner = ActionsHostedRunnerCuratedImageSource._('partner');
@@ -71,22 +81,25 @@ final class ActionsHostedRunnerCuratedImageSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsHostedRunnerCuratedImageSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsHostedRunnerCuratedImageSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the source of the policy
 final class ActionsPolicySourceType {
-
   final String value;
 
   const ActionsPolicySourceType._(this.value);
 
-  factory ActionsPolicySourceType.fromJson(String value) => ActionsPolicySourceType._(value);
+  factory ActionsPolicySourceType.fromJson(String value) =>
+      ActionsPolicySourceType._(value);
 
   static const repository = ActionsPolicySourceType._('Repository');
   static const organization = ActionsPolicySourceType._('Organization');
@@ -94,121 +107,189 @@ final class ActionsPolicySourceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsPolicySourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsPolicySourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The target of the policy
 final class ActionsPolicyTarget {
-
   final String value;
 
   const ActionsPolicyTarget._(this.value);
 
-  factory ActionsPolicyTarget.fromJson(String value) => ActionsPolicyTarget._(value);
+  factory ActionsPolicyTarget.fromJson(String value) =>
+      ActionsPolicyTarget._(value);
 
   static const actions = ActionsPolicyTarget._('actions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActionsPolicyTarget && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsPolicyTarget && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the actor
 final class ActionsRuleParamsActorType {
-
   final String value;
 
   const ActionsRuleParamsActorType._(this.value);
 
-  factory ActionsRuleParamsActorType.fromJson(String value) => ActionsRuleParamsActorType._(value);
+  factory ActionsRuleParamsActorType.fromJson(String value) =>
+      ActionsRuleParamsActorType._(value);
 
   static const user = ActionsRuleParamsActorType._('User');
   static const bot = ActionsRuleParamsActorType._('Bot');
   static const team = ActionsRuleParamsActorType._('Team');
   static const businessteam = ActionsRuleParamsActorType._('BusinessTeam');
   static const enterpriseteam = ActionsRuleParamsActorType._('EnterpriseTeam');
-  static const integrationinstallation = ActionsRuleParamsActorType._('IntegrationInstallation');
+  static const integrationinstallation =
+      ActionsRuleParamsActorType._('IntegrationInstallation');
   static const app = ActionsRuleParamsActorType._('App');
   static const repositoryrole = ActionsRuleParamsActorType._('RepositoryRole');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
-
-  @override bool operator ==(Object other) => other is ActionsRuleParamsActorType && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class ActionsRuleRestrictActionEventsParametersAllowedEventsItem {
-
-  final String value;
-
-  const ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(this.value);
-
-  factory ActionsRuleRestrictActionEventsParametersAllowedEventsItem.fromJson(String value) =>
-    ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(value);
-
-  static const branchProtectionRule =
-    ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('branch_protection_rule');
-  static const checkRun = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('check_run');
-  static const checkSuite = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('check_suite');
-  static const create = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('create');
-  static const delete = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('delete');
-  static const deployment = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('deployment');
-  static const deploymentStatus = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('deployment_status');
-  static const discussion = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('discussion');
-  static const discussionComment = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('discussion_comment');
-  static const fork = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('fork');
-  static const gollum = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('gollum');
-  static const imageVersion = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('image_version');
-  static const issueComment = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('issue_comment');
-  static const issues = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('issues');
-  static const label = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('label');
-  static const mergeGroup = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('merge_group');
-  static const milestone = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('milestone');
-  static const pageBuild = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('page_build');
-  static const project = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('project');
-  static const projectCard = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('project_card');
-  static const projectColumn = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('project_column');
-  static const public = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('public');
-  static const pullRequest = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('pull_request');
-  static const pullRequestReview = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('pull_request_review');
-  static const pullRequestReviewComment =
-    ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('pull_request_review_comment');
-  static const pullRequestTarget = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('pull_request_target');
-  static const push = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('push');
-  static const registryPackage = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('registry_package');
-  static const release = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('release');
-  static const repositoryDispatch = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('repository_dispatch');
-  static const schedule = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('schedule');
-  static const status = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('status');
-  static const watch = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('watch');
-  static const workflowCall = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('workflow_call');
-  static const workflowDispatch = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('workflow_dispatch');
-  static const workflowRun = ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('workflow_run');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsRuleRestrictActionEventsParametersAllowedEventsItem && other.value == value;
+      other is ActionsRuleParamsActorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class ActionsRuleRestrictActionEventsParametersAllowedEventsItem {
+  final String value;
+
+  const ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+      this.value);
+
+  factory ActionsRuleRestrictActionEventsParametersAllowedEventsItem.fromJson(
+          String value) =>
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(value);
+
+  static const branchProtectionRule =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'branch_protection_rule');
+  static const checkRun =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('check_run');
+  static const checkSuite =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'check_suite');
+  static const create =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('create');
+  static const delete =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('delete');
+  static const deployment =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'deployment');
+  static const deploymentStatus =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'deployment_status');
+  static const discussion =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'discussion');
+  static const discussionComment =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'discussion_comment');
+  static const fork =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('fork');
+  static const gollum =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('gollum');
+  static const imageVersion =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'image_version');
+  static const issueComment =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'issue_comment');
+  static const issues =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('issues');
+  static const label =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('label');
+  static const mergeGroup =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'merge_group');
+  static const milestone =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('milestone');
+  static const pageBuild =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'page_build');
+  static const project =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('project');
+  static const projectCard =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'project_card');
+  static const projectColumn =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'project_column');
+  static const public =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('public');
+  static const pullRequest =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'pull_request');
+  static const pullRequestReview =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'pull_request_review');
+  static const pullRequestReviewComment =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'pull_request_review_comment');
+  static const pullRequestTarget =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'pull_request_target');
+  static const push =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('push');
+  static const registryPackage =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'registry_package');
+  static const release =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('release');
+  static const repositoryDispatch =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'repository_dispatch');
+  static const schedule =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('schedule');
+  static const status =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('status');
+  static const watch =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._('watch');
+  static const workflowCall =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'workflow_call');
+  static const workflowDispatch =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'workflow_dispatch');
+  static const workflowRun =
+      ActionsRuleRestrictActionEventsParametersAllowedEventsItem._(
+          'workflow_run');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is ActionsRuleRestrictActionEventsParametersAllowedEventsItem &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ActionsRuleRestrictActionEventsType {
@@ -216,14 +297,18 @@ enum ActionsRuleRestrictActionEventsType {
 
   static ActionsRuleRestrictActionEventsType fromJson(String value) {
     switch (value) {
-      case 'restrict_action_events': return ActionsRuleRestrictActionEventsType.restrictActionEvents;
-      default: throw ArgumentError('Unknown ActionsRuleRestrictActionEventsType: $value');
+      case 'restrict_action_events':
+        return ActionsRuleRestrictActionEventsType.restrictActionEvents;
+      default:
+        throw ArgumentError(
+            'Unknown ActionsRuleRestrictActionEventsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ActionsRuleRestrictActionEventsType.restrictActionEvents: return 'restrict_action_events';
+      case ActionsRuleRestrictActionEventsType.restrictActionEvents:
+        return 'restrict_action_events';
     }
   }
 
@@ -236,14 +321,18 @@ enum ActionsRuleRestrictActionsActorsType {
 
   static ActionsRuleRestrictActionsActorsType fromJson(String value) {
     switch (value) {
-      case 'restrict_actions_actors': return ActionsRuleRestrictActionsActorsType.restrictActionsActors;
-      default: throw ArgumentError('Unknown ActionsRuleRestrictActionsActorsType: $value');
+      case 'restrict_actions_actors':
+        return ActionsRuleRestrictActionsActorsType.restrictActionsActors;
+      default:
+        throw ArgumentError(
+            'Unknown ActionsRuleRestrictActionsActorsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ActionsRuleRestrictActionsActorsType.restrictActionsActors: return 'restrict_actions_actors';
+      case ActionsRuleRestrictActionsActorsType.restrictActionsActors:
+        return 'restrict_actions_actors';
     }
   }
 
@@ -257,37 +346,40 @@ enum ActionsRuleRestrictActionsActorsType {
 /// `none` means the access is only possible from workflows in this repository. `user` level access allows sharing
 /// across user owned private repositories only. `organization` level access allows sharing across the organization.
 final class ActionsWorkflowAccessToRepositoryAccessLevel {
-
   final String value;
 
   const ActionsWorkflowAccessToRepositoryAccessLevel._(this.value);
 
   factory ActionsWorkflowAccessToRepositoryAccessLevel.fromJson(String value) =>
-    ActionsWorkflowAccessToRepositoryAccessLevel._(value);
+      ActionsWorkflowAccessToRepositoryAccessLevel._(value);
 
   static const none = ActionsWorkflowAccessToRepositoryAccessLevel._('none');
   static const user = ActionsWorkflowAccessToRepositoryAccessLevel._('user');
-  static const organization = ActionsWorkflowAccessToRepositoryAccessLevel._('organization');
+  static const organization =
+      ActionsWorkflowAccessToRepositoryAccessLevel._('organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsWorkflowAccessToRepositoryAccessLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsWorkflowAccessToRepositoryAccessLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the activity that was performed.
 final class ActivityActivityType {
-
   final String value;
 
   const ActivityActivityType._(this.value);
 
-  factory ActivityActivityType.fromJson(String value) => ActivityActivityType._(value);
+  factory ActivityActivityType.fromJson(String value) =>
+      ActivityActivityType._(value);
 
   static const push = ActivityActivityType._('push');
   static const forcePush = ActivityActivityType._('force_push');
@@ -298,10 +390,13 @@ final class ActivityActivityType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ActivityActivityType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ActivityActivityType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

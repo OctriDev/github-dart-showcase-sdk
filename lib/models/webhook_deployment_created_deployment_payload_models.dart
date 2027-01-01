@@ -6,20 +6,30 @@ part of 'webhook_deployment_created_deployment_payload.dart';
 sealed class WebhookDeploymentCreatedDeploymentPayload extends SdkUnion {
   const WebhookDeploymentCreatedDeploymentPayload();
   factory WebhookDeploymentCreatedDeploymentPayload.fromJson(Object? json) {
-    if (json is String) { return WebhookDeploymentCreatedDeploymentPayloadString(json); }
-    if (json is Map) { return WebhookDeploymentCreatedDeploymentPayloadMap(Map<String, Object?>.from(json)); }
-    throw FormatException("No variant matched for WebhookDeploymentCreatedDeploymentPayload");
+    if (json is String) {
+      return WebhookDeploymentCreatedDeploymentPayloadString(json);
+    }
+    if (json is Map) {
+      return WebhookDeploymentCreatedDeploymentPayloadMap(
+          Map<String, Object?>.from(json));
+    }
+    throw FormatException(
+        "No variant matched for WebhookDeploymentCreatedDeploymentPayload");
   }
 }
 
-final class WebhookDeploymentCreatedDeploymentPayloadMap extends WebhookDeploymentCreatedDeploymentPayload {
+final class WebhookDeploymentCreatedDeploymentPayloadMap
+    extends WebhookDeploymentCreatedDeploymentPayload {
   final Map<String, Object?> value;
   const WebhookDeploymentCreatedDeploymentPayloadMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookDeploymentCreatedDeploymentPayloadString extends WebhookDeploymentCreatedDeploymentPayload {
+final class WebhookDeploymentCreatedDeploymentPayloadString
+    extends WebhookDeploymentCreatedDeploymentPayload {
   final String value;
   const WebhookDeploymentCreatedDeploymentPayloadString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

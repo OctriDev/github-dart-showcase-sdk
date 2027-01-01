@@ -9,85 +9,156 @@ sealed class EventPayload extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = CreateEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadCreate(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadCreate(value);
+        }
       } catch (_) {}
       try {
         final value = DeleteEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadDelete(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadDelete(value);
+        }
       } catch (_) {}
       try {
         final value = DiscussionEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadDiscussion(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadDiscussion(value);
+        }
       } catch (_) {}
       try {
         final value = IssuesEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadIssues(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadIssues(value);
+        }
       } catch (_) {}
       try {
         final value = IssueCommentEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadIssueComment(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadIssueComment(value);
+        }
       } catch (_) {}
       try {
         final value = ForkEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadFork(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadFork(value);
+        }
       } catch (_) {}
       try {
         final value = GollumEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadGollum(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadGollum(value);
+        }
       } catch (_) {}
       try {
         final value = MemberEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadMember(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadMember(value);
+        }
       } catch (_) {}
       try {
         final value = PushEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadPush(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadPush(value);
+        }
       } catch (_) {}
       try {
         final value = PullRequestEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadPullRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadPullRequest(value);
+        }
       } catch (_) {}
       try {
         final value = PullRequestReviewCommentEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadPullRequestReviewComment(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadPullRequestReviewComment(value);
+        }
       } catch (_) {}
       try {
         final value = PullRequestReviewEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadPullRequestReview(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadPullRequestReview(value);
+        }
       } catch (_) {}
       try {
         final value = CommitCommentEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadCommitComment(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadCommitComment(value);
+        }
       } catch (_) {}
       try {
         final value = ReleaseEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadRelease(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadRelease(value);
+        }
       } catch (_) {}
       try {
         final value = WatchEvent.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return EventPayloadWatch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return EventPayloadWatch(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return EventPayloadMap(Map<String, Object?>.from(json)); }
-    try { return EventPayloadCreate(CreateEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadDelete(DeleteEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadDiscussion(DiscussionEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadIssues(IssuesEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadIssueComment(IssueCommentEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadFork(ForkEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadGollum(GollumEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadMember(MemberEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadPush(PushEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadPullRequest(PullRequestEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is Map) {
+      return EventPayloadMap(Map<String, Object?>.from(json));
+    }
     try {
-      return EventPayloadPullRequestReviewComment(PullRequestReviewCommentEvent.fromJson(json as Map<String, dynamic>));
+      return EventPayloadCreate(
+          CreateEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return EventPayloadPullRequestReview(PullRequestReviewEvent.fromJson(json as Map<String, dynamic>));
+      return EventPayloadDelete(
+          DeleteEvent.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return EventPayloadCommitComment(CommitCommentEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadRelease(ReleaseEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return EventPayloadWatch(WatchEvent.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return EventPayloadDiscussion(
+          DiscussionEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadIssues(
+          IssuesEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadIssueComment(
+          IssueCommentEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadFork(ForkEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadGollum(
+          GollumEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadMember(
+          MemberEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadPush(PushEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadPullRequest(
+          PullRequestEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadPullRequestReviewComment(
+          PullRequestReviewCommentEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadPullRequestReview(
+          PullRequestReviewEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadCommitComment(
+          CommitCommentEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadRelease(
+          ReleaseEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return EventPayloadWatch(
+          WatchEvent.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for EventPayload");
   }
 }
@@ -95,95 +166,111 @@ sealed class EventPayload extends SdkUnion {
 final class EventPayloadCreate extends EventPayload {
   final CreateEvent value;
   const EventPayloadCreate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadDelete extends EventPayload {
   final DeleteEvent value;
   const EventPayloadDelete(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadDiscussion extends EventPayload {
   final DiscussionEvent value;
   const EventPayloadDiscussion(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadIssues extends EventPayload {
   final IssuesEvent value;
   const EventPayloadIssues(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadIssueComment extends EventPayload {
   final IssueCommentEvent value;
   const EventPayloadIssueComment(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadFork extends EventPayload {
   final ForkEvent value;
   const EventPayloadFork(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadGollum extends EventPayload {
   final GollumEvent value;
   const EventPayloadGollum(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadMember extends EventPayload {
   final MemberEvent value;
   const EventPayloadMember(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadMap extends EventPayload {
   final Map<String, Object?> value;
   const EventPayloadMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class EventPayloadPush extends EventPayload {
   final PushEvent value;
   const EventPayloadPush(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadPullRequest extends EventPayload {
   final PullRequestEvent value;
   const EventPayloadPullRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadPullRequestReviewComment extends EventPayload {
   final PullRequestReviewCommentEvent value;
   const EventPayloadPullRequestReviewComment(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadPullRequestReview extends EventPayload {
   final PullRequestReviewEvent value;
   const EventPayloadPullRequestReview(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadCommitComment extends EventPayload {
   final CommitCommentEvent value;
   const EventPayloadCommitComment(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadRelease extends EventPayload {
   final ReleaseEvent value;
   const EventPayloadRelease(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventPayloadWatch extends EventPayload {
   final WatchEvent value;
   const EventPayloadWatch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

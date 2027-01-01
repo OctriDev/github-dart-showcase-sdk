@@ -6,20 +6,29 @@ part of 'code_scanning_code_scanning_alert.dart';
 class CodeScanningAlertRuleSummary implements SdkJsonModel {
   /// A unique identifier for the rule used to detect the alert.
   final String? id;
+
   /// The name of the rule used to detect the alert.
   final String? name;
+
   /// The severity of the alert.
   final CodeScanningAlertRuleSummarySeverity? severity;
+
   /// The security severity of the alert.
-  final CodeScanningAlertRuleSummarySecuritySeverityLevel? securitySeverityLevel;
+  final CodeScanningAlertRuleSummarySecuritySeverityLevel?
+      securitySeverityLevel;
+
   /// A short description of the rule used to detect the alert.
   final String? description;
+
   /// A description of the rule used to detect the alert.
   final String? fullDescription;
+
   /// A set of tags applicable for the rule.
   final List<String>? tags;
+
   /// Detailed documentation for the rule as GitHub Flavored Markdown.
   final String? help;
+
   /// A link to the documentation for the rule used to detect the alert.
   final String? helpUri;
 
@@ -57,49 +66,67 @@ class CodeScanningAlertRuleSummary implements SdkJsonModel {
     Object? tags = sdkOmittedValue,
     Object? help = sdkOmittedValue,
     Object? helpUri = sdkOmittedValue,
-  }) => CodeScanningAlertRuleSummary(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as CodeScanningAlertRuleSummarySeverity?,
-    securitySeverityLevel: identical(
-      securitySeverityLevel,
-      sdkOmittedValue,
-    ) ? this.securitySeverityLevel : securitySeverityLevel as CodeScanningAlertRuleSummarySecuritySeverityLevel?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    fullDescription: identical(fullDescription, sdkOmittedValue) ? this.fullDescription : fullDescription as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    help: identical(help, sdkOmittedValue) ? this.help : help as String?,
-    helpUri: identical(helpUri, sdkOmittedValue) ? this.helpUri : helpUri as String?,
-  );
+  }) =>
+      CodeScanningAlertRuleSummary(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as CodeScanningAlertRuleSummarySeverity?,
+        securitySeverityLevel: identical(
+          securitySeverityLevel,
+          sdkOmittedValue,
+        )
+            ? this.securitySeverityLevel
+            : securitySeverityLevel
+                as CodeScanningAlertRuleSummarySecuritySeverityLevel?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        fullDescription: identical(fullDescription, sdkOmittedValue)
+            ? this.fullDescription
+            : fullDescription as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        help: identical(help, sdkOmittedValue) ? this.help : help as String?,
+        helpUri: identical(helpUri, sdkOmittedValue)
+            ? this.helpUri
+            : helpUri as String?,
+      );
 
   factory CodeScanningAlertRuleSummary.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningAlertRuleSummary(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    severity: json['severity'] != null
-      ? CodeScanningAlertRuleSummarySeverity.fromJson(json['severity'] as String)
-      : null,
-    securitySeverityLevel: json['security_severity_level'] != null
-      ? CodeScanningAlertRuleSummarySecuritySeverityLevel.fromJson(
-      json['security_severity_level'] as String
-    ) : null,
-    description: json['description'] as String?,
-    fullDescription: json['full_description'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    help: json['help'] as String?,
-    helpUri: json['help_uri'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CodeScanningAlertRuleSummary(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            severity: json['severity'] != null
+                ? CodeScanningAlertRuleSummarySeverity.fromJson(
+                    json['severity'] as String)
+                : null,
+            securitySeverityLevel: json['security_severity_level'] != null
+                ? CodeScanningAlertRuleSummarySecuritySeverityLevel.fromJson(
+                    json['security_severity_level'] as String)
+                : null,
+            description: json['description'] as String?,
+            fullDescription: json['full_description'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            help: json['help'] as String?,
+            helpUri: json['help_uri'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (severity case final value?) 'severity': value.toJson(),
-    if (securitySeverityLevel case final value?) 'security_severity_level': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (fullDescription case final value?) 'full_description': value,
-    if (tags case final value?) 'tags': value,
-    if (help case final value?) 'help': value,
-    if (helpUri case final value?) 'help_uri': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (severity case final value?) 'severity': value.toJson(),
+        if (securitySeverityLevel case final value?)
+          'security_severity_level': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (fullDescription case final value?) 'full_description': value,
+        if (tags case final value?) 'tags': value,
+        if (help case final value?) 'help': value,
+        if (helpUri case final value?) 'help_uri': value,
+      };
 }

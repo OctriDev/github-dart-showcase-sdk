@@ -8,12 +8,15 @@ class GistComment implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// The comment text.
   final String body;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String createdAt;
   final String updatedAt;
+
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
 
@@ -48,43 +51,61 @@ class GistComment implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? authorAssociation = sdkOmittedValue,
-  }) => GistComment(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation,
-  );
+  }) =>
+      GistComment(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation,
+      );
 
-  factory GistComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistComment(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    authorAssociation: sdkRequired<AuthorAssociation>(
-      json['author_association'] != null ? AuthorAssociation.fromJson(json['author_association'] as String) : null,
-      'author_association',
-    ),
-  ), json);
+  factory GistComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GistComment(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        authorAssociation: sdkRequired<AuthorAssociation>(
+          json['author_association'] != null
+              ? AuthorAssociation.fromJson(json['author_association'] as String)
+              : null,
+          'author_association',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'body': body,
-    'user': user?.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'author_association': authorAssociation.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'body': body,
+        'user': user?.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'author_association': authorAssociation.toJson(),
+      };
 }

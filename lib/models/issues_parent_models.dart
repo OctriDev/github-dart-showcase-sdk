@@ -8,16 +8,19 @@ class ParentIssueAddedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? parentIssue;
 
@@ -58,55 +61,77 @@ class ParentIssueAddedIssueEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? parentIssue = sdkOmittedValue,
-  }) => ParentIssueAddedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    parentIssue: identical(parentIssue, sdkOmittedValue) ? this.parentIssue : parentIssue as NullableIssueReference?,
-  );
+  }) =>
+      ParentIssueAddedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        parentIssue: identical(parentIssue, sdkOmittedValue)
+            ? this.parentIssue
+            : parentIssue as NullableIssueReference?,
+      );
 
-  factory ParentIssueAddedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ParentIssueAddedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    parentIssue: json['parent_issue'] != null ? NullableIssueReference.fromJson(
-      json['parent_issue'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ParentIssueAddedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ParentIssueAddedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            parentIssue: json['parent_issue'] != null
+                ? NullableIssueReference.fromJson(
+                    json['parent_issue'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'parent_issue': parentIssue?.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'parent_issue': parentIssue?.toJson(),
+      };
 }
 
 /// Parent-issue Removed Issue Event
@@ -114,16 +139,19 @@ class ParentIssueRemovedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? parentIssue;
 
@@ -164,54 +192,75 @@ class ParentIssueRemovedIssueEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? parentIssue = sdkOmittedValue,
-  }) => ParentIssueRemovedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    parentIssue: identical(parentIssue, sdkOmittedValue) ? this.parentIssue : parentIssue as NullableIssueReference?,
-  );
+  }) =>
+      ParentIssueRemovedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        parentIssue: identical(parentIssue, sdkOmittedValue)
+            ? this.parentIssue
+            : parentIssue as NullableIssueReference?,
+      );
 
   factory ParentIssueRemovedIssueEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ParentIssueRemovedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    parentIssue: json['parent_issue'] != null ? NullableIssueReference.fromJson(
-      json['parent_issue'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ParentIssueRemovedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            parentIssue: json['parent_issue'] != null
+                ? NullableIssueReference.fromJson(
+                    json['parent_issue'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'parent_issue': parentIssue?.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'parent_issue': parentIssue?.toJson(),
+      };
 }

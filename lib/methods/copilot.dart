@@ -27,18 +27,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/enterprise-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseOneDayUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -54,20 +59,24 @@ Future<CopilotUsageMetrics1DayReport>
 /// access tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
 ///
 /// [enterprise] The slug version of the enterprise name.
-Future<CopilotUsageMetrics28DayReport> copilotCopilotEnterpriseUsageMetrics(ClientConfig config,
-    {required String enterprise, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
+Future<CopilotUsageMetrics28DayReport> copilotCopilotEnterpriseUsageMetrics(
+    ClientConfig config,
+    {required String enterprise,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotUsageMetrics28DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/enterprise-28-day/latest',
           config: config,
           operationId: 'copilotCopilotEnterpriseUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -84,25 +93,30 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotEnterpriseUsageMetrics(Clie
 ///
 /// [enterprise] The slug version of the enterprise name.
 /// [day] The day to request data for, in `YYYY-MM-DD` format.
-Future<CopilotUsageMetrics1DayReport>
-    copilotCopilotEnterpriseReposOneDayReport(ClientConfig config,
-        {required String enterprise,
-        required String day,
-        RequestOptions? requestOptions}) async {
+Future<CopilotUsageMetrics1DayReport> copilotCopilotEnterpriseReposOneDayReport(
+    ClientConfig config,
+    {required String enterprise,
+    required String day,
+    RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/repos-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseReposOneDayReport',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -126,18 +140,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/user-teams-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotEnterpriseUserTeamsOneDayReport',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -157,25 +176,30 @@ Future<CopilotUsageMetrics1DayReport>
 ///
 /// [enterprise] The slug version of the enterprise name.
 /// [day] The day to request data for, in `YYYY-MM-DD` format.
-Future<CopilotUsageMetrics1DayReport>
-    copilotCopilotUsersOneDayUsageMetrics(ClientConfig config,
-        {required String enterprise,
-        required String day,
-        RequestOptions? requestOptions}) async {
+Future<CopilotUsageMetrics1DayReport> copilotCopilotUsersOneDayUsageMetrics(
+    ClientConfig config,
+    {required String enterprise,
+    required String day,
+    RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/users-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotUsersOneDayUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -193,20 +217,24 @@ Future<CopilotUsageMetrics1DayReport>
 /// tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
 ///
 /// [enterprise] The slug version of the enterprise name.
-Future<CopilotUsageMetrics28DayReport> copilotCopilotUsersUsageMetrics(ClientConfig config,
-    {required String enterprise, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
+Future<CopilotUsageMetrics28DayReport> copilotCopilotUsersUsageMetrics(
+    ClientConfig config,
+    {required String enterprise,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotUsageMetrics28DayReport>(
+          'GET',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/metrics/reports/users-28-day/latest',
           config: config,
           operationId: 'copilotCopilotUsersUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -222,9 +250,11 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotUsersUsageMetrics(ClientCon
 ///   `enabled_for_selected_orgs`, or `configured_by_org_admins`.
 Future<void> copilotSetEnterpriseCodingAgentPolicy(ClientConfig config,
     {required String enterprise,
-    required CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState policyState,
+    required CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState
+        policyState,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/policies/coding_agent',
           config: config,
@@ -232,7 +262,9 @@ Future<void> copilotSetEnterpriseCodingAgentPolicy(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotSetEnterpriseCodingAgentPolicy',
           options: requestOptions,
-          errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -251,13 +283,15 @@ Future<void> copilotSetEnterpriseCodingAgentPolicy(ClientConfig config,
 ///   be included. This is a one-time operation, setting the property on an
 ///   organization in the future will not automatically update its coding agent
 ///   policy.
-Future<void>
-    copilotAddOrganizationsToEnterpriseCodingAgentPolicy(ClientConfig config,
-        {required String enterprise,
-        List<String>? organizations,
-        List<CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>? customProperties,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+Future<void> copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
+    ClientConfig config,
+    {required String enterprise,
+    List<String>? organizations,
+    List<CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>?
+        customProperties,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'POST',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/policies/coding_agent/organizations',
           config: config,
@@ -268,7 +302,9 @@ Future<void>
           decoder: SdkResponseDecoder.empty,
           operationId: 'copilotAddOrganizationsToEnterpriseCodingAgentPolicy',
           options: requestOptions,
-          errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -287,13 +323,15 @@ Future<void>
 ///   be included. This is a one-time operation, setting the property on an
 ///   organization in the future will not automatically update its coding agent
 ///   policy.
-Future<void>
-    copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(ClientConfig config,
-        {required String enterprise,
-        List<String>? organizations,
-        List<CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>? customProperties,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+    ClientConfig config,
+    {required String enterprise,
+    List<String>? organizations,
+    List<CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem>?
+        customProperties,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/enterprises/${SdkUtils.pathSegment('enterprise', enterprise)}'
               '/copilot/policies/coding_agent/organizations',
           config: config,
@@ -302,9 +340,12 @@ Future<void>
             'custom_properties': SdkUtils.optional(customProperties)
           },
           decoder: SdkResponseDecoder.empty,
-          operationId: 'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy',
+          operationId:
+              'copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy',
           options: requestOptions,
-          errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -321,20 +362,23 @@ Future<void>
 /// `read:org` scopes to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<CopilotOrganizationDetails> copilotGetCopilotOrganizationDetails(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<CopilotOrganizationDetails> copilotGetCopilotOrganizationDetails(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotOrganizationDetails>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing',
           config: config,
           operationId: 'copilotGetCopilotOrganizationDetails',
-          fromJsonRaw: (value) => CopilotOrganizationDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotOrganizationDetails.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -353,24 +397,29 @@ Future<CopilotOrganizationDetails> copilotGetCopilotOrganizationDetails(ClientCo
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<CopilotListCopilotSeatsResponse>
-    copilotListCopilotSeats(ClientConfig config,
-        {required String org,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<CopilotListCopilotSeatsResponse> copilotListCopilotSeats(
+    ClientConfig config,
+    {required String org,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CopilotListCopilotSeatsResponse>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing/seats',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'copilotListCopilotSeats',
-          fromJsonRaw: (value) => CopilotListCopilotSeatsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotListCopilotSeatsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -396,26 +445,33 @@ Future<CopilotListCopilotSeatsResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [selectedTeams] List of team names within the organization to which to grant
 ///   access to GitHub Copilot.
-Future<CopilotAddCopilotSeatsForTeamsResponse>
-    copilotAddCopilotSeatsForTeams(ClientConfig config,
-        {required String org,
-        required List<String> selectedTeams,
-        RequestOptions? requestOptions}) async {
+Future<CopilotAddCopilotSeatsForTeamsResponse> copilotAddCopilotSeatsForTeams(
+    ClientConfig config,
+    {required String org,
+    required List<String> selectedTeams,
+    RequestOptions? requestOptions}) async {
   validateItems('selected_teams', selectedTeams, min: 1);
 
-  return (await sdkRequest<CopilotAddCopilotSeatsForTeamsResponse>('POST',
+  return (await sdkRequest<CopilotAddCopilotSeatsForTeamsResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
               '/selected_teams',
           config: config,
           body: {'selected_teams': selectedTeams},
           operationId: 'copilotAddCopilotSeatsForTeams',
-          fromJsonRaw: (value) => CopilotAddCopilotSeatsForTeamsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotAddCopilotSeatsForTeamsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -444,19 +500,26 @@ Future<CopilotCancelCopilotSeatAssignmentForTeamsResponse>
         RequestOptions? requestOptions}) async {
   validateItems('selected_teams', selectedTeams, min: 1);
 
-  return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForTeamsResponse>('DELETE',
+  return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForTeamsResponse>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
               '/selected_teams',
           config: config,
           body: {'selected_teams': selectedTeams},
           operationId: 'copilotCancelCopilotSeatAssignmentForTeams',
-          fromJsonRaw: (value) => CopilotCancelCopilotSeatAssignmentForTeamsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotCancelCopilotSeatAssignmentForTeamsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -482,26 +545,33 @@ Future<CopilotCancelCopilotSeatAssignmentForTeamsResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [selectedUsernames] The usernames of the organization members to be granted
 ///   access to GitHub Copilot.
-Future<CopilotAddCopilotSeatsForUsersResponse>
-    copilotAddCopilotSeatsForUsers(ClientConfig config,
-        {required String org,
-        required List<String> selectedUsernames,
-        RequestOptions? requestOptions}) async {
+Future<CopilotAddCopilotSeatsForUsersResponse> copilotAddCopilotSeatsForUsers(
+    ClientConfig config,
+    {required String org,
+    required List<String> selectedUsernames,
+    RequestOptions? requestOptions}) async {
   validateItems('selected_usernames', selectedUsernames, min: 1);
 
-  return (await sdkRequest<CopilotAddCopilotSeatsForUsersResponse>('POST',
+  return (await sdkRequest<CopilotAddCopilotSeatsForUsersResponse>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
               '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           operationId: 'copilotAddCopilotSeatsForUsers',
-          fromJsonRaw: (value) => CopilotAddCopilotSeatsForUsersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotAddCopilotSeatsForUsersResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -529,19 +599,26 @@ Future<CopilotCancelCopilotSeatAssignmentForUsersResponse>
         RequestOptions? requestOptions}) async {
   validateItems('selected_usernames', selectedUsernames, min: 1);
 
-  return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForUsersResponse>('DELETE',
+  return (await sdkRequest<CopilotCancelCopilotSeatAssignmentForUsersResponse>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/billing'
               '/selected_users',
           config: config,
           body: {'selected_usernames': selectedUsernames},
           operationId: 'copilotCancelCopilotSeatAssignmentForUsers',
-          fromJsonRaw: (value) => CopilotCancelCopilotSeatAssignmentForUsersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotCancelCopilotSeatAssignmentForUsersResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -553,24 +630,28 @@ Future<CopilotCancelCopilotSeatAssignmentForUsersResponse>
 /// endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> copilotGetCopilotCodingAgentPermissionsOrganization(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
-                '/permissions',
-            config: config,
-            operationId: 'copilotGetCopilotCodingAgentPermissionsOrganization',
-            fromJsonRaw: (value) => CopilotGetCopilotCodingAgentPermissionsOrganizationResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>
+    copilotGetCopilotCodingAgentPermissionsOrganization(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              CopilotGetCopilotCodingAgentPermissionsOrganizationResponse>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
+              '/permissions',
+          config: config,
+          operationId: 'copilotGetCopilotCodingAgentPermissionsOrganization',
+          fromJsonRaw: (value) =>
+              CopilotGetCopilotCodingAgentPermissionsOrganizationResponse
+                  .fromJson(value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Sets the policy for which
 /// repositories in an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud
@@ -580,12 +661,14 @@ Future<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> copilotGetCo
 /// [org] The organization name. The name is not case sensitive.
 /// [enabledRepositories] The policy for which repositories can use Copilot
 ///   cloud agent. Can be one of `all`, `selected`, or `none`.
-Future<void>
-    copilotSetCopilotCodingAgentPermissionsOrganization(ClientConfig config,
-        {required String org,
-        required CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> copilotSetCopilotCodingAgentPermissionsOrganization(
+    ClientConfig config,
+    {required String org,
+    required CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories
+        enabledRepositories,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
               '/permissions',
           config: config,
@@ -594,11 +677,16 @@ Future<void>
           operationId: 'copilotSetCopilotCodingAgentPermissionsOrganization',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -616,25 +704,36 @@ Future<void>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>
-    copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(ClientConfig config,
+    copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+        ClientConfig config,
         {required String org,
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>('GET',
+  return (await sdkRequest<
+              CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
               '/permissions/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
-          operationId: 'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization',
-          fromJsonRaw: (value) => CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'copilotListCopilotCodingAgentSelectedRepositoriesForOrganization',
+          fromJsonRaw: (value) =>
+              CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -647,26 +746,34 @@ Future<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [selectedRepositoryIds] List of repository IDs to enable for Copilot cloud
 ///   agent.
-Future<void>
-    copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(ClientConfig config,
-        {required String org,
-        required List<int> selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+    ClientConfig config,
+    {required String org,
+    required List<int> selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
               '/permissions/repositories',
           config: config,
           body: {'selected_repository_ids': selectedRepositoryIds},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization',
+          operationId:
+              'copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -678,27 +785,30 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    copilotEnableCopilotCodingAgentForRepositoryInOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
               '/permissions/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'copilotEnableCopilotCodingAgentForRepositoryInOrganization',
+          operationId:
+              'copilotEnableCopilotCodingAgentForRepositoryInOrganization',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -709,26 +819,28 @@ Future<void>
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    copilotDisableCopilotCodingAgentForRepositoryInOrganization(ClientConfig config,
-        {required String org,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+    ClientConfig config,
+    {required String org,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/coding-agent'
               '/permissions/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'copilotDisableCopilotCodingAgentForRepositoryInOrganization',
+          operationId:
+              'copilotDisableCopilotCodingAgentForRepositoryInOrganization',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -748,8 +860,10 @@ Future<void>
 /// duplicate entries are present, only the final value will be included in the response.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<Map<String, dynamic>> copilotCopilotContentExclusionForOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> copilotCopilotContentExclusionForOrganization(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/content_exclusion',
           config: config,
@@ -757,11 +871,11 @@ Future<Map<String, dynamic>> copilotCopilotContentExclusionForOrganization(Clien
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -783,23 +897,31 @@ Future<Map<String, dynamic>> copilotCopilotContentExclusionForOrganization(Clien
 Future<CopilotSetCopilotContentExclusionForOrganizationResponse>
     copilotSetCopilotContentExclusionForOrganization(ClientConfig config,
         {required String org,
-        required Map<String, List<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>> body,
+        required Map<
+                String,
+                List<
+                    CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>>
+            body,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSetCopilotContentExclusionForOrganizationResponse>('PUT',
+  return (await sdkRequest<
+              CopilotSetCopilotContentExclusionForOrganizationResponse>('PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/content_exclusion',
           config: config,
           body: body,
           operationId: 'copilotSetCopilotContentExclusionForOrganization',
-          fromJsonRaw: (value) => CopilotSetCopilotContentExclusionForOrganizationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSetCopilotContentExclusionForOrganizationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '413': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '413': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -823,18 +945,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/organization-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationOneDayUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -852,20 +979,24 @@ Future<CopilotUsageMetrics1DayReport>
 /// organizations](https://docs.github.com/copilot/concepts/copilot-metrics#how-are-metrics-attributed-across-organizations).
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsageMetrics(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
+Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsageMetrics(
+    ClientConfig config,
+    {required String org,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotUsageMetrics28DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/organization-28-day/latest',
           config: config,
           operationId: 'copilotCopilotOrganizationUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -890,18 +1021,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/repos-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationReposOneDayReport',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -927,18 +1063,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/user-teams-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationUserTeamsOneDayReport',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -965,18 +1106,23 @@ Future<CopilotUsageMetrics1DayReport>
         RequestOptions? requestOptions}) async {
   sdkValidateDate('day', day);
 
-  return (await sdkRequest<CopilotUsageMetrics1DayReport>('GET',
+  return (await sdkRequest<CopilotUsageMetrics1DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/users-1-day',
           config: config,
           query: {'day': day},
           operationId: 'copilotCopilotOrganizationUsersOneDayUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics1DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -996,20 +1142,23 @@ Future<CopilotUsageMetrics1DayReport>
 /// organizations](https://docs.github.com/copilot/concepts/copilot-metrics#how-are-metrics-attributed-across-organizations).
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsersUsageMetrics(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotUsageMetrics28DayReport>('GET',
+Future<CopilotUsageMetrics28DayReport>
+    copilotCopilotOrganizationUsersUsageMetrics(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotUsageMetrics28DayReport>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot/metrics/reports'
               '/users-28-day/latest',
           config: config,
           operationId: 'copilotCopilotOrganizationUsersUsageMetrics',
-          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotUsageMetrics28DayReport.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1023,24 +1172,26 @@ Future<CopilotUsageMetrics28DayReport> copilotCopilotOrganizationUsersUsageMetri
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [username] The handle for the GitHub user account.
-Future<CopilotSeatDetails>
-    copilotGetCopilotSeatDetailsForUser(ClientConfig config,
-        {required String org,
-        required String username,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSeatDetails>('GET',
+Future<CopilotSeatDetails> copilotGetCopilotSeatDetailsForUser(
+    ClientConfig config,
+    {required String org,
+    required String username,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSeatDetails>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
               '/${SdkUtils.pathSegment('username', username)}/copilot',
           config: config,
           operationId: 'copilotGetCopilotSeatDetailsForUser',
-          fromJsonRaw: (value) => CopilotSeatDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSeatDetails.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1057,19 +1208,22 @@ Future<CopilotGetCopilotCloudAgentConfigurationResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotGetCopilotCloudAgentConfigurationResponse>('GET',
+  return (await sdkRequest<CopilotGetCopilotCloudAgentConfigurationResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/copilot/cloud-agent'
               '/configuration',
           config: config,
           operationId: 'copilotGetCopilotCloudAgentConfiguration',
-          fromJsonRaw: (value) => CopilotGetCopilotCloudAgentConfigurationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotGetCopilotCloudAgentConfigurationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

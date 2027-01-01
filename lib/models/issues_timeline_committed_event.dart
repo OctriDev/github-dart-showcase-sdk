@@ -7,76 +7,90 @@ part of 'issues_timeline.dart';
 class TimelineCommittedEventAuthor implements SdkJsonModel {
   /// Timestamp of the commit
   final String date;
+
   /// Git email address of the user
   final String email;
+
   /// Name of the git user
   final String name;
 
-  const TimelineCommittedEventAuthor({required this.date, required this.email, required this.name});
+  const TimelineCommittedEventAuthor(
+      {required this.date, required this.email, required this.name});
 
-  TimelineCommittedEventAuthor Function({String date, String email, String name}) get copyWith => _copyWith;
+  TimelineCommittedEventAuthor Function(
+      {String date, String email, String name}) get copyWith => _copyWith;
 
   TimelineCommittedEventAuthor _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => TimelineCommittedEventAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      TimelineCommittedEventAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
   factory TimelineCommittedEventAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCommittedEventAuthor(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+      sdkKeepRawJson(
+          TimelineCommittedEventAuthor(
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+      };
 }
 
 /// Identifying information for the git-user
 class TimelineCommittedEventCommitter implements SdkJsonModel {
   /// Timestamp of the commit
   final String date;
+
   /// Git email address of the user
   final String email;
+
   /// Name of the git user
   final String name;
 
-  const TimelineCommittedEventCommitter({required this.date, required this.email, required this.name});
+  const TimelineCommittedEventCommitter(
+      {required this.date, required this.email, required this.name});
 
-  TimelineCommittedEventCommitter Function({String date, String email, String name}) get copyWith => _copyWith;
+  TimelineCommittedEventCommitter Function(
+      {String date, String email, String name}) get copyWith => _copyWith;
 
   TimelineCommittedEventCommitter _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => TimelineCommittedEventCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      TimelineCommittedEventCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
   factory TimelineCommittedEventCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCommittedEventCommitter(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+      sdkKeepRawJson(
+          TimelineCommittedEventCommitter(
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+      };
 }
 
 class TimelineCommittedEventTree implements SdkJsonModel {
@@ -86,26 +100,31 @@ class TimelineCommittedEventTree implements SdkJsonModel {
 
   const TimelineCommittedEventTree({required this.sha, required this.url});
 
-  TimelineCommittedEventTree Function({String sha, String url}) get copyWith => _copyWith;
+  TimelineCommittedEventTree Function({String sha, String url}) get copyWith =>
+      _copyWith;
 
   TimelineCommittedEventTree _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => TimelineCommittedEventTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      TimelineCommittedEventTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory TimelineCommittedEventTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimelineCommittedEventTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory TimelineCommittedEventTree.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineCommittedEventTree(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 class TimelineCommittedEventVerification implements SdkJsonModel {
@@ -137,31 +156,44 @@ class TimelineCommittedEventVerification implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? payload = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
-  }) => TimelineCommittedEventVerification(
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-  );
+  }) =>
+      TimelineCommittedEventVerification(
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+      );
 
-  factory TimelineCommittedEventVerification.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCommittedEventVerification(
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-    signature: json['signature'] as String?,
-    payload: json['payload'] as String?,
-    verifiedAt: json['verified_at'] as String?,
-  ), json);
+  factory TimelineCommittedEventVerification.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineCommittedEventVerification(
+            verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+            reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+            signature: json['signature'] as String?,
+            payload: json['payload'] as String?,
+            verifiedAt: json['verified_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'verified': verified,
-    'reason': reason,
-    'signature': signature,
-    'payload': payload,
-    'verified_at': verifiedAt,
-  };
+        'verified': verified,
+        'reason': reason,
+        'signature': signature,
+        'payload': payload,
+        'verified_at': verifiedAt,
+      };
 }
 
 class TimelineCommittedEventParentsItem implements SdkJsonModel {
@@ -170,46 +202,59 @@ class TimelineCommittedEventParentsItem implements SdkJsonModel {
   final String url;
   final String htmlUrl;
 
-  const TimelineCommittedEventParentsItem({required this.sha, required this.url, required this.htmlUrl});
+  const TimelineCommittedEventParentsItem(
+      {required this.sha, required this.url, required this.htmlUrl});
 
-  TimelineCommittedEventParentsItem Function({String sha, String url, String htmlUrl}) get copyWith => _copyWith;
+  TimelineCommittedEventParentsItem Function(
+      {String sha, String url, String htmlUrl}) get copyWith => _copyWith;
 
   TimelineCommittedEventParentsItem _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => TimelineCommittedEventParentsItem(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-  );
+  }) =>
+      TimelineCommittedEventParentsItem(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+      );
 
-  factory TimelineCommittedEventParentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCommittedEventParentsItem(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-  ), json);
+  factory TimelineCommittedEventParentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineCommittedEventParentsItem(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-    'html_url': htmlUrl,
-  };
+        'sha': sha,
+        'url': url,
+        'html_url': htmlUrl,
+      };
 }
 
 /// Timeline Committed Event
 class TimelineCommittedEvent implements SdkJsonModel {
   final String? event;
+
   /// SHA for the commit
   final String sha;
   final String nodeId;
   final String url;
+
   /// Identifying information for the git-user
   final TimelineCommittedEventAuthor author;
+
   /// Identifying information for the git-user
   final TimelineCommittedEventCommitter committer;
+
   /// Message describing the purpose of the commit
   final String message;
   final TimelineCommittedEventTree tree;
@@ -257,70 +302,100 @@ class TimelineCommittedEvent implements SdkJsonModel {
     Object? parents = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => TimelineCommittedEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as TimelineCommittedEventAuthor,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as TimelineCommittedEventCommitter,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as TimelineCommittedEventTree,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<TimelineCommittedEventParentsItem>,
-    verification: identical(
-      verification,
-      sdkOmittedValue,
-    ) ? this.verification : verification as TimelineCommittedEventVerification,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-  );
+  }) =>
+      TimelineCommittedEvent(
+        event:
+            identical(event, sdkOmittedValue) ? this.event : event as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as TimelineCommittedEventAuthor,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as TimelineCommittedEventCommitter,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as TimelineCommittedEventTree,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<TimelineCommittedEventParentsItem>,
+        verification: identical(
+          verification,
+          sdkOmittedValue,
+        )
+            ? this.verification
+            : verification as TimelineCommittedEventVerification,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+      );
 
-  factory TimelineCommittedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimelineCommittedEvent(
-    event: json['event'] as String?,
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    author: sdkRequired<TimelineCommittedEventAuthor>(
-      json['author'] != null ? TimelineCommittedEventAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-      'author',
-    ),
-    committer: sdkRequired<TimelineCommittedEventCommitter>(
-      json['committer'] != null ? TimelineCommittedEventCommitter.fromJson(
-        json['committer'] as Map<String, dynamic>
-      ) : null,
-      'committer',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    tree: sdkRequired<TimelineCommittedEventTree>(
-      json['tree'] != null ? TimelineCommittedEventTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
-      'tree',
-    ),
-    parents: sdkRequired<List<TimelineCommittedEventParentsItem>>(
-      (json['parents'] as List?)?.map(
-        (e) => TimelineCommittedEventParentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'parents',
-    ),
-    verification: sdkRequired<TimelineCommittedEventVerification>(
-      json['verification'] != null ? TimelineCommittedEventVerification.fromJson(
-        json['verification'] as Map<String, dynamic>
-      ) : null,
-      'verification',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-  ), json);
+  factory TimelineCommittedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineCommittedEvent(
+            event: json['event'] as String?,
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            author: sdkRequired<TimelineCommittedEventAuthor>(
+              json['author'] != null
+                  ? TimelineCommittedEventAuthor.fromJson(
+                      json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            committer: sdkRequired<TimelineCommittedEventCommitter>(
+              json['committer'] != null
+                  ? TimelineCommittedEventCommitter.fromJson(
+                      json['committer'] as Map<String, dynamic>)
+                  : null,
+              'committer',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            tree: sdkRequired<TimelineCommittedEventTree>(
+              json['tree'] != null
+                  ? TimelineCommittedEventTree.fromJson(
+                      json['tree'] as Map<String, dynamic>)
+                  : null,
+              'tree',
+            ),
+            parents: sdkRequired<List<TimelineCommittedEventParentsItem>>(
+              (json['parents'] as List?)
+                  ?.map((e) => TimelineCommittedEventParentsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'parents',
+            ),
+            verification: sdkRequired<TimelineCommittedEventVerification>(
+              json['verification'] != null
+                  ? TimelineCommittedEventVerification.fromJson(
+                      json['verification'] as Map<String, dynamic>)
+                  : null,
+              'verification',
+            ),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value,
-    'sha': sha,
-    'node_id': nodeId,
-    'url': url,
-    'author': author.toJson(),
-    'committer': committer.toJson(),
-    'message': message,
-    'tree': tree.toJson(),
-    'parents': parents.map((item) => item.toJson()).toList(),
-    'verification': verification.toJson(),
-    'html_url': htmlUrl,
-  };
+        if (event case final value?) 'event': value,
+        'sha': sha,
+        'node_id': nodeId,
+        'url': url,
+        'author': author.toJson(),
+        'committer': committer.toJson(),
+        'message': message,
+        'tree': tree.toJson(),
+        'parents': parents.map((item) => item.toJson()).toList(),
+        'verification': verification.toJson(),
+        'html_url': htmlUrl,
+      };
 }

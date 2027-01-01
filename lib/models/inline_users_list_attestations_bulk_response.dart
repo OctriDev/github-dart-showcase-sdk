@@ -6,64 +6,91 @@ part of 'inline.dart';
 // Inline operation models
 class UsersListAttestationsBulkResponse implements SdkJsonModel {
   /// Mapping of subject digest to bundles.
-  final Map<String, List<UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>? attestationsSubjectDigests;
+  final Map<
+          String,
+          List<
+              UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>?
+      attestationsSubjectDigests;
+
   /// Information about the current page.
   final UsersListAttestationsBulkResponsePageInfo? pageInfo;
 
-  const UsersListAttestationsBulkResponse({this.attestationsSubjectDigests, this.pageInfo});
+  const UsersListAttestationsBulkResponse(
+      {this.attestationsSubjectDigests, this.pageInfo});
 
   UsersListAttestationsBulkResponse Function({
-    Map<String, List<UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>? attestationsSubjectDigests,
+    Map<
+            String,
+            List<
+                UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>?
+        attestationsSubjectDigests,
     UsersListAttestationsBulkResponsePageInfo? pageInfo,
   }) get copyWith => _copyWith;
 
   UsersListAttestationsBulkResponse _copyWith({
     Object? attestationsSubjectDigests = sdkOmittedValue,
     Object? pageInfo = sdkOmittedValue,
-  }) => UsersListAttestationsBulkResponse(
-    attestationsSubjectDigests: identical(
-      attestationsSubjectDigests,
-      sdkOmittedValue,
-    )
-      ? this.attestationsSubjectDigests
-      : attestationsSubjectDigests as Map<String, List<UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>?,
-    pageInfo: identical(
-      pageInfo,
-      sdkOmittedValue,
-    ) ? this.pageInfo : pageInfo as UsersListAttestationsBulkResponsePageInfo?,
-  );
+  }) =>
+      UsersListAttestationsBulkResponse(
+        attestationsSubjectDigests: identical(
+          attestationsSubjectDigests,
+          sdkOmittedValue,
+        )
+            ? this.attestationsSubjectDigests
+            : attestationsSubjectDigests as Map<
+                String,
+                List<
+                    UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem>?>?,
+        pageInfo: identical(
+          pageInfo,
+          sdkOmittedValue,
+        )
+            ? this.pageInfo
+            : pageInfo as UsersListAttestationsBulkResponsePageInfo?,
+      );
 
-  factory UsersListAttestationsBulkResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsBulkResponse(
-    attestationsSubjectDigests: json['attestations_subject_digests'] == null ? null : Map<String, dynamic>.from(
-      json['attestations_subject_digests'] as Map
-    ).map(
-      (key, value) => MapEntry(
-        key,
-        value == null ? null : (value as List).map(
-          (item) => UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem.fromJson(item as Map<String, dynamic>)
-        ).toList(),
-      )
-    ),
-    pageInfo: json['page_info'] != null ? UsersListAttestationsBulkResponsePageInfo.fromJson(
-      json['page_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory UsersListAttestationsBulkResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsBulkResponse(
+            attestationsSubjectDigests:
+                json['attestations_subject_digests'] == null
+                    ? null
+                    : Map<String, dynamic>.from(
+                            json['attestations_subject_digests'] as Map)
+                        .map((key, value) => MapEntry(
+                              key,
+                              value == null
+                                  ? null
+                                  : (value as List)
+                                      .map((item) =>
+                                          UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem
+                                              .fromJson(
+                                                  item as Map<String, dynamic>))
+                                      .toList(),
+                            )),
+            pageInfo: json['page_info'] != null
+                ? UsersListAttestationsBulkResponsePageInfo.fromJson(
+                    json['page_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attestationsSubjectDigests case final value?) 'attestations_subject_digests': value.map(
-      (key, value) => MapEntry(key, value?.map((item) => item.toJson()).toList())
-    ),
-    if (pageInfo case final value?) 'page_info': value.toJson(),
-  };
+        if (attestationsSubjectDigests case final value?)
+          'attestations_subject_digests': value.map((key, value) =>
+              MapEntry(key, value?.map((item) => item.toJson()).toList())),
+        if (pageInfo case final value?) 'page_info': value.toJson(),
+      };
 }
 
 /// The attestation's Sigstore Bundle.
 /// Refer to the [Sigstore Bundle
 /// Specification](https://github.com/sigstore/protobuf-specs/blob/main/protos/sigstore_bundle.proto) for more
 /// information.
-class UsersListAttestationsResponseAttestationsItemBundle implements SdkJsonModel {
+class UsersListAttestationsResponseAttestationsItemBundle
+    implements SdkJsonModel {
   final String? mediaType;
   final Map<String, Object?>? verificationMaterial;
   final Map<String, Object?>? dsseEnvelope;
@@ -84,32 +111,45 @@ class UsersListAttestationsResponseAttestationsItemBundle implements SdkJsonMode
     Object? mediaType = sdkOmittedValue,
     Object? verificationMaterial = sdkOmittedValue,
     Object? dsseEnvelope = sdkOmittedValue,
-  }) => UsersListAttestationsResponseAttestationsItemBundle(
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as String?,
-    verificationMaterial: identical(
-      verificationMaterial,
-      sdkOmittedValue,
-    ) ? this.verificationMaterial : verificationMaterial as Map<String, Object?>?,
-    dsseEnvelope: identical(dsseEnvelope, sdkOmittedValue) ? this.dsseEnvelope : dsseEnvelope as Map<String, Object?>?,
-  );
+  }) =>
+      UsersListAttestationsResponseAttestationsItemBundle(
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as String?,
+        verificationMaterial: identical(
+          verificationMaterial,
+          sdkOmittedValue,
+        )
+            ? this.verificationMaterial
+            : verificationMaterial as Map<String, Object?>?,
+        dsseEnvelope: identical(dsseEnvelope, sdkOmittedValue)
+            ? this.dsseEnvelope
+            : dsseEnvelope as Map<String, Object?>?,
+      );
 
-  factory UsersListAttestationsResponseAttestationsItemBundle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsResponseAttestationsItemBundle(
-    mediaType: json['mediaType'] as String?,
-    verificationMaterial: json['verificationMaterial'] == null
-      ? null
-      : Map<String, dynamic>.from(json['verificationMaterial'] as Map).map((key, value) => MapEntry(key, value)),
-    dsseEnvelope: json['dsseEnvelope'] == null
-      ? null
-      : Map<String, dynamic>.from(json['dsseEnvelope'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory UsersListAttestationsResponseAttestationsItemBundle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsResponseAttestationsItemBundle(
+            mediaType: json['mediaType'] as String?,
+            verificationMaterial: json['verificationMaterial'] == null
+                ? null
+                : Map<String, dynamic>.from(json['verificationMaterial'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            dsseEnvelope: json['dsseEnvelope'] == null
+                ? null
+                : Map<String, dynamic>.from(json['dsseEnvelope'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mediaType case final value?) 'mediaType': value,
-    if (verificationMaterial case final value?) 'verificationMaterial': value,
-    if (dsseEnvelope case final value?) 'dsseEnvelope': value,
-  };
+        if (mediaType case final value?) 'mediaType': value,
+        if (verificationMaterial case final value?)
+          'verificationMaterial': value,
+        if (dsseEnvelope case final value?) 'dsseEnvelope': value,
+      };
 }
 
 class UsersListAttestationsResponseAttestationsItem implements SdkJsonModel {
@@ -122,7 +162,8 @@ class UsersListAttestationsResponseAttestationsItem implements SdkJsonModel {
   final String? bundleUrl;
   final String? initiator;
 
-  const UsersListAttestationsResponseAttestationsItem({this.bundle, this.repositoryId, this.bundleUrl, this.initiator});
+  const UsersListAttestationsResponseAttestationsItem(
+      {this.bundle, this.repositoryId, this.bundleUrl, this.initiator});
 
   UsersListAttestationsResponseAttestationsItem Function({
     UsersListAttestationsResponseAttestationsItemBundle? bundle,
@@ -136,33 +177,46 @@ class UsersListAttestationsResponseAttestationsItem implements SdkJsonModel {
     Object? repositoryId = sdkOmittedValue,
     Object? bundleUrl = sdkOmittedValue,
     Object? initiator = sdkOmittedValue,
-  }) => UsersListAttestationsResponseAttestationsItem(
-    bundle: identical(
-      bundle,
-      sdkOmittedValue,
-    ) ? this.bundle : bundle as UsersListAttestationsResponseAttestationsItemBundle?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    bundleUrl: identical(bundleUrl, sdkOmittedValue) ? this.bundleUrl : bundleUrl as String?,
-    initiator: identical(initiator, sdkOmittedValue) ? this.initiator : initiator as String?,
-  );
+  }) =>
+      UsersListAttestationsResponseAttestationsItem(
+        bundle: identical(
+          bundle,
+          sdkOmittedValue,
+        )
+            ? this.bundle
+            : bundle as UsersListAttestationsResponseAttestationsItemBundle?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        bundleUrl: identical(bundleUrl, sdkOmittedValue)
+            ? this.bundleUrl
+            : bundleUrl as String?,
+        initiator: identical(initiator, sdkOmittedValue)
+            ? this.initiator
+            : initiator as String?,
+      );
 
-  factory UsersListAttestationsResponseAttestationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsResponseAttestationsItem(
-    bundle: json['bundle'] != null
-      ? UsersListAttestationsResponseAttestationsItemBundle.fromJson(json['bundle'] as Map<String, dynamic>)
-      : null,
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    bundleUrl: json['bundle_url'] as String?,
-    initiator: json['initiator'] as String?,
-  ), json);
+  factory UsersListAttestationsResponseAttestationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UsersListAttestationsResponseAttestationsItem(
+            bundle: json['bundle'] != null
+                ? UsersListAttestationsResponseAttestationsItemBundle.fromJson(
+                    json['bundle'] as Map<String, dynamic>)
+                : null,
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            bundleUrl: json['bundle_url'] as String?,
+            initiator: json['initiator'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bundle case final value?) 'bundle': value.toJson(),
-    if (repositoryId case final value?) 'repository_id': value,
-    if (bundleUrl case final value?) 'bundle_url': value,
-    if (initiator case final value?) 'initiator': value,
-  };
+        if (bundle case final value?) 'bundle': value.toJson(),
+        if (repositoryId case final value?) 'repository_id': value,
+        if (bundleUrl case final value?) 'bundle_url': value,
+        if (initiator case final value?) 'initiator': value,
+      };
 }
 
 class UsersListAttestationsResponse implements SdkJsonModel {
@@ -170,26 +224,36 @@ class UsersListAttestationsResponse implements SdkJsonModel {
 
   const UsersListAttestationsResponse({this.attestations});
 
-  UsersListAttestationsResponse Function({
-    List<UsersListAttestationsResponseAttestationsItem>? attestations
-  }) get copyWith => _copyWith;
+  UsersListAttestationsResponse Function(
+          {List<UsersListAttestationsResponseAttestationsItem>? attestations})
+      get copyWith => _copyWith;
 
-  UsersListAttestationsResponse _copyWith({Object? attestations = sdkOmittedValue}) => UsersListAttestationsResponse(
-    attestations: identical(
-      attestations,
-      sdkOmittedValue,
-    ) ? this.attestations : attestations as List<UsersListAttestationsResponseAttestationsItem>?,
-  );
+  UsersListAttestationsResponse _copyWith(
+          {Object? attestations = sdkOmittedValue}) =>
+      UsersListAttestationsResponse(
+        attestations: identical(
+          attestations,
+          sdkOmittedValue,
+        )
+            ? this.attestations
+            : attestations
+                as List<UsersListAttestationsResponseAttestationsItem>?,
+      );
 
   factory UsersListAttestationsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UsersListAttestationsResponse(
-    attestations: (json['attestations'] as List?)?.map(
-      (e) => UsersListAttestationsResponseAttestationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          UsersListAttestationsResponse(
+            attestations: (json['attestations'] as List?)
+                ?.map((e) =>
+                    UsersListAttestationsResponseAttestationsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attestations case final value?) 'attestations': value.map((item) => item.toJson()).toList(),
-  };
+        if (attestations case final value?)
+          'attestations': value.map((item) => item.toJson()).toList(),
+      };
 }

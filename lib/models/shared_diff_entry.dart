@@ -57,52 +57,78 @@ class DiffEntry implements SdkJsonModel {
     Object? contentsUrl = sdkOmittedValue,
     Object? patch = sdkOmittedValue,
     Object? previousFilename = sdkOmittedValue,
-  }) => DiffEntry(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DiffEntryStatus,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as int,
-    blobUrl: identical(blobUrl, sdkOmittedValue) ? this.blobUrl : blobUrl as String,
-    rawUrl: identical(rawUrl, sdkOmittedValue) ? this.rawUrl : rawUrl as String,
-    contentsUrl: identical(contentsUrl, sdkOmittedValue) ? this.contentsUrl : contentsUrl as String,
-    patch: identical(patch, sdkOmittedValue) ? this.patch : patch as String?,
-    previousFilename: identical(
-      previousFilename,
-      sdkOmittedValue,
-    ) ? this.previousFilename : previousFilename as String?,
-  );
+  }) =>
+      DiffEntry(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DiffEntryStatus,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int,
+        changes:
+            identical(changes, sdkOmittedValue) ? this.changes : changes as int,
+        blobUrl: identical(blobUrl, sdkOmittedValue)
+            ? this.blobUrl
+            : blobUrl as String,
+        rawUrl:
+            identical(rawUrl, sdkOmittedValue) ? this.rawUrl : rawUrl as String,
+        contentsUrl: identical(contentsUrl, sdkOmittedValue)
+            ? this.contentsUrl
+            : contentsUrl as String,
+        patch:
+            identical(patch, sdkOmittedValue) ? this.patch : patch as String?,
+        previousFilename: identical(
+          previousFilename,
+          sdkOmittedValue,
+        )
+            ? this.previousFilename
+            : previousFilename as String?,
+      );
 
-  factory DiffEntry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DiffEntry(
-    sha: json['sha'] as String?,
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-    status: sdkRequired<DiffEntryStatus>(
-      json['status'] != null ? DiffEntryStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    additions: sdkRequired<int>((json['additions'] as num?)?.toInt(), 'additions'),
-    deletions: sdkRequired<int>((json['deletions'] as num?)?.toInt(), 'deletions'),
-    changes: sdkRequired<int>((json['changes'] as num?)?.toInt(), 'changes'),
-    blobUrl: sdkRequired<String>(json['blob_url'] as String?, 'blob_url'),
-    rawUrl: sdkRequired<String>(json['raw_url'] as String?, 'raw_url'),
-    contentsUrl: sdkRequired<String>(json['contents_url'] as String?, 'contents_url'),
-    patch: json['patch'] as String?,
-    previousFilename: json['previous_filename'] as String?,
-  ), json);
+  factory DiffEntry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DiffEntry(
+        sha: json['sha'] as String?,
+        filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
+        status: sdkRequired<DiffEntryStatus>(
+          json['status'] != null
+              ? DiffEntryStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        additions:
+            sdkRequired<int>((json['additions'] as num?)?.toInt(), 'additions'),
+        deletions:
+            sdkRequired<int>((json['deletions'] as num?)?.toInt(), 'deletions'),
+        changes:
+            sdkRequired<int>((json['changes'] as num?)?.toInt(), 'changes'),
+        blobUrl: sdkRequired<String>(json['blob_url'] as String?, 'blob_url'),
+        rawUrl: sdkRequired<String>(json['raw_url'] as String?, 'raw_url'),
+        contentsUrl: sdkRequired<String>(
+            json['contents_url'] as String?, 'contents_url'),
+        patch: json['patch'] as String?,
+        previousFilename: json['previous_filename'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'filename': filename,
-    'status': status.toJson(),
-    'additions': additions,
-    'deletions': deletions,
-    'changes': changes,
-    'blob_url': blobUrl,
-    'raw_url': rawUrl,
-    'contents_url': contentsUrl,
-    if (patch case final value?) 'patch': value,
-    if (previousFilename case final value?) 'previous_filename': value,
-  };
+        'sha': sha,
+        'filename': filename,
+        'status': status.toJson(),
+        'additions': additions,
+        'deletions': deletions,
+        'changes': changes,
+        'blob_url': blobUrl,
+        'raw_url': rawUrl,
+        'contents_url': contentsUrl,
+        if (patch case final value?) 'patch': value,
+        if (previousFilename case final value?) 'previous_filename': value,
+      };
 }

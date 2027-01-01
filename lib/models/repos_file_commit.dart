@@ -10,24 +10,40 @@ class FileCommit implements SdkJsonModel {
 
   const FileCommit({required this.content, required this.commit});
 
-  FileCommit Function({FileCommitContent? content, FileCommitCommit commit}) get copyWith => _copyWith;
+  FileCommit Function({FileCommitContent? content, FileCommitCommit commit})
+      get copyWith => _copyWith;
 
-  FileCommit _copyWith({Object? content = sdkOmittedValue, Object? commit = sdkOmittedValue}) => FileCommit(
-    content: identical(content, sdkOmittedValue) ? this.content : content as FileCommitContent?,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as FileCommitCommit,
-  );
+  FileCommit _copyWith(
+          {Object? content = sdkOmittedValue,
+          Object? commit = sdkOmittedValue}) =>
+      FileCommit(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as FileCommitContent?,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as FileCommitCommit,
+      );
 
-  factory FileCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommit(
-    content: json['content'] != null ? FileCommitContent.fromJson(json['content'] as Map<String, dynamic>) : null,
-    commit: sdkRequired<FileCommitCommit>(
-      json['commit'] != null ? FileCommitCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-  ), json);
+  factory FileCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FileCommit(
+        content: json['content'] != null
+            ? FileCommitContent.fromJson(
+                json['content'] as Map<String, dynamic>)
+            : null,
+        commit: sdkRequired<FileCommitCommit>(
+          json['commit'] != null
+              ? FileCommitCommit.fromJson(
+                  json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content?.toJson(),
-    'commit': commit.toJson(),
-  };
+        'content': content?.toJson(),
+        'commit': commit.toJson(),
+      };
 }

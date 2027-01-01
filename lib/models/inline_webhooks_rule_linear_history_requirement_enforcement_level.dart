@@ -5,205 +5,241 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhooksRuleLinearHistoryRequirementEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleLinearHistoryRequirementEnforcementLevel._(this.value);
 
-  factory WebhooksRuleLinearHistoryRequirementEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleLinearHistoryRequirementEnforcementLevel._(value);
+  factory WebhooksRuleLinearHistoryRequirementEnforcementLevel.fromJson(
+          String value) =>
+      WebhooksRuleLinearHistoryRequirementEnforcementLevel._(value);
 
-  static const off = WebhooksRuleLinearHistoryRequirementEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleLinearHistoryRequirementEnforcementLevel._('non_admins');
-  static const everyone = WebhooksRuleLinearHistoryRequirementEnforcementLevel._('everyone');
+  static const off =
+      WebhooksRuleLinearHistoryRequirementEnforcementLevel._('off');
+  static const nonAdmins =
+      WebhooksRuleLinearHistoryRequirementEnforcementLevel._('non_admins');
+  static const everyone =
+      WebhooksRuleLinearHistoryRequirementEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhooksRuleLinearHistoryRequirementEnforcementLevel && other.value == value;
+      other is WebhooksRuleLinearHistoryRequirementEnforcementLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The enforcement level of the branch lock setting. `off` means the branch is not locked, `non_admins` means the
 /// branch is read-only for non_admins, and `everyone` means the branch is read-only for everyone.
 final class WebhooksRuleLockBranchEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleLockBranchEnforcementLevel._(this.value);
 
   factory WebhooksRuleLockBranchEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleLockBranchEnforcementLevel._(value);
+      WebhooksRuleLockBranchEnforcementLevel._(value);
 
   static const off = WebhooksRuleLockBranchEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleLockBranchEnforcementLevel._('non_admins');
+  static const nonAdmins =
+      WebhooksRuleLockBranchEnforcementLevel._('non_admins');
   static const everyone = WebhooksRuleLockBranchEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksRuleLockBranchEnforcementLevel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksRuleLockBranchEnforcementLevel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRuleMergeQueueEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleMergeQueueEnforcementLevel._(this.value);
 
   factory WebhooksRuleMergeQueueEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleMergeQueueEnforcementLevel._(value);
+      WebhooksRuleMergeQueueEnforcementLevel._(value);
 
   static const off = WebhooksRuleMergeQueueEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleMergeQueueEnforcementLevel._('non_admins');
+  static const nonAdmins =
+      WebhooksRuleMergeQueueEnforcementLevel._('non_admins');
   static const everyone = WebhooksRuleMergeQueueEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksRuleMergeQueueEnforcementLevel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksRuleMergeQueueEnforcementLevel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRulePullRequestReviewsEnforcementLevel {
-
   final String value;
 
   const WebhooksRulePullRequestReviewsEnforcementLevel._(this.value);
 
-  factory WebhooksRulePullRequestReviewsEnforcementLevel.fromJson(String value) =>
-    WebhooksRulePullRequestReviewsEnforcementLevel._(value);
+  factory WebhooksRulePullRequestReviewsEnforcementLevel.fromJson(
+          String value) =>
+      WebhooksRulePullRequestReviewsEnforcementLevel._(value);
 
   static const off = WebhooksRulePullRequestReviewsEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRulePullRequestReviewsEnforcementLevel._('non_admins');
-  static const everyone = WebhooksRulePullRequestReviewsEnforcementLevel._('everyone');
+  static const nonAdmins =
+      WebhooksRulePullRequestReviewsEnforcementLevel._('non_admins');
+  static const everyone =
+      WebhooksRulePullRequestReviewsEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhooksRulePullRequestReviewsEnforcementLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhooksRulePullRequestReviewsEnforcementLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRuleRequiredConversationResolutionLevel {
-
   final String value;
 
   const WebhooksRuleRequiredConversationResolutionLevel._(this.value);
 
-  factory WebhooksRuleRequiredConversationResolutionLevel.fromJson(String value) =>
-    WebhooksRuleRequiredConversationResolutionLevel._(value);
+  factory WebhooksRuleRequiredConversationResolutionLevel.fromJson(
+          String value) =>
+      WebhooksRuleRequiredConversationResolutionLevel._(value);
 
   static const off = WebhooksRuleRequiredConversationResolutionLevel._('off');
-  static const nonAdmins = WebhooksRuleRequiredConversationResolutionLevel._('non_admins');
-  static const everyone = WebhooksRuleRequiredConversationResolutionLevel._('everyone');
+  static const nonAdmins =
+      WebhooksRuleRequiredConversationResolutionLevel._('non_admins');
+  static const everyone =
+      WebhooksRuleRequiredConversationResolutionLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhooksRuleRequiredConversationResolutionLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhooksRuleRequiredConversationResolutionLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRuleRequiredDeploymentsEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleRequiredDeploymentsEnforcementLevel._(this.value);
 
-  factory WebhooksRuleRequiredDeploymentsEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleRequiredDeploymentsEnforcementLevel._(value);
+  factory WebhooksRuleRequiredDeploymentsEnforcementLevel.fromJson(
+          String value) =>
+      WebhooksRuleRequiredDeploymentsEnforcementLevel._(value);
 
   static const off = WebhooksRuleRequiredDeploymentsEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleRequiredDeploymentsEnforcementLevel._('non_admins');
-  static const everyone = WebhooksRuleRequiredDeploymentsEnforcementLevel._('everyone');
+  static const nonAdmins =
+      WebhooksRuleRequiredDeploymentsEnforcementLevel._('non_admins');
+  static const everyone =
+      WebhooksRuleRequiredDeploymentsEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhooksRuleRequiredDeploymentsEnforcementLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhooksRuleRequiredDeploymentsEnforcementLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRuleRequiredStatusChecksEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleRequiredStatusChecksEnforcementLevel._(this.value);
 
-  factory WebhooksRuleRequiredStatusChecksEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleRequiredStatusChecksEnforcementLevel._(value);
+  factory WebhooksRuleRequiredStatusChecksEnforcementLevel.fromJson(
+          String value) =>
+      WebhooksRuleRequiredStatusChecksEnforcementLevel._(value);
 
   static const off = WebhooksRuleRequiredStatusChecksEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleRequiredStatusChecksEnforcementLevel._('non_admins');
-  static const everyone = WebhooksRuleRequiredStatusChecksEnforcementLevel._('everyone');
+  static const nonAdmins =
+      WebhooksRuleRequiredStatusChecksEnforcementLevel._('non_admins');
+  static const everyone =
+      WebhooksRuleRequiredStatusChecksEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhooksRuleRequiredStatusChecksEnforcementLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhooksRuleRequiredStatusChecksEnforcementLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksRuleSignatureRequirementEnforcementLevel {
-
   final String value;
 
   const WebhooksRuleSignatureRequirementEnforcementLevel._(this.value);
 
-  factory WebhooksRuleSignatureRequirementEnforcementLevel.fromJson(String value) =>
-    WebhooksRuleSignatureRequirementEnforcementLevel._(value);
+  factory WebhooksRuleSignatureRequirementEnforcementLevel.fromJson(
+          String value) =>
+      WebhooksRuleSignatureRequirementEnforcementLevel._(value);
 
   static const off = WebhooksRuleSignatureRequirementEnforcementLevel._('off');
-  static const nonAdmins = WebhooksRuleSignatureRequirementEnforcementLevel._('non_admins');
-  static const everyone = WebhooksRuleSignatureRequirementEnforcementLevel._('everyone');
+  static const nonAdmins =
+      WebhooksRuleSignatureRequirementEnforcementLevel._('non_admins');
+  static const everyone =
+      WebhooksRuleSignatureRequirementEnforcementLevel._('everyone');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhooksRuleSignatureRequirementEnforcementLevel && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhooksRuleSignatureRequirementEnforcementLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksSponsorshipSponsorType {
-
   final String value;
 
   const WebhooksSponsorshipSponsorType._(this.value);
 
-  factory WebhooksSponsorshipSponsorType.fromJson(String value) => WebhooksSponsorshipSponsorType._(value);
+  factory WebhooksSponsorshipSponsorType.fromJson(String value) =>
+      WebhooksSponsorshipSponsorType._(value);
 
   static const bot = WebhooksSponsorshipSponsorType._('Bot');
   static const user = WebhooksSponsorshipSponsorType._('User');
@@ -211,83 +247,96 @@ final class WebhooksSponsorshipSponsorType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksSponsorshipSponsorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksSponsorshipSponsorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksSponsorshipSponsorableType {
-
   final String value;
 
   const WebhooksSponsorshipSponsorableType._(this.value);
 
-  factory WebhooksSponsorshipSponsorableType.fromJson(String value) => WebhooksSponsorshipSponsorableType._(value);
+  factory WebhooksSponsorshipSponsorableType.fromJson(String value) =>
+      WebhooksSponsorshipSponsorableType._(value);
 
   static const bot = WebhooksSponsorshipSponsorableType._('Bot');
   static const user = WebhooksSponsorshipSponsorableType._('User');
-  static const organization = WebhooksSponsorshipSponsorableType._('Organization');
+  static const organization =
+      WebhooksSponsorshipSponsorableType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksSponsorshipSponsorableType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksSponsorshipSponsorableType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookStarCreatedAction {
-
   final String value;
 
   const WebhookStarCreatedAction._(this.value);
 
-  factory WebhookStarCreatedAction.fromJson(String value) => WebhookStarCreatedAction._(value);
+  factory WebhookStarCreatedAction.fromJson(String value) =>
+      WebhookStarCreatedAction._(value);
 
   static const created = WebhookStarCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookStarCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookStarCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookStarDeletedAction {
-
   final String value;
 
   const WebhookStarDeletedAction._(this.value);
 
-  factory WebhookStarDeletedAction.fromJson(String value) => WebhookStarDeletedAction._(value);
+  factory WebhookStarDeletedAction.fromJson(String value) =>
+      WebhookStarDeletedAction._(value);
 
   static const deleted = WebhookStarDeletedAction._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookStarDeletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookStarDeletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookStatusCommitAuthorType {
-
   final String value;
 
   const WebhookStatusCommitAuthorType._(this.value);
 
-  factory WebhookStatusCommitAuthorType.fromJson(String value) => WebhookStatusCommitAuthorType._(value);
+  factory WebhookStatusCommitAuthorType.fromJson(String value) =>
+      WebhookStatusCommitAuthorType._(value);
 
   static const bot = WebhookStatusCommitAuthorType._('Bot');
   static const user = WebhookStatusCommitAuthorType._('User');
@@ -295,10 +344,13 @@ final class WebhookStatusCommitAuthorType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookStatusCommitAuthorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookStatusCommitAuthorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

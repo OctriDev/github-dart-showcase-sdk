@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/projects.dart' as projects_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,12 +16,14 @@ void main() {
         config,
         projectNumber: 1,
         org: 'org',
-        body: ProjectsAddFieldForOrgBody.fromJson({'name': 'Team notes', 'data_type': 'text'}),
+        body: ProjectsAddFieldForOrgBody.fromJson(
+            {'name': 'Team notes', 'data_type': 'text'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('projectsAddFieldForOrg answers 401 with its declared error body', () async {
+    test('projectsAddFieldForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsAddFieldForOrg', '401');
       await example.expectError(
         401,
@@ -28,7 +31,8 @@ void main() {
           config,
           projectNumber: 1,
           org: 'org',
-          body: ProjectsAddFieldForOrgBody.fromJson({'name': 'Team notes', 'data_type': 'text'}),
+          body: ProjectsAddFieldForOrgBody.fromJson(
+              {'name': 'Team notes', 'data_type': 'text'}),
         ),
       );
     });
@@ -39,12 +43,14 @@ void main() {
         config,
         username: 'Example Name',
         projectNumber: 1,
-        body: ProjectsAddFieldForUserBody.fromJson({'name': 'Team notes', 'data_type': 'text'}),
+        body: ProjectsAddFieldForUserBody.fromJson(
+            {'name': 'Team notes', 'data_type': 'text'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('projectsAddFieldForUser answers 401 with its declared error body', () async {
+    test('projectsAddFieldForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsAddFieldForUser', '401');
       await example.expectError(
         401,
@@ -52,12 +58,14 @@ void main() {
           config,
           username: 'Example Name',
           projectNumber: 1,
-          body: ProjectsAddFieldForUserBody.fromJson({'name': 'Team notes', 'data_type': 'text'}),
+          body: ProjectsAddFieldForUserBody.fromJson(
+              {'name': 'Team notes', 'data_type': 'text'}),
         ),
       );
     });
 
-    test('projectsAddItemForOrg refuses a body that breaks its schema', () async {
+    test('projectsAddItemForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         projects_methods.projectsAddItemForOrg(
           config,
@@ -73,7 +81,8 @@ void main() {
       );
     });
 
-    test('projectsAddItemForOrg answers 401 with its declared error body', () async {
+    test('projectsAddItemForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsAddItemForOrg', '401');
       await example.expectError(
         401,
@@ -90,7 +99,8 @@ void main() {
       );
     });
 
-    test('projectsAddItemForUser refuses a body that breaks its schema', () async {
+    test('projectsAddItemForUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         projects_methods.projectsAddItemForUser(
           config,
@@ -106,7 +116,8 @@ void main() {
       );
     });
 
-    test('projectsAddItemForUser answers 401 with its declared error body', () async {
+    test('projectsAddItemForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsAddItemForUser', '401');
       await example.expectError(
         401,
@@ -124,8 +135,10 @@ void main() {
     });
 
     test('projectsCreateDraftItemForAuthenticatedUser', () async {
-      final example = MethodExample('projectsCreateDraftItemForAuthenticatedUser');
-      final actual = await projects_methods.projectsCreateDraftItemForAuthenticatedUser(
+      final example =
+          MethodExample('projectsCreateDraftItemForAuthenticatedUser');
+      final actual =
+          await projects_methods.projectsCreateDraftItemForAuthenticatedUser(
         config,
         userId: 'user-1',
         projectNumber: 1,
@@ -135,8 +148,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsCreateDraftItemForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('projectsCreateDraftItemForAuthenticatedUser', '401');
+    test(
+        'projectsCreateDraftItemForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('projectsCreateDraftItemForAuthenticatedUser', '401');
       await example.expectError(
         401,
         () => projects_methods.projectsCreateDraftItemForAuthenticatedUser(
@@ -161,7 +177,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsCreateDraftItemForOrg answers 401 with its declared error body', () async {
+    test(
+        'projectsCreateDraftItemForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsCreateDraftItemForOrg', '401');
       await example.expectError(
         401,
@@ -175,7 +193,8 @@ void main() {
       );
     });
 
-    test('projectsCreateViewForOrg refuses a body that breaks its schema', () async {
+    test('projectsCreateViewForOrg refuses a body that breaks its schema',
+        () async {
       final example = MethodExample('projectsCreateViewForOrg');
       await expectLater(
         projects_methods.projectsCreateViewForOrg(
@@ -185,9 +204,9 @@ void main() {
           name: 'All Issues',
           layout: ProjectsCreateViewForOrgRequestBodyLayout.fromJson('table'),
           filter: 'is:issue',
-          visibleFields: (
-            example.argument('visibleFields') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          visibleFields: (example.argument('visibleFields') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           sortBy: null,
           groupBy: null,
           verticalGroupBy: null,
@@ -196,7 +215,8 @@ void main() {
       );
     });
 
-    test('projectsCreateViewForOrg answers 401 with its declared error body', () async {
+    test('projectsCreateViewForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsCreateViewForOrg', '401');
       await example.expectError(
         401,
@@ -207,9 +227,9 @@ void main() {
           name: 'All Issues',
           layout: ProjectsCreateViewForOrgRequestBodyLayout.fromJson('table'),
           filter: 'is:issue',
-          visibleFields: (
-            example.argument('visibleFields') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          visibleFields: (example.argument('visibleFields') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           sortBy: null,
           groupBy: null,
           verticalGroupBy: null,
@@ -217,7 +237,8 @@ void main() {
       );
     });
 
-    test('projectsCreateViewForUser refuses a body that breaks its schema', () async {
+    test('projectsCreateViewForUser refuses a body that breaks its schema',
+        () async {
       final example = MethodExample('projectsCreateViewForUser');
       await expectLater(
         projects_methods.projectsCreateViewForUser(
@@ -227,9 +248,9 @@ void main() {
           name: 'All Issues',
           layout: ProjectsCreateViewForUserRequestBodyLayout.fromJson('table'),
           filter: 'is:issue',
-          visibleFields: (
-            example.argument('visibleFields') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          visibleFields: (example.argument('visibleFields') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           sortBy: null,
           groupBy: null,
           verticalGroupBy: null,
@@ -238,7 +259,8 @@ void main() {
       );
     });
 
-    test('projectsCreateViewForUser answers 401 with its declared error body', () async {
+    test('projectsCreateViewForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsCreateViewForUser', '401');
       await example.expectError(
         401,
@@ -249,9 +271,9 @@ void main() {
           name: 'All Issues',
           layout: ProjectsCreateViewForUserRequestBodyLayout.fromJson('table'),
           filter: 'is:issue',
-          visibleFields: (
-            example.argument('visibleFields') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          visibleFields: (example.argument('visibleFields') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           sortBy: null,
           groupBy: null,
           verticalGroupBy: null,
@@ -260,40 +282,49 @@ void main() {
     });
 
     test('projectsDeleteItemForOrg', () async {
-      await projects_methods.projectsDeleteItemForOrg(config, projectNumber: 1, org: 'org', itemId: 1);
+      await projects_methods.projectsDeleteItemForOrg(config,
+          projectNumber: 1, org: 'org', itemId: 1);
     });
 
-    test('projectsDeleteItemForOrg answers 401 with its declared error body', () async {
+    test('projectsDeleteItemForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsDeleteItemForOrg', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsDeleteItemForOrg(config, projectNumber: 1, org: 'org', itemId: 1),
+        () => projects_methods.projectsDeleteItemForOrg(config,
+            projectNumber: 1, org: 'org', itemId: 1),
       );
     });
 
     test('projectsDeleteItemForUser', () async {
-      await projects_methods.projectsDeleteItemForUser(config, projectNumber: 1, username: 'Example Name', itemId: 1);
+      await projects_methods.projectsDeleteItemForUser(config,
+          projectNumber: 1, username: 'Example Name', itemId: 1);
     });
 
-    test('projectsDeleteItemForUser answers 401 with its declared error body', () async {
+    test('projectsDeleteItemForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsDeleteItemForUser', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsDeleteItemForUser(config, projectNumber: 1, username: 'Example Name', itemId: 1),
+        () => projects_methods.projectsDeleteItemForUser(config,
+            projectNumber: 1, username: 'Example Name', itemId: 1),
       );
     });
 
     test('projectsGetFieldForOrg', () async {
       final example = MethodExample('projectsGetFieldForOrg');
-      final actual = await projects_methods.projectsGetFieldForOrg(config, projectNumber: 1, fieldId: 1, org: 'org');
+      final actual = await projects_methods.projectsGetFieldForOrg(config,
+          projectNumber: 1, fieldId: 1, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('projectsGetFieldForOrg answers 401 with its declared error body', () async {
+    test('projectsGetFieldForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetFieldForOrg', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsGetFieldForOrg(config, projectNumber: 1, fieldId: 1, org: 'org'),
+        () => projects_methods.projectsGetFieldForOrg(config,
+            projectNumber: 1, fieldId: 1, org: 'org'),
       );
     });
 
@@ -308,36 +339,46 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsGetFieldForUser answers 401 with its declared error body', () async {
+    test('projectsGetFieldForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetFieldForUser', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsGetFieldForUser(config, projectNumber: 1, fieldId: 1, username: 'Example Name'),
+        () => projects_methods.projectsGetFieldForUser(config,
+            projectNumber: 1, fieldId: 1, username: 'Example Name'),
       );
     });
 
     test('projectsGetForOrg', () async {
       final example = MethodExample('projectsGetForOrg');
-      final actual = await projects_methods.projectsGetForOrg(config, projectNumber: 1, org: 'org');
+      final actual = await projects_methods.projectsGetForOrg(config,
+          projectNumber: 1, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('projectsGetForOrg answers 401 with its declared error body', () async {
+    test('projectsGetForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetForOrg', '401');
-      await example.expectError(401, () => projects_methods.projectsGetForOrg(config, projectNumber: 1, org: 'org'));
+      await example.expectError(
+          401,
+          () => projects_methods.projectsGetForOrg(config,
+              projectNumber: 1, org: 'org'));
     });
 
     test('projectsGetForUser', () async {
       final example = MethodExample('projectsGetForUser');
-      final actual = await projects_methods.projectsGetForUser(config, projectNumber: 1, username: 'Example Name');
+      final actual = await projects_methods.projectsGetForUser(config,
+          projectNumber: 1, username: 'Example Name');
       example.expectAnswer(actual);
     });
 
-    test('projectsGetForUser answers 401 with its declared error body', () async {
+    test('projectsGetForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetForUser', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsGetForUser(config, projectNumber: 1, username: 'Example Name'),
+        () => projects_methods.projectsGetForUser(config,
+            projectNumber: 1, username: 'Example Name'),
       );
     });
 
@@ -353,7 +394,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsGetOrgItem answers 401 with its declared error body', () async {
+    test('projectsGetOrgItem answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetOrgItem', '401');
       await example.expectError(
         401,
@@ -379,7 +421,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsGetUserItem answers 401 with its declared error body', () async {
+    test('projectsGetUserItem answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsGetUserItem', '401');
       await example.expectError(
         401,
@@ -393,7 +436,8 @@ void main() {
       );
     });
 
-    test('projectsListFieldsForOrg refuses a body that breaks its schema', () async {
+    test('projectsListFieldsForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
         projects_methods.projectsListFieldsForOrg(
           config,
@@ -407,7 +451,8 @@ void main() {
       );
     });
 
-    test('projectsListFieldsForOrg answers 401 with its declared error body', () async {
+    test('projectsListFieldsForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListFieldsForOrg', '401');
       await example.expectError(
         401,
@@ -422,7 +467,8 @@ void main() {
       );
     });
 
-    test('projectsListFieldsForUser refuses a body that breaks its schema', () async {
+    test('projectsListFieldsForUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         projects_methods.projectsListFieldsForUser(
           config,
@@ -436,7 +482,8 @@ void main() {
       );
     });
 
-    test('projectsListFieldsForUser answers 401 with its declared error body', () async {
+    test('projectsListFieldsForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListFieldsForUser', '401');
       await example.expectError(
         401,
@@ -464,7 +511,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListForOrg answers 401 with its declared error body', () async {
+    test('projectsListForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListForOrg', '401');
       await example.expectError(
         401,
@@ -492,7 +540,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListForUser answers 401 with its declared error body', () async {
+    test('projectsListForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListForUser', '401');
       await example.expectError(
         401,
@@ -522,7 +571,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListItemsForOrg answers 401 with its declared error body', () async {
+    test('projectsListItemsForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListItemsForOrg', '401');
       await example.expectError(
         401,
@@ -554,7 +604,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListItemsForUser answers 401 with its declared error body', () async {
+    test('projectsListItemsForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListItemsForUser', '401');
       await example.expectError(
         401,
@@ -586,7 +637,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListViewItemsForOrg answers 401 with its declared error body', () async {
+    test('projectsListViewItemsForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListViewItemsForOrg', '401');
       await example.expectError(
         401,
@@ -618,7 +670,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsListViewItemsForUser answers 401 with its declared error body', () async {
+    test(
+        'projectsListViewItemsForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsListViewItemsForUser', '401');
       await example.expectError(
         401,
@@ -642,12 +696,16 @@ void main() {
         projectNumber: 1,
         org: 'org',
         itemId: 1,
-        fields: [ProjectsUpdateItemForOrgRequestBodyFieldsItem.fromJson({'id': 123, 'value': 'Updated text value'})],
+        fields: [
+          ProjectsUpdateItemForOrgRequestBodyFieldsItem.fromJson(
+              {'id': 123, 'value': 'Updated text value'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('projectsUpdateItemForOrg answers 401 with its declared error body', () async {
+    test('projectsUpdateItemForOrg answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsUpdateItemForOrg', '401');
       await example.expectError(
         401,
@@ -656,7 +714,10 @@ void main() {
           projectNumber: 1,
           org: 'org',
           itemId: 1,
-          fields: [ProjectsUpdateItemForOrgRequestBodyFieldsItem.fromJson({'id': 123, 'value': 'Updated text value'})],
+          fields: [
+            ProjectsUpdateItemForOrgRequestBodyFieldsItem.fromJson(
+                {'id': 123, 'value': 'Updated text value'})
+          ],
         ),
       );
     });
@@ -668,12 +729,16 @@ void main() {
         projectNumber: 1,
         username: 'Example Name',
         itemId: 1,
-        fields: [ProjectsUpdateItemForUserRequestBodyFieldsItem.fromJson({'id': 123, 'value': 'Updated text value'})],
+        fields: [
+          ProjectsUpdateItemForUserRequestBodyFieldsItem.fromJson(
+              {'id': 123, 'value': 'Updated text value'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('projectsUpdateItemForUser answers 401 with its declared error body', () async {
+    test('projectsUpdateItemForUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projectsUpdateItemForUser', '401');
       await example.expectError(
         401,
@@ -682,7 +747,10 @@ void main() {
           projectNumber: 1,
           username: 'Example Name',
           itemId: 1,
-          fields: [ProjectsUpdateItemForUserRequestBodyFieldsItem.fromJson({'id': 123, 'value': 'Updated text value'})],
+          fields: [
+            ProjectsUpdateItemForUserRequestBodyFieldsItem.fromJson(
+                {'id': 123, 'value': 'Updated text value'})
+          ],
         ),
       );
     });

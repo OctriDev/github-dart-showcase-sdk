@@ -6,28 +6,35 @@ part of 'inline.dart';
 // Inline operation models
 /// The operator to use for matching.
 final class RepositoryRuleBranchNamePatternParametersOperator {
-
   final String value;
 
   const RepositoryRuleBranchNamePatternParametersOperator._(this.value);
 
-  factory RepositoryRuleBranchNamePatternParametersOperator.fromJson(String value) =>
-    RepositoryRuleBranchNamePatternParametersOperator._(value);
+  factory RepositoryRuleBranchNamePatternParametersOperator.fromJson(
+          String value) =>
+      RepositoryRuleBranchNamePatternParametersOperator._(value);
 
-  static const startsWith = RepositoryRuleBranchNamePatternParametersOperator._('starts_with');
-  static const endsWith = RepositoryRuleBranchNamePatternParametersOperator._('ends_with');
-  static const contains = RepositoryRuleBranchNamePatternParametersOperator._('contains');
-  static const regex = RepositoryRuleBranchNamePatternParametersOperator._('regex');
+  static const startsWith =
+      RepositoryRuleBranchNamePatternParametersOperator._('starts_with');
+  static const endsWith =
+      RepositoryRuleBranchNamePatternParametersOperator._('ends_with');
+  static const contains =
+      RepositoryRuleBranchNamePatternParametersOperator._('contains');
+  static const regex =
+      RepositoryRuleBranchNamePatternParametersOperator._('regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepositoryRuleBranchNamePatternParametersOperator && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepositoryRuleBranchNamePatternParametersOperator &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleBranchNamePatternType {
@@ -35,14 +42,18 @@ enum RepositoryRuleBranchNamePatternType {
 
   static RepositoryRuleBranchNamePatternType fromJson(String value) {
     switch (value) {
-      case 'branch_name_pattern': return RepositoryRuleBranchNamePatternType.branchNamePattern;
-      default: throw ArgumentError('Unknown RepositoryRuleBranchNamePatternType: $value');
+      case 'branch_name_pattern':
+        return RepositoryRuleBranchNamePatternType.branchNamePattern;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleBranchNamePatternType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleBranchNamePatternType.branchNamePattern: return 'branch_name_pattern';
+      case RepositoryRuleBranchNamePatternType.branchNamePattern:
+        return 'branch_name_pattern';
     }
   }
 
@@ -55,14 +66,17 @@ enum RepositoryRuleCodeCoverageType {
 
   static RepositoryRuleCodeCoverageType fromJson(String value) {
     switch (value) {
-      case 'code_coverage': return RepositoryRuleCodeCoverageType.codeCoverage;
-      default: throw ArgumentError('Unknown RepositoryRuleCodeCoverageType: $value');
+      case 'code_coverage':
+        return RepositoryRuleCodeCoverageType.codeCoverage;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleCodeCoverageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCodeCoverageType.codeCoverage: return 'code_coverage';
+      case RepositoryRuleCodeCoverageType.codeCoverage:
+        return 'code_coverage';
     }
   }
 
@@ -72,28 +86,31 @@ enum RepositoryRuleCodeCoverageType {
 
 /// The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
 final class RepositoryRuleCodeQualityParametersSeverity {
-
   final String value;
 
   const RepositoryRuleCodeQualityParametersSeverity._(this.value);
 
   factory RepositoryRuleCodeQualityParametersSeverity.fromJson(String value) =>
-    RepositoryRuleCodeQualityParametersSeverity._(value);
+      RepositoryRuleCodeQualityParametersSeverity._(value);
 
   static const errors = RepositoryRuleCodeQualityParametersSeverity._('errors');
-  static const warnings = RepositoryRuleCodeQualityParametersSeverity._('warnings');
+  static const warnings =
+      RepositoryRuleCodeQualityParametersSeverity._('warnings');
   static const notes = RepositoryRuleCodeQualityParametersSeverity._('notes');
   static const all = RepositoryRuleCodeQualityParametersSeverity._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepositoryRuleCodeQualityParametersSeverity && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepositoryRuleCodeQualityParametersSeverity &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleCodeQualityType {
@@ -101,14 +118,17 @@ enum RepositoryRuleCodeQualityType {
 
   static RepositoryRuleCodeQualityType fromJson(String value) {
     switch (value) {
-      case 'code_quality': return RepositoryRuleCodeQualityType.codeQuality;
-      default: throw ArgumentError('Unknown RepositoryRuleCodeQualityType: $value');
+      case 'code_quality':
+        return RepositoryRuleCodeQualityType.codeQuality;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleCodeQualityType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCodeQualityType.codeQuality: return 'code_quality';
+      case RepositoryRuleCodeQualityType.codeQuality:
+        return 'code_quality';
     }
   }
 
@@ -121,14 +141,17 @@ enum RepositoryRuleCodeScanningType {
 
   static RepositoryRuleCodeScanningType fromJson(String value) {
     switch (value) {
-      case 'code_scanning': return RepositoryRuleCodeScanningType.codeScanning;
-      default: throw ArgumentError('Unknown RepositoryRuleCodeScanningType: $value');
+      case 'code_scanning':
+        return RepositoryRuleCodeScanningType.codeScanning;
+      default:
+        throw ArgumentError('Unknown RepositoryRuleCodeScanningType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCodeScanningType.codeScanning: return 'code_scanning';
+      case RepositoryRuleCodeScanningType.codeScanning:
+        return 'code_scanning';
     }
   }
 
@@ -138,29 +161,35 @@ enum RepositoryRuleCodeScanningType {
 
 /// The operator to use for matching.
 final class RepositoryRuleCommitAuthorEmailPatternParametersOperator {
-
   final String value;
 
   const RepositoryRuleCommitAuthorEmailPatternParametersOperator._(this.value);
 
-  factory RepositoryRuleCommitAuthorEmailPatternParametersOperator.fromJson(String value) =>
-    RepositoryRuleCommitAuthorEmailPatternParametersOperator._(value);
+  factory RepositoryRuleCommitAuthorEmailPatternParametersOperator.fromJson(
+          String value) =>
+      RepositoryRuleCommitAuthorEmailPatternParametersOperator._(value);
 
-  static const startsWith = RepositoryRuleCommitAuthorEmailPatternParametersOperator._('starts_with');
-  static const endsWith = RepositoryRuleCommitAuthorEmailPatternParametersOperator._('ends_with');
-  static const contains = RepositoryRuleCommitAuthorEmailPatternParametersOperator._('contains');
-  static const regex = RepositoryRuleCommitAuthorEmailPatternParametersOperator._('regex');
+  static const startsWith =
+      RepositoryRuleCommitAuthorEmailPatternParametersOperator._('starts_with');
+  static const endsWith =
+      RepositoryRuleCommitAuthorEmailPatternParametersOperator._('ends_with');
+  static const contains =
+      RepositoryRuleCommitAuthorEmailPatternParametersOperator._('contains');
+  static const regex =
+      RepositoryRuleCommitAuthorEmailPatternParametersOperator._('regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleCommitAuthorEmailPatternParametersOperator && other.value == value;
+      other is RepositoryRuleCommitAuthorEmailPatternParametersOperator &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleCommitAuthorEmailPatternType {
@@ -168,14 +197,19 @@ enum RepositoryRuleCommitAuthorEmailPatternType {
 
   static RepositoryRuleCommitAuthorEmailPatternType fromJson(String value) {
     switch (value) {
-      case 'commit_author_email_pattern': return RepositoryRuleCommitAuthorEmailPatternType.commitAuthorEmailPattern;
-      default: throw ArgumentError('Unknown RepositoryRuleCommitAuthorEmailPatternType: $value');
+      case 'commit_author_email_pattern':
+        return RepositoryRuleCommitAuthorEmailPatternType
+            .commitAuthorEmailPattern;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleCommitAuthorEmailPatternType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCommitAuthorEmailPatternType.commitAuthorEmailPattern: return 'commit_author_email_pattern';
+      case RepositoryRuleCommitAuthorEmailPatternType.commitAuthorEmailPattern:
+        return 'commit_author_email_pattern';
     }
   }
 
@@ -185,29 +219,35 @@ enum RepositoryRuleCommitAuthorEmailPatternType {
 
 /// The operator to use for matching.
 final class RepositoryRuleCommitMessagePatternParametersOperator {
-
   final String value;
 
   const RepositoryRuleCommitMessagePatternParametersOperator._(this.value);
 
-  factory RepositoryRuleCommitMessagePatternParametersOperator.fromJson(String value) =>
-    RepositoryRuleCommitMessagePatternParametersOperator._(value);
+  factory RepositoryRuleCommitMessagePatternParametersOperator.fromJson(
+          String value) =>
+      RepositoryRuleCommitMessagePatternParametersOperator._(value);
 
-  static const startsWith = RepositoryRuleCommitMessagePatternParametersOperator._('starts_with');
-  static const endsWith = RepositoryRuleCommitMessagePatternParametersOperator._('ends_with');
-  static const contains = RepositoryRuleCommitMessagePatternParametersOperator._('contains');
-  static const regex = RepositoryRuleCommitMessagePatternParametersOperator._('regex');
+  static const startsWith =
+      RepositoryRuleCommitMessagePatternParametersOperator._('starts_with');
+  static const endsWith =
+      RepositoryRuleCommitMessagePatternParametersOperator._('ends_with');
+  static const contains =
+      RepositoryRuleCommitMessagePatternParametersOperator._('contains');
+  static const regex =
+      RepositoryRuleCommitMessagePatternParametersOperator._('regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleCommitMessagePatternParametersOperator && other.value == value;
+      other is RepositoryRuleCommitMessagePatternParametersOperator &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleCommitMessagePatternType {
@@ -215,14 +255,18 @@ enum RepositoryRuleCommitMessagePatternType {
 
   static RepositoryRuleCommitMessagePatternType fromJson(String value) {
     switch (value) {
-      case 'commit_message_pattern': return RepositoryRuleCommitMessagePatternType.commitMessagePattern;
-      default: throw ArgumentError('Unknown RepositoryRuleCommitMessagePatternType: $value');
+      case 'commit_message_pattern':
+        return RepositoryRuleCommitMessagePatternType.commitMessagePattern;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleCommitMessagePatternType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCommitMessagePatternType.commitMessagePattern: return 'commit_message_pattern';
+      case RepositoryRuleCommitMessagePatternType.commitMessagePattern:
+        return 'commit_message_pattern';
     }
   }
 
@@ -232,29 +276,35 @@ enum RepositoryRuleCommitMessagePatternType {
 
 /// The operator to use for matching.
 final class RepositoryRuleCommitterEmailPatternParametersOperator {
-
   final String value;
 
   const RepositoryRuleCommitterEmailPatternParametersOperator._(this.value);
 
-  factory RepositoryRuleCommitterEmailPatternParametersOperator.fromJson(String value) =>
-    RepositoryRuleCommitterEmailPatternParametersOperator._(value);
+  factory RepositoryRuleCommitterEmailPatternParametersOperator.fromJson(
+          String value) =>
+      RepositoryRuleCommitterEmailPatternParametersOperator._(value);
 
-  static const startsWith = RepositoryRuleCommitterEmailPatternParametersOperator._('starts_with');
-  static const endsWith = RepositoryRuleCommitterEmailPatternParametersOperator._('ends_with');
-  static const contains = RepositoryRuleCommitterEmailPatternParametersOperator._('contains');
-  static const regex = RepositoryRuleCommitterEmailPatternParametersOperator._('regex');
+  static const startsWith =
+      RepositoryRuleCommitterEmailPatternParametersOperator._('starts_with');
+  static const endsWith =
+      RepositoryRuleCommitterEmailPatternParametersOperator._('ends_with');
+  static const contains =
+      RepositoryRuleCommitterEmailPatternParametersOperator._('contains');
+  static const regex =
+      RepositoryRuleCommitterEmailPatternParametersOperator._('regex');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleCommitterEmailPatternParametersOperator && other.value == value;
+      other is RepositoryRuleCommitterEmailPatternParametersOperator &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRuleCommitterEmailPatternType {
@@ -262,14 +312,18 @@ enum RepositoryRuleCommitterEmailPatternType {
 
   static RepositoryRuleCommitterEmailPatternType fromJson(String value) {
     switch (value) {
-      case 'committer_email_pattern': return RepositoryRuleCommitterEmailPatternType.committerEmailPattern;
-      default: throw ArgumentError('Unknown RepositoryRuleCommitterEmailPatternType: $value');
+      case 'committer_email_pattern':
+        return RepositoryRuleCommitterEmailPatternType.committerEmailPattern;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleCommitterEmailPatternType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCommitterEmailPatternType.committerEmailPattern: return 'committer_email_pattern';
+      case RepositoryRuleCommitterEmailPatternType.committerEmailPattern:
+        return 'committer_email_pattern';
     }
   }
 
@@ -282,14 +336,18 @@ enum RepositoryRuleCopilotCodeReviewType {
 
   static RepositoryRuleCopilotCodeReviewType fromJson(String value) {
     switch (value) {
-      case 'copilot_code_review': return RepositoryRuleCopilotCodeReviewType.copilotCodeReview;
-      default: throw ArgumentError('Unknown RepositoryRuleCopilotCodeReviewType: $value');
+      case 'copilot_code_review':
+        return RepositoryRuleCopilotCodeReviewType.copilotCodeReview;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleCopilotCodeReviewType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleCopilotCodeReviewType.copilotCodeReview: return 'copilot_code_review';
+      case RepositoryRuleCopilotCodeReviewType.copilotCodeReview:
+        return 'copilot_code_review';
     }
   }
 

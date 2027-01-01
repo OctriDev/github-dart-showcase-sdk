@@ -4,57 +4,76 @@
 part of 'orgs_orgs.dart';
 
 final class OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement {
-
   final String value;
 
   const OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._(this.value);
 
-  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement.fromJson(String value) =>
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._(value);
+  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement.fromJson(
+          String value) =>
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._(value);
 
-  static const enableAll = OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._('enable_all');
-  static const disableAll = OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._('disable_all');
+  static const enableAll =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._('enable_all');
+  static const disableAll =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement._(
+          'disable_all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement && other.value == value;
+      other is OrgsEnableOrDisableSecurityProductOnAllOrgReposEnablement &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct {
-
   final String value;
 
-  const OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(this.value);
+  const OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+      this.value);
 
-  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct.fromJson(String value) =>
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(value);
+  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct.fromJson(
+          String value) =>
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(value);
 
-  static const dependencyGraph = OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('dependency_graph');
-  static const dependabotAlerts = OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('dependabot_alerts');
+  static const dependencyGraph =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'dependency_graph');
+  static const dependabotAlerts =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'dependabot_alerts');
   static const dependabotSecurityUpdates =
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('dependabot_security_updates');
-  static const advancedSecurity = OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('advanced_security');
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'dependabot_security_updates');
+  static const advancedSecurity =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'advanced_security');
   static const codeScanningDefaultSetup =
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('code_scanning_default_setup');
-  static const secretScanning = OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('secret_scanning');
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'code_scanning_default_setup');
+  static const secretScanning =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'secret_scanning');
   static const secretScanningPushProtection =
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._('secret_scanning_push_protection');
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct._(
+          'secret_scanning_push_protection');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct && other.value == value;
+      other is OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

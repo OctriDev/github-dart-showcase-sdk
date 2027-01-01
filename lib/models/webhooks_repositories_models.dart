@@ -5,11 +5,14 @@ part of 'webhooks_repositories.dart';
 
 class WebhooksRepositoriesItem implements SdkJsonModel {
   final String fullName;
+
   /// Unique identifier of the repository
   final int id;
+
   /// The name of the repository.
   final String name;
   final String nodeId;
+
   /// Whether the repository is private or public.
   final bool private;
 
@@ -35,41 +38,54 @@ class WebhooksRepositoriesItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? private = sdkOmittedValue,
-  }) => WebhooksRepositoriesItem(
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool,
-  );
+  }) =>
+      WebhooksRepositoriesItem(
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool,
+      );
 
-  factory WebhooksRepositoriesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRepositoriesItem(
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    private: sdkRequired<bool>(json['private'] as bool?, 'private'),
-  ), json);
+  factory WebhooksRepositoriesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksRepositoriesItem(
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            private: sdkRequired<bool>(json['private'] as bool?, 'private'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'full_name': fullName,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'private': private,
-  };
+        'full_name': fullName,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'private': private,
+      };
 }
 
 // WebhooksRepositories = List<WebhooksRepositoriesItem>
 
 class WebhooksRepositoriesAddedItem implements SdkJsonModel {
   final String fullName;
+
   /// Unique identifier of the repository
   final int id;
+
   /// The name of the repository.
   final String name;
   final String nodeId;
+
   /// Whether the repository is private or public.
   final bool private;
 
@@ -95,31 +111,40 @@ class WebhooksRepositoriesAddedItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? private = sdkOmittedValue,
-  }) => WebhooksRepositoriesAddedItem(
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool,
-  );
+  }) =>
+      WebhooksRepositoriesAddedItem(
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool,
+      );
 
   factory WebhooksRepositoriesAddedItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksRepositoriesAddedItem(
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    private: sdkRequired<bool>(json['private'] as bool?, 'private'),
-  ), json);
+      sdkKeepRawJson(
+          WebhooksRepositoriesAddedItem(
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            private: sdkRequired<bool>(json['private'] as bool?, 'private'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'full_name': fullName,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'private': private,
-  };
+        'full_name': fullName,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'private': private,
+      };
 }
 
 // WebhooksRepositoriesAdded = List<WebhooksRepositoriesAddedItem>

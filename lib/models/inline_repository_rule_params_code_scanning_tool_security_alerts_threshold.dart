@@ -8,101 +8,126 @@ part of 'inline.dart';
 /// information on security severity levels, see "[About code scanning
 /// alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
 final class RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold {
-
   final String value;
 
-  const RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(this.value);
+  const RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(
+      this.value);
 
-  factory RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold.fromJson(String value) =>
-    RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(value);
+  factory RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold.fromJson(
+          String value) =>
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(value);
 
-  static const none = RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('none');
-  static const critical = RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('critical');
-  static const highOrHigher = RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('high_or_higher');
-  static const mediumOrHigher = RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('medium_or_higher');
-  static const all = RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('all');
+  static const none =
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('none');
+  static const critical =
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('critical');
+  static const highOrHigher =
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(
+          'high_or_higher');
+  static const mediumOrHigher =
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._(
+          'medium_or_higher');
+  static const all =
+      RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold && other.value == value;
+      other is RepositoryRuleParamsCodeScanningToolSecurityAlertsThreshold &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of authentication required before a pull request can be merged.
 final class RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel {
-
   final String value;
 
-  const RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._(this.value);
+  const RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._(
+      this.value);
 
-  factory RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel.fromJson(String value) =>
-    RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._(value);
+  factory RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel.fromJson(
+          String value) =>
+      RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._(value);
 
-  static const reauth = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._('reauth');
-  static const mfa = RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._('mfa');
+  static const reauth =
+      RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._(
+          'reauth');
+  static const mfa =
+      RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel._('mfa');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel && other.value == value;
+      other is RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the reviewer
 final class RepositoryRuleParamsReviewerType {
-
   final String value;
 
   const RepositoryRuleParamsReviewerType._(this.value);
 
-  factory RepositoryRuleParamsReviewerType.fromJson(String value) => RepositoryRuleParamsReviewerType._(value);
+  factory RepositoryRuleParamsReviewerType.fromJson(String value) =>
+      RepositoryRuleParamsReviewerType._(value);
 
   static const team = RepositoryRuleParamsReviewerType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
-
-  @override bool operator ==(Object other) => other is RepositoryRuleParamsReviewerType && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class RepositoryRulePullRequestParametersAllowedMergeMethodsItem {
-
-  final String value;
-
-  const RepositoryRulePullRequestParametersAllowedMergeMethodsItem._(this.value);
-
-  factory RepositoryRulePullRequestParametersAllowedMergeMethodsItem.fromJson(String value) =>
-    RepositoryRulePullRequestParametersAllowedMergeMethodsItem._(value);
-
-  static const merge = RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('merge');
-  static const squash = RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('squash');
-  static const rebase = RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('rebase');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RepositoryRulePullRequestParametersAllowedMergeMethodsItem && other.value == value;
+      other is RepositoryRuleParamsReviewerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class RepositoryRulePullRequestParametersAllowedMergeMethodsItem {
+  final String value;
+
+  const RepositoryRulePullRequestParametersAllowedMergeMethodsItem._(
+      this.value);
+
+  factory RepositoryRulePullRequestParametersAllowedMergeMethodsItem.fromJson(
+          String value) =>
+      RepositoryRulePullRequestParametersAllowedMergeMethodsItem._(value);
+
+  static const merge =
+      RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('merge');
+  static const squash =
+      RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('squash');
+  static const rebase =
+      RepositoryRulePullRequestParametersAllowedMergeMethodsItem._('rebase');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is RepositoryRulePullRequestParametersAllowedMergeMethodsItem &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum RepositoryRulePullRequestType {
@@ -110,14 +135,17 @@ enum RepositoryRulePullRequestType {
 
   static RepositoryRulePullRequestType fromJson(String value) {
     switch (value) {
-      case 'pull_request': return RepositoryRulePullRequestType.pullRequest;
-      default: throw ArgumentError('Unknown RepositoryRulePullRequestType: $value');
+      case 'pull_request':
+        return RepositoryRulePullRequestType.pullRequest;
+      default:
+        throw ArgumentError('Unknown RepositoryRulePullRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRulePullRequestType.pullRequest: return 'pull_request';
+      case RepositoryRulePullRequestType.pullRequest:
+        return 'pull_request';
     }
   }
 
@@ -130,14 +158,18 @@ enum RepositoryRuleRequiredDeploymentsType {
 
   static RepositoryRuleRequiredDeploymentsType fromJson(String value) {
     switch (value) {
-      case 'required_deployments': return RepositoryRuleRequiredDeploymentsType.requiredDeployments;
-      default: throw ArgumentError('Unknown RepositoryRuleRequiredDeploymentsType: $value');
+      case 'required_deployments':
+        return RepositoryRuleRequiredDeploymentsType.requiredDeployments;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleRequiredDeploymentsType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleRequiredDeploymentsType.requiredDeployments: return 'required_deployments';
+      case RepositoryRuleRequiredDeploymentsType.requiredDeployments:
+        return 'required_deployments';
     }
   }
 
@@ -150,14 +182,18 @@ enum RepositoryRuleRequiredLinearHistoryType {
 
   static RepositoryRuleRequiredLinearHistoryType fromJson(String value) {
     switch (value) {
-      case 'required_linear_history': return RepositoryRuleRequiredLinearHistoryType.requiredLinearHistory;
-      default: throw ArgumentError('Unknown RepositoryRuleRequiredLinearHistoryType: $value');
+      case 'required_linear_history':
+        return RepositoryRuleRequiredLinearHistoryType.requiredLinearHistory;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleRequiredLinearHistoryType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleRequiredLinearHistoryType.requiredLinearHistory: return 'required_linear_history';
+      case RepositoryRuleRequiredLinearHistoryType.requiredLinearHistory:
+        return 'required_linear_history';
     }
   }
 
@@ -170,14 +206,18 @@ enum RepositoryRuleRequiredSignaturesType {
 
   static RepositoryRuleRequiredSignaturesType fromJson(String value) {
     switch (value) {
-      case 'required_signatures': return RepositoryRuleRequiredSignaturesType.requiredSignatures;
-      default: throw ArgumentError('Unknown RepositoryRuleRequiredSignaturesType: $value');
+      case 'required_signatures':
+        return RepositoryRuleRequiredSignaturesType.requiredSignatures;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleRequiredSignaturesType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleRequiredSignaturesType.requiredSignatures: return 'required_signatures';
+      case RepositoryRuleRequiredSignaturesType.requiredSignatures:
+        return 'required_signatures';
     }
   }
 
@@ -190,14 +230,18 @@ enum RepositoryRuleRequiredStatusChecksType {
 
   static RepositoryRuleRequiredStatusChecksType fromJson(String value) {
     switch (value) {
-      case 'required_status_checks': return RepositoryRuleRequiredStatusChecksType.requiredStatusChecks;
-      default: throw ArgumentError('Unknown RepositoryRuleRequiredStatusChecksType: $value');
+      case 'required_status_checks':
+        return RepositoryRuleRequiredStatusChecksType.requiredStatusChecks;
+      default:
+        throw ArgumentError(
+            'Unknown RepositoryRuleRequiredStatusChecksType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RepositoryRuleRequiredStatusChecksType.requiredStatusChecks: return 'required_status_checks';
+      case RepositoryRuleRequiredStatusChecksType.requiredStatusChecks:
+        return 'required_status_checks';
     }
   }
 
@@ -207,62 +251,69 @@ enum RepositoryRuleRequiredStatusChecksType {
 
 /// The type of source for the ruleset that includes this rule.
 final class RepositoryRuleRulesetInfoRulesetSourceType {
-
   final String value;
 
   const RepositoryRuleRulesetInfoRulesetSourceType._(this.value);
 
   factory RepositoryRuleRulesetInfoRulesetSourceType.fromJson(String value) =>
-    RepositoryRuleRulesetInfoRulesetSourceType._(value);
+      RepositoryRuleRulesetInfoRulesetSourceType._(value);
 
-  static const repository = RepositoryRuleRulesetInfoRulesetSourceType._('Repository');
-  static const organization = RepositoryRuleRulesetInfoRulesetSourceType._('Organization');
+  static const repository =
+      RepositoryRuleRulesetInfoRulesetSourceType._('Repository');
+  static const organization =
+      RepositoryRuleRulesetInfoRulesetSourceType._('Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RepositoryRuleRulesetInfoRulesetSourceType && other.value == value;
+  bool operator ==(Object other) =>
+      other is RepositoryRuleRulesetInfoRulesetSourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The bypass type of the user making the API request for this ruleset. This field is only returned when
 /// querying the repository-level endpoint.
 final class RepositoryRulesetCurrentUserCanBypass {
-
   final String value;
 
   const RepositoryRulesetCurrentUserCanBypass._(this.value);
 
   factory RepositoryRulesetCurrentUserCanBypass.fromJson(String value) =>
-    RepositoryRulesetCurrentUserCanBypass._(value);
+      RepositoryRulesetCurrentUserCanBypass._(value);
 
   static const always = RepositoryRulesetCurrentUserCanBypass._('always');
-  static const pullRequestsOnly = RepositoryRulesetCurrentUserCanBypass._('pull_requests_only');
+  static const pullRequestsOnly =
+      RepositoryRulesetCurrentUserCanBypass._('pull_requests_only');
   static const never = RepositoryRulesetCurrentUserCanBypass._('never');
   static const exempt = RepositoryRulesetCurrentUserCanBypass._('exempt');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RepositoryRulesetCurrentUserCanBypass && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RepositoryRulesetCurrentUserCanBypass && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the source of the ruleset
 final class RepositoryRulesetSourceType {
-
   final String value;
 
   const RepositoryRulesetSourceType._(this.value);
 
-  factory RepositoryRulesetSourceType.fromJson(String value) => RepositoryRulesetSourceType._(value);
+  factory RepositoryRulesetSourceType.fromJson(String value) =>
+      RepositoryRulesetSourceType._(value);
 
   static const repository = RepositoryRulesetSourceType._('Repository');
   static const organization = RepositoryRulesetSourceType._('Organization');
@@ -270,22 +321,25 @@ final class RepositoryRulesetSourceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RepositoryRulesetSourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RepositoryRulesetSourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The target of the ruleset
 final class RepositoryRulesetTarget {
-
   final String value;
 
   const RepositoryRulesetTarget._(this.value);
 
-  factory RepositoryRulesetTarget.fromJson(String value) => RepositoryRulesetTarget._(value);
+  factory RepositoryRulesetTarget.fromJson(String value) =>
+      RepositoryRulesetTarget._(value);
 
   static const branch = RepositoryRulesetTarget._('branch');
   static const tag = RepositoryRulesetTarget._('tag');
@@ -294,10 +348,13 @@ final class RepositoryRulesetTarget {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RepositoryRulesetTarget && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RepositoryRulesetTarget && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

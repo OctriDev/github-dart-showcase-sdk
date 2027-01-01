@@ -9,32 +9,41 @@ class PullRequestMergeResult implements SdkJsonModel {
   final bool merged;
   final String message;
 
-  const PullRequestMergeResult({required this.sha, required this.merged, required this.message});
+  const PullRequestMergeResult(
+      {required this.sha, required this.merged, required this.message});
 
-  PullRequestMergeResult Function({String sha, bool merged, String message}) get copyWith => _copyWith;
+  PullRequestMergeResult Function({String sha, bool merged, String message})
+      get copyWith => _copyWith;
 
   PullRequestMergeResult _copyWith({
     Object? sha = sdkOmittedValue,
     Object? merged = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => PullRequestMergeResult(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    merged: identical(merged, sdkOmittedValue) ? this.merged : merged as bool,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      PullRequestMergeResult(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        merged:
+            identical(merged, sdkOmittedValue) ? this.merged : merged as bool,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory PullRequestMergeResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMergeResult(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    merged: sdkRequired<bool>(json['merged'] as bool?, 'merged'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory PullRequestMergeResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMergeResult(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            merged: sdkRequired<bool>(json['merged'] as bool?, 'merged'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'merged': merged,
-    'message': message,
-  };
+        'sha': sha,
+        'merged': merged,
+        'message': message,
+      };
 }
 
 class PullsMergeConflictError implements SdkJsonModel {
@@ -43,29 +52,38 @@ class PullsMergeConflictError implements SdkJsonModel {
 
   const PullsMergeConflictError({this.message, this.documentationUrl});
 
-  PullsMergeConflictError Function({String? message, String? documentationUrl}) get copyWith => _copyWith;
+  PullsMergeConflictError Function({String? message, String? documentationUrl})
+      get copyWith => _copyWith;
 
   PullsMergeConflictError _copyWith({
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => PullsMergeConflictError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      PullsMergeConflictError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory PullsMergeConflictError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullsMergeConflictError(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory PullsMergeConflictError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsMergeConflictError(
+            message: json['message'] as String?,
+            documentationUrl: json['documentation_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }
 
 class PullsMergeStatus405Error implements SdkJsonModel {
@@ -74,27 +92,36 @@ class PullsMergeStatus405Error implements SdkJsonModel {
 
   const PullsMergeStatus405Error({this.message, this.documentationUrl});
 
-  PullsMergeStatus405Error Function({String? message, String? documentationUrl}) get copyWith => _copyWith;
+  PullsMergeStatus405Error Function({String? message, String? documentationUrl})
+      get copyWith => _copyWith;
 
   PullsMergeStatus405Error _copyWith({
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => PullsMergeStatus405Error(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      PullsMergeStatus405Error(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory PullsMergeStatus405Error.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullsMergeStatus405Error(
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory PullsMergeStatus405Error.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsMergeStatus405Error(
+            message: json['message'] as String?,
+            documentationUrl: json['documentation_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }

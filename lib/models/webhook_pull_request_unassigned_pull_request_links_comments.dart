@@ -3,52 +3,64 @@
 
 part of 'webhook_pull_request_unassigned.dart';
 
-class WebhookPullRequestUnassignedPullRequestLinksComments implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksComments
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestUnassignedPullRequestLinksComments({required this.href});
+  const WebhookPullRequestUnassignedPullRequestLinksComments(
+      {required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksComments Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksComments Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestUnassignedPullRequestLinksCommits implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksCommits
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestUnassignedPullRequestLinksCommits({required this.href});
+  const WebhookPullRequestUnassignedPullRequestLinksCommits(
+      {required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksCommits Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksCommits Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksCommits _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksCommits(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksCommits(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksCommits.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksCommits(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksCommits.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksCommits(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhookPullRequestUnassignedPullRequestLinksHtml implements SdkJsonModel {
@@ -56,95 +68,116 @@ class WebhookPullRequestUnassignedPullRequestLinksHtml implements SdkJsonModel {
 
   const WebhookPullRequestUnassignedPullRequestLinksHtml({required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksHtml Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksHtml Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksHtml _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksHtml.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestUnassignedPullRequestLinksIssue implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksIssue
+    implements SdkJsonModel {
   final String href;
 
   const WebhookPullRequestUnassignedPullRequestLinksIssue({required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksIssue Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksIssue Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksIssue _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksIssue(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksIssue(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksIssue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksIssue(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksIssue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksIssue(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestUnassignedPullRequestLinksReviewComment implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksReviewComment
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestUnassignedPullRequestLinksReviewComment({required this.href});
+  const WebhookPullRequestUnassignedPullRequestLinksReviewComment(
+      {required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksReviewComment Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksReviewComment Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksReviewComment _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksReviewComment(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksReviewComment(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksReviewComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksReviewComment(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksReviewComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksReviewComment(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestUnassignedPullRequestLinksReviewComments implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksReviewComments
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestUnassignedPullRequestLinksReviewComments({required this.href});
+  const WebhookPullRequestUnassignedPullRequestLinksReviewComments(
+      {required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksReviewComments Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksReviewComments Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksReviewComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksReviewComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksReviewComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksReviewComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksReviewComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksReviewComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksReviewComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhookPullRequestUnassignedPullRequestLinksSelf implements SdkJsonModel {
@@ -152,47 +185,57 @@ class WebhookPullRequestUnassignedPullRequestLinksSelf implements SdkJsonModel {
 
   const WebhookPullRequestUnassignedPullRequestLinksSelf({required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksSelf Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksSelf Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksSelf _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksSelf.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestUnassignedPullRequestLinksStatuses implements SdkJsonModel {
+class WebhookPullRequestUnassignedPullRequestLinksStatuses
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestUnassignedPullRequestLinksStatuses({required this.href});
+  const WebhookPullRequestUnassignedPullRequestLinksStatuses(
+      {required this.href});
 
-  WebhookPullRequestUnassignedPullRequestLinksStatuses Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestUnassignedPullRequestLinksStatuses Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestUnassignedPullRequestLinksStatuses _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestUnassignedPullRequestLinksStatuses(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestUnassignedPullRequestLinksStatuses(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinksStatuses.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinksStatuses(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinksStatuses.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinksStatuses(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhookPullRequestUnassignedPullRequestLinks implements SdkJsonModel {
@@ -201,7 +244,8 @@ class WebhookPullRequestUnassignedPullRequestLinks implements SdkJsonModel {
   final WebhookPullRequestUnassignedPullRequestLinksHtml html;
   final WebhookPullRequestUnassignedPullRequestLinksIssue issue;
   final WebhookPullRequestUnassignedPullRequestLinksReviewComment reviewComment;
-  final WebhookPullRequestUnassignedPullRequestLinksReviewComments reviewComments;
+  final WebhookPullRequestUnassignedPullRequestLinksReviewComments
+      reviewComments;
   final WebhookPullRequestUnassignedPullRequestLinksSelf self;
   final WebhookPullRequestUnassignedPullRequestLinksStatuses statuses;
 
@@ -236,93 +280,129 @@ class WebhookPullRequestUnassignedPullRequestLinks implements SdkJsonModel {
     Object? reviewComments = sdkOmittedValue,
     Object? self = sdkOmittedValue,
     Object? statuses = sdkOmittedValue,
-  }) => WebhookPullRequestUnassignedPullRequestLinks(
-    comments: identical(
-      comments,
-      sdkOmittedValue,
-    ) ? this.comments : comments as WebhookPullRequestUnassignedPullRequestLinksComments,
-    commits: identical(
-      commits,
-      sdkOmittedValue,
-    ) ? this.commits : commits as WebhookPullRequestUnassignedPullRequestLinksCommits,
-    html: identical(html, sdkOmittedValue) ? this.html : html as WebhookPullRequestUnassignedPullRequestLinksHtml,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as WebhookPullRequestUnassignedPullRequestLinksIssue,
-    reviewComment: identical(
-      reviewComment,
-      sdkOmittedValue,
-    ) ? this.reviewComment : reviewComment as WebhookPullRequestUnassignedPullRequestLinksReviewComment,
-    reviewComments: identical(
-      reviewComments,
-      sdkOmittedValue,
-    ) ? this.reviewComments : reviewComments as WebhookPullRequestUnassignedPullRequestLinksReviewComments,
-    self: identical(self, sdkOmittedValue) ? this.self : self as WebhookPullRequestUnassignedPullRequestLinksSelf,
-    statuses: identical(
-      statuses,
-      sdkOmittedValue,
-    ) ? this.statuses : statuses as WebhookPullRequestUnassignedPullRequestLinksStatuses,
-  );
+  }) =>
+      WebhookPullRequestUnassignedPullRequestLinks(
+        comments: identical(
+          comments,
+          sdkOmittedValue,
+        )
+            ? this.comments
+            : comments as WebhookPullRequestUnassignedPullRequestLinksComments,
+        commits: identical(
+          commits,
+          sdkOmittedValue,
+        )
+            ? this.commits
+            : commits as WebhookPullRequestUnassignedPullRequestLinksCommits,
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as WebhookPullRequestUnassignedPullRequestLinksHtml,
+        issue: identical(issue, sdkOmittedValue)
+            ? this.issue
+            : issue as WebhookPullRequestUnassignedPullRequestLinksIssue,
+        reviewComment: identical(
+          reviewComment,
+          sdkOmittedValue,
+        )
+            ? this.reviewComment
+            : reviewComment
+                as WebhookPullRequestUnassignedPullRequestLinksReviewComment,
+        reviewComments: identical(
+          reviewComments,
+          sdkOmittedValue,
+        )
+            ? this.reviewComments
+            : reviewComments
+                as WebhookPullRequestUnassignedPullRequestLinksReviewComments,
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as WebhookPullRequestUnassignedPullRequestLinksSelf,
+        statuses: identical(
+          statuses,
+          sdkOmittedValue,
+        )
+            ? this.statuses
+            : statuses as WebhookPullRequestUnassignedPullRequestLinksStatuses,
+      );
 
-  factory WebhookPullRequestUnassignedPullRequestLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestUnassignedPullRequestLinks(
-    comments: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksComments>(
-      json['comments'] != null ? WebhookPullRequestUnassignedPullRequestLinksComments.fromJson(
-        json['comments'] as Map<String, dynamic>
-      ) : null,
-      'comments',
-    ),
-    commits: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksCommits>(
-      json['commits'] != null
-        ? WebhookPullRequestUnassignedPullRequestLinksCommits.fromJson(json['commits'] as Map<String, dynamic>)
-        : null,
-      'commits',
-    ),
-    html: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksHtml>(
-      json['html'] != null
-        ? WebhookPullRequestUnassignedPullRequestLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    issue: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksIssue>(
-      json['issue'] != null
-        ? WebhookPullRequestUnassignedPullRequestLinksIssue.fromJson(json['issue'] as Map<String, dynamic>)
-        : null,
-      'issue',
-    ),
-    reviewComment: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksReviewComment>(
-      json['review_comment'] != null ? WebhookPullRequestUnassignedPullRequestLinksReviewComment.fromJson(
-        json['review_comment'] as Map<String, dynamic>
-      ) : null,
-      'review_comment',
-    ),
-    reviewComments: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksReviewComments>(
-      json['review_comments'] != null ? WebhookPullRequestUnassignedPullRequestLinksReviewComments.fromJson(
-        json['review_comments'] as Map<String, dynamic>
-      ) : null,
-      'review_comments',
-    ),
-    self: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksSelf>(
-      json['self'] != null
-        ? WebhookPullRequestUnassignedPullRequestLinksSelf.fromJson(json['self'] as Map<String, dynamic>)
-        : null,
-      'self',
-    ),
-    statuses: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksStatuses>(
-      json['statuses'] != null ? WebhookPullRequestUnassignedPullRequestLinksStatuses.fromJson(
-        json['statuses'] as Map<String, dynamic>
-      ) : null,
-      'statuses',
-    ),
-  ), json);
+  factory WebhookPullRequestUnassignedPullRequestLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestUnassignedPullRequestLinks(
+            comments: sdkRequired<
+                WebhookPullRequestUnassignedPullRequestLinksComments>(
+              json['comments'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksComments
+                      .fromJson(json['comments'] as Map<String, dynamic>)
+                  : null,
+              'comments',
+            ),
+            commits: sdkRequired<
+                WebhookPullRequestUnassignedPullRequestLinksCommits>(
+              json['commits'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksCommits
+                      .fromJson(json['commits'] as Map<String, dynamic>)
+                  : null,
+              'commits',
+            ),
+            html: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksHtml>(
+              json['html'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            issue:
+                sdkRequired<WebhookPullRequestUnassignedPullRequestLinksIssue>(
+              json['issue'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksIssue.fromJson(
+                      json['issue'] as Map<String, dynamic>)
+                  : null,
+              'issue',
+            ),
+            reviewComment: sdkRequired<
+                WebhookPullRequestUnassignedPullRequestLinksReviewComment>(
+              json['review_comment'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksReviewComment
+                      .fromJson(json['review_comment'] as Map<String, dynamic>)
+                  : null,
+              'review_comment',
+            ),
+            reviewComments: sdkRequired<
+                WebhookPullRequestUnassignedPullRequestLinksReviewComments>(
+              json['review_comments'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksReviewComments
+                      .fromJson(json['review_comments'] as Map<String, dynamic>)
+                  : null,
+              'review_comments',
+            ),
+            self: sdkRequired<WebhookPullRequestUnassignedPullRequestLinksSelf>(
+              json['self'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksSelf.fromJson(
+                      json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+            statuses: sdkRequired<
+                WebhookPullRequestUnassignedPullRequestLinksStatuses>(
+              json['statuses'] != null
+                  ? WebhookPullRequestUnassignedPullRequestLinksStatuses
+                      .fromJson(json['statuses'] as Map<String, dynamic>)
+                  : null,
+              'statuses',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.toJson(),
-    'commits': commits.toJson(),
-    'html': html.toJson(),
-    'issue': issue.toJson(),
-    'review_comment': reviewComment.toJson(),
-    'review_comments': reviewComments.toJson(),
-    'self': self.toJson(),
-    'statuses': statuses.toJson(),
-  };
+        'comments': comments.toJson(),
+        'commits': commits.toJson(),
+        'html': html.toJson(),
+        'issue': issue.toJson(),
+        'review_comment': reviewComment.toJson(),
+        'review_comments': reviewComments.toJson(),
+        'self': self.toJson(),
+        'statuses': statuses.toJson(),
+      };
 }

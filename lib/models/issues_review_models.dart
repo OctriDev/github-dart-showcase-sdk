@@ -28,34 +28,45 @@ class ReviewDismissedIssueEventDismissedReview implements SdkJsonModel {
     Object? reviewId = sdkOmittedValue,
     Object? dismissalMessage = sdkOmittedValue,
     Object? dismissalCommitId = sdkOmittedValue,
-  }) => ReviewDismissedIssueEventDismissedReview(
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    reviewId: identical(reviewId, sdkOmittedValue) ? this.reviewId : reviewId as int,
-    dismissalMessage: identical(
-      dismissalMessage,
-      sdkOmittedValue,
-    ) ? this.dismissalMessage : dismissalMessage as String?,
-    dismissalCommitId: identical(
-      dismissalCommitId,
-      sdkOmittedValue,
-    ) ? this.dismissalCommitId : dismissalCommitId as String?,
-  );
+  }) =>
+      ReviewDismissedIssueEventDismissedReview(
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        reviewId: identical(reviewId, sdkOmittedValue)
+            ? this.reviewId
+            : reviewId as int,
+        dismissalMessage: identical(
+          dismissalMessage,
+          sdkOmittedValue,
+        )
+            ? this.dismissalMessage
+            : dismissalMessage as String?,
+        dismissalCommitId: identical(
+          dismissalCommitId,
+          sdkOmittedValue,
+        )
+            ? this.dismissalCommitId
+            : dismissalCommitId as String?,
+      );
 
-  factory ReviewDismissedIssueEventDismissedReview.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReviewDismissedIssueEventDismissedReview(
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    reviewId: sdkRequired<int>((json['review_id'] as num?)?.toInt(), 'review_id'),
-    dismissalMessage: json['dismissal_message'] as String?,
-    dismissalCommitId: json['dismissal_commit_id'] as String?,
-  ), json);
+  factory ReviewDismissedIssueEventDismissedReview.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReviewDismissedIssueEventDismissedReview(
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            reviewId: sdkRequired<int>(
+                (json['review_id'] as num?)?.toInt(), 'review_id'),
+            dismissalMessage: json['dismissal_message'] as String?,
+            dismissalCommitId: json['dismissal_commit_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state,
-    'review_id': reviewId,
-    'dismissal_message': dismissalMessage,
-    if (dismissalCommitId case final value?) 'dismissal_commit_id': value,
-  };
+        'state': state,
+        'review_id': reviewId,
+        'dismissal_message': dismissalMessage,
+        if (dismissalCommitId case final value?) 'dismissal_commit_id': value,
+      };
 }
 
 /// Review Dismissed Issue Event
@@ -63,12 +74,14 @@ class ReviewDismissedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -112,61 +125,84 @@ class ReviewDismissedIssueEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? dismissedReview = sdkOmittedValue,
-  }) => ReviewDismissedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    dismissedReview: identical(
-      dismissedReview,
-      sdkOmittedValue,
-    ) ? this.dismissedReview : dismissedReview as ReviewDismissedIssueEventDismissedReview,
-  );
+  }) =>
+      ReviewDismissedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        dismissedReview: identical(
+          dismissedReview,
+          sdkOmittedValue,
+        )
+            ? this.dismissedReview
+            : dismissedReview as ReviewDismissedIssueEventDismissedReview,
+      );
 
-  factory ReviewDismissedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReviewDismissedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    dismissedReview: sdkRequired<ReviewDismissedIssueEventDismissedReview>(
-      json['dismissed_review'] != null ? ReviewDismissedIssueEventDismissedReview.fromJson(
-        json['dismissed_review'] as Map<String, dynamic>
-      ) : null,
-      'dismissed_review',
-    ),
-  ), json);
+  factory ReviewDismissedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReviewDismissedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            dismissedReview:
+                sdkRequired<ReviewDismissedIssueEventDismissedReview>(
+              json['dismissed_review'] != null
+                  ? ReviewDismissedIssueEventDismissedReview.fromJson(
+                      json['dismissed_review'] as Map<String, dynamic>)
+                  : null,
+              'dismissed_review',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'dismissed_review': dismissedReview.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'dismissed_review': dismissedReview.toJson(),
+      };
 }
 
 /// Review Requested Issue Event
@@ -174,20 +210,25 @@ class ReviewRequestedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// A GitHub user.
   final SimpleUser reviewRequester;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final Team? requestedTeam;
+
   /// A GitHub user.
   final SimpleUser? requestedReviewer;
 
@@ -234,69 +275,99 @@ class ReviewRequestedIssueEvent implements SdkJsonModel {
     Object? reviewRequester = sdkOmittedValue,
     Object? requestedTeam = sdkOmittedValue,
     Object? requestedReviewer = sdkOmittedValue,
-  }) => ReviewRequestedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    reviewRequester: identical(reviewRequester, sdkOmittedValue) ? this.reviewRequester : reviewRequester as SimpleUser,
-    requestedTeam: identical(requestedTeam, sdkOmittedValue) ? this.requestedTeam : requestedTeam as Team?,
-    requestedReviewer: identical(
-      requestedReviewer,
-      sdkOmittedValue,
-    ) ? this.requestedReviewer : requestedReviewer as SimpleUser?,
-  );
+  }) =>
+      ReviewRequestedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        reviewRequester: identical(reviewRequester, sdkOmittedValue)
+            ? this.reviewRequester
+            : reviewRequester as SimpleUser,
+        requestedTeam: identical(requestedTeam, sdkOmittedValue)
+            ? this.requestedTeam
+            : requestedTeam as Team?,
+        requestedReviewer: identical(
+          requestedReviewer,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewer
+            : requestedReviewer as SimpleUser?,
+      );
 
-  factory ReviewRequestedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReviewRequestedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    reviewRequester: sdkRequired<SimpleUser>(
-      json['review_requester'] != null ? SimpleUser.fromJson(json['review_requester'] as Map<String, dynamic>) : null,
-      'review_requester',
-    ),
-    requestedTeam: json['requested_team'] != null ? Team.fromJson(
-      json['requested_team'] as Map<String, dynamic>
-    ) : null,
-    requestedReviewer: json['requested_reviewer'] != null ? SimpleUser.fromJson(
-      json['requested_reviewer'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReviewRequestedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReviewRequestedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            reviewRequester: sdkRequired<SimpleUser>(
+              json['review_requester'] != null
+                  ? SimpleUser.fromJson(
+                      json['review_requester'] as Map<String, dynamic>)
+                  : null,
+              'review_requester',
+            ),
+            requestedTeam: json['requested_team'] != null
+                ? Team.fromJson(json['requested_team'] as Map<String, dynamic>)
+                : null,
+            requestedReviewer: json['requested_reviewer'] != null
+                ? SimpleUser.fromJson(
+                    json['requested_reviewer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'review_requester': reviewRequester.toJson(),
-    if (requestedTeam case final value?) 'requested_team': value.toJson(),
-    if (requestedReviewer case final value?) 'requested_reviewer': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'review_requester': reviewRequester.toJson(),
+        if (requestedTeam case final value?) 'requested_team': value.toJson(),
+        if (requestedReviewer case final value?)
+          'requested_reviewer': value.toJson(),
+      };
 }
 
 /// Review Request Removed Issue Event
@@ -304,20 +375,25 @@ class ReviewRequestRemovedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// A GitHub user.
   final SimpleUser reviewRequester;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final Team? requestedTeam;
+
   /// A GitHub user.
   final SimpleUser? requestedReviewer;
 
@@ -364,68 +440,97 @@ class ReviewRequestRemovedIssueEvent implements SdkJsonModel {
     Object? reviewRequester = sdkOmittedValue,
     Object? requestedTeam = sdkOmittedValue,
     Object? requestedReviewer = sdkOmittedValue,
-  }) => ReviewRequestRemovedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    reviewRequester: identical(reviewRequester, sdkOmittedValue) ? this.reviewRequester : reviewRequester as SimpleUser,
-    requestedTeam: identical(requestedTeam, sdkOmittedValue) ? this.requestedTeam : requestedTeam as Team?,
-    requestedReviewer: identical(
-      requestedReviewer,
-      sdkOmittedValue,
-    ) ? this.requestedReviewer : requestedReviewer as SimpleUser?,
-  );
+  }) =>
+      ReviewRequestRemovedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        reviewRequester: identical(reviewRequester, sdkOmittedValue)
+            ? this.reviewRequester
+            : reviewRequester as SimpleUser,
+        requestedTeam: identical(requestedTeam, sdkOmittedValue)
+            ? this.requestedTeam
+            : requestedTeam as Team?,
+        requestedReviewer: identical(
+          requestedReviewer,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewer
+            : requestedReviewer as SimpleUser?,
+      );
 
   factory ReviewRequestRemovedIssueEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReviewRequestRemovedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    reviewRequester: sdkRequired<SimpleUser>(
-      json['review_requester'] != null ? SimpleUser.fromJson(json['review_requester'] as Map<String, dynamic>) : null,
-      'review_requester',
-    ),
-    requestedTeam: json['requested_team'] != null ? Team.fromJson(
-      json['requested_team'] as Map<String, dynamic>
-    ) : null,
-    requestedReviewer: json['requested_reviewer'] != null ? SimpleUser.fromJson(
-      json['requested_reviewer'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ReviewRequestRemovedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            reviewRequester: sdkRequired<SimpleUser>(
+              json['review_requester'] != null
+                  ? SimpleUser.fromJson(
+                      json['review_requester'] as Map<String, dynamic>)
+                  : null,
+              'review_requester',
+            ),
+            requestedTeam: json['requested_team'] != null
+                ? Team.fromJson(json['requested_team'] as Map<String, dynamic>)
+                : null,
+            requestedReviewer: json['requested_reviewer'] != null
+                ? SimpleUser.fromJson(
+                    json['requested_reviewer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'review_requester': reviewRequester.toJson(),
-    if (requestedTeam case final value?) 'requested_team': value.toJson(),
-    if (requestedReviewer case final value?) 'requested_reviewer': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'review_requester': reviewRequester.toJson(),
+        if (requestedTeam case final value?) 'requested_team': value.toJson(),
+        if (requestedReviewer case final value?)
+          'requested_reviewer': value.toJson(),
+      };
 }

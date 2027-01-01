@@ -6,13 +6,18 @@ part of '../git_hub.dart';
 class GistsNamespace {
   final ClientConfig _config;
   GistsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
   Future<List<BaseGist>> list(
       {String? since,
       int? perPage,
       int? page,
       RequestOptions? requestOptions}) async {
-    return gists_methods.gistsList(_config, since: since, perPage: perPage, page: page, requestOptions: requestOptions);
+    return gists_methods.gistsList(_config,
+        since: since,
+        perPage: perPage,
+        page: page,
+        requestOptions: requestOptions);
   }
 
   /// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
@@ -75,7 +80,8 @@ class GistsNamespace {
   /// specific media type.
   Future<GistSimple> get(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsGet(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsGet(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
@@ -102,7 +108,8 @@ class GistsNamespace {
   /// body when deletion completes.
   Future<void> delete(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsDelete(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsDelete(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
@@ -131,7 +138,8 @@ class GistsNamespace {
       {required String gistId,
       required String body,
       RequestOptions? requestOptions}) async {
-    return gists_methods.gistsCreateComment(_config, gistId: gistId, body: body, requestOptions: requestOptions);
+    return gists_methods.gistsCreateComment(_config,
+        gistId: gistId, body: body, requestOptions: requestOptions);
   }
 
   /// Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
@@ -142,7 +150,8 @@ class GistsNamespace {
       {required String gistId,
       required int commentId,
       RequestOptions? requestOptions}) async {
-    return gists_methods.gistsGetComment(_config, gistId: gistId, commentId: commentId, requestOptions: requestOptions);
+    return gists_methods.gistsGetComment(_config,
+        gistId: gistId, commentId: commentId, requestOptions: requestOptions);
   }
 
   /// Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
@@ -212,28 +221,32 @@ class GistsNamespace {
   /// response contains the created fork.
   Future<BaseGist> fork(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsFork(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsFork(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
   /// indicates that it is starred.
   Future<void> checkIsStarred(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsCheckIsStarred(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsCheckIsStarred(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
   /// "[HTTP method](https://docs.github.com/rest/guides/getting-started-with-the-rest-api#http-method)."
   Future<void> star(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsStar(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsStar(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
   /// remove; the operation returns no content.
   Future<void> unstar(
       {required String gistId, RequestOptions? requestOptions}) async {
-    return gists_methods.gistsUnstar(_config, gistId: gistId, requestOptions: requestOptions);
+    return gists_methods.gistsUnstar(_config,
+        gistId: gistId, requestOptions: requestOptions);
   }
 
   /// Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
@@ -248,7 +261,8 @@ class GistsNamespace {
       {required String gistId,
       required String sha,
       RequestOptions? requestOptions}) async {
-    return gists_methods.gistsGetRevision(_config, gistId: gistId, sha: sha, requestOptions: requestOptions);
+    return gists_methods.gistsGetRevision(_config,
+        gistId: gistId, sha: sha, requestOptions: requestOptions);
   }
 
   /// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
@@ -270,5 +284,4 @@ class GistsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

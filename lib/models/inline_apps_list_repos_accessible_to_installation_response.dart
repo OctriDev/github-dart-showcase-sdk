@@ -6,7 +6,8 @@ part of 'inline.dart';
 // Inline operation models
 class AppsListReposAccessibleToInstallationResponse implements SdkJsonModel {
   final int totalCount;
-  final List<AppsListReposAccessibleToInstallationResponseRepositoriesItem> repositories;
+  final List<AppsListReposAccessibleToInstallationResponseRepositoriesItem>
+      repositories;
   final String? repositorySelection;
 
   const AppsListReposAccessibleToInstallationResponse({
@@ -17,7 +18,8 @@ class AppsListReposAccessibleToInstallationResponse implements SdkJsonModel {
 
   AppsListReposAccessibleToInstallationResponse Function({
     int totalCount,
-    List<AppsListReposAccessibleToInstallationResponseRepositoriesItem> repositories,
+    List<AppsListReposAccessibleToInstallationResponseRepositoriesItem>
+        repositories,
     String? repositorySelection,
   }) get copyWith => _copyWith;
 
@@ -25,43 +27,62 @@ class AppsListReposAccessibleToInstallationResponse implements SdkJsonModel {
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
     Object? repositorySelection = sdkOmittedValue,
-  }) => AppsListReposAccessibleToInstallationResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<AppsListReposAccessibleToInstallationResponseRepositoriesItem>,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as String?,
-  );
+  }) =>
+      AppsListReposAccessibleToInstallationResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<
+                AppsListReposAccessibleToInstallationResponseRepositoriesItem>,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection as String?,
+      );
 
-  factory AppsListReposAccessibleToInstallationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListReposAccessibleToInstallationResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<AppsListReposAccessibleToInstallationResponseRepositoriesItem>>(
-      (json['repositories'] as List?)?.map(
-        (e) => AppsListReposAccessibleToInstallationResponseRepositoriesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'repositories',
-    ),
-    repositorySelection: json['repository_selection'] as String?,
-  ), json);
+  factory AppsListReposAccessibleToInstallationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListReposAccessibleToInstallationResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<
+                List<
+                    AppsListReposAccessibleToInstallationResponseRepositoriesItem>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      AppsListReposAccessibleToInstallationResponseRepositoriesItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+            repositorySelection: json['repository_selection'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-    if (repositorySelection case final value?) 'repository_selection': value,
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+        if (repositorySelection case final value?)
+          'repository_selection': value,
+      };
 }
 
-class AppsListInstallationsForAuthenticatedUserResponse implements SdkJsonModel {
+class AppsListInstallationsForAuthenticatedUserResponse
+    implements SdkJsonModel {
   final int totalCount;
   final List<Installation> installations;
 
-  const AppsListInstallationsForAuthenticatedUserResponse({required this.totalCount, required this.installations});
+  const AppsListInstallationsForAuthenticatedUserResponse(
+      {required this.totalCount, required this.installations});
 
   AppsListInstallationsForAuthenticatedUserResponse Function({
     int totalCount,
@@ -71,28 +92,40 @@ class AppsListInstallationsForAuthenticatedUserResponse implements SdkJsonModel 
   AppsListInstallationsForAuthenticatedUserResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? installations = sdkOmittedValue,
-  }) => AppsListInstallationsForAuthenticatedUserResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    installations: identical(installations, sdkOmittedValue) ? this.installations : installations as List<Installation>,
-  );
+  }) =>
+      AppsListInstallationsForAuthenticatedUserResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        installations: identical(installations, sdkOmittedValue)
+            ? this.installations
+            : installations as List<Installation>,
+      );
 
-  factory AppsListInstallationsForAuthenticatedUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListInstallationsForAuthenticatedUserResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    installations: sdkRequired<List<Installation>>(
-      (json['installations'] as List?)?.map((e) => Installation.fromJson(e as Map<String, dynamic>)).toList(),
-      'installations',
-    ),
-  ), json);
+  factory AppsListInstallationsForAuthenticatedUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListInstallationsForAuthenticatedUserResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            installations: sdkRequired<List<Installation>>(
+              (json['installations'] as List?)
+                  ?.map((e) => Installation.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'installations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'installations': installations.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'installations': installations.map((item) => item.toJson()).toList(),
+      };
 }
 
-class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions implements SdkJsonModel {
+class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions
+    implements SdkJsonModel {
   final bool admin;
   final bool pull;
   final bool? triage;
@@ -107,7 +140,8 @@ class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermi
     this.maintain,
   });
 
-  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions Function({
+  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions
+      Function({
     bool admin,
     bool pull,
     bool? triage,
@@ -115,42 +149,52 @@ class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermi
     bool? maintain,
   }) get copyWith => _copyWith;
 
-  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions _copyWith({
+  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions
+      _copyWith({
     Object? admin = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
-  }) => AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-  );
+  }) =>
+          AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions(
+            admin:
+                identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+            pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+            triage: identical(triage, sdkOmittedValue)
+                ? this.triage
+                : triage as bool?,
+            push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+            maintain: identical(maintain, sdkOmittedValue)
+                ? this.maintain
+                : maintain as bool?,
+          );
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-  ), json);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-  };
+        'admin': admin,
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+      };
 }
 
 /// The status of the code search index for this repository
 class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   final bool? lexicalSearchOk;
   final String? lexicalCommitSha;
 
@@ -159,31 +203,41 @@ class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeS
     this.lexicalCommitSha,
   });
 
-  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus Function({
+  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus
+      Function({
     bool? lexicalSearchOk,
     String? lexicalCommitSha,
   }) get copyWith => _copyWith;
 
-  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus _copyWith({
+  AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus
+      _copyWith({
     Object? lexicalSearchOk = sdkOmittedValue,
     Object? lexicalCommitSha = sdkOmittedValue,
-  }) => AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus(
-    lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue) ? this.lexicalSearchOk : lexicalSearchOk as bool?,
-    lexicalCommitSha: identical(
-      lexicalCommitSha,
-      sdkOmittedValue,
-    ) ? this.lexicalCommitSha : lexicalCommitSha as String?,
-  );
+  }) =>
+          AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus(
+            lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue)
+                ? this.lexicalSearchOk
+                : lexicalSearchOk as bool?,
+            lexicalCommitSha: identical(
+              lexicalCommitSha,
+              sdkOmittedValue,
+            )
+                ? this.lexicalCommitSha
+                : lexicalCommitSha as String?,
+          );
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus(
-    lexicalSearchOk: json['lexical_search_ok'] as bool?,
-    lexicalCommitSha: json['lexical_commit_sha'] as String?,
-  ), json);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus(
+            lexicalSearchOk: json['lexical_search_ok'] as bool?,
+            lexicalCommitSha: json['lexical_commit_sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
-    if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
-  };
+        if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
+        if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
+      };
 }

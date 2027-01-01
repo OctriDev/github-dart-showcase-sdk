@@ -8,38 +8,48 @@ sealed class UsersGetAuthenticatedResponse extends SdkUnion {
   factory UsersGetAuthenticatedResponse.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<UsersGetAuthenticatedResponse>(json, [
-        () => UsersGetAuthenticatedResponsePrivateUser(PrivateUser.fromJson(json)),
-        () => UsersGetAuthenticatedResponsePublicUser(PublicUser.fromJson(json)),
+        () => UsersGetAuthenticatedResponsePrivateUser(
+            PrivateUser.fromJson(json)),
+        () =>
+            UsersGetAuthenticatedResponsePublicUser(PublicUser.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic>
-        && json["user_view_type"] is String
-        && !const {"public", "private"}.contains(json["user_view_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["user_view_type"] is String &&
+        !const {"public", "private"}.contains(json["user_view_type"])) {
       return UnknownUsersGetAuthenticatedResponse(json);
     }
-    throw FormatException("No variant matched for UsersGetAuthenticatedResponse");
+    throw FormatException(
+        "No variant matched for UsersGetAuthenticatedResponse");
   }
 }
 
-final class UsersGetAuthenticatedResponsePrivateUser extends UsersGetAuthenticatedResponse {
+final class UsersGetAuthenticatedResponsePrivateUser
+    extends UsersGetAuthenticatedResponse {
   final PrivateUser value;
   const UsersGetAuthenticatedResponsePrivateUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsersGetAuthenticatedResponsePublicUser extends UsersGetAuthenticatedResponse {
+final class UsersGetAuthenticatedResponsePublicUser
+    extends UsersGetAuthenticatedResponse {
   final PublicUser value;
   const UsersGetAuthenticatedResponsePublicUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [UsersGetAuthenticatedResponse] whose `user_view_type` names no branch this SDK knows, kept as received.
-final class UnknownUsersGetAuthenticatedResponse extends UsersGetAuthenticatedResponse {
+final class UnknownUsersGetAuthenticatedResponse
+    extends UsersGetAuthenticatedResponse {
   final Map<String, dynamic> raw;
   const UnknownUsersGetAuthenticatedResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -5,16 +5,20 @@ part of 'webhook_projects_v2_status_update_deleted.dart';
 
 class WebhookProjectsV2StatusUpdateDeleted implements SdkJsonModel {
   final WebhookProjectsV2StatusUpdateDeletedAction action;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// An status update belonging to a project
   final ProjectsV2StatusUpdate projectsV2StatusUpdate;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -40,53 +44,75 @@ class WebhookProjectsV2StatusUpdateDeleted implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? projectsV2StatusUpdate = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookProjectsV2StatusUpdateDeleted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookProjectsV2StatusUpdateDeletedAction,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    projectsV2StatusUpdate: identical(
-      projectsV2StatusUpdate,
-      sdkOmittedValue,
-    ) ? this.projectsV2StatusUpdate : projectsV2StatusUpdate as ProjectsV2StatusUpdate,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookProjectsV2StatusUpdateDeleted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookProjectsV2StatusUpdateDeletedAction,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        projectsV2StatusUpdate: identical(
+          projectsV2StatusUpdate,
+          sdkOmittedValue,
+        )
+            ? this.projectsV2StatusUpdate
+            : projectsV2StatusUpdate as ProjectsV2StatusUpdate,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookProjectsV2StatusUpdateDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2StatusUpdateDeleted(
-    action: sdkRequired<WebhookProjectsV2StatusUpdateDeletedAction>(
-      json['action'] != null ? WebhookProjectsV2StatusUpdateDeletedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    projectsV2StatusUpdate: sdkRequired<ProjectsV2StatusUpdate>(
-      json['projects_v2_status_update'] != null ? ProjectsV2StatusUpdate.fromJson(
-        json['projects_v2_status_update'] as Map<String, dynamic>
-      ) : null,
-      'projects_v2_status_update',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookProjectsV2StatusUpdateDeleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2StatusUpdateDeleted(
+            action: sdkRequired<WebhookProjectsV2StatusUpdateDeletedAction>(
+              json['action'] != null
+                  ? WebhookProjectsV2StatusUpdateDeletedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            projectsV2StatusUpdate: sdkRequired<ProjectsV2StatusUpdate>(
+              json['projects_v2_status_update'] != null
+                  ? ProjectsV2StatusUpdate.fromJson(
+                      json['projects_v2_status_update'] as Map<String, dynamic>)
+                  : null,
+              'projects_v2_status_update',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'projects_v2_status_update': projectsV2StatusUpdate.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'projects_v2_status_update': projectsV2StatusUpdate.toJson(),
+        'sender': sender.toJson(),
+      };
 }

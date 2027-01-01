@@ -2,14 +2,17 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/security_advisories.dart' as security_advisories_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/security_advisories.dart'
+    as security_advisories_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('security_advisories', (config) {
-    test('securityAdvisoriesCreateFork refuses a body that breaks its schema', () async {
+    test('securityAdvisoriesCreateFork refuses a body that breaks its schema',
+        () async {
       await expectLater(
         security_advisories_methods.securityAdvisoriesCreateFork(
           config,
@@ -21,7 +24,9 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesCreateFork answers 400 with its declared error body', () async {
+    test(
+        'securityAdvisoriesCreateFork answers 400 with its declared error body',
+        () async {
       final example = MethodExample('securityAdvisoriesCreateFork', '400');
       await example.expectError(
         400,
@@ -34,20 +39,24 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesCreatePrivateVulnerabilityReport refuses a body that breaks its schema', () async {
-      final example = MethodExample('securityAdvisoriesCreatePrivateVulnerabilityReport');
+    test(
+        'securityAdvisoriesCreatePrivateVulnerabilityReport refuses a body that breaks its schema',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesCreatePrivateVulnerabilityReport');
       await expectLater(
-        security_advisories_methods.securityAdvisoriesCreatePrivateVulnerabilityReport(
+        security_advisories_methods
+            .securityAdvisoriesCreatePrivateVulnerabilityReport(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           summary: 'A newly discovered vulnerability',
           description: 'A more in-depth description of what the problem is.',
-          vulnerabilities: (example.argument('vulnerabilities') as List).map(
-            (element) => PrivateVulnerabilityReportCreateVulnerabilitiesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          vulnerabilities: (example.argument('vulnerabilities') as List)
+              .map((element) =>
+                  PrivateVulnerabilityReportCreateVulnerabilitiesItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           cweIds: ['CWE-123'],
           severity: PrivateVulnerabilityReportCreateSeverity.fromJson('high'),
           cvssVectorString: null,
@@ -57,21 +66,25 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesCreatePrivateVulnerabilityReport answers 403 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesCreatePrivateVulnerabilityReport', '403');
+    test(
+        'securityAdvisoriesCreatePrivateVulnerabilityReport answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'securityAdvisoriesCreatePrivateVulnerabilityReport', '403');
       await example.expectError(
         403,
-        () => security_advisories_methods.securityAdvisoriesCreatePrivateVulnerabilityReport(
+        () => security_advisories_methods
+            .securityAdvisoriesCreatePrivateVulnerabilityReport(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           summary: 'A newly discovered vulnerability',
           description: 'A more in-depth description of what the problem is.',
-          vulnerabilities: (example.argument('vulnerabilities') as List).map(
-            (element) => PrivateVulnerabilityReportCreateVulnerabilitiesItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          vulnerabilities: (example.argument('vulnerabilities') as List)
+              .map((element) =>
+                  PrivateVulnerabilityReportCreateVulnerabilitiesItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           cweIds: ['CWE-123'],
           severity: PrivateVulnerabilityReportCreateSeverity.fromJson('high'),
           cvssVectorString: null,
@@ -80,8 +93,11 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesCreateRepositoryAdvisory refuses a body that breaks its schema', () async {
-      final example = MethodExample('securityAdvisoriesCreateRepositoryAdvisory');
+    test(
+        'securityAdvisoriesCreateRepositoryAdvisory refuses a body that breaks its schema',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesCreateRepositoryAdvisory');
       await expectLater(
         security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisory(
           config,
@@ -89,14 +105,17 @@ void main() {
           repo: 'Hello-World',
           summary: 'A new important advisory',
           description: 'A more in-depth description of what the problem is.',
-          vulnerabilities: (example.argument('vulnerabilities') as List).map(
-            (element) => RepositoryAdvisoryCreateVulnerabilitiesItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          vulnerabilities: (example.argument('vulnerabilities') as List)
+              .map((element) =>
+                  RepositoryAdvisoryCreateVulnerabilitiesItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           cveId: null,
           cweIds: ['CWE-1101', 'CWE-20'],
-          credits: (example.argument('credits') as List).map(
-            (element) => RepositoryAdvisoryCreateCreditsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          credits: (example.argument('credits') as List)
+              .map((element) => RepositoryAdvisoryCreateCreditsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           severity: RepositoryAdvisoryCreateSeverity.fromJson('high'),
           cvssVectorString: null,
           startPrivateFork: null,
@@ -105,24 +124,31 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesCreateRepositoryAdvisory answers 403 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesCreateRepositoryAdvisory', '403');
+    test(
+        'securityAdvisoriesCreateRepositoryAdvisory answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesCreateRepositoryAdvisory', '403');
       await example.expectError(
         403,
-        () => security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisory(
+        () => security_advisories_methods
+            .securityAdvisoriesCreateRepositoryAdvisory(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           summary: 'A new important advisory',
           description: 'A more in-depth description of what the problem is.',
-          vulnerabilities: (example.argument('vulnerabilities') as List).map(
-            (element) => RepositoryAdvisoryCreateVulnerabilitiesItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          vulnerabilities: (example.argument('vulnerabilities') as List)
+              .map((element) =>
+                  RepositoryAdvisoryCreateVulnerabilitiesItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           cveId: null,
           cweIds: ['CWE-1101', 'CWE-20'],
-          credits: (example.argument('credits') as List).map(
-            (element) => RepositoryAdvisoryCreateCreditsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          credits: (example.argument('credits') as List)
+              .map((element) => RepositoryAdvisoryCreateCreditsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           severity: RepositoryAdvisoryCreateSeverity.fromJson('high'),
           cvssVectorString: null,
           startPrivateFork: null,
@@ -131,8 +157,10 @@ void main() {
     });
 
     test('securityAdvisoriesCreateRepositoryAdvisoryCveRequest', () async {
-      final example = MethodExample('securityAdvisoriesCreateRepositoryAdvisoryCveRequest');
-      final actual = await security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
+      final example =
+          MethodExample('securityAdvisoriesCreateRepositoryAdvisoryCveRequest');
+      final actual = await security_advisories_methods
+          .securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -141,11 +169,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('securityAdvisoriesCreateRepositoryAdvisoryCveRequest answers 400 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesCreateRepositoryAdvisoryCveRequest', '400');
+    test(
+        'securityAdvisoriesCreateRepositoryAdvisoryCveRequest answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'securityAdvisoriesCreateRepositoryAdvisoryCveRequest', '400');
       await example.expectError(
         400,
-        () => security_advisories_methods.securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
+        () => security_advisories_methods
+            .securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -156,19 +188,26 @@ void main() {
 
     test('securityAdvisoriesGetGlobalAdvisory', () async {
       final example = MethodExample('securityAdvisoriesGetGlobalAdvisory');
-      final actual = await security_advisories_methods.securityAdvisoriesGetGlobalAdvisory(config, ghsaId: 'ghsa-1');
+      final actual = await security_advisories_methods
+          .securityAdvisoriesGetGlobalAdvisory(config, ghsaId: 'ghsa-1');
       example.expectAnswer(actual);
     });
 
-    test('securityAdvisoriesGetGlobalAdvisory answers 404 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesGetGlobalAdvisory', '404');
+    test(
+        'securityAdvisoriesGetGlobalAdvisory answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesGetGlobalAdvisory', '404');
       await example.expectError(
         404,
-        () => security_advisories_methods.securityAdvisoriesGetGlobalAdvisory(config, ghsaId: 'ghsa-1'),
+        () => security_advisories_methods
+            .securityAdvisoriesGetGlobalAdvisory(config, ghsaId: 'ghsa-1'),
       );
     });
 
-    test('securityAdvisoriesGetRepositoryAdvisory refuses a body that breaks its schema', () async {
+    test(
+        'securityAdvisoriesGetRepositoryAdvisory refuses a body that breaks its schema',
+        () async {
       await expectLater(
         security_advisories_methods.securityAdvisoriesGetRepositoryAdvisory(
           config,
@@ -180,11 +219,15 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesGetRepositoryAdvisory answers 403 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesGetRepositoryAdvisory', '403');
+    test(
+        'securityAdvisoriesGetRepositoryAdvisory answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesGetRepositoryAdvisory', '403');
       await example.expectError(
         403,
-        () => security_advisories_methods.securityAdvisoriesGetRepositoryAdvisory(
+        () =>
+            security_advisories_methods.securityAdvisoriesGetRepositoryAdvisory(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -195,16 +238,19 @@ void main() {
 
     test('securityAdvisoriesListGlobalAdvisories', () async {
       final example = MethodExample('securityAdvisoriesListGlobalAdvisories');
-      final actual = await security_advisories_methods.securityAdvisoriesListGlobalAdvisories(
+      final actual = await security_advisories_methods
+          .securityAdvisoriesListGlobalAdvisories(
         config,
         ghsaId: 'ghsa-1',
         type: SecurityAdvisoriesListGlobalAdvisoriesType.fromJson('reviewed'),
         cveId: 'cve-1',
         ecosystem: SecurityAdvisoryEcosystems.fromJson('rubygems'),
-        severity: SecurityAdvisoriesListGlobalAdvisoriesSeverity.fromJson('unknown'),
+        severity:
+            SecurityAdvisoriesListGlobalAdvisoriesSeverity.fromJson('unknown'),
         cwes: SecurityAdvisoriesListGlobalAdvisoriesCwes.fromJson('cwes'),
         isWithdrawn: false,
-        affects: SecurityAdvisoriesListGlobalAdvisoriesAffects.fromJson('affects'),
+        affects:
+            SecurityAdvisoriesListGlobalAdvisoriesAffects.fromJson('affects'),
         published: 'published',
         updated: '2024-01-01T00:00:00Z',
         modified: 'modified',
@@ -212,27 +258,34 @@ void main() {
         epssPercentile: 'epss_percentile',
         before: 'before',
         after: 'after',
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         perPage: 30,
         sort: SecurityAdvisoriesListGlobalAdvisoriesSort.fromJson('published'),
       );
       example.expectAnswer(actual);
     });
 
-    test('securityAdvisoriesListGlobalAdvisories answers 422 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesListGlobalAdvisories', '422');
+    test(
+        'securityAdvisoriesListGlobalAdvisories answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesListGlobalAdvisories', '422');
       await example.expectError(
         422,
-        () => security_advisories_methods.securityAdvisoriesListGlobalAdvisories(
+        () =>
+            security_advisories_methods.securityAdvisoriesListGlobalAdvisories(
           config,
           ghsaId: 'ghsa-1',
           type: SecurityAdvisoriesListGlobalAdvisoriesType.fromJson('reviewed'),
           cveId: 'cve-1',
           ecosystem: SecurityAdvisoryEcosystems.fromJson('rubygems'),
-          severity: SecurityAdvisoriesListGlobalAdvisoriesSeverity.fromJson('unknown'),
+          severity: SecurityAdvisoriesListGlobalAdvisoriesSeverity.fromJson(
+              'unknown'),
           cwes: SecurityAdvisoriesListGlobalAdvisoriesCwes.fromJson('cwes'),
           isWithdrawn: false,
-          affects: SecurityAdvisoriesListGlobalAdvisoriesAffects.fromJson('affects'),
+          affects:
+              SecurityAdvisoriesListGlobalAdvisoriesAffects.fromJson('affects'),
           published: 'published',
           updated: '2024-01-01T00:00:00Z',
           modified: 'modified',
@@ -240,82 +293,111 @@ void main() {
           epssPercentile: 'epss_percentile',
           before: 'before',
           after: 'after',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           perPage: 30,
-          sort: SecurityAdvisoriesListGlobalAdvisoriesSort.fromJson('published'),
+          sort:
+              SecurityAdvisoriesListGlobalAdvisoriesSort.fromJson('published'),
         ),
       );
     });
 
-    test('securityAdvisoriesListOrgRepositoryAdvisories refuses a body that breaks its schema', () async {
+    test(
+        'securityAdvisoriesListOrgRepositoryAdvisories refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        security_advisories_methods.securityAdvisoriesListOrgRepositoryAdvisories(
+        security_advisories_methods
+            .securityAdvisoriesListOrgRepositoryAdvisories(
           config,
           org: 'org',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
-          sort: SecurityAdvisoriesListOrgRepositoryAdvisoriesSort.fromJson('created'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          sort: SecurityAdvisoriesListOrgRepositoryAdvisoriesSort.fromJson(
+              'created'),
           before: 'before',
           after: 'after',
           perPage: 30,
-          state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState.fromJson('triage'),
+          state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState.fromJson(
+              'triage'),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('securityAdvisoriesListOrgRepositoryAdvisories answers 400 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesListOrgRepositoryAdvisories', '400');
+    test(
+        'securityAdvisoriesListOrgRepositoryAdvisories answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesListOrgRepositoryAdvisories', '400');
       await example.expectError(
         400,
-        () => security_advisories_methods.securityAdvisoriesListOrgRepositoryAdvisories(
+        () => security_advisories_methods
+            .securityAdvisoriesListOrgRepositoryAdvisories(
           config,
           org: 'org',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
-          sort: SecurityAdvisoriesListOrgRepositoryAdvisoriesSort.fromJson('created'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          sort: SecurityAdvisoriesListOrgRepositoryAdvisoriesSort.fromJson(
+              'created'),
           before: 'before',
           after: 'after',
           perPage: 30,
-          state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState.fromJson('triage'),
+          state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState.fromJson(
+              'triage'),
         ),
       );
     });
 
-    test('securityAdvisoriesListRepositoryAdvisories refuses a body that breaks its schema', () async {
+    test(
+        'securityAdvisoriesListRepositoryAdvisories refuses a body that breaks its schema',
+        () async {
       await expectLater(
         security_advisories_methods.securityAdvisoriesListRepositoryAdvisories(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
-          sort: SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson('created'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          sort: SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson(
+              'created'),
           before: 'before',
           after: 'after',
           perPage: 30,
-          state: SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson('triage'),
+          state: SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson(
+              'triage'),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('securityAdvisoriesListRepositoryAdvisories answers 400 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesListRepositoryAdvisories', '400');
+    test(
+        'securityAdvisoriesListRepositoryAdvisories answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesListRepositoryAdvisories', '400');
       await example.expectError(
         400,
-        () => security_advisories_methods.securityAdvisoriesListRepositoryAdvisories(
+        () => security_advisories_methods
+            .securityAdvisoriesListRepositoryAdvisories(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
-          sort: SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson('created'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          sort: SecurityAdvisoriesListRepositoryAdvisoriesSort.fromJson(
+              'created'),
           before: 'before',
           after: 'after',
           perPage: 30,
-          state: SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson('triage'),
+          state: SecurityAdvisoriesListRepositoryAdvisoriesState.fromJson(
+              'triage'),
         ),
       );
     });
 
-    test('securityAdvisoriesUpdateRepositoryAdvisory refuses a body that breaks its schema', () async {
+    test(
+        'securityAdvisoriesUpdateRepositoryAdvisory refuses a body that breaks its schema',
+        () async {
       await expectLater(
         security_advisories_methods.securityAdvisoriesUpdateRepositoryAdvisory(
           config,
@@ -338,11 +420,15 @@ void main() {
       );
     });
 
-    test('securityAdvisoriesUpdateRepositoryAdvisory answers 403 with its declared error body', () async {
-      final example = MethodExample('securityAdvisoriesUpdateRepositoryAdvisory', '403');
+    test(
+        'securityAdvisoriesUpdateRepositoryAdvisory answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('securityAdvisoriesUpdateRepositoryAdvisory', '403');
       await example.expectError(
         403,
-        () => security_advisories_methods.securityAdvisoriesUpdateRepositoryAdvisory(
+        () => security_advisories_methods
+            .securityAdvisoriesUpdateRepositoryAdvisory(
           config,
           owner: 'octocat',
           repo: 'Hello-World',

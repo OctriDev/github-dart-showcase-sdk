@@ -7,16 +7,22 @@ part of 'code_quality.dart';
 class CodeQualitySetup implements SdkJsonModel {
   /// Code quality setup has been configured or not.
   final CodeQualitySetupState? state;
+
   /// Languages to be analyzed.
   final List<CodeQualitySetupLanguagesItem>? languages;
+
   /// Runner type to be used.
   final CodeQualitySetupRunnerType? runnerType;
+
   /// Runner label to be used if the runner type is labeled.
   final String? runnerLabel;
+
   /// Timestamp of latest configuration update.
   final String? updatedAt;
+
   /// The frequency of the periodic analysis.
   final CodeQualitySetupSchedule? schedule;
+
   /// The AI findings configuration for the repository.
   final CodeQualitySetupAiFindingsOption? aiFindingsOption;
 
@@ -48,42 +54,73 @@ class CodeQualitySetup implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? schedule = sdkOmittedValue,
     Object? aiFindingsOption = sdkOmittedValue,
-  }) => CodeQualitySetup(
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeQualitySetupState?,
-    languages: identical(
-      languages,
-      sdkOmittedValue,
-    ) ? this.languages : languages as List<CodeQualitySetupLanguagesItem>?,
-    runnerType: identical(runnerType, sdkOmittedValue) ? this.runnerType : runnerType as CodeQualitySetupRunnerType?,
-    runnerLabel: identical(runnerLabel, sdkOmittedValue) ? this.runnerLabel : runnerLabel as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    schedule: identical(schedule, sdkOmittedValue) ? this.schedule : schedule as CodeQualitySetupSchedule?,
-    aiFindingsOption: identical(
-      aiFindingsOption,
-      sdkOmittedValue,
-    ) ? this.aiFindingsOption : aiFindingsOption as CodeQualitySetupAiFindingsOption?,
-  );
+  }) =>
+      CodeQualitySetup(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeQualitySetupState?,
+        languages: identical(
+          languages,
+          sdkOmittedValue,
+        )
+            ? this.languages
+            : languages as List<CodeQualitySetupLanguagesItem>?,
+        runnerType: identical(runnerType, sdkOmittedValue)
+            ? this.runnerType
+            : runnerType as CodeQualitySetupRunnerType?,
+        runnerLabel: identical(runnerLabel, sdkOmittedValue)
+            ? this.runnerLabel
+            : runnerLabel as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        schedule: identical(schedule, sdkOmittedValue)
+            ? this.schedule
+            : schedule as CodeQualitySetupSchedule?,
+        aiFindingsOption: identical(
+          aiFindingsOption,
+          sdkOmittedValue,
+        )
+            ? this.aiFindingsOption
+            : aiFindingsOption as CodeQualitySetupAiFindingsOption?,
+      );
 
-  factory CodeQualitySetup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualitySetup(
-    state: json['state'] != null ? CodeQualitySetupState.fromJson(json['state'] as String) : null,
-    languages: (json['languages'] as List?)?.map((e) => CodeQualitySetupLanguagesItem.fromJson(e as String)).toList(),
-    runnerType: json['runner_type'] != null ? CodeQualitySetupRunnerType.fromJson(json['runner_type'] as String) : null,
-    runnerLabel: json['runner_label'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    schedule: json['schedule'] != null ? CodeQualitySetupSchedule.fromJson(json['schedule'] as String) : null,
-    aiFindingsOption: json['ai_findings_option'] != null
-      ? CodeQualitySetupAiFindingsOption.fromJson(json['ai_findings_option'] as String)
-      : null,
-  ), json);
+  factory CodeQualitySetup.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualitySetup(
+            state: json['state'] != null
+                ? CodeQualitySetupState.fromJson(json['state'] as String)
+                : null,
+            languages: (json['languages'] as List?)
+                ?.map(
+                    (e) => CodeQualitySetupLanguagesItem.fromJson(e as String))
+                .toList(),
+            runnerType: json['runner_type'] != null
+                ? CodeQualitySetupRunnerType.fromJson(
+                    json['runner_type'] as String)
+                : null,
+            runnerLabel: json['runner_label'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            schedule: json['schedule'] != null
+                ? CodeQualitySetupSchedule.fromJson(json['schedule'] as String)
+                : null,
+            aiFindingsOption: json['ai_findings_option'] != null
+                ? CodeQualitySetupAiFindingsOption.fromJson(
+                    json['ai_findings_option'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value.toJson(),
-    if (languages case final value?) 'languages': value.map((item) => item.toJson()).toList(),
-    if (runnerType case final value?) 'runner_type': value.toJson(),
-    if (runnerLabel case final value?) 'runner_label': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (schedule case final value?) 'schedule': value.toJson(),
-    if (aiFindingsOption case final value?) 'ai_findings_option': value.toJson(),
-  };
+        if (state case final value?) 'state': value.toJson(),
+        if (languages case final value?)
+          'languages': value.map((item) => item.toJson()).toList(),
+        if (runnerType case final value?) 'runner_type': value.toJson(),
+        if (runnerLabel case final value?) 'runner_label': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (schedule case final value?) 'schedule': value.toJson(),
+        if (aiFindingsOption case final value?)
+          'ai_findings_option': value.toJson(),
+      };
 }

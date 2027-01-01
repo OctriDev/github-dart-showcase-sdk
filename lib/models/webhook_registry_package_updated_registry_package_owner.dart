@@ -3,7 +3,8 @@
 
 part of 'webhook_registry_package_updated.dart';
 
-class WebhookRegistryPackageUpdatedRegistryPackageOwner implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackageOwner
+    implements SdkJsonModel {
   final String avatarUrl;
   final String eventsUrl;
   final String followersUrl;
@@ -88,79 +89,126 @@ class WebhookRegistryPackageUpdatedRegistryPackageOwner implements SdkJsonModel 
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackageOwner(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookRegistryPackageUpdatedRegistryPackageOwner(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackageOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackageOwner(
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    gravatarId: sdkRequired<String>(json['gravatar_id'] as String?, 'gravatar_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackageOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackageOwner(
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            followersUrl: sdkRequired<String>(
+                json['followers_url'] as String?, 'followers_url'),
+            followingUrl: sdkRequired<String>(
+                json['following_url'] as String?, 'following_url'),
+            gistsUrl:
+                sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+            gravatarId: sdkRequired<String>(
+                json['gravatar_id'] as String?, 'gravatar_id'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationsUrl: sdkRequired<String>(
+                json['organizations_url'] as String?, 'organizations_url'),
+            receivedEventsUrl: sdkRequired<String>(
+                json['received_events_url'] as String?, 'received_events_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            siteAdmin:
+                sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+            starredUrl: sdkRequired<String>(
+                json['starred_url'] as String?, 'starred_url'),
+            subscriptionsUrl: sdkRequired<String>(
+                json['subscriptions_url'] as String?, 'subscriptions_url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'avatar_url': avatarUrl,
-    'events_url': eventsUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'gravatar_id': gravatarId,
-    'html_url': htmlUrl,
-    'id': id,
-    'login': login,
-    'node_id': nodeId,
-    'organizations_url': organizationsUrl,
-    'received_events_url': receivedEventsUrl,
-    'repos_url': reposUrl,
-    'site_admin': siteAdmin,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'type': type,
-    'url': url,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        'avatar_url': avatarUrl,
+        'events_url': eventsUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'gravatar_id': gravatarId,
+        'html_url': htmlUrl,
+        'id': id,
+        'login': login,
+        'node_id': nodeId,
+        'organizations_url': organizationsUrl,
+        'received_events_url': receivedEventsUrl,
+        'repos_url': reposUrl,
+        'site_admin': siteAdmin,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'type': type,
+        'url': url,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor
+    implements SdkJsonModel {
   final String avatarUrl;
   final String eventsUrl;
   final String followersUrl;
@@ -245,79 +293,126 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor implement
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    gravatarId: sdkRequired<String>(json['gravatar_id'] as String?, 'gravatar_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor(
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            followersUrl: sdkRequired<String>(
+                json['followers_url'] as String?, 'followers_url'),
+            followingUrl: sdkRequired<String>(
+                json['following_url'] as String?, 'following_url'),
+            gistsUrl:
+                sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+            gravatarId: sdkRequired<String>(
+                json['gravatar_id'] as String?, 'gravatar_id'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationsUrl: sdkRequired<String>(
+                json['organizations_url'] as String?, 'organizations_url'),
+            receivedEventsUrl: sdkRequired<String>(
+                json['received_events_url'] as String?, 'received_events_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            siteAdmin:
+                sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+            starredUrl: sdkRequired<String>(
+                json['starred_url'] as String?, 'starred_url'),
+            subscriptionsUrl: sdkRequired<String>(
+                json['subscriptions_url'] as String?, 'subscriptions_url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'avatar_url': avatarUrl,
-    'events_url': eventsUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'gravatar_id': gravatarId,
-    'html_url': htmlUrl,
-    'id': id,
-    'login': login,
-    'node_id': nodeId,
-    'organizations_url': organizationsUrl,
-    'received_events_url': receivedEventsUrl,
-    'repos_url': reposUrl,
-    'site_admin': siteAdmin,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'type': type,
-    'url': url,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        'avatar_url': avatarUrl,
+        'events_url': eventsUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'gravatar_id': gravatarId,
+        'html_url': htmlUrl,
+        'id': id,
+        'login': login,
+        'node_id': nodeId,
+        'organizations_url': organizationsUrl,
+        'received_events_url': receivedEventsUrl,
+        'repos_url': reposUrl,
+        'site_admin': siteAdmin,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'type': type,
+        'url': url,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+    implements SdkJsonModel {
   final String avatarUrl;
   final String eventsUrl;
   final String followersUrl;
@@ -360,7 +455,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor im
     this.userViewType,
   });
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor Function({
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+      Function({
     String avatarUrl,
     String eventsUrl,
     String followersUrl,
@@ -382,7 +478,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor im
     String? userViewType,
   }) get copyWith => _copyWith;
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor _copyWith({
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+      _copyWith({
     Object? avatarUrl = sdkOmittedValue,
     Object? eventsUrl = sdkOmittedValue,
     Object? followersUrl = sdkOmittedValue,
@@ -402,74 +499,123 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor im
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor(
+            avatarUrl: identical(avatarUrl, sdkOmittedValue)
+                ? this.avatarUrl
+                : avatarUrl as String,
+            eventsUrl: identical(eventsUrl, sdkOmittedValue)
+                ? this.eventsUrl
+                : eventsUrl as String,
+            followersUrl: identical(followersUrl, sdkOmittedValue)
+                ? this.followersUrl
+                : followersUrl as String,
+            followingUrl: identical(followingUrl, sdkOmittedValue)
+                ? this.followingUrl
+                : followingUrl as String,
+            gistsUrl: identical(gistsUrl, sdkOmittedValue)
+                ? this.gistsUrl
+                : gistsUrl as String,
+            gravatarId: identical(gravatarId, sdkOmittedValue)
+                ? this.gravatarId
+                : gravatarId as String,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            login: identical(login, sdkOmittedValue)
+                ? this.login
+                : login as String,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+                ? this.organizationsUrl
+                : organizationsUrl as String,
+            receivedEventsUrl: identical(
+              receivedEventsUrl,
+              sdkOmittedValue,
+            )
+                ? this.receivedEventsUrl
+                : receivedEventsUrl as String,
+            reposUrl: identical(reposUrl, sdkOmittedValue)
+                ? this.reposUrl
+                : reposUrl as String,
+            siteAdmin: identical(siteAdmin, sdkOmittedValue)
+                ? this.siteAdmin
+                : siteAdmin as bool,
+            starredUrl: identical(starredUrl, sdkOmittedValue)
+                ? this.starredUrl
+                : starredUrl as String,
+            subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+                ? this.subscriptionsUrl
+                : subscriptionsUrl as String,
+            type: identical(type, sdkOmittedValue) ? this.type : type as String,
+            url: identical(url, sdkOmittedValue) ? this.url : url as String,
+            userViewType: identical(userViewType, sdkOmittedValue)
+                ? this.userViewType
+                : userViewType as String?,
+          );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor(
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    gravatarId: sdkRequired<String>(json['gravatar_id'] as String?, 'gravatar_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor(
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            followersUrl: sdkRequired<String>(
+                json['followers_url'] as String?, 'followers_url'),
+            followingUrl: sdkRequired<String>(
+                json['following_url'] as String?, 'following_url'),
+            gistsUrl:
+                sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+            gravatarId: sdkRequired<String>(
+                json['gravatar_id'] as String?, 'gravatar_id'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationsUrl: sdkRequired<String>(
+                json['organizations_url'] as String?, 'organizations_url'),
+            receivedEventsUrl: sdkRequired<String>(
+                json['received_events_url'] as String?, 'received_events_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            siteAdmin:
+                sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+            starredUrl: sdkRequired<String>(
+                json['starred_url'] as String?, 'starred_url'),
+            subscriptionsUrl: sdkRequired<String>(
+                json['subscriptions_url'] as String?, 'subscriptions_url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'avatar_url': avatarUrl,
-    'events_url': eventsUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'gravatar_id': gravatarId,
-    'html_url': htmlUrl,
-    'id': id,
-    'login': login,
-    'node_id': nodeId,
-    'organizations_url': organizationsUrl,
-    'received_events_url': receivedEventsUrl,
-    'repos_url': reposUrl,
-    'site_admin': siteAdmin,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'type': type,
-    'url': url,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        'avatar_url': avatarUrl,
+        'events_url': eventsUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'gravatar_id': gravatarId,
+        'html_url': htmlUrl,
+        'id': id,
+        'login': login,
+        'node_id': nodeId,
+        'organizations_url': organizationsUrl,
+        'received_events_url': receivedEventsUrl,
+        'repos_url': reposUrl,
+        'site_admin': siteAdmin,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'type': type,
+        'url': url,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }

@@ -41,37 +41,47 @@ class Blob implements SdkJsonModel {
     Object? size = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? highlightedContent = sdkOmittedValue,
-  }) => Blob(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    highlightedContent: identical(
-      highlightedContent,
-      sdkOmittedValue,
-    ) ? this.highlightedContent : highlightedContent as String?,
-  );
+  }) =>
+      Blob(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        highlightedContent: identical(
+          highlightedContent,
+          sdkOmittedValue,
+        )
+            ? this.highlightedContent
+            : highlightedContent as String?,
+      );
 
-  factory Blob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Blob(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    size: (json['size'] as num?)?.toInt(),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    highlightedContent: json['highlighted_content'] as String?,
-  ), json);
+  factory Blob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Blob(
+        content: sdkRequired<String>(json['content'] as String?, 'content'),
+        encoding: sdkRequired<String>(json['encoding'] as String?, 'encoding'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        size: (json['size'] as num?)?.toInt(),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        highlightedContent: json['highlighted_content'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'encoding': encoding,
-    'url': url,
-    'sha': sha,
-    'size': size,
-    'node_id': nodeId,
-    if (highlightedContent case final value?) 'highlighted_content': value,
-  };
+        'content': content,
+        'encoding': encoding,
+        'url': url,
+        'sha': sha,
+        'size': size,
+        'node_id': nodeId,
+        if (highlightedContent case final value?) 'highlighted_content': value,
+      };
 }

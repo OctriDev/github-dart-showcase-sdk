@@ -9,21 +9,30 @@ class RepositoryRuleDeletion implements SdkJsonModel {
 
   const RepositoryRuleDeletion({required this.type});
 
-  RepositoryRuleDeletion Function({RepositoryRuleDeletionType type}) get copyWith => _copyWith;
+  RepositoryRuleDeletion Function({RepositoryRuleDeletionType type})
+      get copyWith => _copyWith;
 
-  RepositoryRuleDeletion _copyWith({Object? type = sdkOmittedValue}) => RepositoryRuleDeletion(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleDeletionType,
-  );
+  RepositoryRuleDeletion _copyWith({Object? type = sdkOmittedValue}) =>
+      RepositoryRuleDeletion(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleDeletionType,
+      );
 
-  factory RepositoryRuleDeletion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleDeletion(
-    type: sdkRequired<RepositoryRuleDeletionType>(
-      json['type'] != null ? RepositoryRuleDeletionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleDeletion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDeletion(
+            type: sdkRequired<RepositoryRuleDeletionType>(
+              json['type'] != null
+                  ? RepositoryRuleDeletionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

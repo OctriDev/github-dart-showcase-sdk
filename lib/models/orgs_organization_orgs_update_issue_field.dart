@@ -6,14 +6,19 @@ part of 'orgs_organization.dart';
 class OrganizationUpdateIssueFieldOptionsItem implements SdkJsonModel {
   /// The id of an existing option to retain or update. Omit this when creating a new option.
   final int? id;
+
   /// Name of the option.
   final String name;
+
   /// Description of the option.
   final String? description;
+
   /// Color for the option.
   final OrganizationUpdateIssueFieldOptionsItemColor color;
+
   /// Priority of the option for ordering.
   final int priority;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -40,51 +45,69 @@ class OrganizationUpdateIssueFieldOptionsItem implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? priority = sdkOmittedValue,
-  }) => OrganizationUpdateIssueFieldOptionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as OrganizationUpdateIssueFieldOptionsItemColor,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int,
-    clear: clear,
-  );
+  }) =>
+      OrganizationUpdateIssueFieldOptionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as OrganizationUpdateIssueFieldOptionsItemColor,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int,
+        clear: clear,
+      );
 
-  factory OrganizationUpdateIssueFieldOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationUpdateIssueFieldOptionsItem(
-    id: (json['id'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    color: sdkRequired<OrganizationUpdateIssueFieldOptionsItemColor>(
-      json['color'] != null ? OrganizationUpdateIssueFieldOptionsItemColor.fromJson(json['color'] as String) : null,
-      'color',
-    ),
-    priority: sdkRequired<int>((json['priority'] as num?)?.toInt(), 'priority'),
-  ), json);
+  factory OrganizationUpdateIssueFieldOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationUpdateIssueFieldOptionsItem(
+            id: (json['id'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            color: sdkRequired<OrganizationUpdateIssueFieldOptionsItemColor>(
+              json['color'] != null
+                  ? OrganizationUpdateIssueFieldOptionsItemColor.fromJson(
+                      json['color'] as String)
+                  : null,
+              'color',
+            ),
+            priority: sdkRequired<int>(
+                (json['priority'] as num?)?.toInt(), 'priority'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description'}),
-    if (id case final value?) 'id': value,
-    'name': name,
-    if (description case final value?) 'description': value,
-    'color': color.toJson(),
-    'priority': priority,
-  };
+        ...sdkClearedFields(clear, const {'description'}),
+        if (id case final value?) 'id': value,
+        'name': name,
+        if (description case final value?) 'description': value,
+        'color': color.toJson(),
+        'priority': priority,
+      };
 }
 
 class OrganizationUpdateIssueField implements SdkJsonModel {
   /// Name of the issue field.
   final String? name;
+
   /// Description of the issue field.
   final String? description;
+
   /// The visibility of the issue field. Can be `organization_members_only` (visible only within the organization) or
   /// `all` (visible to all users who can see issues). Only used when the visibility settings feature is enabled.
   final OrganizationUpdateIssueFieldVisibility? visibility;
+
   /// Options for select fields. Only applicable when updating single_select or multi_select fields. When provided, this
   /// array **replaces** the entire existing set of options rather than adding to or updating individual options. To
   /// retain or update an existing option, include it in the array with its `id`. Options sent without an `id` are
   /// treated as new options and may cause existing options to be deleted and recreated.
   final List<OrganizationUpdateIssueFieldOptionsItem>? options;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -108,38 +131,50 @@ class OrganizationUpdateIssueField implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => OrganizationUpdateIssueField(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as OrganizationUpdateIssueFieldVisibility?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<OrganizationUpdateIssueFieldOptionsItem>?,
-    clear: clear,
-  );
+  }) =>
+      OrganizationUpdateIssueField(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as OrganizationUpdateIssueFieldVisibility?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options as List<OrganizationUpdateIssueFieldOptionsItem>?,
+        clear: clear,
+      );
 
   factory OrganizationUpdateIssueField.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationUpdateIssueField(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    visibility: json['visibility'] != null
-      ? OrganizationUpdateIssueFieldVisibility.fromJson(json['visibility'] as String)
-      : null,
-    options: (json['options'] as List?)?.map(
-      (e) => OrganizationUpdateIssueFieldOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          OrganizationUpdateIssueField(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            visibility: json['visibility'] != null
+                ? OrganizationUpdateIssueFieldVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            options: (json['options'] as List?)
+                ?.map((e) => OrganizationUpdateIssueFieldOptionsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'description'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+      };
 }

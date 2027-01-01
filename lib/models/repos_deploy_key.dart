@@ -53,43 +53,59 @@ class DeployKey implements SdkJsonModel {
     Object? addedBy = sdkOmittedValue,
     Object? lastUsed = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => DeployKey(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool,
-    addedBy: identical(addedBy, sdkOmittedValue) ? this.addedBy : addedBy as String?,
-    lastUsed: identical(lastUsed, sdkOmittedValue) ? this.lastUsed : lastUsed as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      DeployKey(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool,
+        addedBy: identical(addedBy, sdkOmittedValue)
+            ? this.addedBy
+            : addedBy as String?,
+        lastUsed: identical(lastUsed, sdkOmittedValue)
+            ? this.lastUsed
+            : lastUsed as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory DeployKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeployKey(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
-    addedBy: json['added_by'] as String?,
-    lastUsed: json['last_used'] as String?,
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory DeployKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeployKey(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
+        addedBy: json['added_by'] as String?,
+        lastUsed: json['last_used'] as String?,
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'key': key,
-    'url': url,
-    'title': title,
-    'verified': verified,
-    'created_at': createdAt,
-    'read_only': readOnly,
-    if (addedBy case final value?) 'added_by': value,
-    if (lastUsed case final value?) 'last_used': value,
-    if (enabled case final value?) 'enabled': value,
-  };
+        'id': id,
+        'key': key,
+        'url': url,
+        'title': title,
+        'verified': verified,
+        'created_at': createdAt,
+        'read_only': readOnly,
+        if (addedBy case final value?) 'added_by': value,
+        if (lastUsed case final value?) 'last_used': value,
+        if (enabled case final value?) 'enabled': value,
+      };
 }

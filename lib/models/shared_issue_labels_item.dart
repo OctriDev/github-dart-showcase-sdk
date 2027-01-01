@@ -11,6 +11,7 @@ class IssueLabelsItemObject implements SdkJsonModel {
   final String? description;
   final String? color;
   final bool? default_;
+
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
 
@@ -45,47 +46,66 @@ class IssueLabelsItemObject implements SdkJsonModel {
     Object? color = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
     Object? archivedBy = sdkOmittedValue,
-  }) => IssueLabelsItemObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-  );
+  }) =>
+      IssueLabelsItemObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+      );
 
-  factory IssueLabelsItemObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueLabelsItemObject(
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    url: json['url'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    color: json['color'] as String?,
-    default_: json['default'] as bool?,
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-  ), json);
+  factory IssueLabelsItemObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueLabelsItemObject(
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            url: json['url'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            color: json['color'] as String?,
+            default_: json['default'] as bool?,
+            archivedBy: json['archived_by'] != null
+                ? SimpleUser.fromJson(
+                    json['archived_by'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (url case final value?) 'url': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (color case final value?) 'color': value,
-    if (default_ case final value?) 'default': value,
-    if (archivedBy case final value?) 'archived_by': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (url case final value?) 'url': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (color case final value?) 'color': value,
+        if (default_ case final value?) 'default': value,
+        if (archivedBy case final value?) 'archived_by': value.toJson(),
+      };
 }
 
 sealed class IssueLabelsItem extends SdkUnion {
   const IssueLabelsItem();
   factory IssueLabelsItem.fromJson(Object? json) {
-    if (json is String) { return IssueLabelsItemString(json); }
+    if (json is String) {
+      return IssueLabelsItemString(json);
+    }
     try {
-      return IssueLabelsItemObjectModel(IssueLabelsItemObject.fromJson(json as Map<String, dynamic>));
+      return IssueLabelsItemObjectModel(
+          IssueLabelsItemObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for IssueLabelsItem");
   }
@@ -94,11 +114,13 @@ sealed class IssueLabelsItem extends SdkUnion {
 final class IssueLabelsItemString extends IssueLabelsItem {
   final String value;
   const IssueLabelsItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssueLabelsItemObjectModel extends IssueLabelsItem {
   final IssueLabelsItemObject value;
   const IssueLabelsItemObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

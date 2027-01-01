@@ -6,13 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The state of the status.
 final class ReposCreateCommitStatusRequestBodyState {
-
   final String value;
 
   const ReposCreateCommitStatusRequestBodyState._(this.value);
 
   factory ReposCreateCommitStatusRequestBodyState.fromJson(String value) =>
-    ReposCreateCommitStatusRequestBodyState._(value);
+      ReposCreateCommitStatusRequestBodyState._(value);
 
   static const error = ReposCreateCommitStatusRequestBodyState._('error');
   static const failure = ReposCreateCommitStatusRequestBodyState._('failure');
@@ -21,71 +20,95 @@ final class ReposCreateCommitStatusRequestBodyState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
-
-  @override bool operator ==(Object other) => other is ReposCreateCommitStatusRequestBodyState && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem {
-
-  final String value;
-
-  const SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(this.value);
-
-  factory SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem.fromJson(String value) =>
-    SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(value);
-
-  static const noTextTerms = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('no_text_terms');
-  static const quotedText = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('quoted_text');
-  static const nonIssueTarget = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('non_issue_target');
-  static const orBooleanNotSupported =
-    SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('or_boolean_not_supported');
-  static const noAccessibleRepos =
-    SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('no_accessible_repos');
-  static const serverError = SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('server_error');
-  static const onlyNonSemanticFieldsRequested =
-    SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('only_non_semantic_fields_requested');
-  static const serviceUnavailable =
-    SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._('service_unavailable');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem && other.value == value;
+      other is ReposCreateCommitStatusRequestBodyState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem {
+  final String value;
+
+  const SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+      this.value);
+
+  factory SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem.fromJson(
+          String value) =>
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(value);
+
+  static const noTextTerms =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'no_text_terms');
+  static const quotedText =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'quoted_text');
+  static const nonIssueTarget =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'non_issue_target');
+  static const orBooleanNotSupported =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'or_boolean_not_supported');
+  static const noAccessibleRepos =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'no_accessible_repos');
+  static const serverError =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'server_error');
+  static const onlyNonSemanticFieldsRequested =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'only_non_semantic_fields_requested');
+  static const serviceUnavailable =
+      SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem._(
+          'service_unavailable');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of search that was performed. Possible values are `lexical`, `semantic`, or `hybrid`.
 final class SearchIssuesAndPullRequestsResponseSearchType {
-
   final String value;
 
   const SearchIssuesAndPullRequestsResponseSearchType._(this.value);
 
-  factory SearchIssuesAndPullRequestsResponseSearchType.fromJson(String value) =>
-    SearchIssuesAndPullRequestsResponseSearchType._(value);
+  factory SearchIssuesAndPullRequestsResponseSearchType.fromJson(
+          String value) =>
+      SearchIssuesAndPullRequestsResponseSearchType._(value);
 
-  static const lexical = SearchIssuesAndPullRequestsResponseSearchType._('lexical');
-  static const semantic = SearchIssuesAndPullRequestsResponseSearchType._('semantic');
-  static const hybrid = SearchIssuesAndPullRequestsResponseSearchType._('hybrid');
+  static const lexical =
+      SearchIssuesAndPullRequestsResponseSearchType._('lexical');
+  static const semantic =
+      SearchIssuesAndPullRequestsResponseSearchType._('semantic');
+  static const hybrid =
+      SearchIssuesAndPullRequestsResponseSearchType._('hybrid');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SearchIssuesAndPullRequestsResponseSearchType && other.value == value;
+  bool operator ==(Object other) =>
+      other is SearchIssuesAndPullRequestsResponseSearchType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The notification setting the team has chosen. Editing teams without specifying this parameter leaves
@@ -93,37 +116,43 @@ final class SearchIssuesAndPullRequestsResponseSearchType {
 ///  * `notifications_enabled` - team members receive notifications when the team is @mentioned.
 ///  * `notifications_disabled` - no one receives notifications.
 final class TeamsUpdateLegacyRequestBodyNotificationSetting {
-
   final String value;
 
   const TeamsUpdateLegacyRequestBodyNotificationSetting._(this.value);
 
-  factory TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(String value) =>
-    TeamsUpdateLegacyRequestBodyNotificationSetting._(value);
+  factory TeamsUpdateLegacyRequestBodyNotificationSetting.fromJson(
+          String value) =>
+      TeamsUpdateLegacyRequestBodyNotificationSetting._(value);
 
-  static const notificationsEnabled = TeamsUpdateLegacyRequestBodyNotificationSetting._('notifications_enabled');
-  static const notificationsDisabled = TeamsUpdateLegacyRequestBodyNotificationSetting._('notifications_disabled');
+  static const notificationsEnabled =
+      TeamsUpdateLegacyRequestBodyNotificationSetting._(
+          'notifications_enabled');
+  static const notificationsDisabled =
+      TeamsUpdateLegacyRequestBodyNotificationSetting._(
+          'notifications_disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is TeamsUpdateLegacyRequestBodyNotificationSetting && other.value == value;
+  bool operator ==(Object other) =>
+      other is TeamsUpdateLegacyRequestBodyNotificationSetting &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// **Closing down notice**. The permission that new repositories will be added to the team with when none is specified.
 final class TeamsUpdateLegacyRequestBodyPermission {
-
   final String value;
 
   const TeamsUpdateLegacyRequestBodyPermission._(this.value);
 
   factory TeamsUpdateLegacyRequestBodyPermission.fromJson(String value) =>
-    TeamsUpdateLegacyRequestBodyPermission._(value);
+      TeamsUpdateLegacyRequestBodyPermission._(value);
 
   static const pull = TeamsUpdateLegacyRequestBodyPermission._('pull');
   static const push = TeamsUpdateLegacyRequestBodyPermission._('push');
@@ -131,12 +160,15 @@ final class TeamsUpdateLegacyRequestBodyPermission {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsUpdateLegacyRequestBodyPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsUpdateLegacyRequestBodyPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact.
@@ -147,101 +179,123 @@ final class TeamsUpdateLegacyRequestBodyPermission {
 /// **For a parent or child team:**
 ///  * `closed` - visible to all members of this organization.
 final class TeamsUpdateLegacyRequestBodyPrivacy {
-
   final String value;
 
   const TeamsUpdateLegacyRequestBodyPrivacy._(this.value);
 
-  factory TeamsUpdateLegacyRequestBodyPrivacy.fromJson(String value) => TeamsUpdateLegacyRequestBodyPrivacy._(value);
+  factory TeamsUpdateLegacyRequestBodyPrivacy.fromJson(String value) =>
+      TeamsUpdateLegacyRequestBodyPrivacy._(value);
 
   static const secret = TeamsUpdateLegacyRequestBodyPrivacy._('secret');
   static const closed = TeamsUpdateLegacyRequestBodyPrivacy._('closed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsUpdateLegacyRequestBodyPrivacy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsUpdateLegacyRequestBodyPrivacy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role that this user should have in the team.
 final class TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole {
-
   final String value;
 
   const TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._(this.value);
 
-  factory TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson(String value) =>
-    TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._(value);
+  factory TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole.fromJson(
+          String value) =>
+      TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._(value);
 
-  static const member = TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._('member');
-  static const maintainer = TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._('maintainer');
+  static const member =
+      TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._('member');
+  static const maintainer =
+      TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole._('maintainer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole && other.value == value;
+      other is TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The permission to grant the team on this repository. If no permission is specified, the team's `permission`
 /// attribute will be used to determine what permission to grant the team on this repository.
 final class TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission {
-
   final String value;
 
-  const TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._(this.value);
+  const TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._(
+      this.value);
 
-  factory TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson(String value) =>
-    TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._(value);
+  factory TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission.fromJson(
+          String value) =>
+      TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._(value);
 
-  static const pull = TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('pull');
-  static const push = TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('push');
-  static const admin = TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('admin');
+  static const pull =
+      TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('pull');
+  static const push =
+      TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('push');
+  static const admin =
+      TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission._('admin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission && other.value == value;
+      other is TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Denotes whether an email is publicly visible.
 final class UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility {
-
   final String value;
 
-  const UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(this.value);
+  const UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(
+      this.value);
 
-  factory UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility.fromJson(String value) =>
-    UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(value);
+  factory UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility.fromJson(
+          String value) =>
+      UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(
+          value);
 
-  static const public = UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._('public');
-  static const private = UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._('private');
+  static const public =
+      UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(
+          'public');
+  static const private =
+      UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility._(
+          'private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility && other.value == value;
+      other
+          is UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -249,29 +303,39 @@ final class UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibil
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage {
-
   final String value;
 
-  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._(this.value);
+  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._(
+      this.value);
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage.fromJson(String value) =>
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._(value);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage.fromJson(
+          String value) =>
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage
+          ._(value);
 
-  static const prBody = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._('PR_BODY');
-  static const prTitle = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._('PR_TITLE');
-  static const blank = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage._('BLANK');
+  static const prBody =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage
+          ._('PR_BODY');
+  static const prTitle =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage
+          ._('PR_TITLE');
+  static const blank =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage
-      && other.value == value;
+      other
+          is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit title.
@@ -279,53 +343,68 @@ final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesIte
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle {
-
   final String value;
 
-  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle._(this.value);
+  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle._(
+      this.value);
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle.fromJson(String value) =>
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle._(value);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle.fromJson(
+          String value) =>
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle
+          ._(value);
 
-  static const prTitle = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle
+          ._('PR_TITLE');
+  static const mergeMessage =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle
+          ._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle
-      && other.value == value;
+      other
+          is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy controlling who can create pull requests: all or collaborators_only.
 final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy {
-
   final String value;
 
-  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy._(this.value);
+  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy._(
+      this.value);
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy.fromJson(String value) =>
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy._(value);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy.fromJson(
+          String value) =>
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy
+          ._(value);
 
-  static const all = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy._('all');
+  static const all =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy
+          ._('all');
   static const collaboratorsOnly =
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy._('collaborators_only');
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy
+          ._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy
-      && other.value == value;
+      other
+          is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

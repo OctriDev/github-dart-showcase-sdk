@@ -32,28 +32,35 @@ class TeamRepositoryPermissions implements SdkJsonModel {
     Object? triage = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
-  }) => TeamRepositoryPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-  );
+  }) =>
+      TeamRepositoryPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+      );
 
-  factory TeamRepositoryPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamRepositoryPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-  ), json);
+  factory TeamRepositoryPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamRepositoryPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-  };
+        'admin': admin,
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+      };
 }

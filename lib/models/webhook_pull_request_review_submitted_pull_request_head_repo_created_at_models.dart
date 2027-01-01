@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_review_submitted_pull_request_head_repo_created_at.dart';
 
-sealed class WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt {
   final int value;
-  const WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewSubmittedPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -22,13 +22,13 @@ import '../types.dart';
 /// [after] A cursor, as given in the [Link
 ///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
 ///   If specified, the query only searches for results after this cursor.
-Future<CopilotSpacesListForOrgResponse>
-    copilotSpacesListForOrg(ClientConfig config,
-        {required String org,
-        int? perPage,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<CopilotSpacesListForOrgResponse> copilotSpacesListForOrg(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
@@ -38,11 +38,14 @@ Future<CopilotSpacesListForOrgResponse>
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'copilotSpacesListForOrg',
-          fromJsonRaw: (value) => CopilotSpacesListForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotSpacesListForOrgResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -70,7 +73,8 @@ Future<CopilotSpace> copilotSpacesCreateForOrg(ClientConfig config,
     String? description,
     String? generalInstructions,
     CopilotSpacesCreateForOrgRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
     RequestOptions? requestOptions}) async {
   if (generalInstructions != null) {
     validateLength('general_instructions', generalInstructions, max: 4000);
@@ -87,12 +91,16 @@ Future<CopilotSpace> copilotSpacesCreateForOrg(ClientConfig config,
             'resources_attributes': SdkUtils.optional(resourcesAttributes)
           },
           operationId: 'copilotSpacesCreateForOrg',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -110,17 +118,19 @@ Future<CopilotSpace> copilotSpacesGetForOrg(ClientConfig config,
     {required String org,
     required int spaceNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpace>('GET',
+  return (await sdkRequest<CopilotSpace>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           operationId: 'copilotSpacesGetForOrg',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -149,13 +159,15 @@ Future<CopilotSpace> copilotSpacesUpdateForOrg(ClientConfig config,
     String? description,
     String? generalInstructions,
     CopilotSpacesUpdateForOrgRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
     RequestOptions? requestOptions}) async {
   if (generalInstructions != null) {
     validateLength('general_instructions', generalInstructions, max: 4000);
   }
 
-  return (await sdkRequest<CopilotSpace>('PUT',
+  return (await sdkRequest<CopilotSpace>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
@@ -167,12 +179,16 @@ Future<CopilotSpace> copilotSpacesUpdateForOrg(ClientConfig config,
             'resources_attributes': SdkUtils.optional(resourcesAttributes)
           },
           operationId: 'copilotSpacesUpdateForOrg',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -191,7 +207,8 @@ Future<void> copilotSpacesDeleteForOrg(ClientConfig config,
     {required String org,
     required int spaceNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
@@ -199,9 +216,10 @@ Future<void> copilotSpacesDeleteForOrg(ClientConfig config,
           operationId: 'copilotSpacesDeleteForOrg',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -220,17 +238,20 @@ Future<CopilotSpacesListCollaboratorsForOrgResponse>
         {required String org,
         required int spaceNumber,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpacesListCollaboratorsForOrgResponse>('GET',
+  return (await sdkRequest<CopilotSpacesListCollaboratorsForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           operationId: 'copilotSpacesListCollaboratorsForOrg',
-          fromJsonRaw: (value) => CopilotSpacesListCollaboratorsForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpacesListCollaboratorsForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -247,15 +268,16 @@ Future<CopilotSpacesListCollaboratorsForOrgResponse>
 /// [actorIdentifier] The username (for users) or team slug (for teams). The
 ///   numeric ID of a user or team is also accepted.
 /// [role] The role to grant to the collaborator.
-Future<CopilotSpaceCollaborator>
-    copilotSpacesAddCollaboratorForOrg(ClientConfig config,
-        {required String org,
-        required int spaceNumber,
-        required CopilotSpacesAddCollaboratorForOrgRequestBodyActorType actorType,
-        required String actorIdentifier,
-        required CopilotSpacesAddCollaboratorForOrgRequestBodyRole role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceCollaborator>('POST',
+Future<CopilotSpaceCollaborator> copilotSpacesAddCollaboratorForOrg(
+    ClientConfig config,
+    {required String org,
+    required int spaceNumber,
+    required CopilotSpacesAddCollaboratorForOrgRequestBodyActorType actorType,
+    required String actorIdentifier,
+    required CopilotSpacesAddCollaboratorForOrgRequestBodyRole role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceCollaborator>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
@@ -268,9 +290,12 @@ Future<CopilotSpaceCollaborator>
           fromJsonRaw: (value) => CopilotSpaceCollaborator.fromJson(value),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -288,15 +313,16 @@ Future<CopilotSpaceCollaborator>
 ///   numeric ID of a user or team is also accepted.
 /// [role] The new role to grant to the collaborator. Use `no_access` to remove
 ///   the collaborator.
-Future<CopilotSpaceCollaborator>
-    copilotSpacesUpdateCollaboratorForOrg(ClientConfig config,
-        {required String org,
-        required int spaceNumber,
-        required CopilotSpacesUpdateCollaboratorForOrgActorType actorType,
-        required String actorIdentifier,
-        required CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceCollaborator>('PUT',
+Future<CopilotSpaceCollaborator> copilotSpacesUpdateCollaboratorForOrg(
+    ClientConfig config,
+    {required String org,
+    required int spaceNumber,
+    required CopilotSpacesUpdateCollaboratorForOrgActorType actorType,
+    required String actorIdentifier,
+    required CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceCollaborator>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
               '/${SdkUtils.pathSegment('actor_type', actorType)}'
@@ -307,9 +333,12 @@ Future<CopilotSpaceCollaborator>
           fromJsonRaw: (value) => CopilotSpaceCollaborator.fromJson(value),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -331,7 +360,8 @@ Future<void> copilotSpacesRemoveCollaboratorForOrg(ClientConfig config,
     required CopilotSpacesRemoveCollaboratorForOrgActorType actorType,
     required String actorIdentifier,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
               '/${SdkUtils.pathSegment('actor_type', actorType)}'
@@ -341,9 +371,9 @@ Future<void> copilotSpacesRemoveCollaboratorForOrg(ClientConfig config,
           operationId: 'copilotSpacesRemoveCollaboratorForOrg',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -360,17 +390,20 @@ Future<CopilotSpacesListResourcesForOrgResponse>
         {required String org,
         required int spaceNumber,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpacesListResourcesForOrgResponse>('GET',
+  return (await sdkRequest<CopilotSpacesListResourcesForOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           operationId: 'copilotSpacesListResourcesForOrg',
-          fromJsonRaw: (value) => CopilotSpacesListResourcesForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpacesListResourcesForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -387,25 +420,31 @@ Future<CopilotSpacesListResourcesForOrgResponse>
 /// [spaceNumber] The unique identifier of the Copilot Space.
 /// [resourceType] The type of resource to create.
 /// [metadata] Resource-specific metadata.
-Future<CopilotSpaceResource>
-    copilotSpacesCreateResourceForOrg(ClientConfig config,
-        {required String org,
-        required int spaceNumber,
-        required CopilotSpacesCreateResourceForOrgRequestBodyResourceType resourceType,
-        required Map<String, Object?> metadata,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('POST',
+Future<CopilotSpaceResource> copilotSpacesCreateResourceForOrg(
+    ClientConfig config,
+    {required String org,
+    required int spaceNumber,
+    required CopilotSpacesCreateResourceForOrgRequestBodyResourceType
+        resourceType,
+    required Map<String, Object?> metadata,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceResource>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           body: {'resource_type': resourceType, 'metadata': metadata},
           operationId: 'copilotSpacesCreateResourceForOrg',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -424,18 +463,20 @@ Future<CopilotSpaceResource> copilotSpacesGetResourceForOrg(ClientConfig config,
     required int spaceNumber,
     required int spaceResourceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('GET',
+  return (await sdkRequest<CopilotSpaceResource>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           operationId: 'copilotSpacesGetResourceForOrg',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -449,26 +490,31 @@ Future<CopilotSpaceResource> copilotSpacesGetResourceForOrg(ClientConfig config,
 /// [spaceNumber] The unique identifier of the Copilot Space.
 /// [spaceResourceId] The unique identifier of the resource.
 /// [metadata] Updated resource-specific metadata.
-Future<CopilotSpaceResource>
-    copilotSpacesUpdateResourceForOrg(ClientConfig config,
-        {required String org,
-        required int spaceNumber,
-        required int spaceResourceId,
-        Map<String, Object?>? metadata,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('PUT',
+Future<CopilotSpaceResource> copilotSpacesUpdateResourceForOrg(
+    ClientConfig config,
+    {required String org,
+    required int spaceNumber,
+    required int spaceResourceId,
+    Map<String, Object?>? metadata,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceResource>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'copilotSpacesUpdateResourceForOrg',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -487,7 +533,8 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
     required int spaceNumber,
     required int spaceResourceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
@@ -496,9 +543,9 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
           operationId: 'copilotSpacesDeleteResourceForOrg',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -515,13 +562,13 @@ Future<void> copilotSpacesDeleteResourceForOrg(ClientConfig config,
 /// [after] A cursor, as given in the [Link
 ///   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
 ///   If specified, the query only searches for results after this cursor.
-Future<CopilotSpacesListForUserResponse>
-    copilotSpacesListForUser(ClientConfig config,
-        {required String username,
-        int? perPage,
-        String? before,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<CopilotSpacesListForUserResponse> copilotSpacesListForUser(
+    ClientConfig config,
+    {required String username,
+    int? perPage,
+    String? before,
+    String? after,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
@@ -531,11 +578,14 @@ Future<CopilotSpacesListForUserResponse>
           config: config,
           query: {'per_page': perPage, 'before': before, 'after': after},
           operationId: 'copilotSpacesListForUser',
-          fromJsonRaw: (value) => CopilotSpacesListForUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CopilotSpacesListForUserResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -559,7 +609,8 @@ Future<CopilotSpace> copilotSpacesCreateForUser(ClientConfig config,
     String? description,
     String? generalInstructions,
     CopilotSpacesCreateForUserRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
     RequestOptions? requestOptions}) async {
   if (generalInstructions != null) {
     validateLength('general_instructions', generalInstructions, max: 4000);
@@ -576,12 +627,16 @@ Future<CopilotSpace> copilotSpacesCreateForUser(ClientConfig config,
             'resources_attributes': SdkUtils.optional(resourcesAttributes)
           },
           operationId: 'copilotSpacesCreateForUser',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -597,17 +652,19 @@ Future<CopilotSpace> copilotSpacesGetForUser(ClientConfig config,
     {required String username,
     required int spaceNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpace>('GET',
+  return (await sdkRequest<CopilotSpace>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
           operationId: 'copilotSpacesGetForUser',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -632,13 +689,15 @@ Future<CopilotSpace> copilotSpacesUpdateForUser(ClientConfig config,
     String? description,
     String? generalInstructions,
     CopilotSpacesUpdateForUserRequestBodyBaseRole? baseRole,
-    List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+    List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?
+        resourcesAttributes,
     RequestOptions? requestOptions}) async {
   if (generalInstructions != null) {
     validateLength('general_instructions', generalInstructions, max: 4000);
   }
 
-  return (await sdkRequest<CopilotSpace>('PUT',
+  return (await sdkRequest<CopilotSpace>(
+          'PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
@@ -650,12 +709,16 @@ Future<CopilotSpace> copilotSpacesUpdateForUser(ClientConfig config,
             'resources_attributes': SdkUtils.optional(resourcesAttributes)
           },
           operationId: 'copilotSpacesUpdateForUser',
-          fromJsonRaw: (value) => CopilotSpace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -670,7 +733,8 @@ Future<void> copilotSpacesDeleteForUser(ClientConfig config,
     {required String username,
     required int spaceNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}',
           config: config,
@@ -678,9 +742,10 @@ Future<void> copilotSpacesDeleteForUser(ClientConfig config,
           operationId: 'copilotSpacesDeleteForUser',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -697,17 +762,20 @@ Future<CopilotSpacesListCollaboratorsForUserResponse>
         {required String username,
         required int spaceNumber,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpacesListCollaboratorsForUserResponse>('GET',
+  return (await sdkRequest<CopilotSpacesListCollaboratorsForUserResponse>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
           operationId: 'copilotSpacesListCollaboratorsForUser',
-          fromJsonRaw: (value) => CopilotSpacesListCollaboratorsForUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpacesListCollaboratorsForUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -722,15 +790,16 @@ Future<CopilotSpacesListCollaboratorsForUserResponse>
 /// [actorIdentifier] The username of the collaborator. The numeric user ID is
 ///   also accepted.
 /// [role] The role to grant to the collaborator.
-Future<CopilotSpaceCollaborator>
-    copilotSpacesAddCollaboratorForUser(ClientConfig config,
-        {required String username,
-        required int spaceNumber,
-        required CopilotSpacesAddCollaboratorForUserRequestBodyActorType actorType,
-        required String actorIdentifier,
-        required CopilotSpacesAddCollaboratorForUserRequestBodyRole role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceCollaborator>('POST',
+Future<CopilotSpaceCollaborator> copilotSpacesAddCollaboratorForUser(
+    ClientConfig config,
+    {required String username,
+    required int spaceNumber,
+    required CopilotSpacesAddCollaboratorForUserRequestBodyActorType actorType,
+    required String actorIdentifier,
+    required CopilotSpacesAddCollaboratorForUserRequestBodyRole role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceCollaborator>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators',
           config: config,
@@ -743,9 +812,12 @@ Future<CopilotSpaceCollaborator>
           fromJsonRaw: (value) => CopilotSpaceCollaborator.fromJson(value),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -762,15 +834,16 @@ Future<CopilotSpaceCollaborator>
 ///   also accepted.
 /// [role] The new role to grant to the collaborator. Use `no_access` to remove
 ///   the collaborator.
-Future<CopilotSpaceCollaborator>
-    copilotSpacesUpdateCollaboratorForUser(ClientConfig config,
-        {required String username,
-        required int spaceNumber,
-        required CopilotSpacesUpdateCollaboratorForUserActorType actorType,
-        required String actorIdentifier,
-        required CopilotSpacesUpdateCollaboratorForUserRequestBodyRole role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceCollaborator>('PUT',
+Future<CopilotSpaceCollaborator> copilotSpacesUpdateCollaboratorForUser(
+    ClientConfig config,
+    {required String username,
+    required int spaceNumber,
+    required CopilotSpacesUpdateCollaboratorForUserActorType actorType,
+    required String actorIdentifier,
+    required CopilotSpacesUpdateCollaboratorForUserRequestBodyRole role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceCollaborator>(
+          'PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
               '/${SdkUtils.pathSegment('actor_type', actorType)}'
@@ -781,9 +854,12 @@ Future<CopilotSpaceCollaborator>
           fromJsonRaw: (value) => CopilotSpaceCollaborator.fromJson(value),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -804,7 +880,8 @@ Future<void> copilotSpacesRemoveCollaboratorForUser(ClientConfig config,
     required CopilotSpacesRemoveCollaboratorForUserActorType actorType,
     required String actorIdentifier,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/collaborators'
               '/${SdkUtils.pathSegment('actor_type', actorType)}'
@@ -814,9 +891,9 @@ Future<void> copilotSpacesRemoveCollaboratorForUser(ClientConfig config,
           operationId: 'copilotSpacesRemoveCollaboratorForUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -831,17 +908,20 @@ Future<CopilotSpacesListResourcesForUserResponse>
         {required String username,
         required int spaceNumber,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpacesListResourcesForUserResponse>('GET',
+  return (await sdkRequest<CopilotSpacesListResourcesForUserResponse>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           operationId: 'copilotSpacesListResourcesForUser',
-          fromJsonRaw: (value) => CopilotSpacesListResourcesForUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpacesListResourcesForUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -856,25 +936,31 @@ Future<CopilotSpacesListResourcesForUserResponse>
 /// [spaceNumber] The unique identifier of the Copilot Space.
 /// [resourceType] The type of resource to create.
 /// [metadata] Resource-specific metadata.
-Future<CopilotSpaceResource>
-    copilotSpacesCreateResourceForUser(ClientConfig config,
-        {required String username,
-        required int spaceNumber,
-        required CopilotSpacesCreateResourceForUserRequestBodyResourceType resourceType,
-        required Map<String, Object?> metadata,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('POST',
+Future<CopilotSpaceResource> copilotSpacesCreateResourceForUser(
+    ClientConfig config,
+    {required String username,
+    required int spaceNumber,
+    required CopilotSpacesCreateResourceForUserRequestBodyResourceType
+        resourceType,
+    required Map<String, Object?> metadata,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceResource>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources',
           config: config,
           body: {'resource_type': resourceType, 'metadata': metadata},
           operationId: 'copilotSpacesCreateResourceForUser',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -886,24 +972,26 @@ Future<CopilotSpaceResource>
 /// [username] The handle for the GitHub user account.
 /// [spaceNumber] The unique identifier of the Copilot Space.
 /// [spaceResourceId] The unique identifier of the resource.
-Future<CopilotSpaceResource>
-    copilotSpacesGetResourceForUser(ClientConfig config,
-        {required String username,
-        required int spaceNumber,
-        required int spaceResourceId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('GET',
+Future<CopilotSpaceResource> copilotSpacesGetResourceForUser(
+    ClientConfig config,
+    {required String username,
+    required int spaceNumber,
+    required int spaceResourceId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceResource>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           operationId: 'copilotSpacesGetResourceForUser',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -915,26 +1003,31 @@ Future<CopilotSpaceResource>
 /// [spaceNumber] The unique identifier of the Copilot Space.
 /// [spaceResourceId] The unique identifier of the resource.
 /// [metadata] Updated resource-specific metadata.
-Future<CopilotSpaceResource>
-    copilotSpacesUpdateResourceForUser(ClientConfig config,
-        {required String username,
-        required int spaceNumber,
-        required int spaceResourceId,
-        Map<String, Object?>? metadata,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CopilotSpaceResource>('PUT',
+Future<CopilotSpaceResource> copilotSpacesUpdateResourceForUser(
+    ClientConfig config,
+    {required String username,
+    required int spaceNumber,
+    required int spaceResourceId,
+    Map<String, Object?>? metadata,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CopilotSpaceResource>(
+          'PUT',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
           config: config,
           body: {'metadata': SdkUtils.optional(metadata)},
           operationId: 'copilotSpacesUpdateResourceForUser',
-          fromJsonRaw: (value) => CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CopilotSpaceResource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -951,7 +1044,8 @@ Future<void> copilotSpacesDeleteResourceForUser(ClientConfig config,
     required int spaceNumber,
     required int spaceResourceId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/copilot-spaces'
               '/${SdkUtils.pathSegment('space_number', spaceNumber)}/resources'
               '/${SdkUtils.pathSegment('space_resource_id', spaceResourceId)}',
@@ -960,8 +1054,8 @@ Future<void> copilotSpacesDeleteResourceForUser(ClientConfig config,
           operationId: 'copilotSpacesDeleteResourceForUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -6,8 +6,13 @@ part of 'gists.dart';
 sealed class GistsCreateBodyPublic extends SdkUnion {
   const GistsCreateBodyPublic();
   factory GistsCreateBodyPublic.fromJson(Object? json) {
-    if (json is bool) { return GistsCreateBodyPublicBool(json); }
-    try { return GistsCreateBodyPublicPresetModel(GistsCreateBodyPublicPreset.fromJson(json as String)); } catch (_) {}
+    if (json is bool) {
+      return GistsCreateBodyPublicBool(json);
+    }
+    try {
+      return GistsCreateBodyPublicPresetModel(
+          GistsCreateBodyPublicPreset.fromJson(json as String));
+    } catch (_) {}
     throw FormatException("No variant matched for GistsCreateBodyPublic");
   }
 }
@@ -15,11 +20,13 @@ sealed class GistsCreateBodyPublic extends SdkUnion {
 final class GistsCreateBodyPublicBool extends GistsCreateBodyPublic {
   final bool value;
   const GistsCreateBodyPublicBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class GistsCreateBodyPublicPresetModel extends GistsCreateBodyPublic {
   final GistsCreateBodyPublicPreset value;
   const GistsCreateBodyPublicPresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

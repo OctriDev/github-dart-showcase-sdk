@@ -6,9 +6,11 @@ part of 'shared_pull.dart';
 class PullRequestSimpleHead implements SdkJsonModel {
   final String label;
   final String ref;
+
   /// A repository on GitHub.
   final Repository repo;
   final String sha;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
 
@@ -34,41 +36,54 @@ class PullRequestSimpleHead implements SdkJsonModel {
     Object? repo = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => PullRequestSimpleHead(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as Repository,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-  );
+  }) =>
+      PullRequestSimpleHead(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        repo: identical(repo, sdkOmittedValue) ? this.repo : repo as Repository,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+      );
 
-  factory PullRequestSimpleHead.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestSimpleHead(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    repo: sdkRequired<Repository>(
-      json['repo'] != null ? Repository.fromJson(json['repo'] as Map<String, dynamic>) : null,
-      'repo',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PullRequestSimpleHead.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestSimpleHead(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            repo: sdkRequired<Repository>(
+              json['repo'] != null
+                  ? Repository.fromJson(json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    'ref': ref,
-    'repo': repo.toJson(),
-    'sha': sha,
-    'user': user?.toJson(),
-  };
+        'label': label,
+        'ref': ref,
+        'repo': repo.toJson(),
+        'sha': sha,
+        'user': user?.toJson(),
+      };
 }
 
 class PullRequestSimpleBase implements SdkJsonModel {
   final String label;
   final String ref;
+
   /// A repository on GitHub.
   final Repository repo;
   final String sha;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
 
@@ -94,50 +109,68 @@ class PullRequestSimpleBase implements SdkJsonModel {
     Object? repo = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => PullRequestSimpleBase(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as Repository,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-  );
+  }) =>
+      PullRequestSimpleBase(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        repo: identical(repo, sdkOmittedValue) ? this.repo : repo as Repository,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+      );
 
-  factory PullRequestSimpleBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestSimpleBase(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    repo: sdkRequired<Repository>(
-      json['repo'] != null ? Repository.fromJson(json['repo'] as Map<String, dynamic>) : null,
-      'repo',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PullRequestSimpleBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestSimpleBase(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            repo: sdkRequired<Repository>(
+              json['repo'] != null
+                  ? Repository.fromJson(json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-    'ref': ref,
-    'repo': repo.toJson(),
-    'sha': sha,
-    'user': user?.toJson(),
-  };
+        'label': label,
+        'ref': ref,
+        'repo': repo.toJson(),
+        'sha': sha,
+        'user': user?.toJson(),
+      };
 }
 
 class PullRequestSimpleLinks implements SdkJsonModel {
   /// Hypermedia Link
   final Link comments;
+
   /// Hypermedia Link
   final Link commits;
+
   /// Hypermedia Link
   final Link statuses;
+
   /// Hypermedia Link
   final Link html;
+
   /// Hypermedia Link
   final Link issue;
+
   /// Hypermedia Link
   final Link reviewComments;
+
   /// Hypermedia Link
   final Link reviewComment;
+
   /// Hypermedia Link
   final Link self;
 
@@ -172,57 +205,93 @@ class PullRequestSimpleLinks implements SdkJsonModel {
     Object? reviewComments = sdkOmittedValue,
     Object? reviewComment = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => PullRequestSimpleLinks(
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as Link,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as Link,
-    statuses: identical(statuses, sdkOmittedValue) ? this.statuses : statuses as Link,
-    html: identical(html, sdkOmittedValue) ? this.html : html as Link,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Link,
-    reviewComments: identical(reviewComments, sdkOmittedValue) ? this.reviewComments : reviewComments as Link,
-    reviewComment: identical(reviewComment, sdkOmittedValue) ? this.reviewComment : reviewComment as Link,
-    self: identical(self, sdkOmittedValue) ? this.self : self as Link,
-  );
+  }) =>
+      PullRequestSimpleLinks(
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as Link,
+        commits: identical(commits, sdkOmittedValue)
+            ? this.commits
+            : commits as Link,
+        statuses: identical(statuses, sdkOmittedValue)
+            ? this.statuses
+            : statuses as Link,
+        html: identical(html, sdkOmittedValue) ? this.html : html as Link,
+        issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Link,
+        reviewComments: identical(reviewComments, sdkOmittedValue)
+            ? this.reviewComments
+            : reviewComments as Link,
+        reviewComment: identical(reviewComment, sdkOmittedValue)
+            ? this.reviewComment
+            : reviewComment as Link,
+        self: identical(self, sdkOmittedValue) ? this.self : self as Link,
+      );
 
-  factory PullRequestSimpleLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestSimpleLinks(
-    comments: sdkRequired<Link>(
-      json['comments'] != null ? Link.fromJson(json['comments'] as Map<String, dynamic>) : null,
-      'comments',
-    ),
-    commits: sdkRequired<Link>(
-      json['commits'] != null ? Link.fromJson(json['commits'] as Map<String, dynamic>) : null,
-      'commits',
-    ),
-    statuses: sdkRequired<Link>(
-      json['statuses'] != null ? Link.fromJson(json['statuses'] as Map<String, dynamic>) : null,
-      'statuses',
-    ),
-    html: sdkRequired<Link>(json['html'] != null ? Link.fromJson(json['html'] as Map<String, dynamic>) : null, 'html'),
-    issue: sdkRequired<Link>(
-      json['issue'] != null ? Link.fromJson(json['issue'] as Map<String, dynamic>) : null,
-      'issue',
-    ),
-    reviewComments: sdkRequired<Link>(
-      json['review_comments'] != null ? Link.fromJson(json['review_comments'] as Map<String, dynamic>) : null,
-      'review_comments',
-    ),
-    reviewComment: sdkRequired<Link>(
-      json['review_comment'] != null ? Link.fromJson(json['review_comment'] as Map<String, dynamic>) : null,
-      'review_comment',
-    ),
-    self: sdkRequired<Link>(json['self'] != null ? Link.fromJson(json['self'] as Map<String, dynamic>) : null, 'self'),
-  ), json);
+  factory PullRequestSimpleLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestSimpleLinks(
+            comments: sdkRequired<Link>(
+              json['comments'] != null
+                  ? Link.fromJson(json['comments'] as Map<String, dynamic>)
+                  : null,
+              'comments',
+            ),
+            commits: sdkRequired<Link>(
+              json['commits'] != null
+                  ? Link.fromJson(json['commits'] as Map<String, dynamic>)
+                  : null,
+              'commits',
+            ),
+            statuses: sdkRequired<Link>(
+              json['statuses'] != null
+                  ? Link.fromJson(json['statuses'] as Map<String, dynamic>)
+                  : null,
+              'statuses',
+            ),
+            html: sdkRequired<Link>(
+                json['html'] != null
+                    ? Link.fromJson(json['html'] as Map<String, dynamic>)
+                    : null,
+                'html'),
+            issue: sdkRequired<Link>(
+              json['issue'] != null
+                  ? Link.fromJson(json['issue'] as Map<String, dynamic>)
+                  : null,
+              'issue',
+            ),
+            reviewComments: sdkRequired<Link>(
+              json['review_comments'] != null
+                  ? Link.fromJson(
+                      json['review_comments'] as Map<String, dynamic>)
+                  : null,
+              'review_comments',
+            ),
+            reviewComment: sdkRequired<Link>(
+              json['review_comment'] != null
+                  ? Link.fromJson(
+                      json['review_comment'] as Map<String, dynamic>)
+                  : null,
+              'review_comment',
+            ),
+            self: sdkRequired<Link>(
+                json['self'] != null
+                    ? Link.fromJson(json['self'] as Map<String, dynamic>)
+                    : null,
+                'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.toJson(),
-    'commits': commits.toJson(),
-    'statuses': statuses.toJson(),
-    'html': html.toJson(),
-    'issue': issue.toJson(),
-    'review_comments': reviewComments.toJson(),
-    'review_comment': reviewComment.toJson(),
-    'self': self.toJson(),
-  };
+        'comments': comments.toJson(),
+        'commits': commits.toJson(),
+        'statuses': statuses.toJson(),
+        'html': html.toJson(),
+        'issue': issue.toJson(),
+        'review_comments': reviewComments.toJson(),
+        'review_comment': reviewComment.toJson(),
+        'self': self.toJson(),
+      };
 }
 
 class PullRequestSimpleLabelsItem implements SdkJsonModel {
@@ -233,6 +302,7 @@ class PullRequestSimpleLabelsItem implements SdkJsonModel {
   final String description;
   final String color;
   final bool default_;
+
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
 
@@ -267,37 +337,52 @@ class PullRequestSimpleLabelsItem implements SdkJsonModel {
     Object? color = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
     Object? archivedBy = sdkOmittedValue,
-  }) => PullRequestSimpleLabelsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-  );
+  }) =>
+      PullRequestSimpleLabelsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+      );
 
-  factory PullRequestSimpleLabelsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestSimpleLabelsItem(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PullRequestSimpleLabelsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestSimpleLabelsItem(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            color: sdkRequired<String>(json['color'] as String?, 'color'),
+            default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+            archivedBy: json['archived_by'] != null
+                ? SimpleUser.fromJson(
+                    json['archived_by'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'name': name,
-    'description': description,
-    'color': color,
-    'default': default_,
-    'archived_by': archivedBy?.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'name': name,
+        'description': description,
+        'color': color,
+        'default': default_,
+        'archived_by': archivedBy?.toJson(),
+      };
 }

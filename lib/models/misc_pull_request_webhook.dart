@@ -16,17 +16,22 @@ class PullRequestWebhook implements SdkJsonModel {
   final String reviewCommentUrl;
   final String commentsUrl;
   final String statusesUrl;
+
   /// Number uniquely identifying the pull request within its repository.
   final int number;
+
   /// State of this Pull Request. Either `open` or `closed`.
   final PullRequestState state;
   final bool locked;
+
   /// The title of the pull request.
   final String title;
+
   /// A GitHub user.
   final SimpleUser user;
   final String? body;
   final List<PullRequestLabelsItem> labels;
+
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
   final String? activeLockReason;
@@ -35,6 +40,7 @@ class PullRequestWebhook implements SdkJsonModel {
   final String? closedAt;
   final String? mergedAt;
   final String? mergeCommitSha;
+
   /// A GitHub user.
   final NullableSimpleUser? assignee;
   final List<SimpleUser>? assignees;
@@ -43,54 +49,68 @@ class PullRequestWebhook implements SdkJsonModel {
   final PullRequestHead head;
   final PullRequestBase base;
   final PullRequestLinks links;
+
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
+
   /// The status of auto merging a pull request.
   final AutoMerge? autoMerge;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
+
   /// Indicates whether or not the pull request is a draft.
   final bool? draft;
   final bool merged;
   final bool? mergeable;
   final bool? rebaseable;
   final String mergeableState;
+
   /// A GitHub user.
   final NullableSimpleUser? mergedBy;
   final int comments;
   final int reviewComments;
+
   /// Indicates whether maintainers can modify the pull request.
   final bool maintainerCanModify;
   final int commits;
   final int additions;
   final int deletions;
   final int changedFiles;
+
   /// Whether to allow auto-merge for pull requests.
   final bool? allowAutoMerge;
+
   /// Whether to allow updating the pull request's branch.
   final bool? allowUpdateBranch;
+
   /// Whether to delete head branches when pull requests are merged.
   final bool? deleteBranchOnMerge;
+
   /// The default value for a merge commit message.
   /// - `PR_TITLE` - default to the pull request's title.
   /// - `PR_BODY` - default to the pull request's body.
   /// - `BLANK` - default to a blank commit message.
   final PullRequestWebhookMergeCommitMessage? mergeCommitMessage;
+
   /// The default value for a merge commit title.
   /// - `PR_TITLE` - default to the pull request's title.
   /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., "Merge pull request #123 from
   ///   branch-name").
   final PullRequestWebhookMergeCommitTitle? mergeCommitTitle;
+
   /// The default value for a squash merge commit message:
   /// - `PR_BODY` - default to the pull request's body.
   /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
   /// - `BLANK` - default to a blank commit message.
   final PullRequestWebhookSquashMergeCommitMessage? squashMergeCommitMessage;
+
   /// The default value for a squash merge commit title:
   /// - `PR_TITLE` - default to the pull request's title.
   /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
   ///   more than one commit).
   final PullRequestWebhookSquashMergeCommitTitle? squashMergeCommitTitle;
+
   /// Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please
   /// use `squash_merge_commit_title` instead.**
   final bool? useSquashPrTitleAsDefault;
@@ -273,258 +293,430 @@ class PullRequestWebhook implements SdkJsonModel {
     Object? squashMergeCommitMessage = sdkOmittedValue,
     Object? squashMergeCommitTitle = sdkOmittedValue,
     Object? useSquashPrTitleAsDefault = sdkOmittedValue,
-  }) => PullRequestWebhook(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as PullRequestState,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<PullRequestLabelsItem>,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as NullableMilestone?,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as NullableSimpleUser?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    ) ? this.requestedReviewers : requestedReviewers as List<SimpleUser>?,
-    requestedTeams: identical(
-      requestedTeams,
-      sdkOmittedValue,
-    ) ? this.requestedTeams : requestedTeams as List<TeamSimple>?,
-    head: identical(head, sdkOmittedValue) ? this.head : head as PullRequestHead,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestBase,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PullRequestLinks,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation,
-    autoMerge: identical(autoMerge, sdkOmittedValue) ? this.autoMerge : autoMerge as AutoMerge?,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    merged: identical(merged, sdkOmittedValue) ? this.merged : merged as bool,
-    mergeable: identical(mergeable, sdkOmittedValue) ? this.mergeable : mergeable as bool?,
-    rebaseable: identical(rebaseable, sdkOmittedValue) ? this.rebaseable : rebaseable as bool?,
-    mergeableState: identical(mergeableState, sdkOmittedValue) ? this.mergeableState : mergeableState as String,
-    mergedBy: identical(mergedBy, sdkOmittedValue) ? this.mergedBy : mergedBy as NullableSimpleUser?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int,
-    reviewComments: identical(reviewComments, sdkOmittedValue) ? this.reviewComments : reviewComments as int,
-    maintainerCanModify: identical(
-      maintainerCanModify,
-      sdkOmittedValue,
-    ) ? this.maintainerCanModify : maintainerCanModify as bool,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as int,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int,
-    changedFiles: identical(changedFiles, sdkOmittedValue) ? this.changedFiles : changedFiles as int,
-    allowAutoMerge: identical(allowAutoMerge, sdkOmittedValue) ? this.allowAutoMerge : allowAutoMerge as bool?,
-    allowUpdateBranch: identical(
-      allowUpdateBranch,
-      sdkOmittedValue,
-    ) ? this.allowUpdateBranch : allowUpdateBranch as bool?,
-    deleteBranchOnMerge: identical(
-      deleteBranchOnMerge,
-      sdkOmittedValue,
-    ) ? this.deleteBranchOnMerge : deleteBranchOnMerge as bool?,
-    mergeCommitMessage: identical(
-      mergeCommitMessage,
-      sdkOmittedValue,
-    ) ? this.mergeCommitMessage : mergeCommitMessage as PullRequestWebhookMergeCommitMessage?,
-    mergeCommitTitle: identical(
-      mergeCommitTitle,
-      sdkOmittedValue,
-    ) ? this.mergeCommitTitle : mergeCommitTitle as PullRequestWebhookMergeCommitTitle?,
-    squashMergeCommitMessage: identical(
-      squashMergeCommitMessage,
-      sdkOmittedValue,
-    ) ? this.squashMergeCommitMessage : squashMergeCommitMessage as PullRequestWebhookSquashMergeCommitMessage?,
-    squashMergeCommitTitle: identical(
-      squashMergeCommitTitle,
-      sdkOmittedValue,
-    ) ? this.squashMergeCommitTitle : squashMergeCommitTitle as PullRequestWebhookSquashMergeCommitTitle?,
-    useSquashPrTitleAsDefault: identical(
-      useSquashPrTitleAsDefault,
-      sdkOmittedValue,
-    ) ? this.useSquashPrTitleAsDefault : useSquashPrTitleAsDefault as bool?,
-  );
+  }) =>
+      PullRequestWebhook(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        reviewCommentsUrl: identical(
+          reviewCommentsUrl,
+          sdkOmittedValue,
+        )
+            ? this.reviewCommentsUrl
+            : reviewCommentsUrl as String,
+        reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+            ? this.reviewCommentUrl
+            : reviewCommentUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as PullRequestState,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        user: identical(user, sdkOmittedValue) ? this.user : user as SimpleUser,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<PullRequestLabelsItem>,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as NullableMilestone?,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+            ? this.mergeCommitSha
+            : mergeCommitSha as String?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as NullableSimpleUser?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        requestedReviewers: identical(
+          requestedReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewers
+            : requestedReviewers as List<SimpleUser>?,
+        requestedTeams: identical(
+          requestedTeams,
+          sdkOmittedValue,
+        )
+            ? this.requestedTeams
+            : requestedTeams as List<TeamSimple>?,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as PullRequestHead,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestBase,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PullRequestLinks,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation,
+        autoMerge: identical(autoMerge, sdkOmittedValue)
+            ? this.autoMerge
+            : autoMerge as AutoMerge?,
+        stack: identical(stack, sdkOmittedValue)
+            ? this.stack
+            : stack as PullRequestStack?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        merged:
+            identical(merged, sdkOmittedValue) ? this.merged : merged as bool,
+        mergeable: identical(mergeable, sdkOmittedValue)
+            ? this.mergeable
+            : mergeable as bool?,
+        rebaseable: identical(rebaseable, sdkOmittedValue)
+            ? this.rebaseable
+            : rebaseable as bool?,
+        mergeableState: identical(mergeableState, sdkOmittedValue)
+            ? this.mergeableState
+            : mergeableState as String,
+        mergedBy: identical(mergedBy, sdkOmittedValue)
+            ? this.mergedBy
+            : mergedBy as NullableSimpleUser?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int,
+        reviewComments: identical(reviewComments, sdkOmittedValue)
+            ? this.reviewComments
+            : reviewComments as int,
+        maintainerCanModify: identical(
+          maintainerCanModify,
+          sdkOmittedValue,
+        )
+            ? this.maintainerCanModify
+            : maintainerCanModify as bool,
+        commits:
+            identical(commits, sdkOmittedValue) ? this.commits : commits as int,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int,
+        changedFiles: identical(changedFiles, sdkOmittedValue)
+            ? this.changedFiles
+            : changedFiles as int,
+        allowAutoMerge: identical(allowAutoMerge, sdkOmittedValue)
+            ? this.allowAutoMerge
+            : allowAutoMerge as bool?,
+        allowUpdateBranch: identical(
+          allowUpdateBranch,
+          sdkOmittedValue,
+        )
+            ? this.allowUpdateBranch
+            : allowUpdateBranch as bool?,
+        deleteBranchOnMerge: identical(
+          deleteBranchOnMerge,
+          sdkOmittedValue,
+        )
+            ? this.deleteBranchOnMerge
+            : deleteBranchOnMerge as bool?,
+        mergeCommitMessage: identical(
+          mergeCommitMessage,
+          sdkOmittedValue,
+        )
+            ? this.mergeCommitMessage
+            : mergeCommitMessage as PullRequestWebhookMergeCommitMessage?,
+        mergeCommitTitle: identical(
+          mergeCommitTitle,
+          sdkOmittedValue,
+        )
+            ? this.mergeCommitTitle
+            : mergeCommitTitle as PullRequestWebhookMergeCommitTitle?,
+        squashMergeCommitMessage: identical(
+          squashMergeCommitMessage,
+          sdkOmittedValue,
+        )
+            ? this.squashMergeCommitMessage
+            : squashMergeCommitMessage
+                as PullRequestWebhookSquashMergeCommitMessage?,
+        squashMergeCommitTitle: identical(
+          squashMergeCommitTitle,
+          sdkOmittedValue,
+        )
+            ? this.squashMergeCommitTitle
+            : squashMergeCommitTitle
+                as PullRequestWebhookSquashMergeCommitTitle?,
+        useSquashPrTitleAsDefault: identical(
+          useSquashPrTitleAsDefault,
+          sdkOmittedValue,
+        )
+            ? this.useSquashPrTitleAsDefault
+            : useSquashPrTitleAsDefault as bool?,
+      );
 
-  factory PullRequestWebhook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestWebhook(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<PullRequestState>(
-      json['state'] != null ? PullRequestState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    user: sdkRequired<SimpleUser>(
-      json['user'] != null ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    body: json['body'] as String?,
-    labels: sdkRequired<List<PullRequestLabelsItem>>(
-      (json['labels'] as List?)?.map((e) => PullRequestLabelsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-    milestone: json['milestone'] != null ? NullableMilestone.fromJson(json['milestone'] as Map<String, dynamic>) : null,
-    activeLockReason: json['active_lock_reason'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    closedAt: json['closed_at'] as String?,
-    mergedAt: json['merged_at'] as String?,
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    assignee: json['assignee'] != null ? NullableSimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    requestedReviewers: (json['requested_reviewers'] as List?)?.map(
-      (e) => SimpleUser.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    requestedTeams: (json['requested_teams'] as List?)?.map(
-      (e) => TeamSimple.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    head: sdkRequired<PullRequestHead>(
-      json['head'] != null ? PullRequestHead.fromJson(json['head'] as Map<String, dynamic>) : null,
-      'head',
-    ),
-    base: sdkRequired<PullRequestBase>(
-      json['base'] != null ? PullRequestBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    links: sdkRequired<PullRequestLinks>(
-      json['_links'] != null ? PullRequestLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    authorAssociation: sdkRequired<AuthorAssociation>(
-      json['author_association'] != null ? AuthorAssociation.fromJson(json['author_association'] as String) : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null ? AutoMerge.fromJson(json['auto_merge'] as Map<String, dynamic>) : null,
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    draft: json['draft'] as bool?,
-    merged: sdkRequired<bool>(json['merged'] as bool?, 'merged'),
-    mergeable: json['mergeable'] as bool?,
-    rebaseable: json['rebaseable'] as bool?,
-    mergeableState: sdkRequired<String>(json['mergeable_state'] as String?, 'mergeable_state'),
-    mergedBy: json['merged_by'] != null ? NullableSimpleUser.fromJson(json['merged_by'] as Map<String, dynamic>) : null,
-    comments: sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
-    reviewComments: sdkRequired<int>((json['review_comments'] as num?)?.toInt(), 'review_comments'),
-    maintainerCanModify: sdkRequired<bool>(json['maintainer_can_modify'] as bool?, 'maintainer_can_modify'),
-    commits: sdkRequired<int>((json['commits'] as num?)?.toInt(), 'commits'),
-    additions: sdkRequired<int>((json['additions'] as num?)?.toInt(), 'additions'),
-    deletions: sdkRequired<int>((json['deletions'] as num?)?.toInt(), 'deletions'),
-    changedFiles: sdkRequired<int>((json['changed_files'] as num?)?.toInt(), 'changed_files'),
-    allowAutoMerge: json['allow_auto_merge'] as bool?,
-    allowUpdateBranch: json['allow_update_branch'] as bool?,
-    deleteBranchOnMerge: json['delete_branch_on_merge'] as bool?,
-    mergeCommitMessage: json['merge_commit_message'] != null
-      ? PullRequestWebhookMergeCommitMessage.fromJson(json['merge_commit_message'] as String)
-      : null,
-    mergeCommitTitle: json['merge_commit_title'] != null
-      ? PullRequestWebhookMergeCommitTitle.fromJson(json['merge_commit_title'] as String)
-      : null,
-    squashMergeCommitMessage: json['squash_merge_commit_message'] != null
-      ? PullRequestWebhookSquashMergeCommitMessage.fromJson(
-      json['squash_merge_commit_message'] as String
-    ) : null,
-    squashMergeCommitTitle: json['squash_merge_commit_title'] != null
-      ? PullRequestWebhookSquashMergeCommitTitle.fromJson(
-      json['squash_merge_commit_title'] as String
-    ) : null,
-    useSquashPrTitleAsDefault: json['use_squash_pr_title_as_default'] as bool?,
-  ), json);
+  factory PullRequestWebhook.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestWebhook(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<PullRequestState>(
+              json['state'] != null
+                  ? PullRequestState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            user: sdkRequired<SimpleUser>(
+              json['user'] != null
+                  ? SimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            body: json['body'] as String?,
+            labels: sdkRequired<List<PullRequestLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) =>
+                      PullRequestLabelsItem.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            milestone: json['milestone'] != null
+                ? NullableMilestone.fromJson(
+                    json['milestone'] as Map<String, dynamic>)
+                : null,
+            activeLockReason: json['active_lock_reason'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            closedAt: json['closed_at'] as String?,
+            mergedAt: json['merged_at'] as String?,
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            assignee: json['assignee'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            requestedReviewers: (json['requested_reviewers'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            requestedTeams: (json['requested_teams'] as List?)
+                ?.map((e) => TeamSimple.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            head: sdkRequired<PullRequestHead>(
+              json['head'] != null
+                  ? PullRequestHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            base: sdkRequired<PullRequestBase>(
+              json['base'] != null
+                  ? PullRequestBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            links: sdkRequired<PullRequestLinks>(
+              json['_links'] != null
+                  ? PullRequestLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            authorAssociation: sdkRequired<AuthorAssociation>(
+              json['author_association'] != null
+                  ? AuthorAssociation.fromJson(
+                      json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? AutoMerge.fromJson(json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            draft: json['draft'] as bool?,
+            merged: sdkRequired<bool>(json['merged'] as bool?, 'merged'),
+            mergeable: json['mergeable'] as bool?,
+            rebaseable: json['rebaseable'] as bool?,
+            mergeableState: sdkRequired<String>(
+                json['mergeable_state'] as String?, 'mergeable_state'),
+            mergedBy: json['merged_by'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['merged_by'] as Map<String, dynamic>)
+                : null,
+            comments: sdkRequired<int>(
+                (json['comments'] as num?)?.toInt(), 'comments'),
+            reviewComments: sdkRequired<int>(
+                (json['review_comments'] as num?)?.toInt(), 'review_comments'),
+            maintainerCanModify: sdkRequired<bool>(
+                json['maintainer_can_modify'] as bool?,
+                'maintainer_can_modify'),
+            commits:
+                sdkRequired<int>((json['commits'] as num?)?.toInt(), 'commits'),
+            additions: sdkRequired<int>(
+                (json['additions'] as num?)?.toInt(), 'additions'),
+            deletions: sdkRequired<int>(
+                (json['deletions'] as num?)?.toInt(), 'deletions'),
+            changedFiles: sdkRequired<int>(
+                (json['changed_files'] as num?)?.toInt(), 'changed_files'),
+            allowAutoMerge: json['allow_auto_merge'] as bool?,
+            allowUpdateBranch: json['allow_update_branch'] as bool?,
+            deleteBranchOnMerge: json['delete_branch_on_merge'] as bool?,
+            mergeCommitMessage: json['merge_commit_message'] != null
+                ? PullRequestWebhookMergeCommitMessage.fromJson(
+                    json['merge_commit_message'] as String)
+                : null,
+            mergeCommitTitle: json['merge_commit_title'] != null
+                ? PullRequestWebhookMergeCommitTitle.fromJson(
+                    json['merge_commit_title'] as String)
+                : null,
+            squashMergeCommitMessage:
+                json['squash_merge_commit_message'] != null
+                    ? PullRequestWebhookSquashMergeCommitMessage.fromJson(
+                        json['squash_merge_commit_message'] as String)
+                    : null,
+            squashMergeCommitTitle: json['squash_merge_commit_title'] != null
+                ? PullRequestWebhookSquashMergeCommitTitle.fromJson(
+                    json['squash_merge_commit_title'] as String)
+                : null,
+            useSquashPrTitleAsDefault:
+                json['use_squash_pr_title_as_default'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'node_id': nodeId,
-    'html_url': htmlUrl,
-    'diff_url': diffUrl,
-    'patch_url': patchUrl,
-    'issue_url': issueUrl,
-    'commits_url': commitsUrl,
-    'review_comments_url': reviewCommentsUrl,
-    'review_comment_url': reviewCommentUrl,
-    'comments_url': commentsUrl,
-    'statuses_url': statusesUrl,
-    'number': number,
-    'state': state.toJson(),
-    'locked': locked,
-    'title': title,
-    'user': user.toJson(),
-    'body': body,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'milestone': milestone?.toJson(),
-    if (activeLockReason case final value?) 'active_lock_reason': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'closed_at': closedAt,
-    'merged_at': mergedAt,
-    'merge_commit_sha': mergeCommitSha,
-    'assignee': assignee?.toJson(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    if (requestedReviewers case final value?) 'requested_reviewers': value.map((item) => item.toJson()).toList(),
-    if (requestedTeams case final value?) 'requested_teams': value.map((item) => item.toJson()).toList(),
-    'head': head.toJson(),
-    'base': base.toJson(),
-    '_links': links.toJson(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    if (stack case final value?) 'stack': value.toJson(),
-    if (draft case final value?) 'draft': value,
-    'merged': merged,
-    'mergeable': mergeable,
-    if (rebaseable case final value?) 'rebaseable': value,
-    'mergeable_state': mergeableState,
-    'merged_by': mergedBy?.toJson(),
-    'comments': comments,
-    'review_comments': reviewComments,
-    'maintainer_can_modify': maintainerCanModify,
-    'commits': commits,
-    'additions': additions,
-    'deletions': deletions,
-    'changed_files': changedFiles,
-    if (allowAutoMerge case final value?) 'allow_auto_merge': value,
-    if (allowUpdateBranch case final value?) 'allow_update_branch': value,
-    if (deleteBranchOnMerge case final value?) 'delete_branch_on_merge': value,
-    if (mergeCommitMessage case final value?) 'merge_commit_message': value.toJson(),
-    if (mergeCommitTitle case final value?) 'merge_commit_title': value.toJson(),
-    if (squashMergeCommitMessage case final value?) 'squash_merge_commit_message': value.toJson(),
-    if (squashMergeCommitTitle case final value?) 'squash_merge_commit_title': value.toJson(),
-    if (useSquashPrTitleAsDefault case final value?) 'use_squash_pr_title_as_default': value,
-  };
+        'url': url,
+        'id': id,
+        'node_id': nodeId,
+        'html_url': htmlUrl,
+        'diff_url': diffUrl,
+        'patch_url': patchUrl,
+        'issue_url': issueUrl,
+        'commits_url': commitsUrl,
+        'review_comments_url': reviewCommentsUrl,
+        'review_comment_url': reviewCommentUrl,
+        'comments_url': commentsUrl,
+        'statuses_url': statusesUrl,
+        'number': number,
+        'state': state.toJson(),
+        'locked': locked,
+        'title': title,
+        'user': user.toJson(),
+        'body': body,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'milestone': milestone?.toJson(),
+        if (activeLockReason case final value?) 'active_lock_reason': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'closed_at': closedAt,
+        'merged_at': mergedAt,
+        'merge_commit_sha': mergeCommitSha,
+        'assignee': assignee?.toJson(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        if (requestedReviewers case final value?)
+          'requested_reviewers': value.map((item) => item.toJson()).toList(),
+        if (requestedTeams case final value?)
+          'requested_teams': value.map((item) => item.toJson()).toList(),
+        'head': head.toJson(),
+        'base': base.toJson(),
+        '_links': links.toJson(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        if (stack case final value?) 'stack': value.toJson(),
+        if (draft case final value?) 'draft': value,
+        'merged': merged,
+        'mergeable': mergeable,
+        if (rebaseable case final value?) 'rebaseable': value,
+        'mergeable_state': mergeableState,
+        'merged_by': mergedBy?.toJson(),
+        'comments': comments,
+        'review_comments': reviewComments,
+        'maintainer_can_modify': maintainerCanModify,
+        'commits': commits,
+        'additions': additions,
+        'deletions': deletions,
+        'changed_files': changedFiles,
+        if (allowAutoMerge case final value?) 'allow_auto_merge': value,
+        if (allowUpdateBranch case final value?) 'allow_update_branch': value,
+        if (deleteBranchOnMerge case final value?)
+          'delete_branch_on_merge': value,
+        if (mergeCommitMessage case final value?)
+          'merge_commit_message': value.toJson(),
+        if (mergeCommitTitle case final value?)
+          'merge_commit_title': value.toJson(),
+        if (squashMergeCommitMessage case final value?)
+          'squash_merge_commit_message': value.toJson(),
+        if (squashMergeCommitTitle case final value?)
+          'squash_merge_commit_title': value.toJson(),
+        if (useSquashPrTitleAsDefault case final value?)
+          'use_squash_pr_title_as_default': value,
+      };
 }

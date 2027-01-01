@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_synchronize_pull_request_base_repo_created_at.dart';
 
-sealed class WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt();
-  factory WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt");
+  factory WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtInt
-  extends WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt {
   final int value;
-  const WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtString
-  extends WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAt {
   final String value;
-  const WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestSynchronizePullRequestBaseRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

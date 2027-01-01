@@ -4,33 +4,36 @@
 part of 'repos_repos.dart';
 
 final class ReposGetClonesPer {
-
   final String value;
 
   const ReposGetClonesPer._(this.value);
 
-  factory ReposGetClonesPer.fromJson(String value) => ReposGetClonesPer._(value);
+  factory ReposGetClonesPer.fromJson(String value) =>
+      ReposGetClonesPer._(value);
 
   static const day = ReposGetClonesPer._('day');
   static const week = ReposGetClonesPer._('week');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposGetClonesPer && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposGetClonesPer && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposGetOrgRuleSuitesEvaluateStatus {
-
   final String value;
 
   const ReposGetOrgRuleSuitesEvaluateStatus._(this.value);
 
-  factory ReposGetOrgRuleSuitesEvaluateStatus.fromJson(String value) => ReposGetOrgRuleSuitesEvaluateStatus._(value);
+  factory ReposGetOrgRuleSuitesEvaluateStatus.fromJson(String value) =>
+      ReposGetOrgRuleSuitesEvaluateStatus._(value);
 
   static const all = ReposGetOrgRuleSuitesEvaluateStatus._('all');
   static const active = ReposGetOrgRuleSuitesEvaluateStatus._('active');
@@ -38,21 +41,24 @@ final class ReposGetOrgRuleSuitesEvaluateStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposGetOrgRuleSuitesEvaluateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposGetOrgRuleSuitesEvaluateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposGetOrgRuleSuitesRuleSuiteResult {
-
   final String value;
 
   const ReposGetOrgRuleSuitesRuleSuiteResult._(this.value);
 
-  factory ReposGetOrgRuleSuitesRuleSuiteResult.fromJson(String value) => ReposGetOrgRuleSuitesRuleSuiteResult._(value);
+  factory ReposGetOrgRuleSuitesRuleSuiteResult.fromJson(String value) =>
+      ReposGetOrgRuleSuitesRuleSuiteResult._(value);
 
   static const pass = ReposGetOrgRuleSuitesRuleSuiteResult._('pass');
   static const fail = ReposGetOrgRuleSuitesRuleSuiteResult._('fail');
@@ -61,21 +67,24 @@ final class ReposGetOrgRuleSuitesRuleSuiteResult {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposGetOrgRuleSuitesRuleSuiteResult && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposGetOrgRuleSuitesRuleSuiteResult && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposGetOrgRuleSuitesTimePeriod {
-
   final String value;
 
   const ReposGetOrgRuleSuitesTimePeriod._(this.value);
 
-  factory ReposGetOrgRuleSuitesTimePeriod.fromJson(String value) => ReposGetOrgRuleSuitesTimePeriod._(value);
+  factory ReposGetOrgRuleSuitesTimePeriod.fromJson(String value) =>
+      ReposGetOrgRuleSuitesTimePeriod._(value);
 
   static const hour = ReposGetOrgRuleSuitesTimePeriod._('hour');
   static const day = ReposGetOrgRuleSuitesTimePeriod._('day');
@@ -84,31 +93,43 @@ final class ReposGetOrgRuleSuitesTimePeriod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposGetOrgRuleSuitesTimePeriod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposGetOrgRuleSuitesTimePeriod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 sealed class ReposGetPagesDeploymentPagesDeploymentId extends SdkUnion {
   const ReposGetPagesDeploymentPagesDeploymentId();
   factory ReposGetPagesDeploymentPagesDeploymentId.fromJson(Object? json) {
-    if (json is String) { return ReposGetPagesDeploymentPagesDeploymentIdString(json); }
-    if (json is num) { return ReposGetPagesDeploymentPagesDeploymentIdInt(json.toInt()); }
-    throw FormatException("No variant matched for ReposGetPagesDeploymentPagesDeploymentId");
+    if (json is String) {
+      return ReposGetPagesDeploymentPagesDeploymentIdString(json);
+    }
+    if (json is num) {
+      return ReposGetPagesDeploymentPagesDeploymentIdInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ReposGetPagesDeploymentPagesDeploymentId");
   }
 }
 
-final class ReposGetPagesDeploymentPagesDeploymentIdInt extends ReposGetPagesDeploymentPagesDeploymentId {
+final class ReposGetPagesDeploymentPagesDeploymentIdInt
+    extends ReposGetPagesDeploymentPagesDeploymentId {
   final int value;
   const ReposGetPagesDeploymentPagesDeploymentIdInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ReposGetPagesDeploymentPagesDeploymentIdString extends ReposGetPagesDeploymentPagesDeploymentId {
+final class ReposGetPagesDeploymentPagesDeploymentIdString
+    extends ReposGetPagesDeploymentPagesDeploymentId {
   final String value;
   const ReposGetPagesDeploymentPagesDeploymentIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

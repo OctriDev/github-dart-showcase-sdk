@@ -10,30 +10,35 @@ class FileCommitContentLinks implements SdkJsonModel {
 
   const FileCommitContentLinks({this.self, this.git, this.html});
 
-  FileCommitContentLinks Function({String? self, String? git, String? html}) get copyWith => _copyWith;
+  FileCommitContentLinks Function({String? self, String? git, String? html})
+      get copyWith => _copyWith;
 
   FileCommitContentLinks _copyWith({
     Object? self = sdkOmittedValue,
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
-  }) => FileCommitContentLinks(
-    self: identical(self, sdkOmittedValue) ? this.self : self as String?,
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-  );
+  }) =>
+      FileCommitContentLinks(
+        self: identical(self, sdkOmittedValue) ? this.self : self as String?,
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+      );
 
-  factory FileCommitContentLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitContentLinks(
-    self: json['self'] as String?,
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-  ), json);
+  factory FileCommitContentLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitContentLinks(
+            self: json['self'] as String?,
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (self case final value?) 'self': value,
-    if (git case final value?) 'git': value,
-    if (html case final value?) 'html': value,
-  };
+        if (self case final value?) 'self': value,
+        if (git case final value?) 'git': value,
+        if (html case final value?) 'html': value,
+      };
 }
 
 class FileCommitContent implements SdkJsonModel {
@@ -85,45 +90,60 @@ class FileCommitContent implements SdkJsonModel {
     Object? downloadUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => FileCommitContent(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as FileCommitContentLinks?,
-  );
+  }) =>
+      FileCommitContent(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as FileCommitContentLinks?,
+      );
 
-  factory FileCommitContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitContent(
-    name: json['name'] as String?,
-    path: json['path'] as String?,
-    sha: json['sha'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    gitUrl: json['git_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    type: json['type'] as String?,
-    links: json['_links'] != null ? FileCommitContentLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory FileCommitContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitContent(
+            name: json['name'] as String?,
+            path: json['path'] as String?,
+            sha: json['sha'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            gitUrl: json['git_url'] as String?,
+            downloadUrl: json['download_url'] as String?,
+            type: json['type'] as String?,
+            links: json['_links'] != null
+                ? FileCommitContentLinks.fromJson(
+                    json['_links'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (path case final value?) 'path': value,
-    if (sha case final value?) 'sha': value,
-    if (size case final value?) 'size': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (gitUrl case final value?) 'git_url': value,
-    if (downloadUrl case final value?) 'download_url': value,
-    if (type case final value?) 'type': value,
-    if (links case final value?) '_links': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (path case final value?) 'path': value,
+        if (sha case final value?) 'sha': value,
+        if (size case final value?) 'size': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (gitUrl case final value?) 'git_url': value,
+        if (downloadUrl case final value?) 'download_url': value,
+        if (type case final value?) 'type': value,
+        if (links case final value?) '_links': value.toJson(),
+      };
 }
 
 class FileCommitCommitAuthor implements SdkJsonModel {
@@ -133,30 +153,36 @@ class FileCommitCommitAuthor implements SdkJsonModel {
 
   const FileCommitCommitAuthor({this.date, this.name, this.email});
 
-  FileCommitCommitAuthor Function({String? date, String? name, String? email}) get copyWith => _copyWith;
+  FileCommitCommitAuthor Function({String? date, String? name, String? email})
+      get copyWith => _copyWith;
 
   FileCommitCommitAuthor _copyWith({
     Object? date = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => FileCommitCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      FileCommitCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory FileCommitCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitCommitAuthor(
-    date: json['date'] as String?,
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-  ), json);
+  factory FileCommitCommitAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitCommitAuthor(
+            date: json['date'] as String?,
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-  };
+        if (date case final value?) 'date': value,
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+      };
 }
 
 class FileCommitCommitCommitter implements SdkJsonModel {
@@ -166,30 +192,36 @@ class FileCommitCommitCommitter implements SdkJsonModel {
 
   const FileCommitCommitCommitter({this.date, this.name, this.email});
 
-  FileCommitCommitCommitter Function({String? date, String? name, String? email}) get copyWith => _copyWith;
+  FileCommitCommitCommitter Function(
+      {String? date, String? name, String? email}) get copyWith => _copyWith;
 
   FileCommitCommitCommitter _copyWith({
     Object? date = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => FileCommitCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      FileCommitCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory FileCommitCommitCommitter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitCommitCommitter(
-    date: json['date'] as String?,
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-  ), json);
+  factory FileCommitCommitCommitter.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitCommitCommitter(
+            date: json['date'] as String?,
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-  };
+        if (date case final value?) 'date': value,
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+      };
 }
 
 class FileCommitCommitTree implements SdkJsonModel {
@@ -198,26 +230,31 @@ class FileCommitCommitTree implements SdkJsonModel {
 
   const FileCommitCommitTree({this.url, this.sha});
 
-  FileCommitCommitTree Function({String? url, String? sha}) get copyWith => _copyWith;
+  FileCommitCommitTree Function({String? url, String? sha}) get copyWith =>
+      _copyWith;
 
   FileCommitCommitTree _copyWith({
     Object? url = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => FileCommitCommitTree(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-  );
+  }) =>
+      FileCommitCommitTree(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+      );
 
-  factory FileCommitCommitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitCommitTree(
-    url: json['url'] as String?,
-    sha: json['sha'] as String?,
-  ), json);
+  factory FileCommitCommitTree.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitCommitTree(
+            url: json['url'] as String?,
+            sha: json['sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (sha case final value?) 'sha': value,
-  };
+        if (url case final value?) 'url': value,
+        if (sha case final value?) 'sha': value,
+      };
 }
 
 class FileCommitCommitVerification implements SdkJsonModel {
@@ -227,7 +264,12 @@ class FileCommitCommitVerification implements SdkJsonModel {
   final String? payload;
   final String? verifiedAt;
 
-  const FileCommitCommitVerification({this.verified, this.reason, this.signature, this.payload, this.verifiedAt});
+  const FileCommitCommitVerification(
+      {this.verified,
+      this.reason,
+      this.signature,
+      this.payload,
+      this.verifiedAt});
 
   FileCommitCommitVerification Function({
     bool? verified,
@@ -243,31 +285,44 @@ class FileCommitCommitVerification implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? payload = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
-  }) => FileCommitCommitVerification(
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-  );
+  }) =>
+      FileCommitCommitVerification(
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+      );
 
   factory FileCommitCommitVerification.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FileCommitCommitVerification(
-    verified: json['verified'] as bool?,
-    reason: json['reason'] as String?,
-    signature: json['signature'] as String?,
-    payload: json['payload'] as String?,
-    verifiedAt: json['verified_at'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          FileCommitCommitVerification(
+            verified: json['verified'] as bool?,
+            reason: json['reason'] as String?,
+            signature: json['signature'] as String?,
+            payload: json['payload'] as String?,
+            verifiedAt: json['verified_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (verified case final value?) 'verified': value,
-    if (reason case final value?) 'reason': value,
-    if (signature case final value?) 'signature': value,
-    if (payload case final value?) 'payload': value,
-    if (verifiedAt case final value?) 'verified_at': value,
-  };
+        if (verified case final value?) 'verified': value,
+        if (reason case final value?) 'reason': value,
+        if (signature case final value?) 'signature': value,
+        if (payload case final value?) 'payload': value,
+        if (verifiedAt case final value?) 'verified_at': value,
+      };
 }
 
 class FileCommitCommitParentsItem implements SdkJsonModel {
@@ -277,30 +332,37 @@ class FileCommitCommitParentsItem implements SdkJsonModel {
 
   const FileCommitCommitParentsItem({this.url, this.htmlUrl, this.sha});
 
-  FileCommitCommitParentsItem Function({String? url, String? htmlUrl, String? sha}) get copyWith => _copyWith;
+  FileCommitCommitParentsItem Function(
+      {String? url, String? htmlUrl, String? sha}) get copyWith => _copyWith;
 
   FileCommitCommitParentsItem _copyWith({
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => FileCommitCommitParentsItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-  );
+  }) =>
+      FileCommitCommitParentsItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+      );
 
-  factory FileCommitCommitParentsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitCommitParentsItem(
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    sha: json['sha'] as String?,
-  ), json);
+  factory FileCommitCommitParentsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitCommitParentsItem(
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            sha: json['sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (sha case final value?) 'sha': value,
-  };
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (sha case final value?) 'sha': value,
+      };
 }
 
 class FileCommitCommit implements SdkJsonModel {
@@ -352,52 +414,82 @@ class FileCommitCommit implements SdkJsonModel {
     Object? tree = sdkOmittedValue,
     Object? parents = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
-  }) => FileCommitCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as FileCommitCommitAuthor?,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as FileCommitCommitCommitter?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as FileCommitCommitTree?,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<FileCommitCommitParentsItem>?,
-    verification: identical(
-      verification,
-      sdkOmittedValue,
-    ) ? this.verification : verification as FileCommitCommitVerification?,
-  );
+  }) =>
+      FileCommitCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as FileCommitCommitAuthor?,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as FileCommitCommitCommitter?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as FileCommitCommitTree?,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<FileCommitCommitParentsItem>?,
+        verification: identical(
+          verification,
+          sdkOmittedValue,
+        )
+            ? this.verification
+            : verification as FileCommitCommitVerification?,
+      );
 
-  factory FileCommitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FileCommitCommit(
-    sha: json['sha'] as String?,
-    nodeId: json['node_id'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    author: json['author'] != null ? FileCommitCommitAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-    committer: json['committer'] != null ? FileCommitCommitCommitter.fromJson(
-      json['committer'] as Map<String, dynamic>
-    ) : null,
-    message: json['message'] as String?,
-    tree: json['tree'] != null ? FileCommitCommitTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
-    parents: (json['parents'] as List?)?.map(
-      (e) => FileCommitCommitParentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    verification: json['verification'] != null ? FileCommitCommitVerification.fromJson(
-      json['verification'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FileCommitCommit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FileCommitCommit(
+            sha: json['sha'] as String?,
+            nodeId: json['node_id'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            author: json['author'] != null
+                ? FileCommitCommitAuthor.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            committer: json['committer'] != null
+                ? FileCommitCommitCommitter.fromJson(
+                    json['committer'] as Map<String, dynamic>)
+                : null,
+            message: json['message'] as String?,
+            tree: json['tree'] != null
+                ? FileCommitCommitTree.fromJson(
+                    json['tree'] as Map<String, dynamic>)
+                : null,
+            parents: (json['parents'] as List?)
+                ?.map((e) => FileCommitCommitParentsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            verification: json['verification'] != null
+                ? FileCommitCommitVerification.fromJson(
+                    json['verification'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sha case final value?) 'sha': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (author case final value?) 'author': value.toJson(),
-    if (committer case final value?) 'committer': value.toJson(),
-    if (message case final value?) 'message': value,
-    if (tree case final value?) 'tree': value.toJson(),
-    if (parents case final value?) 'parents': value.map((item) => item.toJson()).toList(),
-    if (verification case final value?) 'verification': value.toJson(),
-  };
+        if (sha case final value?) 'sha': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (author case final value?) 'author': value.toJson(),
+        if (committer case final value?) 'committer': value.toJson(),
+        if (message case final value?) 'message': value,
+        if (tree case final value?) 'tree': value.toJson(),
+        if (parents case final value?)
+          'parents': value.map((item) => item.toJson()).toList(),
+        if (verification case final value?) 'verification': value.toJson(),
+      };
 }

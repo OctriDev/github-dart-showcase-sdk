@@ -53,43 +53,65 @@ class CheckAnnotation implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? rawDetails = sdkOmittedValue,
     Object? blobHref = sdkOmittedValue,
-  }) => CheckAnnotation(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-    annotationLevel: identical(annotationLevel, sdkOmittedValue) ? this.annotationLevel : annotationLevel as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    rawDetails: identical(rawDetails, sdkOmittedValue) ? this.rawDetails : rawDetails as String?,
-    blobHref: identical(blobHref, sdkOmittedValue) ? this.blobHref : blobHref as String,
-  );
+  }) =>
+      CheckAnnotation(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int,
+        endLine:
+            identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+        annotationLevel: identical(annotationLevel, sdkOmittedValue)
+            ? this.annotationLevel
+            : annotationLevel as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        rawDetails: identical(rawDetails, sdkOmittedValue)
+            ? this.rawDetails
+            : rawDetails as String?,
+        blobHref: identical(blobHref, sdkOmittedValue)
+            ? this.blobHref
+            : blobHref as String,
+      );
 
-  factory CheckAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckAnnotation(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: sdkRequired<int>((json['start_line'] as num?)?.toInt(), 'start_line'),
-    endLine: sdkRequired<int>((json['end_line'] as num?)?.toInt(), 'end_line'),
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    endColumn: (json['end_column'] as num?)?.toInt(),
-    annotationLevel: json['annotation_level'] as String?,
-    title: json['title'] as String?,
-    message: json['message'] as String?,
-    rawDetails: json['raw_details'] as String?,
-    blobHref: sdkRequired<String>(json['blob_href'] as String?, 'blob_href'),
-  ), json);
+  factory CheckAnnotation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CheckAnnotation(
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        startLine: sdkRequired<int>(
+            (json['start_line'] as num?)?.toInt(), 'start_line'),
+        endLine:
+            sdkRequired<int>((json['end_line'] as num?)?.toInt(), 'end_line'),
+        startColumn: (json['start_column'] as num?)?.toInt(),
+        endColumn: (json['end_column'] as num?)?.toInt(),
+        annotationLevel: json['annotation_level'] as String?,
+        title: json['title'] as String?,
+        message: json['message'] as String?,
+        rawDetails: json['raw_details'] as String?,
+        blobHref:
+            sdkRequired<String>(json['blob_href'] as String?, 'blob_href'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'start_line': startLine,
-    'end_line': endLine,
-    'start_column': startColumn,
-    'end_column': endColumn,
-    'annotation_level': annotationLevel,
-    'title': title,
-    'message': message,
-    'raw_details': rawDetails,
-    'blob_href': blobHref,
-  };
+        'path': path,
+        'start_line': startLine,
+        'end_line': endLine,
+        'start_column': startColumn,
+        'end_column': endColumn,
+        'annotation_level': annotationLevel,
+        'title': title,
+        'message': message,
+        'raw_details': rawDetails,
+        'blob_href': blobHref,
+      };
 }

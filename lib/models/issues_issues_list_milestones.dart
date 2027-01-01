@@ -4,54 +4,60 @@
 part of 'issues_issues.dart';
 
 final class IssuesListMilestonesDirection {
-
   final String value;
 
   const IssuesListMilestonesDirection._(this.value);
 
-  factory IssuesListMilestonesDirection.fromJson(String value) => IssuesListMilestonesDirection._(value);
+  factory IssuesListMilestonesDirection.fromJson(String value) =>
+      IssuesListMilestonesDirection._(value);
 
   static const asc = IssuesListMilestonesDirection._('asc');
   static const desc = IssuesListMilestonesDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListMilestonesDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListMilestonesDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListMilestonesSort {
-
   final String value;
 
   const IssuesListMilestonesSort._(this.value);
 
-  factory IssuesListMilestonesSort.fromJson(String value) => IssuesListMilestonesSort._(value);
+  factory IssuesListMilestonesSort.fromJson(String value) =>
+      IssuesListMilestonesSort._(value);
 
   static const dueOn = IssuesListMilestonesSort._('due_on');
   static const completeness = IssuesListMilestonesSort._('completeness');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListMilestonesSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListMilestonesSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListMilestonesState {
-
   final String value;
 
   const IssuesListMilestonesState._(this.value);
 
-  factory IssuesListMilestonesState.fromJson(String value) => IssuesListMilestonesState._(value);
+  factory IssuesListMilestonesState.fromJson(String value) =>
+      IssuesListMilestonesState._(value);
 
   static const open = IssuesListMilestonesState._('open');
   static const closed = IssuesListMilestonesState._('closed');
@@ -59,10 +65,13 @@ final class IssuesListMilestonesState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListMilestonesState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListMilestonesState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

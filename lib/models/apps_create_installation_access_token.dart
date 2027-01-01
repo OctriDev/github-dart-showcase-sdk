@@ -7,6 +7,7 @@ part of 'apps.dart';
 class InstallationToken implements SdkJsonModel {
   final String token;
   final String expiresAt;
+
   /// The permissions granted to the fine-grained access token.
   final AppPermissions? permissions;
   final InstallationTokenRepositorySelection? repositorySelection;
@@ -46,50 +47,78 @@ class InstallationToken implements SdkJsonModel {
     Object? singleFile = sdkOmittedValue,
     Object? hasMultipleSingleFiles = sdkOmittedValue,
     Object? singleFilePaths = sdkOmittedValue,
-  }) => InstallationToken(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as AppPermissions?,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as InstallationTokenRepositorySelection?,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>?,
-    singleFile: identical(singleFile, sdkOmittedValue) ? this.singleFile : singleFile as String?,
-    hasMultipleSingleFiles: identical(
-      hasMultipleSingleFiles,
-      sdkOmittedValue,
-    ) ? this.hasMultipleSingleFiles : hasMultipleSingleFiles as bool?,
-    singleFilePaths: identical(
-      singleFilePaths,
-      sdkOmittedValue,
-    ) ? this.singleFilePaths : singleFilePaths as List<String>?,
-  );
+  }) =>
+      InstallationToken(
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as AppPermissions?,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection as InstallationTokenRepositorySelection?,
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<Repository>?,
+        singleFile: identical(singleFile, sdkOmittedValue)
+            ? this.singleFile
+            : singleFile as String?,
+        hasMultipleSingleFiles: identical(
+          hasMultipleSingleFiles,
+          sdkOmittedValue,
+        )
+            ? this.hasMultipleSingleFiles
+            : hasMultipleSingleFiles as bool?,
+        singleFilePaths: identical(
+          singleFilePaths,
+          sdkOmittedValue,
+        )
+            ? this.singleFilePaths
+            : singleFilePaths as List<String>?,
+      );
 
-  factory InstallationToken.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InstallationToken(
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    expiresAt: sdkRequired<String>(json['expires_at'] as String?, 'expires_at'),
-    permissions: json['permissions'] != null ? AppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    repositorySelection: json['repository_selection'] != null
-      ? InstallationTokenRepositorySelection.fromJson(json['repository_selection'] as String)
-      : null,
-    repositories: (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-    singleFile: json['single_file'] as String?,
-    hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
-    singleFilePaths: (json['single_file_paths'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory InstallationToken.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InstallationToken(
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+            expiresAt: sdkRequired<String>(
+                json['expires_at'] as String?, 'expires_at'),
+            permissions: json['permissions'] != null
+                ? AppPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+            repositorySelection: json['repository_selection'] != null
+                ? InstallationTokenRepositorySelection.fromJson(
+                    json['repository_selection'] as String)
+                : null,
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            singleFile: json['single_file'] as String?,
+            hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
+            singleFilePaths: (json['single_file_paths'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token': token,
-    'expires_at': expiresAt,
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (repositorySelection case final value?) 'repository_selection': value.toJson(),
-    if (repositories case final value?) 'repositories': value.map((item) => item.toJson()).toList(),
-    if (singleFile case final value?) 'single_file': value,
-    if (hasMultipleSingleFiles case final value?) 'has_multiple_single_files': value,
-    if (singleFilePaths case final value?) 'single_file_paths': value,
-  };
+        'token': token,
+        'expires_at': expiresAt,
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (repositorySelection case final value?)
+          'repository_selection': value.toJson(),
+        if (repositories case final value?)
+          'repositories': value.map((item) => item.toJson()).toList(),
+        if (singleFile case final value?) 'single_file': value,
+        if (hasMultipleSingleFiles case final value?)
+          'has_multiple_single_files': value,
+        if (singleFilePaths case final value?) 'single_file_paths': value,
+      };
 }

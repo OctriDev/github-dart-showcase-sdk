@@ -11,28 +11,33 @@ class ReferencedWorkflow implements SdkJsonModel {
 
   const ReferencedWorkflow({required this.path, required this.sha, this.ref});
 
-  ReferencedWorkflow Function({String path, String sha, String? ref}) get copyWith => _copyWith;
+  ReferencedWorkflow Function({String path, String sha, String? ref})
+      get copyWith => _copyWith;
 
   ReferencedWorkflow _copyWith({
     Object? path = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? ref = sdkOmittedValue,
-  }) => ReferencedWorkflow(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-  );
+  }) =>
+      ReferencedWorkflow(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+      );
 
-  factory ReferencedWorkflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReferencedWorkflow(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    ref: json['ref'] as String?,
-  ), json);
+  factory ReferencedWorkflow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReferencedWorkflow(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            ref: json['ref'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'sha': sha,
-    if (ref case final value?) 'ref': value,
-  };
+        'path': path,
+        'sha': sha,
+        if (ref case final value?) 'ref': value,
+      };
 }

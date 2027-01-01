@@ -6,20 +6,29 @@ part of 'projects.dart';
 sealed class ProjectsCreateViewForUserBodySortByItemItem extends SdkUnion {
   const ProjectsCreateViewForUserBodySortByItemItem();
   factory ProjectsCreateViewForUserBodySortByItemItem.fromJson(Object? json) {
-    if (json is String) { return ProjectsCreateViewForUserBodySortByItemItemString(json); }
-    if (json is num) { return ProjectsCreateViewForUserBodySortByItemItemInt(json.toInt()); }
-    throw FormatException("No variant matched for ProjectsCreateViewForUserBodySortByItemItem");
+    if (json is String) {
+      return ProjectsCreateViewForUserBodySortByItemItemString(json);
+    }
+    if (json is num) {
+      return ProjectsCreateViewForUserBodySortByItemItemInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for ProjectsCreateViewForUserBodySortByItemItem");
   }
 }
 
-final class ProjectsCreateViewForUserBodySortByItemItemInt extends ProjectsCreateViewForUserBodySortByItemItem {
+final class ProjectsCreateViewForUserBodySortByItemItemInt
+    extends ProjectsCreateViewForUserBodySortByItemItem {
   final int value;
   const ProjectsCreateViewForUserBodySortByItemItemInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ProjectsCreateViewForUserBodySortByItemItemString extends ProjectsCreateViewForUserBodySortByItemItem {
+final class ProjectsCreateViewForUserBodySortByItemItemString
+    extends ProjectsCreateViewForUserBodySortByItemItem {
   final String value;
   const ProjectsCreateViewForUserBodySortByItemItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

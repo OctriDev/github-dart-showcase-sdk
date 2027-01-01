@@ -7,341 +7,448 @@ part of 'inline.dart';
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestOpenedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope
-      && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReviewWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope
-      && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequestedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
+          ._(value);
 
-  static const approved = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._('approved');
-  static const changesRequested = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._('changes_requested');
-  static const commented = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem._('commented');
+  static const approved =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
+          ._('approved');
+  static const changesRequested =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
+          ._('changes_requested');
+  static const commented =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
+          ._('commented');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem
-      && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope
-      && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewSubmittedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersPullRequestSynchronizeWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem
+          ._(value);
 
-  static const failure = AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem._('failure');
+  static const failure =
+      AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem
+          ._('failure');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunConclusionsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope {
-
   final String value;
 
-  const AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(this.value);
+  const AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(
+      this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(
+          value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(
+          'trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope._(
+          'repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope && other.value == value;
+      other
+          is AgentAutomationsGetRepoAutomationResponseTriggersWorkflowRunWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Controls which repository resources a run may modify. `trigger` limits writes to the resource that started the run,
 /// when one exists, and resources created during the run; `repository` allows writes to any resource in the repository.
 /// Supported values: `trigger`, `repository`.
 final class AgentAutomationsGetRepoAutomationResponseWriteScope {
-
   final String value;
 
   const AgentAutomationsGetRepoAutomationResponseWriteScope._(this.value);
 
-  factory AgentAutomationsGetRepoAutomationResponseWriteScope.fromJson(String value) =>
-    AgentAutomationsGetRepoAutomationResponseWriteScope._(value);
+  factory AgentAutomationsGetRepoAutomationResponseWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsGetRepoAutomationResponseWriteScope._(value);
 
-  static const trigger = AgentAutomationsGetRepoAutomationResponseWriteScope._('trigger');
-  static const repository = AgentAutomationsGetRepoAutomationResponseWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsGetRepoAutomationResponseWriteScope._('trigger');
+  static const repository =
+      AgentAutomationsGetRepoAutomationResponseWriteScope._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsGetRepoAutomationResponseWriteScope && other.value == value;
+      other is AgentAutomationsGetRepoAutomationResponseWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string
 /// to clear the override. Currently supported values: `none`, `low`, `medium`, `high`, `xhigh`, `max`
 final class AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort {
-
   final String value;
 
-  const AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._(this.value);
+  const AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._(
+      this.value);
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort.fromJson(String value) =>
-    AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._(value);
+  factory AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort.fromJson(
+          String value) =>
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._(value);
 
-  static const none = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('none');
-  static const low = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('low');
-  static const medium = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('medium');
-  static const high = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('high');
-  static const xhigh = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('xhigh');
-  static const max = AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('max');
+  static const none =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('none');
+  static const low =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('low');
+  static const medium =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('medium');
+  static const high =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('high');
+  static const xhigh =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('xhigh');
+  static const max =
+      AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort._('max');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort && other.value == value;
+      other is AgentAutomationsEditRepoAutomationRequestBodyReasoningEffort &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope {
-
   final String value;
 
-  const AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope._(this.value);
+  const AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope.fromJson(String value) =>
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope._(value);
+  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope._('trigger');
-  static const repository = AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope && other.value == value;
+      other
+          is AgentAutomationsEditRepoAutomationRequestBodyTriggersAutomationCompletedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem {
-
   final String value;
 
-  const AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem._(this.value);
+  const AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem._(
+      this.value);
 
-  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem.fromJson(String value) =>
-    AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem._(value);
+  factory AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem.fromJson(
+          String value) =>
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem
+          ._(value);
 
-  static const comment = AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem._('comment');
-  static const reply = AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem._('reply');
+  static const comment =
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem
+          ._('comment');
+  static const reply =
+      AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem
+          ._('reply');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem
-      && other.value == value;
+      other
+          is AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

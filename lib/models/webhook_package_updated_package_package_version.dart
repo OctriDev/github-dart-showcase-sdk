@@ -9,7 +9,8 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
   final String bodyHtml;
   final String createdAt;
   final String description;
-  final List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>? dockerMetadata;
+  final List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>?
+      dockerMetadata;
   final bool? draft;
   final String htmlUrl;
   final int id;
@@ -17,7 +18,8 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
   final String? manifest;
   final List<Map<String, Object?>> metadata;
   final String name;
-  final List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem> packageFiles;
+  final List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>
+      packageFiles;
   final String? packageUrl;
   final bool? prerelease;
   final WebhookPackageUpdatedPackagePackageVersionRelease? release;
@@ -64,7 +66,8 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
     String bodyHtml,
     String createdAt,
     String description,
-    List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>? dockerMetadata,
+    List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>?
+        dockerMetadata,
     bool? draft,
     String htmlUrl,
     int id,
@@ -72,7 +75,8 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
     String? manifest,
     List<Map<String, Object?>> metadata,
     String name,
-    List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem> packageFiles,
+    List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>
+        packageFiles,
     String? packageUrl,
     bool? prerelease,
     WebhookPackageUpdatedPackagePackageVersionRelease? release,
@@ -112,119 +116,192 @@ class WebhookPackageUpdatedPackagePackageVersion implements SdkJsonModel {
     Object? targetOid = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackagePackageVersion(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookPackageUpdatedPackagePackageVersionAuthor?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    dockerMetadata: identical(
-      dockerMetadata,
-      sdkOmittedValue,
-    ) ? this.dockerMetadata : dockerMetadata as List<WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    installationCommand: identical(
-      installationCommand,
-      sdkOmittedValue,
-    ) ? this.installationCommand : installationCommand as String,
-    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as List<Map<String, Object?>>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    packageFiles: identical(packageFiles, sdkOmittedValue) ? this.packageFiles : packageFiles as List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>,
-    packageUrl: identical(packageUrl, sdkOmittedValue) ? this.packageUrl : packageUrl as String?,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool?,
-    release: identical(
-      release,
-      sdkOmittedValue,
-    ) ? this.release : release as WebhookPackageUpdatedPackagePackageVersionRelease?,
-    rubygemsMetadata: identical(
-      rubygemsMetadata,
-      sdkOmittedValue,
-    ) ? this.rubygemsMetadata : rubygemsMetadata as List<WebhookRubygemsMetadata>?,
-    sourceUrl: identical(sourceUrl, sdkOmittedValue) ? this.sourceUrl : sourceUrl as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String?,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    targetOid: identical(targetOid, sdkOmittedValue) ? this.targetOid : targetOid as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      WebhookPackageUpdatedPackagePackageVersion(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author as WebhookPackageUpdatedPackagePackageVersionAuthor?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        dockerMetadata: identical(
+          dockerMetadata,
+          sdkOmittedValue,
+        )
+            ? this.dockerMetadata
+            : dockerMetadata as List<
+                WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem>?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        installationCommand: identical(
+          installationCommand,
+          sdkOmittedValue,
+        )
+            ? this.installationCommand
+            : installationCommand as String,
+        manifest: identical(manifest, sdkOmittedValue)
+            ? this.manifest
+            : manifest as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as List<Map<String, Object?>>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        packageFiles: identical(packageFiles, sdkOmittedValue)
+            ? this.packageFiles
+            : packageFiles as List<
+                WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>,
+        packageUrl: identical(packageUrl, sdkOmittedValue)
+            ? this.packageUrl
+            : packageUrl as String?,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool?,
+        release: identical(
+          release,
+          sdkOmittedValue,
+        )
+            ? this.release
+            : release as WebhookPackageUpdatedPackagePackageVersionRelease?,
+        rubygemsMetadata: identical(
+          rubygemsMetadata,
+          sdkOmittedValue,
+        )
+            ? this.rubygemsMetadata
+            : rubygemsMetadata as List<WebhookRubygemsMetadata>?,
+        sourceUrl: identical(sourceUrl, sdkOmittedValue)
+            ? this.sourceUrl
+            : sourceUrl as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String?,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        targetOid: identical(targetOid, sdkOmittedValue)
+            ? this.targetOid
+            : targetOid as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
-  factory WebhookPackageUpdatedPackagePackageVersion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackagePackageVersion(
-    author: json['author'] != null
-      ? WebhookPackageUpdatedPackagePackageVersionAuthor.fromJson(json['author'] as Map<String, dynamic>)
-      : null,
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    bodyHtml: sdkRequired<String>(json['body_html'] as String?, 'body_html'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    dockerMetadata: (json['docker_metadata'] as List?)?.map(
-      (e) => WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    draft: json['draft'] as bool?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    installationCommand: sdkRequired<String>(json['installation_command'] as String?, 'installation_command'),
-    manifest: json['manifest'] as String?,
-    metadata: sdkRequired<List<Map<String, Object?>>>(
-      (json['metadata'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'metadata',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    packageFiles: sdkRequired<List<WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>>((json['package_files'] as List?)?.map((e) => WebhookPackageUpdatedPackagePackageVersionPackageFilesItem.fromJson(e as Map<String, dynamic>)).toList(), 'package_files'),
-    packageUrl: json['package_url'] as String?,
-    prerelease: json['prerelease'] as bool?,
-    release: json['release'] != null
-      ? WebhookPackageUpdatedPackagePackageVersionRelease.fromJson(json['release'] as Map<String, dynamic>)
-      : null,
-    rubygemsMetadata: (json['rubygems_metadata'] as List?)?.map(
-      (e) => WebhookRubygemsMetadata.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    sourceUrl: json['source_url'] as String?,
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    tagName: json['tag_name'] as String?,
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    targetOid: sdkRequired<String>(json['target_oid'] as String?, 'target_oid'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+  factory WebhookPackageUpdatedPackagePackageVersion.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackagePackageVersion(
+            author: json['author'] != null
+                ? WebhookPackageUpdatedPackagePackageVersionAuthor.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            bodyHtml:
+                sdkRequired<String>(json['body_html'] as String?, 'body_html'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            dockerMetadata: (json['docker_metadata'] as List?)
+                ?.map((e) =>
+                    WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            draft: json['draft'] as bool?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            installationCommand: sdkRequired<String>(
+                json['installation_command'] as String?,
+                'installation_command'),
+            manifest: json['manifest'] as String?,
+            metadata: sdkRequired<List<Map<String, Object?>>>(
+              (json['metadata'] as List?)
+                  ?.map((e) => Map<String, dynamic>.from(e as Map)
+                      .map((key, value) => MapEntry(key, value)))
+                  .toList(),
+              'metadata',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            packageFiles: sdkRequired<
+                    List<
+                        WebhookPackageUpdatedPackagePackageVersionPackageFilesItem>>(
+                (json['package_files'] as List?)
+                    ?.map((e) =>
+                        WebhookPackageUpdatedPackagePackageVersionPackageFilesItem
+                            .fromJson(e as Map<String, dynamic>))
+                    .toList(),
+                'package_files'),
+            packageUrl: json['package_url'] as String?,
+            prerelease: json['prerelease'] as bool?,
+            release: json['release'] != null
+                ? WebhookPackageUpdatedPackagePackageVersionRelease.fromJson(
+                    json['release'] as Map<String, dynamic>)
+                : null,
+            rubygemsMetadata: (json['rubygems_metadata'] as List?)
+                ?.map((e) =>
+                    WebhookRubygemsMetadata.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            sourceUrl: json['source_url'] as String?,
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            tagName: json['tag_name'] as String?,
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            targetOid: sdkRequired<String>(
+                json['target_oid'] as String?, 'target_oid'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author?.toJson(),
-    'body': body,
-    'body_html': bodyHtml,
-    'created_at': createdAt,
-    'description': description,
-    if (dockerMetadata case final value?) 'docker_metadata': value.map((item) => item.toJson()).toList(),
-    if (draft case final value?) 'draft': value,
-    'html_url': htmlUrl,
-    'id': id,
-    'installation_command': installationCommand,
-    if (manifest case final value?) 'manifest': value,
-    'metadata': metadata,
-    'name': name,
-    'package_files': packageFiles.map((item) => item.toJson()).toList(),
-    if (packageUrl case final value?) 'package_url': value,
-    if (prerelease case final value?) 'prerelease': value,
-    if (release case final value?) 'release': value.toJson(),
-    if (rubygemsMetadata case final value?) 'rubygems_metadata': value.map((item) => item.toJson()).toList(),
-    if (sourceUrl case final value?) 'source_url': value,
-    'summary': summary,
-    if (tagName case final value?) 'tag_name': value,
-    'target_commitish': targetCommitish,
-    'target_oid': targetOid,
-    'updated_at': updatedAt,
-    'version': version,
-  };
+        'author': author?.toJson(),
+        'body': body,
+        'body_html': bodyHtml,
+        'created_at': createdAt,
+        'description': description,
+        if (dockerMetadata case final value?)
+          'docker_metadata': value.map((item) => item.toJson()).toList(),
+        if (draft case final value?) 'draft': value,
+        'html_url': htmlUrl,
+        'id': id,
+        'installation_command': installationCommand,
+        if (manifest case final value?) 'manifest': value,
+        'metadata': metadata,
+        'name': name,
+        'package_files': packageFiles.map((item) => item.toJson()).toList(),
+        if (packageUrl case final value?) 'package_url': value,
+        if (prerelease case final value?) 'prerelease': value,
+        if (release case final value?) 'release': value.toJson(),
+        if (rubygemsMetadata case final value?)
+          'rubygems_metadata': value.map((item) => item.toJson()).toList(),
+        if (sourceUrl case final value?) 'source_url': value,
+        'summary': summary,
+        if (tagName case final value?) 'tag_name': value,
+        'target_commitish': targetCommitish,
+        'target_oid': targetOid,
+        'updated_at': updatedAt,
+        'version': version,
+      };
 }
 
 class WebhookPackageUpdatedPackageRegistry implements SdkJsonModel {
@@ -256,31 +333,39 @@ class WebhookPackageUpdatedPackageRegistry implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? vendor = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackageRegistry(
-    aboutUrl: identical(aboutUrl, sdkOmittedValue) ? this.aboutUrl : aboutUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    vendor: identical(vendor, sdkOmittedValue) ? this.vendor : vendor as String,
-  );
+  }) =>
+      WebhookPackageUpdatedPackageRegistry(
+        aboutUrl: identical(aboutUrl, sdkOmittedValue)
+            ? this.aboutUrl
+            : aboutUrl as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        vendor:
+            identical(vendor, sdkOmittedValue) ? this.vendor : vendor as String,
+      );
 
-  factory WebhookPackageUpdatedPackageRegistry.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackageRegistry(
-    aboutUrl: sdkRequired<String>(json['about_url'] as String?, 'about_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    vendor: sdkRequired<String>(json['vendor'] as String?, 'vendor'),
-  ), json);
+  factory WebhookPackageUpdatedPackageRegistry.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackageRegistry(
+            aboutUrl:
+                sdkRequired<String>(json['about_url'] as String?, 'about_url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            vendor: sdkRequired<String>(json['vendor'] as String?, 'vendor'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'about_url': aboutUrl,
-    'name': name,
-    'type': type,
-    'url': url,
-    'vendor': vendor,
-  };
+        'about_url': aboutUrl,
+        'name': name,
+        'type': type,
+        'url': url,
+        'vendor': vendor,
+      };
 }
 
 /// Information about the package.
@@ -341,77 +426,120 @@ class WebhookPackageUpdatedPackage implements SdkJsonModel {
     Object? packageVersion = sdkOmittedValue,
     Object? registry = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackage(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    ecosystem: identical(ecosystem, sdkOmittedValue) ? this.ecosystem : ecosystem as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as WebhookPackageUpdatedPackageOwner?,
-    packageType: identical(packageType, sdkOmittedValue) ? this.packageType : packageType as String,
-    packageVersion: identical(packageVersion, sdkOmittedValue) ? this.packageVersion : packageVersion as WebhookPackageUpdatedPackagePackageVersion,
-    registry: identical(registry, sdkOmittedValue) ? this.registry : registry as WebhookPackageUpdatedPackageRegistry?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhookPackageUpdatedPackage(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        ecosystem: identical(ecosystem, sdkOmittedValue)
+            ? this.ecosystem
+            : ecosystem as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as WebhookPackageUpdatedPackageOwner?,
+        packageType: identical(packageType, sdkOmittedValue)
+            ? this.packageType
+            : packageType as String,
+        packageVersion: identical(packageVersion, sdkOmittedValue)
+            ? this.packageVersion
+            : packageVersion as WebhookPackageUpdatedPackagePackageVersion,
+        registry: identical(registry, sdkOmittedValue)
+            ? this.registry
+            : registry as WebhookPackageUpdatedPackageRegistry?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
   factory WebhookPackageUpdatedPackage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackage(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: json['description'] as String?,
-    ecosystem: sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    namespace: sdkRequired<String>(json['namespace'] as String?, 'namespace'),
-    owner: json['owner'] != null
-      ? WebhookPackageUpdatedPackageOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    packageType: sdkRequired<String>(json['package_type'] as String?, 'package_type'),
-    packageVersion: sdkRequired<WebhookPackageUpdatedPackagePackageVersion>(json['package_version'] != null ? WebhookPackageUpdatedPackagePackageVersion.fromJson(json['package_version'] as Map<String, dynamic>) : null, 'package_version'),
-    registry: json['registry'] != null ? WebhookPackageUpdatedPackageRegistry.fromJson(
-      json['registry'] as Map<String, dynamic>
-    ) : null,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackage(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: json['description'] as String?,
+            ecosystem:
+                sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            namespace:
+                sdkRequired<String>(json['namespace'] as String?, 'namespace'),
+            owner: json['owner'] != null
+                ? WebhookPackageUpdatedPackageOwner.fromJson(
+                    json['owner'] as Map<String, dynamic>)
+                : null,
+            packageType: sdkRequired<String>(
+                json['package_type'] as String?, 'package_type'),
+            packageVersion:
+                sdkRequired<WebhookPackageUpdatedPackagePackageVersion>(
+                    json['package_version'] != null
+                        ? WebhookPackageUpdatedPackagePackageVersion.fromJson(
+                            json['package_version'] as Map<String, dynamic>)
+                        : null,
+                    'package_version'),
+            registry: json['registry'] != null
+                ? WebhookPackageUpdatedPackageRegistry.fromJson(
+                    json['registry'] as Map<String, dynamic>)
+                : null,
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    'ecosystem': ecosystem,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'namespace': namespace,
-    'owner': owner?.toJson(),
-    'package_type': packageType,
-    'package_version': packageVersion.toJson(),
-    'registry': registry?.toJson(),
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        'ecosystem': ecosystem,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'namespace': namespace,
+        'owner': owner?.toJson(),
+        'package_type': packageType,
+        'package_version': packageVersion.toJson(),
+        'registry': registry?.toJson(),
+        'updated_at': updatedAt,
+      };
 }
 
 class WebhookPackageUpdated implements SdkJsonModel {
   final WebhookPackageUpdatedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// Information about the package.
   final WebhookPackageUpdatedPackage package;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -443,52 +571,86 @@ class WebhookPackageUpdated implements SdkJsonModel {
     Object? package = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookPackageUpdated(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPackageUpdatedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    package: identical(package, sdkOmittedValue) ? this.package : package as WebhookPackageUpdatedPackage,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookPackageUpdated(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPackageUpdatedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        package: identical(package, sdkOmittedValue)
+            ? this.package
+            : package as WebhookPackageUpdatedPackage,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookPackageUpdated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPackageUpdated(
-    action: sdkRequired<WebhookPackageUpdatedAction>(
-      json['action'] != null ? WebhookPackageUpdatedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    package: sdkRequired<WebhookPackageUpdatedPackage>(json['package'] != null ? WebhookPackageUpdatedPackage.fromJson(json['package'] as Map<String, dynamic>) : null, 'package'),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookPackageUpdated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdated(
+            action: sdkRequired<WebhookPackageUpdatedAction>(
+              json['action'] != null
+                  ? WebhookPackageUpdatedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            package: sdkRequired<WebhookPackageUpdatedPackage>(
+                json['package'] != null
+                    ? WebhookPackageUpdatedPackage.fromJson(
+                        json['package'] as Map<String, dynamic>)
+                    : null,
+                'package'),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'package': package.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'package': package.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

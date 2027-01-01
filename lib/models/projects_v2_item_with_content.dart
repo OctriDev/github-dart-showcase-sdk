@@ -7,24 +7,34 @@ part of 'projects.dart';
 class ProjectsV2ItemWithContent implements SdkJsonModel {
   /// The unique identifier of the project item.
   final double id;
+
   /// The node ID of the project item.
   final String? nodeId;
+
   /// The API URL of the project that contains this item.
   final String? projectUrl;
+
   /// The type of content tracked in a project item
   final ProjectsV2ItemContentType contentType;
+
   /// The content of the item, which varies by content type.
   final Map<String, Object?>? content;
+
   /// A GitHub user.
   final SimpleUser? creator;
+
   /// The time when the item was created.
   final String createdAt;
+
   /// The time when the item was last updated.
   final String updatedAt;
+
   /// The time when the item was archived.
   final String? archivedAt;
+
   /// The API URL of this item.
   final String? itemUrl;
+
   /// The fields and values associated with this item.
   final List<Map<String, Object?>>? fields;
 
@@ -68,53 +78,86 @@ class ProjectsV2ItemWithContent implements SdkJsonModel {
     Object? archivedAt = sdkOmittedValue,
     Object? itemUrl = sdkOmittedValue,
     Object? fields = sdkOmittedValue,
-  }) => ProjectsV2ItemWithContent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as ProjectsV2ItemContentType,
-    content: identical(content, sdkOmittedValue) ? this.content : content as Map<String, Object?>?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as SimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    itemUrl: identical(itemUrl, sdkOmittedValue) ? this.itemUrl : itemUrl as String?,
-    fields: identical(fields, sdkOmittedValue) ? this.fields : fields as List<Map<String, Object?>>?,
-  );
+  }) =>
+      ProjectsV2ItemWithContent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as ProjectsV2ItemContentType,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as Map<String, Object?>?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as SimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        itemUrl: identical(itemUrl, sdkOmittedValue)
+            ? this.itemUrl
+            : itemUrl as String?,
+        fields: identical(fields, sdkOmittedValue)
+            ? this.fields
+            : fields as List<Map<String, Object?>>?,
+      );
 
-  factory ProjectsV2ItemWithContent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2ItemWithContent(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    nodeId: json['node_id'] as String?,
-    projectUrl: json['project_url'] as String?,
-    contentType: sdkRequired<ProjectsV2ItemContentType>(
-      json['content_type'] != null ? ProjectsV2ItemContentType.fromJson(json['content_type'] as String) : null,
-      'content_type',
-    ),
-    content: json['content'] == null
-      ? null
-      : Map<String, dynamic>.from(json['content'] as Map).map((key, value) => MapEntry(key, value)),
-    creator: json['creator'] != null ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    archivedAt: json['archived_at'] as String?,
-    itemUrl: json['item_url'] as String?,
-    fields: (json['fields'] as List?)?.map(
-      (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-    ).toList(),
-  ), json);
+  factory ProjectsV2ItemWithContent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2ItemWithContent(
+            id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+            nodeId: json['node_id'] as String?,
+            projectUrl: json['project_url'] as String?,
+            contentType: sdkRequired<ProjectsV2ItemContentType>(
+              json['content_type'] != null
+                  ? ProjectsV2ItemContentType.fromJson(
+                      json['content_type'] as String)
+                  : null,
+              'content_type',
+            ),
+            content: json['content'] == null
+                ? null
+                : Map<String, dynamic>.from(json['content'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            creator: json['creator'] != null
+                ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            archivedAt: json['archived_at'] as String?,
+            itemUrl: json['item_url'] as String?,
+            fields: (json['fields'] as List?)
+                ?.map((e) => Map<String, dynamic>.from(e as Map)
+                    .map((key, value) => MapEntry(key, value)))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (nodeId case final value?) 'node_id': value,
-    if (projectUrl case final value?) 'project_url': value,
-    'content_type': contentType.toJson(),
-    if (content case final value?) 'content': value,
-    if (creator case final value?) 'creator': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'archived_at': archivedAt,
-    if (itemUrl case final value?) 'item_url': value,
-    if (fields case final value?) 'fields': value,
-  };
+        'id': id,
+        if (nodeId case final value?) 'node_id': value,
+        if (projectUrl case final value?) 'project_url': value,
+        'content_type': contentType.toJson(),
+        if (content case final value?) 'content': value,
+        if (creator case final value?) 'creator': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'archived_at': archivedAt,
+        if (itemUrl case final value?) 'item_url': value,
+        if (fields case final value?) 'fields': value,
+      };
 }

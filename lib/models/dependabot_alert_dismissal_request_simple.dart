@@ -7,48 +7,60 @@ part of 'dependabot.dart';
 class DependabotAlertDismissalRequestSimpleRequester implements SdkJsonModel {
   /// The unique identifier of the user.
   final int? id;
+
   /// The login name of the user.
   final String? login;
 
   const DependabotAlertDismissalRequestSimpleRequester({this.id, this.login});
 
-  DependabotAlertDismissalRequestSimpleRequester Function({int? id, String? login}) get copyWith => _copyWith;
+  DependabotAlertDismissalRequestSimpleRequester Function(
+      {int? id, String? login}) get copyWith => _copyWith;
 
   DependabotAlertDismissalRequestSimpleRequester _copyWith({
     Object? id = sdkOmittedValue,
     Object? login = sdkOmittedValue,
-  }) => DependabotAlertDismissalRequestSimpleRequester(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-  );
+  }) =>
+      DependabotAlertDismissalRequestSimpleRequester(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+      );
 
-  factory DependabotAlertDismissalRequestSimpleRequester.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertDismissalRequestSimpleRequester(
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-  ), json);
+  factory DependabotAlertDismissalRequestSimpleRequester.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertDismissalRequestSimpleRequester(
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-  };
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+      };
 }
 
 /// Information about an active dismissal request for this Dependabot alert.
 class DependabotAlertDismissalRequestSimple implements SdkJsonModel {
   /// The unique identifier of the dismissal request.
   final int? id;
+
   /// The current status of the dismissal request.
   final DependabotAlertDismissalRequestSimpleStatus? status;
+
   /// The user who requested the dismissal.
   final DependabotAlertDismissalRequestSimpleRequester? requester;
+
   /// The date and time when the dismissal request was created.
   final String? createdAt;
+
   /// The API URL to get more information about this dismissal request.
   final String? url;
 
-  const DependabotAlertDismissalRequestSimple({this.id, this.status, this.requester, this.createdAt, this.url});
+  const DependabotAlertDismissalRequestSimple(
+      {this.id, this.status, this.requester, this.createdAt, this.url});
 
   DependabotAlertDismissalRequestSimple Function({
     int? id,
@@ -64,36 +76,48 @@ class DependabotAlertDismissalRequestSimple implements SdkJsonModel {
     Object? requester = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => DependabotAlertDismissalRequestSimple(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DependabotAlertDismissalRequestSimpleStatus?,
-    requester: identical(
-      requester,
-      sdkOmittedValue,
-    ) ? this.requester : requester as DependabotAlertDismissalRequestSimpleRequester?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      DependabotAlertDismissalRequestSimple(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DependabotAlertDismissalRequestSimpleStatus?,
+        requester: identical(
+          requester,
+          sdkOmittedValue,
+        )
+            ? this.requester
+            : requester as DependabotAlertDismissalRequestSimpleRequester?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory DependabotAlertDismissalRequestSimple.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertDismissalRequestSimple(
-    id: (json['id'] as num?)?.toInt(),
-    status: json['status'] != null
-      ? DependabotAlertDismissalRequestSimpleStatus.fromJson(json['status'] as String)
-      : null,
-    requester: json['requester'] != null ? DependabotAlertDismissalRequestSimpleRequester.fromJson(
-      json['requester'] as Map<String, dynamic>
-    ) : null,
-    createdAt: json['created_at'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory DependabotAlertDismissalRequestSimple.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertDismissalRequestSimple(
+            id: (json['id'] as num?)?.toInt(),
+            status: json['status'] != null
+                ? DependabotAlertDismissalRequestSimpleStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            requester: json['requester'] != null
+                ? DependabotAlertDismissalRequestSimpleRequester.fromJson(
+                    json['requester'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (requester case final value?) 'requester': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (url case final value?) 'url': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (requester case final value?) 'requester': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (url case final value?) 'url': value,
+      };
 }

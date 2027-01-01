@@ -3,64 +3,81 @@
 
 part of 'shared_repository.dart';
 
-class RepositoryRulesetConditionsRepositoryIdTargetRepositoryId implements SdkJsonModel {
+class RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+    implements SdkJsonModel {
   /// The repository IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
   final List<int>? repositoryIds;
 
-  const RepositoryRulesetConditionsRepositoryIdTargetRepositoryId({this.repositoryIds});
+  const RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
+      {this.repositoryIds});
 
   RepositoryRulesetConditionsRepositoryIdTargetRepositoryId Function(
-    {List<int>? repositoryIds}
-  ) get copyWith => _copyWith;
+      {List<int>? repositoryIds}) get copyWith => _copyWith;
 
   RepositoryRulesetConditionsRepositoryIdTargetRepositoryId _copyWith(
-    {Object? repositoryIds = sdkOmittedValue}
-  ) => RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
-    repositoryIds: identical(repositoryIds, sdkOmittedValue) ? this.repositoryIds : repositoryIds as List<int>?,
-  );
+          {Object? repositoryIds = sdkOmittedValue}) =>
+      RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
+        repositoryIds: identical(repositoryIds, sdkOmittedValue)
+            ? this.repositoryIds
+            : repositoryIds as List<int>?,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryIdTargetRepositoryId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
-    repositoryIds: (json['repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryIdTargetRepositoryId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryIdTargetRepositoryId(
+            repositoryIds: (json['repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositoryIds case final value?) 'repository_ids': value,
-  };
+        if (repositoryIds case final value?) 'repository_ids': value,
+      };
 }
 
 /// Parameters for a repository ID condition
 class RepositoryRulesetConditionsRepositoryIdTarget implements SdkJsonModel {
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
 
-  const RepositoryRulesetConditionsRepositoryIdTarget({required this.repositoryId});
+  const RepositoryRulesetConditionsRepositoryIdTarget(
+      {required this.repositoryId});
 
-  RepositoryRulesetConditionsRepositoryIdTarget Function({
-    RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId
-  }) get copyWith => _copyWith;
+  RepositoryRulesetConditionsRepositoryIdTarget Function(
+      {RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+          repositoryId}) get copyWith => _copyWith;
 
   RepositoryRulesetConditionsRepositoryIdTarget _copyWith(
-    {Object? repositoryId = sdkOmittedValue}
-  ) => RepositoryRulesetConditionsRepositoryIdTarget(
-    repositoryId: identical(
-      repositoryId,
-      sdkOmittedValue,
-    ) ? this.repositoryId : repositoryId as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
-  );
+          {Object? repositoryId = sdkOmittedValue}) =>
+      RepositoryRulesetConditionsRepositoryIdTarget(
+        repositoryId: identical(
+          repositoryId,
+          sdkOmittedValue,
+        )
+            ? this.repositoryId
+            : repositoryId
+                as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryIdTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryIdTarget(
-    repositoryId: sdkRequired<RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
-      json['repository_id'] != null ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId.fromJson(
-        json['repository_id'] as Map<String, dynamic>
-      ) : null,
-      'repository_id',
-    ),
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryIdTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryIdTarget(
+            repositoryId: sdkRequired<
+                RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
+              json['repository_id'] != null
+                  ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+                      .fromJson(json['repository_id'] as Map<String, dynamic>)
+                  : null,
+              'repository_id',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_id': repositoryId.toJson(),
-  };
+        'repository_id': repositoryId.toJson(),
+      };
 }

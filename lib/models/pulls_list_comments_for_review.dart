@@ -6,40 +6,60 @@ part of 'pulls.dart';
 class ReviewCommentLinks implements SdkJsonModel {
   /// Hypermedia Link
   final Link self;
+
   /// Hypermedia Link
   final Link html;
+
   /// Hypermedia Link
   final Link pullRequest;
 
-  const ReviewCommentLinks({required this.self, required this.html, required this.pullRequest});
+  const ReviewCommentLinks(
+      {required this.self, required this.html, required this.pullRequest});
 
-  ReviewCommentLinks Function({Link self, Link html, Link pullRequest}) get copyWith => _copyWith;
+  ReviewCommentLinks Function({Link self, Link html, Link pullRequest})
+      get copyWith => _copyWith;
 
   ReviewCommentLinks _copyWith({
     Object? self = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
-  }) => ReviewCommentLinks(
-    self: identical(self, sdkOmittedValue) ? this.self : self as Link,
-    html: identical(html, sdkOmittedValue) ? this.html : html as Link,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as Link,
-  );
+  }) =>
+      ReviewCommentLinks(
+        self: identical(self, sdkOmittedValue) ? this.self : self as Link,
+        html: identical(html, sdkOmittedValue) ? this.html : html as Link,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as Link,
+      );
 
-  factory ReviewCommentLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReviewCommentLinks(
-    self: sdkRequired<Link>(json['self'] != null ? Link.fromJson(json['self'] as Map<String, dynamic>) : null, 'self'),
-    html: sdkRequired<Link>(json['html'] != null ? Link.fromJson(json['html'] as Map<String, dynamic>) : null, 'html'),
-    pullRequest: sdkRequired<Link>(
-      json['pull_request'] != null ? Link.fromJson(json['pull_request'] as Map<String, dynamic>) : null,
-      'pull_request',
-    ),
-  ), json);
+  factory ReviewCommentLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReviewCommentLinks(
+            self: sdkRequired<Link>(
+                json['self'] != null
+                    ? Link.fromJson(json['self'] as Map<String, dynamic>)
+                    : null,
+                'self'),
+            html: sdkRequired<Link>(
+                json['html'] != null
+                    ? Link.fromJson(json['html'] as Map<String, dynamic>)
+                    : null,
+                'html'),
+            pullRequest: sdkRequired<Link>(
+              json['pull_request'] != null
+                  ? Link.fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'self': self.toJson(),
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-  };
+        'self': self.toJson(),
+        'html': html.toJson(),
+        'pull_request': pullRequest.toJson(),
+      };
 }
 
 /// Legacy Review Comment
@@ -55,6 +75,7 @@ class ReviewComment implements SdkJsonModel {
   final String commitId;
   final String originalCommitId;
   final int? inReplyToId;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String body;
@@ -62,24 +83,32 @@ class ReviewComment implements SdkJsonModel {
   final String updatedAt;
   final String htmlUrl;
   final String pullRequestUrl;
+
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
   final ReviewCommentLinks links;
   final String? bodyText;
   final String? bodyHtml;
   final ReactionRollup? reactions;
+
   /// The side of the first line of the range for a multi-line comment.
   final ReviewCommentSide? side;
+
   /// The side of the first line of the range for a multi-line comment.
   final ReviewCommentStartSide? startSide;
+
   /// The line of the blob to which the comment applies. The last line of the range for a multi-line comment
   final int? line;
+
   /// The original line of the blob to which the comment applies. The last line of the range for a multi-line comment
   final int? originalLine;
+
   /// The first line of the range for a multi-line comment.
   final int? startLine;
+
   /// The original first line of the range for a multi-line comment.
   final int? originalStartLine;
+
   /// The level at which the comment is targeted, can be a diff line or a file.
   final ReviewCommentSubjectType? subjectType;
 
@@ -177,117 +206,187 @@ class ReviewComment implements SdkJsonModel {
     Object? startLine = sdkOmittedValue,
     Object? originalStartLine = sdkOmittedValue,
     Object? subjectType = sdkOmittedValue,
-  }) => ReviewComment(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    pullRequestReviewId: identical(
-      pullRequestReviewId,
-      sdkOmittedValue,
-    ) ? this.pullRequestReviewId : pullRequestReviewId as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    diffHunk: identical(diffHunk, sdkOmittedValue) ? this.diffHunk : diffHunk as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    originalPosition: identical(originalPosition, sdkOmittedValue) ? this.originalPosition : originalPosition as int,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String,
-    originalCommitId: identical(originalCommitId, sdkOmittedValue) ? this.originalCommitId : originalCommitId as String,
-    inReplyToId: identical(inReplyToId, sdkOmittedValue) ? this.inReplyToId : inReplyToId as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue) ? this.pullRequestUrl : pullRequestUrl as String,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ReviewCommentLinks,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as ReactionRollup?,
-    side: identical(side, sdkOmittedValue) ? this.side : side as ReviewCommentSide?,
-    startSide: identical(startSide, sdkOmittedValue) ? this.startSide : startSide as ReviewCommentStartSide?,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-    originalLine: identical(originalLine, sdkOmittedValue) ? this.originalLine : originalLine as int?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    originalStartLine: identical(
-      originalStartLine,
-      sdkOmittedValue,
-    ) ? this.originalStartLine : originalStartLine as int?,
-    subjectType: identical(subjectType, sdkOmittedValue) ? this.subjectType : subjectType as ReviewCommentSubjectType?,
-  );
+  }) =>
+      ReviewComment(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        pullRequestReviewId: identical(
+          pullRequestReviewId,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewId
+            : pullRequestReviewId as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        diffHunk: identical(diffHunk, sdkOmittedValue)
+            ? this.diffHunk
+            : diffHunk as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        originalPosition: identical(originalPosition, sdkOmittedValue)
+            ? this.originalPosition
+            : originalPosition as int,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String,
+        originalCommitId: identical(originalCommitId, sdkOmittedValue)
+            ? this.originalCommitId
+            : originalCommitId as String,
+        inReplyToId: identical(inReplyToId, sdkOmittedValue)
+            ? this.inReplyToId
+            : inReplyToId as int?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue)
+            ? this.pullRequestUrl
+            : pullRequestUrl as String,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ReviewCommentLinks,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as ReactionRollup?,
+        side: identical(side, sdkOmittedValue)
+            ? this.side
+            : side as ReviewCommentSide?,
+        startSide: identical(startSide, sdkOmittedValue)
+            ? this.startSide
+            : startSide as ReviewCommentStartSide?,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+        originalLine: identical(originalLine, sdkOmittedValue)
+            ? this.originalLine
+            : originalLine as int?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        originalStartLine: identical(
+          originalStartLine,
+          sdkOmittedValue,
+        )
+            ? this.originalStartLine
+            : originalStartLine as int?,
+        subjectType: identical(subjectType, sdkOmittedValue)
+            ? this.subjectType
+            : subjectType as ReviewCommentSubjectType?,
+      );
 
-  factory ReviewComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReviewComment(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    pullRequestReviewId: (json['pull_request_review_id'] as num?)?.toInt(),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    diffHunk: sdkRequired<String>(json['diff_hunk'] as String?, 'diff_hunk'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    position: (json['position'] as num?)?.toInt(),
-    originalPosition: sdkRequired<int>((json['original_position'] as num?)?.toInt(), 'original_position'),
-    commitId: sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
-    originalCommitId: sdkRequired<String>(json['original_commit_id'] as String?, 'original_commit_id'),
-    inReplyToId: (json['in_reply_to_id'] as num?)?.toInt(),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    pullRequestUrl: sdkRequired<String>(json['pull_request_url'] as String?, 'pull_request_url'),
-    authorAssociation: sdkRequired<AuthorAssociation>(
-      json['author_association'] != null ? AuthorAssociation.fromJson(json['author_association'] as String) : null,
-      'author_association',
-    ),
-    links: sdkRequired<ReviewCommentLinks>(
-      json['_links'] != null ? ReviewCommentLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    bodyText: json['body_text'] as String?,
-    bodyHtml: json['body_html'] as String?,
-    reactions: json['reactions'] != null ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-    side: json['side'] != null ? ReviewCommentSide.fromJson(json['side'] as String) : null,
-    startSide: json['start_side'] != null ? ReviewCommentStartSide.fromJson(json['start_side'] as String) : null,
-    line: (json['line'] as num?)?.toInt(),
-    originalLine: (json['original_line'] as num?)?.toInt(),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    originalStartLine: (json['original_start_line'] as num?)?.toInt(),
-    subjectType: json['subject_type'] != null
-      ? ReviewCommentSubjectType.fromJson(json['subject_type'] as String)
-      : null,
-  ), json);
+  factory ReviewComment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReviewComment(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        pullRequestReviewId: (json['pull_request_review_id'] as num?)?.toInt(),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        diffHunk:
+            sdkRequired<String>(json['diff_hunk'] as String?, 'diff_hunk'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        position: (json['position'] as num?)?.toInt(),
+        originalPosition: sdkRequired<int>(
+            (json['original_position'] as num?)?.toInt(), 'original_position'),
+        commitId:
+            sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
+        originalCommitId: sdkRequired<String>(
+            json['original_commit_id'] as String?, 'original_commit_id'),
+        inReplyToId: (json['in_reply_to_id'] as num?)?.toInt(),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        pullRequestUrl: sdkRequired<String>(
+            json['pull_request_url'] as String?, 'pull_request_url'),
+        authorAssociation: sdkRequired<AuthorAssociation>(
+          json['author_association'] != null
+              ? AuthorAssociation.fromJson(json['author_association'] as String)
+              : null,
+          'author_association',
+        ),
+        links: sdkRequired<ReviewCommentLinks>(
+          json['_links'] != null
+              ? ReviewCommentLinks.fromJson(
+                  json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+        bodyText: json['body_text'] as String?,
+        bodyHtml: json['body_html'] as String?,
+        reactions: json['reactions'] != null
+            ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>)
+            : null,
+        side: json['side'] != null
+            ? ReviewCommentSide.fromJson(json['side'] as String)
+            : null,
+        startSide: json['start_side'] != null
+            ? ReviewCommentStartSide.fromJson(json['start_side'] as String)
+            : null,
+        line: (json['line'] as num?)?.toInt(),
+        originalLine: (json['original_line'] as num?)?.toInt(),
+        startLine: (json['start_line'] as num?)?.toInt(),
+        originalStartLine: (json['original_start_line'] as num?)?.toInt(),
+        subjectType: json['subject_type'] != null
+            ? ReviewCommentSubjectType.fromJson(json['subject_type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'pull_request_review_id': pullRequestReviewId,
-    'id': id,
-    'node_id': nodeId,
-    'diff_hunk': diffHunk,
-    'path': path,
-    'position': position,
-    'original_position': originalPosition,
-    'commit_id': commitId,
-    'original_commit_id': originalCommitId,
-    if (inReplyToId case final value?) 'in_reply_to_id': value,
-    'user': user?.toJson(),
-    'body': body,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'html_url': htmlUrl,
-    'pull_request_url': pullRequestUrl,
-    'author_association': authorAssociation.toJson(),
-    '_links': links.toJson(),
-    if (bodyText case final value?) 'body_text': value,
-    if (bodyHtml case final value?) 'body_html': value,
-    if (reactions case final value?) 'reactions': value.toJson(),
-    if (side case final value?) 'side': value.toJson(),
-    if (startSide case final value?) 'start_side': value.toJson(),
-    if (line case final value?) 'line': value,
-    if (originalLine case final value?) 'original_line': value,
-    if (startLine case final value?) 'start_line': value,
-    if (originalStartLine case final value?) 'original_start_line': value,
-    if (subjectType case final value?) 'subject_type': value.toJson(),
-  };
+        'url': url,
+        'pull_request_review_id': pullRequestReviewId,
+        'id': id,
+        'node_id': nodeId,
+        'diff_hunk': diffHunk,
+        'path': path,
+        'position': position,
+        'original_position': originalPosition,
+        'commit_id': commitId,
+        'original_commit_id': originalCommitId,
+        if (inReplyToId case final value?) 'in_reply_to_id': value,
+        'user': user?.toJson(),
+        'body': body,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'html_url': htmlUrl,
+        'pull_request_url': pullRequestUrl,
+        'author_association': authorAssociation.toJson(),
+        '_links': links.toJson(),
+        if (bodyText case final value?) 'body_text': value,
+        if (bodyHtml case final value?) 'body_html': value,
+        if (reactions case final value?) 'reactions': value.toJson(),
+        if (side case final value?) 'side': value.toJson(),
+        if (startSide case final value?) 'start_side': value.toJson(),
+        if (line case final value?) 'line': value,
+        if (originalLine case final value?) 'original_line': value,
+        if (startLine case final value?) 'start_line': value,
+        if (originalStartLine case final value?) 'original_start_line': value,
+        if (subjectType case final value?) 'subject_type': value.toJson(),
+      };
 }

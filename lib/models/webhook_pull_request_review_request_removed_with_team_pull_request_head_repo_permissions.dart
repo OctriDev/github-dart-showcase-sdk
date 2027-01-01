@@ -3,7 +3,8 @@
 
 part of 'webhook_pull_request_review_request_removed.dart';
 
-class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions implements SdkJsonModel {
+class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions
+    implements SdkJsonModel {
   final bool admin;
   final bool? maintain;
   final bool pull;
@@ -18,7 +19,8 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepo
     this.triage,
   });
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions Function({
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions
+      Function({
     bool admin,
     bool? maintain,
     bool pull,
@@ -26,35 +28,45 @@ class WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepo
     bool? triage,
   }) get copyWith => _copyWith;
 
-  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions _copyWith({
+  WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions
+      _copyWith({
     Object? admin = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
-  }) => WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-  );
+  }) =>
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions(
+            admin:
+                identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+            maintain: identical(maintain, sdkOmittedValue)
+                ? this.maintain
+                : maintain as bool?,
+            pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+            push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+            triage: identical(triage, sdkOmittedValue)
+                ? this.triage
+                : triage as bool?,
+          );
 
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    maintain: json['maintain'] as bool?,
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    triage: json['triage'] as bool?,
-  ), json);
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            maintain: json['maintain'] as bool?,
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            triage: json['triage'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    if (maintain case final value?) 'maintain': value,
-    'pull': pull,
-    'push': push,
-    if (triage case final value?) 'triage': value,
-  };
+        'admin': admin,
+        if (maintain case final value?) 'maintain': value,
+        'pull': pull,
+        'push': push,
+        if (triage case final value?) 'triage': value,
+      };
 }

@@ -9,10 +9,17 @@ class BaseGistFilesValue implements SdkJsonModel {
   final String? language;
   final String? rawUrl;
   final int? size;
+
   /// The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported.
   final String? encoding;
 
-  const BaseGistFilesValue({this.filename, this.type, this.language, this.rawUrl, this.size, this.encoding});
+  const BaseGistFilesValue(
+      {this.filename,
+      this.type,
+      this.language,
+      this.rawUrl,
+      this.size,
+      this.encoding});
 
   BaseGistFilesValue Function({
     String? filename,
@@ -30,33 +37,45 @@ class BaseGistFilesValue implements SdkJsonModel {
     Object? rawUrl = sdkOmittedValue,
     Object? size = sdkOmittedValue,
     Object? encoding = sdkOmittedValue,
-  }) => BaseGistFilesValue(
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    language: identical(language, sdkOmittedValue) ? this.language : language as String?,
-    rawUrl: identical(rawUrl, sdkOmittedValue) ? this.rawUrl : rawUrl as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String?,
-  );
+  }) =>
+      BaseGistFilesValue(
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        language: identical(language, sdkOmittedValue)
+            ? this.language
+            : language as String?,
+        rawUrl: identical(rawUrl, sdkOmittedValue)
+            ? this.rawUrl
+            : rawUrl as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String?,
+      );
 
-  factory BaseGistFilesValue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BaseGistFilesValue(
-    filename: json['filename'] as String?,
-    type: json['type'] as String?,
-    language: json['language'] as String?,
-    rawUrl: json['raw_url'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-    encoding: json['encoding'] as String?,
-  ), json);
+  factory BaseGistFilesValue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BaseGistFilesValue(
+            filename: json['filename'] as String?,
+            type: json['type'] as String?,
+            language: json['language'] as String?,
+            rawUrl: json['raw_url'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+            encoding: json['encoding'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (filename case final value?) 'filename': value,
-    if (type case final value?) 'type': value,
-    if (language case final value?) 'language': value,
-    if (rawUrl case final value?) 'raw_url': value,
-    if (size case final value?) 'size': value,
-    if (encoding case final value?) 'encoding': value,
-  };
+        if (filename case final value?) 'filename': value,
+        if (type case final value?) 'type': value,
+        if (language case final value?) 'language': value,
+        if (rawUrl case final value?) 'raw_url': value,
+        if (size case final value?) 'size': value,
+        if (encoding case final value?) 'encoding': value,
+      };
 }
 
 /// Base Gist
@@ -76,9 +95,11 @@ class BaseGist implements SdkJsonModel {
   final String? description;
   final int comments;
   final bool? commentsEnabled;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String commentsUrl;
+
   /// A GitHub user.
   final SimpleUser? owner;
   final bool? truncated;
@@ -155,81 +176,136 @@ class BaseGist implements SdkJsonModel {
     Object? truncated = sdkOmittedValue,
     Object? forks = sdkOmittedValue,
     Object? history = sdkOmittedValue,
-  }) => BaseGist(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    forksUrl: identical(forksUrl, sdkOmittedValue) ? this.forksUrl : forksUrl as String,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    gitPullUrl: identical(gitPullUrl, sdkOmittedValue) ? this.gitPullUrl : gitPullUrl as String,
-    gitPushUrl: identical(gitPushUrl, sdkOmittedValue) ? this.gitPushUrl : gitPushUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    files: identical(files, sdkOmittedValue) ? this.files : files as Map<String, BaseGistFilesValue>,
-    public: identical(public, sdkOmittedValue) ? this.public : public as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int,
-    commentsEnabled: identical(commentsEnabled, sdkOmittedValue) ? this.commentsEnabled : commentsEnabled as bool?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as SimpleUser?,
-    truncated: identical(truncated, sdkOmittedValue) ? this.truncated : truncated as bool?,
-    forks: identical(forks, sdkOmittedValue) ? this.forks : forks as List<dynamic>?,
-    history: identical(history, sdkOmittedValue) ? this.history : history as List<dynamic>?,
-  );
+  }) =>
+      BaseGist(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        forksUrl: identical(forksUrl, sdkOmittedValue)
+            ? this.forksUrl
+            : forksUrl as String,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        gitPullUrl: identical(gitPullUrl, sdkOmittedValue)
+            ? this.gitPullUrl
+            : gitPullUrl as String,
+        gitPushUrl: identical(gitPushUrl, sdkOmittedValue)
+            ? this.gitPushUrl
+            : gitPushUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as Map<String, BaseGistFilesValue>,
+        public:
+            identical(public, sdkOmittedValue) ? this.public : public as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int,
+        commentsEnabled: identical(commentsEnabled, sdkOmittedValue)
+            ? this.commentsEnabled
+            : commentsEnabled as bool?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as SimpleUser?,
+        truncated: identical(truncated, sdkOmittedValue)
+            ? this.truncated
+            : truncated as bool?,
+        forks: identical(forks, sdkOmittedValue)
+            ? this.forks
+            : forks as List<dynamic>?,
+        history: identical(history, sdkOmittedValue)
+            ? this.history
+            : history as List<dynamic>?,
+      );
 
-  factory BaseGist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BaseGist(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    forksUrl: sdkRequired<String>(json['forks_url'] as String?, 'forks_url'),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    gitPullUrl: sdkRequired<String>(json['git_pull_url'] as String?, 'git_pull_url'),
-    gitPushUrl: sdkRequired<String>(json['git_push_url'] as String?, 'git_push_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    files: sdkRequired<Map<String, BaseGistFilesValue>>(
-      json['files'] == null ? null : Map<String, dynamic>.from(json['files'] as Map).map(
-        (key, value) => MapEntry(key, BaseGistFilesValue.fromJson(value as Map<String, dynamic>))
+  factory BaseGist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BaseGist(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        forksUrl:
+            sdkRequired<String>(json['forks_url'] as String?, 'forks_url'),
+        commitsUrl:
+            sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        gitPullUrl: sdkRequired<String>(
+            json['git_pull_url'] as String?, 'git_pull_url'),
+        gitPushUrl: sdkRequired<String>(
+            json['git_push_url'] as String?, 'git_push_url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        files: sdkRequired<Map<String, BaseGistFilesValue>>(
+          json['files'] == null
+              ? null
+              : Map<String, dynamic>.from(json['files'] as Map).map(
+                  (key, value) => MapEntry(
+                      key,
+                      BaseGistFilesValue.fromJson(
+                          value as Map<String, dynamic>))),
+          'files',
+        ),
+        public: sdkRequired<bool>(json['public'] as bool?, 'public'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        description: json['description'] as String?,
+        comments:
+            sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
+        commentsEnabled: json['comments_enabled'] as bool?,
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        commentsUrl: sdkRequired<String>(
+            json['comments_url'] as String?, 'comments_url'),
+        owner: json['owner'] != null
+            ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+            : null,
+        truncated: json['truncated'] as bool?,
+        forks: (json['forks'] as List?)?.map((e) => e).toList(),
+        history: (json['history'] as List?)?.map((e) => e).toList(),
       ),
-      'files',
-    ),
-    public: sdkRequired<bool>(json['public'] as bool?, 'public'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    description: json['description'] as String?,
-    comments: sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
-    commentsEnabled: json['comments_enabled'] as bool?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    owner: json['owner'] != null ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-    truncated: json['truncated'] as bool?,
-    forks: (json['forks'] as List?)?.map((e) => e).toList(),
-    history: (json['history'] as List?)?.map((e) => e).toList(),
-  ), json);
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'forks_url': forksUrl,
-    'commits_url': commitsUrl,
-    'id': id,
-    'node_id': nodeId,
-    'git_pull_url': gitPullUrl,
-    'git_push_url': gitPushUrl,
-    'html_url': htmlUrl,
-    'files': files.map((key, value) => MapEntry(key, value.toJson())),
-    'public': public,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'description': description,
-    'comments': comments,
-    if (commentsEnabled case final value?) 'comments_enabled': value,
-    'user': user?.toJson(),
-    'comments_url': commentsUrl,
-    if (owner case final value?) 'owner': value.toJson(),
-    if (truncated case final value?) 'truncated': value,
-    if (forks case final value?) 'forks': value,
-    if (history case final value?) 'history': value,
-  };
+        'url': url,
+        'forks_url': forksUrl,
+        'commits_url': commitsUrl,
+        'id': id,
+        'node_id': nodeId,
+        'git_pull_url': gitPullUrl,
+        'git_push_url': gitPushUrl,
+        'html_url': htmlUrl,
+        'files': files.map((key, value) => MapEntry(key, value.toJson())),
+        'public': public,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'description': description,
+        'comments': comments,
+        if (commentsEnabled case final value?) 'comments_enabled': value,
+        'user': user?.toJson(),
+        'comments_url': commentsUrl,
+        if (owner case final value?) 'owner': value.toJson(),
+        if (truncated case final value?) 'truncated': value,
+        if (forks case final value?) 'forks': value,
+        if (history case final value?) 'history': value,
+      };
 }

@@ -9,28 +9,39 @@ part of 'inline.dart';
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage
+          ._(value);
 
-  static const prBody = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage
+          ._('PR_BODY');
+  static const commitMessages =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage
+          ._('COMMIT_MESSAGES');
+  static const blank =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -38,77 +49,102 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeComm
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(value);
 
-  static const public = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._('public');
-  static const private = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._('private');
-  static const internal = WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._('internal');
+  static const public =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(
+          'public');
+  static const private =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(
+          'private');
+  static const internal =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility._(
+          'internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType {
-
   final String value;
 
   const WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._(this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._('Organization');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -116,28 +152,39 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestBaseUserType {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(
+          value);
 
-  static const prBody = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._('PR_BODY');
-  static const prTitle = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._('PR_TITLE');
-  static const blank = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._('BLANK');
+  static const prBody =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(
+          'PR_BODY');
+  static const prTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(
+          'PR_TITLE');
+  static const blank =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage._(
+          'BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit title.
@@ -145,78 +192,102 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitMess
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(
+          value);
 
-  static const prTitle = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(
+          'PR_TITLE');
+  static const mergeMessage =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle._(
+          'MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._('Organization');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoOwnerType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy controlling who can create pull requests: all or collaborators_only.
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy
+          ._(value);
 
-  static const all = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy._('all');
+  static const all =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy
+          ._('all');
   static const collaboratorsOnly =
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy._('collaborators_only');
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy
+          ._('collaborators_only');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCreationPolicy &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -224,28 +295,39 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoPullRequestCrea
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage
+          ._(value);
 
-  static const prBody = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage
+          ._('PR_BODY');
+  static const commitMessages =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage
+          ._('COMMIT_MESSAGES');
+  static const blank =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -253,75 +335,100 @@ final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeComm
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility {
-
   final String value;
 
-  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(this.value);
+  const WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(
+      this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(value);
 
-  static const public = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._('public');
-  static const private = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._('private');
-  static const internal = WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._('internal');
+  static const public =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(
+          'public');
+  static const private =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(
+          'private');
+  static const internal =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility._(
+          'internal');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility && other.value == value;
+      other
+          is WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType {
-
   final String value;
 
   const WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._(this.value);
 
-  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType.fromJson(String value) =>
-    WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._(value);
+  factory WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType.fromJson(
+          String value) =>
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._(value);
 
-  static const bot = WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._('Bot');
-  static const user = WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._('User');
-  static const organization = WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._('Organization');
+  static const bot =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._('Bot');
+  static const user =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._('User');
+  static const organization =
+      WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType._(
+          'Organization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType && other.value == value;
+      other is WebhookPullRequestAutoMergeEnabledPullRequestHeadUserType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

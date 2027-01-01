@@ -7,10 +7,13 @@ part of 'dependabot.dart';
 class DependabotAlertWithdrawnWebhookDependency implements SdkJsonModel {
   /// Details for the vulnerable package.
   final DependabotAlertPackage package;
+
   /// The full path to the dependency manifest file, relative to the root of the repository.
   final String? manifestPath;
+
   /// The execution scope of the vulnerable dependency.
   final DependabotAlertWithdrawnWebhookDependencyScope? scope;
+
   /// The vulnerable dependency's relationship to your project.
   /// &gt; [!NOTE]
   /// &gt; We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for
@@ -36,67 +39,96 @@ class DependabotAlertWithdrawnWebhookDependency implements SdkJsonModel {
     Object? manifestPath = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
     Object? relationship = sdkOmittedValue,
-  }) => DependabotAlertWithdrawnWebhookDependency(
-    package: identical(package, sdkOmittedValue) ? this.package : package as DependabotAlertPackage,
-    manifestPath: identical(manifestPath, sdkOmittedValue) ? this.manifestPath : manifestPath as String?,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as DependabotAlertWithdrawnWebhookDependencyScope?,
-    relationship: identical(
-      relationship,
-      sdkOmittedValue,
-    ) ? this.relationship : relationship as DependabotAlertWithdrawnWebhookDependencyRelationship?,
-  );
+  }) =>
+      DependabotAlertWithdrawnWebhookDependency(
+        package: identical(package, sdkOmittedValue)
+            ? this.package
+            : package as DependabotAlertPackage,
+        manifestPath: identical(manifestPath, sdkOmittedValue)
+            ? this.manifestPath
+            : manifestPath as String?,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as DependabotAlertWithdrawnWebhookDependencyScope?,
+        relationship: identical(
+          relationship,
+          sdkOmittedValue,
+        )
+            ? this.relationship
+            : relationship
+                as DependabotAlertWithdrawnWebhookDependencyRelationship?,
+      );
 
-  factory DependabotAlertWithdrawnWebhookDependency.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertWithdrawnWebhookDependency(
-    package: sdkRequired<DependabotAlertPackage>(json['package'] != null ? DependabotAlertPackage.fromJson(json['package'] as Map<String, dynamic>) : null, 'package'),
-    manifestPath: json['manifest_path'] as String?,
-    scope: json['scope'] != null
-      ? DependabotAlertWithdrawnWebhookDependencyScope.fromJson(json['scope'] as String)
-      : null,
-    relationship: json['relationship'] != null
-      ? DependabotAlertWithdrawnWebhookDependencyRelationship.fromJson(json['relationship'] as String)
-      : null,
-  ), json);
+  factory DependabotAlertWithdrawnWebhookDependency.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertWithdrawnWebhookDependency(
+            package: sdkRequired<DependabotAlertPackage>(
+                json['package'] != null
+                    ? DependabotAlertPackage.fromJson(
+                        json['package'] as Map<String, dynamic>)
+                    : null,
+                'package'),
+            manifestPath: json['manifest_path'] as String?,
+            scope: json['scope'] != null
+                ? DependabotAlertWithdrawnWebhookDependencyScope.fromJson(
+                    json['scope'] as String)
+                : null,
+            relationship: json['relationship'] != null
+                ? DependabotAlertWithdrawnWebhookDependencyRelationship
+                    .fromJson(json['relationship'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'package': package.toJson(),
-    'manifest_path': manifestPath,
-    'scope': scope?.toJson(),
-    if (relationship case final value?) 'relationship': value.toJson(),
-  };
+        'package': package.toJson(),
+        'manifest_path': manifestPath,
+        'scope': scope?.toJson(),
+        if (relationship case final value?) 'relationship': value.toJson(),
+      };
 }
 
 /// Identifiers of the advisory that produced the withdrawn alert.
 class DependabotAlertWithdrawnWebhookSecurityAdvisory implements SdkJsonModel {
   /// The unique GitHub identifier assigned to the advisory.
   final String ghsaId;
+
   /// The CVE identifier assigned to the advisory, if any.
   final String? cveId;
 
-  const DependabotAlertWithdrawnWebhookSecurityAdvisory({required this.ghsaId, required this.cveId});
+  const DependabotAlertWithdrawnWebhookSecurityAdvisory(
+      {required this.ghsaId, required this.cveId});
 
-  DependabotAlertWithdrawnWebhookSecurityAdvisory Function({String ghsaId, String? cveId}) get copyWith => _copyWith;
+  DependabotAlertWithdrawnWebhookSecurityAdvisory Function(
+      {String ghsaId, String? cveId}) get copyWith => _copyWith;
 
   DependabotAlertWithdrawnWebhookSecurityAdvisory _copyWith({
     Object? ghsaId = sdkOmittedValue,
     Object? cveId = sdkOmittedValue,
-  }) => DependabotAlertWithdrawnWebhookSecurityAdvisory(
-    ghsaId: identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
-    cveId: identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
-  );
+  }) =>
+      DependabotAlertWithdrawnWebhookSecurityAdvisory(
+        ghsaId:
+            identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
+        cveId:
+            identical(cveId, sdkOmittedValue) ? this.cveId : cveId as String?,
+      );
 
-  factory DependabotAlertWithdrawnWebhookSecurityAdvisory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertWithdrawnWebhookSecurityAdvisory(
-    ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
-    cveId: json['cve_id'] as String?,
-  ), json);
+  factory DependabotAlertWithdrawnWebhookSecurityAdvisory.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertWithdrawnWebhookSecurityAdvisory(
+            ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
+            cveId: json['cve_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ghsa_id': ghsaId,
-    'cve_id': cveId,
-  };
+        'ghsa_id': ghsaId,
+        'cve_id': cveId,
+      };
 }
 
 /// Identifiers for a withdrawn Dependabot alert, captured before deletion so that
@@ -104,22 +136,31 @@ class DependabotAlertWithdrawnWebhookSecurityAdvisory implements SdkJsonModel {
 class DependabotAlertWithdrawnWebhook implements SdkJsonModel {
   /// The unique identifier of the withdrawn alert.
   final int id;
+
   /// The GraphQL node ID of the withdrawn alert.
   final String nodeId;
+
   /// The security alert number.
   final int number;
+
   /// The state of the Dependabot alert.
   final DependabotAlertWithdrawnWebhookState state;
+
   /// Details for the vulnerable dependency.
   final DependabotAlertWithdrawnWebhookDependency dependency;
+
   /// Identifiers of the advisory that produced the withdrawn alert.
   final DependabotAlertWithdrawnWebhookSecurityAdvisory securityAdvisory;
+
   /// The REST API URL of the alert resource.
   final String url;
+
   /// The GitHub URL of the alert resource.
   final String htmlUrl;
+
   /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String createdAt;
+
   /// The time that the alert was withdrawn in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. This is not the advisory's
   /// withdrawal time.
   final String withdrawnAt;
@@ -161,63 +202,91 @@ class DependabotAlertWithdrawnWebhook implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? withdrawnAt = sdkOmittedValue,
-  }) => DependabotAlertWithdrawnWebhook(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as DependabotAlertWithdrawnWebhookState,
-    dependency: identical(
-      dependency,
-      sdkOmittedValue,
-    ) ? this.dependency : dependency as DependabotAlertWithdrawnWebhookDependency,
-    securityAdvisory: identical(
-      securityAdvisory,
-      sdkOmittedValue,
-    ) ? this.securityAdvisory : securityAdvisory as DependabotAlertWithdrawnWebhookSecurityAdvisory,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    withdrawnAt: identical(withdrawnAt, sdkOmittedValue) ? this.withdrawnAt : withdrawnAt as String,
-  );
+  }) =>
+      DependabotAlertWithdrawnWebhook(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as DependabotAlertWithdrawnWebhookState,
+        dependency: identical(
+          dependency,
+          sdkOmittedValue,
+        )
+            ? this.dependency
+            : dependency as DependabotAlertWithdrawnWebhookDependency,
+        securityAdvisory: identical(
+          securityAdvisory,
+          sdkOmittedValue,
+        )
+            ? this.securityAdvisory
+            : securityAdvisory
+                as DependabotAlertWithdrawnWebhookSecurityAdvisory,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        withdrawnAt: identical(withdrawnAt, sdkOmittedValue)
+            ? this.withdrawnAt
+            : withdrawnAt as String,
+      );
 
   factory DependabotAlertWithdrawnWebhook.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotAlertWithdrawnWebhook(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<DependabotAlertWithdrawnWebhookState>(
-      json['state'] != null ? DependabotAlertWithdrawnWebhookState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    dependency: sdkRequired<DependabotAlertWithdrawnWebhookDependency>(
-      json['dependency'] != null ? DependabotAlertWithdrawnWebhookDependency.fromJson(
-        json['dependency'] as Map<String, dynamic>
-      ) : null,
-      'dependency',
-    ),
-    securityAdvisory: sdkRequired<DependabotAlertWithdrawnWebhookSecurityAdvisory>(
-      json['security_advisory'] != null ? DependabotAlertWithdrawnWebhookSecurityAdvisory.fromJson(
-        json['security_advisory'] as Map<String, dynamic>
-      ) : null,
-      'security_advisory',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    withdrawnAt: sdkRequired<String>(json['withdrawn_at'] as String?, 'withdrawn_at'),
-  ), json);
+      sdkKeepRawJson(
+          DependabotAlertWithdrawnWebhook(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<DependabotAlertWithdrawnWebhookState>(
+              json['state'] != null
+                  ? DependabotAlertWithdrawnWebhookState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            dependency: sdkRequired<DependabotAlertWithdrawnWebhookDependency>(
+              json['dependency'] != null
+                  ? DependabotAlertWithdrawnWebhookDependency.fromJson(
+                      json['dependency'] as Map<String, dynamic>)
+                  : null,
+              'dependency',
+            ),
+            securityAdvisory:
+                sdkRequired<DependabotAlertWithdrawnWebhookSecurityAdvisory>(
+              json['security_advisory'] != null
+                  ? DependabotAlertWithdrawnWebhookSecurityAdvisory.fromJson(
+                      json['security_advisory'] as Map<String, dynamic>)
+                  : null,
+              'security_advisory',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            withdrawnAt: sdkRequired<String>(
+                json['withdrawn_at'] as String?, 'withdrawn_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'number': number,
-    'state': state.toJson(),
-    'dependency': dependency.toJson(),
-    'security_advisory': securityAdvisory.toJson(),
-    'url': url,
-    'html_url': htmlUrl,
-    'created_at': createdAt,
-    'withdrawn_at': withdrawnAt,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'number': number,
+        'state': state.toJson(),
+        'dependency': dependency.toJson(),
+        'security_advisory': securityAdvisory.toJson(),
+        'url': url,
+        'html_url': htmlUrl,
+        'created_at': createdAt,
+        'withdrawn_at': withdrawnAt,
+      };
 }

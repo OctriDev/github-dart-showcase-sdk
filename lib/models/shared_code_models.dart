@@ -11,7 +11,12 @@ class CodeOfConduct implements SdkJsonModel {
   final String? body;
   final String? htmlUrl;
 
-  const CodeOfConduct({required this.key, required this.name, required this.url, this.body, required this.htmlUrl});
+  const CodeOfConduct(
+      {required this.key,
+      required this.name,
+      required this.url,
+      this.body,
+      required this.htmlUrl});
 
   CodeOfConduct Function({
     String key,
@@ -27,30 +32,35 @@ class CodeOfConduct implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? body = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => CodeOfConduct(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      CodeOfConduct(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory CodeOfConduct.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeOfConduct(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    body: json['body'] as String?,
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory CodeOfConduct.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CodeOfConduct(
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        body: json['body'] as String?,
+        htmlUrl: json['html_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'url': url,
-    if (body case final value?) 'body': value,
-    'html_url': htmlUrl,
-  };
+        'key': key,
+        'name': name,
+        'url': url,
+        if (body case final value?) 'body': value,
+        'html_url': htmlUrl,
+      };
 }
 
 /// Code of Conduct Simple
@@ -60,36 +70,50 @@ class CodeOfConductSimple implements SdkJsonModel {
   final String name;
   final String? htmlUrl;
 
-  const CodeOfConductSimple({required this.url, required this.key, required this.name, required this.htmlUrl});
+  const CodeOfConductSimple(
+      {required this.url,
+      required this.key,
+      required this.name,
+      required this.htmlUrl});
 
-  CodeOfConductSimple Function({String url, String key, String name, String? htmlUrl}) get copyWith => _copyWith;
+  CodeOfConductSimple Function(
+      {String url,
+      String key,
+      String name,
+      String? htmlUrl}) get copyWith => _copyWith;
 
   CodeOfConductSimple _copyWith({
     Object? url = sdkOmittedValue,
     Object? key = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => CodeOfConductSimple(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      CodeOfConductSimple(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory CodeOfConductSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeOfConductSimple(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory CodeOfConductSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeOfConductSimple(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'key': key,
-    'name': name,
-    'html_url': htmlUrl,
-  };
+        'url': url,
+        'key': key,
+        'name': name,
+        'html_url': htmlUrl,
+      };
 }
 
 // CodeScanningRef = String

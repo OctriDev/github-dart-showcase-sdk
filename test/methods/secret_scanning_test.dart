@@ -2,118 +2,148 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/secret_scanning.dart' as secret_scanning_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/secret_scanning.dart'
+    as secret_scanning_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('secret_scanning', (config) {
     test('secretScanningBulkCreateOrgCustomPatterns', () async {
-      final example = MethodExample('secretScanningBulkCreateOrgCustomPatterns');
-      final actual = await secret_scanning_methods.secretScanningBulkCreateOrgCustomPatterns(
+      final example =
+          MethodExample('secretScanningBulkCreateOrgCustomPatterns');
+      final actual = await secret_scanning_methods
+          .secretScanningBulkCreateOrgCustomPatterns(
         config,
         org: 'org',
-        patterns: (example.argument('patterns') as List).map(
-          (element) => SecretScanningCustomPatternToCreate.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        patterns: (example.argument('patterns') as List)
+            .map((element) => SecretScanningCustomPatternToCreate.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('secretScanningBulkCreateOrgCustomPatterns answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningBulkCreateOrgCustomPatterns', '400');
+    test(
+        'secretScanningBulkCreateOrgCustomPatterns answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningBulkCreateOrgCustomPatterns', '400');
       await example.expectError(
         400,
         () => secret_scanning_methods.secretScanningBulkCreateOrgCustomPatterns(
           config,
           org: 'org',
-          patterns: (example.argument('patterns') as List).map(
-            (element) => SecretScanningCustomPatternToCreate.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          patterns: (example.argument('patterns') as List)
+              .map((element) => SecretScanningCustomPatternToCreate.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('secretScanningBulkCreateRepoCustomPatterns', () async {
-      final example = MethodExample('secretScanningBulkCreateRepoCustomPatterns');
-      final actual = await secret_scanning_methods.secretScanningBulkCreateRepoCustomPatterns(
+      final example =
+          MethodExample('secretScanningBulkCreateRepoCustomPatterns');
+      final actual = await secret_scanning_methods
+          .secretScanningBulkCreateRepoCustomPatterns(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        patterns: (example.argument('patterns') as List).map(
-          (element) => SecretScanningCustomPatternToCreate.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        patterns: (example.argument('patterns') as List)
+            .map((element) => SecretScanningCustomPatternToCreate.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('secretScanningBulkCreateRepoCustomPatterns answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningBulkCreateRepoCustomPatterns', '400');
+    test(
+        'secretScanningBulkCreateRepoCustomPatterns answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningBulkCreateRepoCustomPatterns', '400');
       await example.expectError(
         400,
-        () => secret_scanning_methods.secretScanningBulkCreateRepoCustomPatterns(
+        () =>
+            secret_scanning_methods.secretScanningBulkCreateRepoCustomPatterns(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          patterns: (example.argument('patterns') as List).map(
-            (element) => SecretScanningCustomPatternToCreate.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          patterns: (example.argument('patterns') as List)
+              .map((element) => SecretScanningCustomPatternToCreate.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('secretScanningBulkDeleteOrgCustomPatterns', () async {
-      final example = MethodExample('secretScanningBulkDeleteOrgCustomPatterns');
+      final example =
+          MethodExample('secretScanningBulkDeleteOrgCustomPatterns');
       await secret_scanning_methods.secretScanningBulkDeleteOrgCustomPatterns(
         config,
         org: 'org',
-        patterns: (example.argument('patterns') as List).map(
-          (element) => SecretScanningCustomPatternToDelete.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        patterns: (example.argument('patterns') as List)
+            .map((element) => SecretScanningCustomPatternToDelete.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         postDeleteAction: null,
       );
     });
 
-    test('secretScanningBulkDeleteOrgCustomPatterns answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningBulkDeleteOrgCustomPatterns', '400');
+    test(
+        'secretScanningBulkDeleteOrgCustomPatterns answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningBulkDeleteOrgCustomPatterns', '400');
       await example.expectError(
         400,
         () => secret_scanning_methods.secretScanningBulkDeleteOrgCustomPatterns(
           config,
           org: 'org',
-          patterns: (example.argument('patterns') as List).map(
-            (element) => SecretScanningCustomPatternToDelete.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          patterns: (example.argument('patterns') as List)
+              .map((element) => SecretScanningCustomPatternToDelete.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           postDeleteAction: null,
         ),
       );
     });
 
     test('secretScanningBulkDeleteRepoCustomPatterns', () async {
-      final example = MethodExample('secretScanningBulkDeleteRepoCustomPatterns');
+      final example =
+          MethodExample('secretScanningBulkDeleteRepoCustomPatterns');
       await secret_scanning_methods.secretScanningBulkDeleteRepoCustomPatterns(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        patterns: (example.argument('patterns') as List).map(
-          (element) => SecretScanningCustomPatternToDelete.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        patterns: (example.argument('patterns') as List)
+            .map((element) => SecretScanningCustomPatternToDelete.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         postDeleteAction: null,
       );
     });
 
-    test('secretScanningBulkDeleteRepoCustomPatterns answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningBulkDeleteRepoCustomPatterns', '400');
+    test(
+        'secretScanningBulkDeleteRepoCustomPatterns answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningBulkDeleteRepoCustomPatterns', '400');
       await example.expectError(
         400,
-        () => secret_scanning_methods.secretScanningBulkDeleteRepoCustomPatterns(
+        () =>
+            secret_scanning_methods.secretScanningBulkDeleteRepoCustomPatterns(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          patterns: (example.argument('patterns') as List).map(
-            (element) => SecretScanningCustomPatternToDelete.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          patterns: (example.argument('patterns') as List)
+              .map((element) => SecretScanningCustomPatternToDelete.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           postDeleteAction: null,
         ),
       );
@@ -121,11 +151,13 @@ void main() {
 
     test('secretScanningCreatePushProtectionBypass', () async {
       final example = MethodExample('secretScanningCreatePushProtectionBypass');
-      final actual = await secret_scanning_methods.secretScanningCreatePushProtectionBypass(
+      final actual = await secret_scanning_methods
+          .secretScanningCreatePushProtectionBypass(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        reason: SecretScanningPushProtectionBypassReason.fromJson('will_fix_later'),
+        reason:
+            SecretScanningPushProtectionBypassReason.fromJson('will_fix_later'),
         placeholderId: '2k4dM4tseyC5lPIsjl5emX9sPNk',
       );
       example.expectAnswer(actual);
@@ -155,7 +187,8 @@ void main() {
 
     test('secretScanningListAlertsForOrg', () async {
       final example = MethodExample('secretScanningListAlertsForOrg');
-      final actual = await secret_scanning_methods.secretScanningListAlertsForOrg(
+      final actual =
+          await secret_scanning_methods.secretScanningListAlertsForOrg(
         config,
         org: 'org',
         state: SecretScanningListAlertsForOrgState.fromJson('open'),
@@ -166,7 +199,8 @@ void main() {
         resolution: 'resolution',
         assignee: 'octocat',
         sort: SecretScanningListAlertsForOrgSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         page: 1,
         perPage: 30,
         before: 'before',
@@ -182,7 +216,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('secretScanningListAlertsForOrg answers 404 with its declared error body', () async {
+    test(
+        'secretScanningListAlertsForOrg answers 404 with its declared error body',
+        () async {
       final example = MethodExample('secretScanningListAlertsForOrg', '404');
       await example.expectError(
         404,
@@ -197,7 +233,8 @@ void main() {
           resolution: 'resolution',
           assignee: 'octocat',
           sort: SecretScanningListAlertsForOrgSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           page: 1,
           perPage: 30,
           before: 'before',
@@ -215,7 +252,8 @@ void main() {
 
     test('secretScanningListAlertsForRepo', () async {
       final example = MethodExample('secretScanningListAlertsForRepo');
-      final actual = await secret_scanning_methods.secretScanningListAlertsForRepo(
+      final actual =
+          await secret_scanning_methods.secretScanningListAlertsForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -227,7 +265,8 @@ void main() {
         resolution: 'resolution',
         assignee: 'octocat',
         sort: SecretScanningListAlertsForOrgSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         page: 1,
         perPage: 30,
         before: 'before',
@@ -245,7 +284,8 @@ void main() {
 
     test('secretScanningListLocationsForAlert', () async {
       final example = MethodExample('secretScanningListLocationsForAlert');
-      final actual = await secret_scanning_methods.secretScanningListLocationsForAlert(
+      final actual =
+          await secret_scanning_methods.secretScanningListLocationsForAlert(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -258,30 +298,40 @@ void main() {
 
     test('secretScanningListOrgCustomPatterns', () async {
       final example = MethodExample('secretScanningListOrgCustomPatterns');
-      final actual = await secret_scanning_methods.secretScanningListOrgCustomPatterns(
+      final actual =
+          await secret_scanning_methods.secretScanningListOrgCustomPatterns(
         config,
         org: 'org',
         state: SecretScanningListOrgCustomPatternsState.fromJson('published'),
-        pushProtection: SecretScanningListOrgCustomPatternsPushProtection.fromJson('enabled'),
+        pushProtection:
+            SecretScanningListOrgCustomPatternsPushProtection.fromJson(
+                'enabled'),
         sort: SecretScanningListOrgCustomPatternsSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
       );
       example.expectAnswer(actual);
     });
 
-    test('secretScanningListOrgCustomPatterns answers 403 with its declared error body', () async {
-      final example = MethodExample('secretScanningListOrgCustomPatterns', '403');
+    test(
+        'secretScanningListOrgCustomPatterns answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningListOrgCustomPatterns', '403');
       await example.expectError(
         403,
         () => secret_scanning_methods.secretScanningListOrgCustomPatterns(
           config,
           org: 'org',
           state: SecretScanningListOrgCustomPatternsState.fromJson('published'),
-          pushProtection: SecretScanningListOrgCustomPatternsPushProtection.fromJson('enabled'),
+          pushProtection:
+              SecretScanningListOrgCustomPatternsPushProtection.fromJson(
+                  'enabled'),
           sort: SecretScanningListOrgCustomPatternsSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
         ),
@@ -290,36 +340,48 @@ void main() {
 
     test('secretScanningListOrgPatternConfigs', () async {
       final example = MethodExample('secretScanningListOrgPatternConfigs');
-      final actual = await secret_scanning_methods.secretScanningListOrgPatternConfigs(config, org: 'org');
+      final actual = await secret_scanning_methods
+          .secretScanningListOrgPatternConfigs(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('secretScanningListOrgPatternConfigs answers 403 with its declared error body', () async {
-      final example = MethodExample('secretScanningListOrgPatternConfigs', '403');
+    test(
+        'secretScanningListOrgPatternConfigs answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningListOrgPatternConfigs', '403');
       await example.expectError(
         403,
-        () => secret_scanning_methods.secretScanningListOrgPatternConfigs(config, org: 'org'),
+        () => secret_scanning_methods
+            .secretScanningListOrgPatternConfigs(config, org: 'org'),
       );
     });
 
     test('secretScanningListRepoCustomPatterns', () async {
       final example = MethodExample('secretScanningListRepoCustomPatterns');
-      final actual = await secret_scanning_methods.secretScanningListRepoCustomPatterns(
+      final actual =
+          await secret_scanning_methods.secretScanningListRepoCustomPatterns(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
         state: SecretScanningListOrgCustomPatternsState.fromJson('published'),
-        pushProtection: SecretScanningListOrgCustomPatternsPushProtection.fromJson('enabled'),
+        pushProtection:
+            SecretScanningListOrgCustomPatternsPushProtection.fromJson(
+                'enabled'),
         sort: SecretScanningListOrgCustomPatternsSort.fromJson('created'),
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
       );
       example.expectAnswer(actual);
     });
 
-    test('secretScanningListRepoCustomPatterns answers 403 with its declared error body', () async {
-      final example = MethodExample('secretScanningListRepoCustomPatterns', '403');
+    test(
+        'secretScanningListRepoCustomPatterns answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningListRepoCustomPatterns', '403');
       await example.expectError(
         403,
         () => secret_scanning_methods.secretScanningListRepoCustomPatterns(
@@ -327,9 +389,12 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           state: SecretScanningListOrgCustomPatternsState.fromJson('published'),
-          pushProtection: SecretScanningListOrgCustomPatternsPushProtection.fromJson('enabled'),
+          pushProtection:
+              SecretScanningListOrgCustomPatternsPushProtection.fromJson(
+                  'enabled'),
           sort: SecretScanningListOrgCustomPatternsSort.fromJson('created'),
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
         ),
@@ -354,7 +419,8 @@ void main() {
 
     test('secretScanningUpdateOrgCustomPattern', () async {
       final example = MethodExample('secretScanningUpdateOrgCustomPattern');
-      final actual = await secret_scanning_methods.secretScanningUpdateOrgCustomPattern(
+      final actual =
+          await secret_scanning_methods.secretScanningUpdateOrgCustomPattern(
         config,
         org: 'org',
         patternId: 1,
@@ -368,8 +434,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('secretScanningUpdateOrgCustomPattern answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningUpdateOrgCustomPattern', '400');
+    test(
+        'secretScanningUpdateOrgCustomPattern answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningUpdateOrgCustomPattern', '400');
       await example.expectError(
         400,
         () => secret_scanning_methods.secretScanningUpdateOrgCustomPattern(
@@ -388,49 +457,58 @@ void main() {
 
     test('secretScanningUpdateOrgPatternConfigs', () async {
       final example = MethodExample('secretScanningUpdateOrgPatternConfigs');
-      final actual = await secret_scanning_methods.secretScanningUpdateOrgPatternConfigs(
+      final actual =
+          await secret_scanning_methods.secretScanningUpdateOrgPatternConfigs(
         config,
         org: 'org',
         patternConfigVersion: '0ujsswThIGTUYm2K8FjOOfXtY1K',
-        providerPatternSettings: (example.argument('providerPatternSettings') as List).map(
-          (element) => SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
-        customPatternSettings: (example.argument('customPatternSettings') as List).map(
-          (element) => SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        providerPatternSettings: (example.argument('providerPatternSettings')
+                as List)
+            .map((element) =>
+                SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
+        customPatternSettings: (example.argument('customPatternSettings')
+                as List)
+            .map((element) =>
+                SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem
+                    .fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('secretScanningUpdateOrgPatternConfigs answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningUpdateOrgPatternConfigs', '400');
+    test(
+        'secretScanningUpdateOrgPatternConfigs answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningUpdateOrgPatternConfigs', '400');
       await example.expectError(
         400,
         () => secret_scanning_methods.secretScanningUpdateOrgPatternConfigs(
           config,
           org: 'org',
           patternConfigVersion: '0ujsswThIGTUYm2K8FjOOfXtY1K',
-          providerPatternSettings: (example.argument('providerPatternSettings') as List).map(
-            (element) => SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
-          customPatternSettings: (example.argument('customPatternSettings') as List).map(
-            (element) => SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          providerPatternSettings: (example.argument('providerPatternSettings')
+                  as List)
+              .map((element) =>
+                  SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
+          customPatternSettings: (example.argument('customPatternSettings')
+                  as List)
+              .map((element) =>
+                  SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('secretScanningUpdateRepoCustomPattern', () async {
       final example = MethodExample('secretScanningUpdateRepoCustomPattern');
-      final actual = await secret_scanning_methods.secretScanningUpdateRepoCustomPattern(
+      final actual =
+          await secret_scanning_methods.secretScanningUpdateRepoCustomPattern(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -445,8 +523,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('secretScanningUpdateRepoCustomPattern answers 400 with its declared error body', () async {
-      final example = MethodExample('secretScanningUpdateRepoCustomPattern', '400');
+    test(
+        'secretScanningUpdateRepoCustomPattern answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('secretScanningUpdateRepoCustomPattern', '400');
       await example.expectError(
         400,
         () => secret_scanning_methods.secretScanningUpdateRepoCustomPattern(

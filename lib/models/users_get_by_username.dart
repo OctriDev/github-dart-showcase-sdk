@@ -11,35 +11,42 @@ sealed class UsersGetByUsernameResponse extends SdkUnion {
         () => UsersGetByUsernameResponsePrivateUser(PrivateUser.fromJson(json)),
         () => UsersGetByUsernameResponsePublicUser(PublicUser.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic>
-        && json["user_view_type"] is String
-        && !const {"public", "private"}.contains(json["user_view_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["user_view_type"] is String &&
+        !const {"public", "private"}.contains(json["user_view_type"])) {
       return UnknownUsersGetByUsernameResponse(json);
     }
     throw FormatException("No variant matched for UsersGetByUsernameResponse");
   }
 }
 
-final class UsersGetByUsernameResponsePrivateUser extends UsersGetByUsernameResponse {
+final class UsersGetByUsernameResponsePrivateUser
+    extends UsersGetByUsernameResponse {
   final PrivateUser value;
   const UsersGetByUsernameResponsePrivateUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class UsersGetByUsernameResponsePublicUser extends UsersGetByUsernameResponse {
+final class UsersGetByUsernameResponsePublicUser
+    extends UsersGetByUsernameResponse {
   final PublicUser value;
   const UsersGetByUsernameResponsePublicUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [UsersGetByUsernameResponse] whose `user_view_type` names no branch this SDK knows, kept as received.
-final class UnknownUsersGetByUsernameResponse extends UsersGetByUsernameResponse {
+final class UnknownUsersGetByUsernameResponse
+    extends UsersGetByUsernameResponse {
   final Map<String, dynamic> raw;
   const UnknownUsersGetByUsernameResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

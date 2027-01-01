@@ -32,31 +32,37 @@ class TeamRoleAssignmentPermissions implements SdkJsonModel {
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
     Object? admin = sdkOmittedValue,
-  }) => TeamRoleAssignmentPermissions(
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool,
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-  );
+  }) =>
+      TeamRoleAssignmentPermissions(
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool,
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+      );
 
   factory TeamRoleAssignmentPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamRoleAssignmentPermissions(
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: sdkRequired<bool>(json['triage'] as bool?, 'triage'),
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: sdkRequired<bool>(json['maintain'] as bool?, 'maintain'),
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-  ), json);
+      sdkKeepRawJson(
+          TeamRoleAssignmentPermissions(
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: sdkRequired<bool>(json['triage'] as bool?, 'triage'),
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: sdkRequired<bool>(json['maintain'] as bool?, 'maintain'),
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull': pull,
-    'triage': triage,
-    'push': push,
-    'maintain': maintain,
-    'admin': admin,
-  };
+        'pull': pull,
+        'triage': triage,
+        'push': push,
+        'maintain': maintain,
+        'admin': admin,
+      };
 }
 
 /// The Relationship a Team has with a role.
@@ -76,12 +82,16 @@ class TeamRoleAssignment implements SdkJsonModel {
   final String htmlUrl;
   final String membersUrl;
   final String repositoriesUrl;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final NullableTeamSimple? parent;
+
   /// The ownership type of the team
   final TeamRoleAssignmentType type;
+
   /// Unique identifier of the organization to which this team belongs
   final int? organizationId;
+
   /// Unique identifier of the enterprise to which this team belongs
   final int? enterpriseId;
 
@@ -146,78 +156,123 @@ class TeamRoleAssignment implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? organizationId = sdkOmittedValue,
     Object? enterpriseId = sdkOmittedValue,
-  }) => TeamRoleAssignment(
-    assignment: identical(assignment, sdkOmittedValue) ? this.assignment : assignment as TeamRoleAssignmentAssignment?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as String?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as String?,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as TeamRoleAssignmentPermissions?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    parent: identical(parent, sdkOmittedValue) ? this.parent : parent as NullableTeamSimple?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as TeamRoleAssignmentType,
-    organizationId: identical(organizationId, sdkOmittedValue) ? this.organizationId : organizationId as int?,
-    enterpriseId: identical(enterpriseId, sdkOmittedValue) ? this.enterpriseId : enterpriseId as int?,
-  );
+  }) =>
+      TeamRoleAssignment(
+        assignment: identical(assignment, sdkOmittedValue)
+            ? this.assignment
+            : assignment as TeamRoleAssignmentAssignment?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as String?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as String?,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions as TeamRoleAssignmentPermissions?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        parent: identical(parent, sdkOmittedValue)
+            ? this.parent
+            : parent as NullableTeamSimple?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TeamRoleAssignmentType,
+        organizationId: identical(organizationId, sdkOmittedValue)
+            ? this.organizationId
+            : organizationId as int?,
+        enterpriseId: identical(enterpriseId, sdkOmittedValue)
+            ? this.enterpriseId
+            : enterpriseId as int?,
+      );
 
-  factory TeamRoleAssignment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamRoleAssignment(
-    assignment: json['assignment'] != null ? TeamRoleAssignmentAssignment.fromJson(json['assignment'] as String) : null,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    description: json['description'] as String?,
-    privacy: json['privacy'] as String?,
-    notificationSetting: json['notification_setting'] as String?,
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-    permissions: json['permissions'] != null ? TeamRoleAssignmentPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    parent: json['parent'] != null ? NullableTeamSimple.fromJson(json['parent'] as Map<String, dynamic>) : null,
-    type: sdkRequired<TeamRoleAssignmentType>(
-      json['type'] != null ? TeamRoleAssignmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    organizationId: (json['organization_id'] as num?)?.toInt(),
-    enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
-  ), json);
+  factory TeamRoleAssignment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamRoleAssignment(
+            assignment: json['assignment'] != null
+                ? TeamRoleAssignmentAssignment.fromJson(
+                    json['assignment'] as String)
+                : null,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            description: json['description'] as String?,
+            privacy: json['privacy'] as String?,
+            notificationSetting: json['notification_setting'] as String?,
+            permission: sdkRequired<String>(
+                json['permission'] as String?, 'permission'),
+            permissions: json['permissions'] != null
+                ? TeamRoleAssignmentPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            parent: json['parent'] != null
+                ? NullableTeamSimple.fromJson(
+                    json['parent'] as Map<String, dynamic>)
+                : null,
+            type: sdkRequired<TeamRoleAssignmentType>(
+              json['type'] != null
+                  ? TeamRoleAssignmentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            organizationId: (json['organization_id'] as num?)?.toInt(),
+            enterpriseId: (json['enterprise_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (assignment case final value?) 'assignment': value.toJson(),
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'slug': slug,
-    'description': description,
-    if (privacy case final value?) 'privacy': value,
-    if (notificationSetting case final value?) 'notification_setting': value,
-    'permission': permission,
-    if (permissions case final value?) 'permissions': value.toJson(),
-    'url': url,
-    'html_url': htmlUrl,
-    'members_url': membersUrl,
-    'repositories_url': repositoriesUrl,
-    'parent': parent?.toJson(),
-    'type': type.toJson(),
-    if (organizationId case final value?) 'organization_id': value,
-    if (enterpriseId case final value?) 'enterprise_id': value,
-  };
+        if (assignment case final value?) 'assignment': value.toJson(),
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'slug': slug,
+        'description': description,
+        if (privacy case final value?) 'privacy': value,
+        if (notificationSetting case final value?)
+          'notification_setting': value,
+        'permission': permission,
+        if (permissions case final value?) 'permissions': value.toJson(),
+        'url': url,
+        'html_url': htmlUrl,
+        'members_url': membersUrl,
+        'repositories_url': repositoriesUrl,
+        'parent': parent?.toJson(),
+        'type': type.toJson(),
+        if (organizationId case final value?) 'organization_id': value,
+        if (enterpriseId case final value?) 'enterprise_id': value,
+      };
 }

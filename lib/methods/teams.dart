@@ -29,9 +29,13 @@ Future<List<Team>> teamsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'team_type': teamType},
           operationId: 'teamsList',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -92,11 +96,14 @@ Future<TeamFull> teamsCreate(ClientConfig config,
             'parent_team_slug': SdkUtils.optional(parentTeamSlug)
           },
           operationId: 'teamsCreate',
-          fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -112,14 +119,18 @@ Future<TeamFull> teamsGetByName(ClientConfig config,
     {required String org,
     required String teamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamFull>('GET',
+  return (await sdkRequest<TeamFull>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
           operationId: 'teamsGetByName',
-          fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -159,7 +170,8 @@ Future<TeamFull> teamsUpdateInOrg(ClientConfig config,
     int? parentTeamId,
     String? parentTeamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamFull>('PATCH',
+  return (await sdkRequest<TeamFull>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
@@ -173,12 +185,16 @@ Future<TeamFull> teamsUpdateInOrg(ClientConfig config,
             'parent_team_slug': SdkUtils.optional(parentTeamSlug)
           },
           operationId: 'teamsUpdateInOrg',
-          fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -193,7 +209,8 @@ Future<void> teamsDeleteInOrg(ClientConfig config,
     {required String org,
     required String teamSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}',
           config: config,
@@ -216,22 +233,24 @@ Future<void> teamsDeleteInOrg(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<OrganizationInvitation>>
-    teamsListPendingInvitationsInOrg(ClientConfig config,
-        {required String org,
-        required String teamSlug,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<OrganizationInvitation>>('GET',
+Future<List<OrganizationInvitation>> teamsListPendingInvitationsInOrg(
+    ClientConfig config,
+    {required String org,
+    required String teamSlug,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<OrganizationInvitation>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListPendingInvitationsInOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -259,15 +278,16 @@ Future<List<TeamMember>> teamsListMembersInOrg(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<TeamMember>>('GET',
+  return (await sdkRequest<List<TeamMember>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/members',
           config: config,
           query: {'role': role, 'per_page': perPage, 'page': page},
           operationId: 'teamsListMembersInOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => TeamMember.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => TeamMember.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -287,13 +307,15 @@ Future<TeamMembership> teamsGetMembershipForUserInOrg(ClientConfig config,
     required String teamSlug,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamMembership>('GET',
+  return (await sdkRequest<TeamMembership>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'teamsGetMembershipForUserInOrg',
-          fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -320,21 +342,23 @@ Future<TeamMembership> teamsGetMembershipForUserInOrg(ClientConfig config,
 /// [teamSlug] The slug of the team name.
 /// [username] The handle for the GitHub user account.
 /// [role] The role that this user should have in the team.
-Future<TeamMembership>
-    teamsAddOrUpdateMembershipForUserInOrg(ClientConfig config,
-        {required String org,
-        required String teamSlug,
-        required String username,
-        TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamMembership>('PUT',
+Future<TeamMembership> teamsAddOrUpdateMembershipForUserInOrg(
+    ClientConfig config,
+    {required String org,
+    required String teamSlug,
+    required String username,
+    TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<TeamMembership>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'teamsAddOrUpdateMembershipForUserInOrg',
-          fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -361,7 +385,8 @@ Future<void> teamsRemoveMembershipForUserInOrg(ClientConfig config,
     required String teamSlug,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
@@ -390,15 +415,17 @@ Future<List<MinimalRepository>> teamsListReposInOrg(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListReposInOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -424,14 +451,16 @@ Future<TeamRepository> teamsCheckPermissionsForRepoInOrg(ClientConfig config,
     required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamRepository>('GET',
+  return (await sdkRequest<TeamRepository>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           operationId: 'teamsCheckPermissionsForRepoInOrg',
-          fromJsonRaw: (value) => TeamRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -465,7 +494,8 @@ Future<void> teamsAddOrUpdateRepoPermissionsInOrg(ClientConfig config,
     required String repo,
     String? permission,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
@@ -495,7 +525,8 @@ Future<void> teamsRemoveRepoInOrg(ClientConfig config,
     required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
@@ -524,13 +555,16 @@ Future<List<Team>> teamsListChildInOrg(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('GET',
+  return (await sdkRequest<List<Team>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/teams'
               '/${SdkUtils.pathSegment('team_slug', teamSlug)}/teams',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListChildInOrg',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -542,16 +576,20 @@ Future<List<Team>> teamsListChildInOrg(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<TeamFull> teamsGetLegacy(ClientConfig config,
     {required int teamId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamFull>(
           'GET', '/teams/${SdkUtils.pathSegment('team_id', teamId)}',
           config: config,
           operationId: 'teamsGetLegacy',
-          fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -582,7 +620,8 @@ Future<TeamFull> teamsGetLegacy(ClientConfig config,
 ///   `parent_team_id` is also provided.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
     {required int teamId,
     required String name,
@@ -606,12 +645,16 @@ Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
             'parent_team_slug': SdkUtils.optional(parentTeamSlug)
           },
           operationId: 'teamsUpdateLegacy',
-          fromJsonRaw: (value) => TeamFull.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamFull.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -625,7 +668,8 @@ Future<TeamFull> teamsUpdateLegacy(ClientConfig config,
 /// [teamId] The unique identifier of the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsDeleteLegacy(ClientConfig config,
     {required int teamId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>(
@@ -635,9 +679,10 @@ Future<void> teamsDeleteLegacy(ClientConfig config,
           operationId: 'teamsDeleteLegacy',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -657,21 +702,23 @@ Future<void> teamsDeleteLegacy(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<List<OrganizationInvitation>>
-    teamsListPendingInvitationsLegacy(ClientConfig config,
-        {required int teamId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<List<OrganizationInvitation>> teamsListPendingInvitationsLegacy(
+    ClientConfig config,
+    {required int teamId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<OrganizationInvitation>>('GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListPendingInvitationsLegacy',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => OrganizationInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  OrganizationInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -692,7 +739,8 @@ Future<List<OrganizationInvitation>>
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
     {required int teamId,
     TeamsListMembersLegacyRole? role,
@@ -704,11 +752,13 @@ Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
           config: config,
           query: {'role': role, 'per_page': perPage, 'page': page},
           operationId: 'teamsListMembersLegacy',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => TeamMember.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => TeamMember.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -721,12 +771,14 @@ Future<List<TeamMember>> teamsListMembersLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsGetMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
@@ -756,19 +808,23 @@ Future<void> teamsGetMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsAddMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'teamsAddMemberLegacy',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -790,12 +846,14 @@ Future<void> teamsAddMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveMemberLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/members'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
@@ -817,19 +875,24 @@ Future<void> teamsRemoveMemberLegacy(ClientConfig config,
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<TeamMembership> teamsGetMembershipForUserLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamMembership>('GET',
+  return (await sdkRequest<TeamMembership>(
+          'GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'teamsGetMembershipForUserLegacy',
-          fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -858,22 +921,27 @@ Future<TeamMembership> teamsGetMembershipForUserLegacy(ClientConfig config,
 /// [role] The role that this user should have in the team.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<TeamMembership>
-    teamsAddOrUpdateMembershipForUserLegacy(ClientConfig config,
-        {required int teamId,
-        required String username,
-        TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? role,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamMembership>('PUT',
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<TeamMembership> teamsAddOrUpdateMembershipForUserLegacy(
+    ClientConfig config,
+    {required int teamId,
+    required String username,
+    TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? role,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<TeamMembership>(
+          'PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'role': SdkUtils.optional(role)},
           operationId: 'teamsAddOrUpdateMembershipForUserLegacy',
-          fromJsonRaw: (value) => TeamMembership.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamMembership.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -896,12 +964,14 @@ Future<TeamMembership>
 /// [username] The handle for the GitHub user account.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveMembershipForUserLegacy(ClientConfig config,
     {required int teamId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/memberships'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
@@ -924,7 +994,8 @@ Future<void> teamsRemoveMembershipForUserLegacy(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
     {required int teamId,
     int? perPage,
@@ -935,11 +1006,14 @@ Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListReposLegacy',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -957,19 +1031,22 @@ Future<List<MinimalRepository>> teamsListReposLegacy(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<TeamRepository> teamsCheckPermissionsForRepoLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TeamRepository>('GET',
+  return (await sdkRequest<TeamRepository>(
+          'GET',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           operationId: 'teamsCheckPermissionsForRepoLegacy',
-          fromJsonRaw: (value) => TeamRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -993,14 +1070,16 @@ Future<TeamRepository> teamsCheckPermissionsForRepoLegacy(ClientConfig config,
 ///   determine what permission to grant the team on this repository.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
     required String repo,
     TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission? permission,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
@@ -1010,8 +1089,10 @@ Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
           operationId: 'teamsAddOrUpdateRepoPermissionsLegacy',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1029,13 +1110,15 @@ Future<void> teamsAddOrUpdateRepoPermissionsLegacy(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> teamsRemoveRepoLegacy(ClientConfig config,
     {required int teamId,
     required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/teams/${SdkUtils.pathSegment('team_id', teamId)}/repos'
               '/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
@@ -1059,7 +1142,8 @@ Future<void> teamsRemoveRepoLegacy(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<List<Team>> teamsListChildLegacy(ClientConfig config,
     {required int teamId,
     int? perPage,
@@ -1070,12 +1154,17 @@ Future<List<Team>> teamsListChildLegacy(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListChildLegacy',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1097,13 +1186,15 @@ Future<List<TeamFull>> teamsListForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'teamsListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => TeamFull.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => TeamFull.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -4,13 +4,16 @@
 part of 'agent_automations.dart';
 
 /// A single validation error
-class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem implements SdkJsonModel {
+class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem
+    implements SdkJsonModel {
   /// Machine-readable error code
   final AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode code;
+
   /// Human-readable message (populated when code is "custom")
   final String? message;
 
-  const AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem({required this.code, this.message});
+  const AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
+      {required this.code, this.message});
 
   AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem Function({
     AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode code,
@@ -20,41 +23,56 @@ class AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem implements 
   AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
-    code: identical(
-      code,
-      sdkOmittedValue,
-    ) ? this.code : code as AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
+        code: identical(
+          code,
+          sdkOmittedValue,
+        )
+            ? this.code
+            : code
+                as AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
-    code: sdkRequired<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode>(
-      json['code'] != null
-        ? AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode.fromJson(json['code'] as String)
-        : null,
-      'code',
-    ),
-    message: json['message'] as String?,
-  ), json);
+  factory AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem(
+            code: sdkRequired<
+                AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode>(
+              json['code'] != null
+                  ? AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode
+                      .fromJson(json['code'] as String)
+                  : null,
+              'code',
+            ),
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code.toJson(),
-    if (message case final value?) 'message': value,
-  };
+        'code': code.toJson(),
+        if (message case final value?) 'message': value,
+      };
 }
 
 /// Structured error response following GitHub REST API conventions.
 /// For 422 Unprocessable Entity the errors array contains validation
 /// details; for other error status codes only message and
 /// documentation_url are returned.
-class AgentAutomationsListAutomationTasksUnauthorizedError implements SdkJsonModel {
+class AgentAutomationsListAutomationTasksUnauthorizedError
+    implements SdkJsonModel {
   /// Summary message (e.g. "Validation Failed", "Not Found")
   final String message;
+
   /// List of validation errors (present only for 422 responses)
-  final List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>? errors;
+  final List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>?
+      errors;
+
   /// URL to relevant API documentation
   final String documentationUrl;
 
@@ -66,7 +84,8 @@ class AgentAutomationsListAutomationTasksUnauthorizedError implements SdkJsonMod
 
   AgentAutomationsListAutomationTasksUnauthorizedError Function({
     String message,
-    List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>? errors,
+    List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>?
+        errors,
     String documentationUrl,
   }) get copyWith => _copyWith;
 
@@ -74,28 +93,43 @@ class AgentAutomationsListAutomationTasksUnauthorizedError implements SdkJsonMod
     Object? message = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => AgentAutomationsListAutomationTasksUnauthorizedError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>?,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-  );
+  }) =>
+      AgentAutomationsListAutomationTasksUnauthorizedError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem>?,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+      );
 
-  factory AgentAutomationsListAutomationTasksUnauthorizedError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationTasksUnauthorizedError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-  ), json);
+  factory AgentAutomationsListAutomationTasksUnauthorizedError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationTasksUnauthorizedError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-    'documentation_url': documentationUrl,
-  };
+        'message': message,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+        'documentation_url': documentationUrl,
+      };
 }

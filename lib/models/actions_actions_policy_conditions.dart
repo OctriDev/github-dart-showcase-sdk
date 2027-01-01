@@ -8,15 +8,29 @@ sealed class ActionsPolicyConditions extends SdkUnion {
   factory ActionsPolicyConditions.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ActionsPolicyConditions>(json, [
-        () => ActionsPolicyConditionsRepo(ActionsPolicyRepoConditions.fromJson(json)),
-        () => ActionsPolicyConditionsOrg(ActionsPolicyOrgConditions.fromJson(json)),
-        () => ActionsPolicyConditionsEnterprise(ActionsPolicyEnterpriseConditions.fromJson(json)),
+        () => ActionsPolicyConditionsRepo(
+            ActionsPolicyRepoConditions.fromJson(json)),
+        () => ActionsPolicyConditionsOrg(
+            ActionsPolicyOrgConditions.fromJson(json)),
+        () => ActionsPolicyConditionsEnterprise(
+            ActionsPolicyEnterpriseConditions.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return ActionsPolicyConditionsRepo(ActionsPolicyRepoConditions.fromJson(json)); } catch (_) {}
-    try { return ActionsPolicyConditionsOrg(ActionsPolicyOrgConditions.fromJson(json)); } catch (_) {}
-    try { return ActionsPolicyConditionsEnterprise(ActionsPolicyEnterpriseConditions.fromJson(json)); } catch (_) {}
+    try {
+      return ActionsPolicyConditionsRepo(
+          ActionsPolicyRepoConditions.fromJson(json));
+    } catch (_) {}
+    try {
+      return ActionsPolicyConditionsOrg(
+          ActionsPolicyOrgConditions.fromJson(json));
+    } catch (_) {}
+    try {
+      return ActionsPolicyConditionsEnterprise(
+          ActionsPolicyEnterpriseConditions.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for ActionsPolicyConditions");
   }
 }
@@ -24,17 +38,20 @@ sealed class ActionsPolicyConditions extends SdkUnion {
 final class ActionsPolicyConditionsRepo extends ActionsPolicyConditions {
   final ActionsPolicyRepoConditions value;
   const ActionsPolicyConditionsRepo(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ActionsPolicyConditionsOrg extends ActionsPolicyConditions {
   final ActionsPolicyOrgConditions value;
   const ActionsPolicyConditionsOrg(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ActionsPolicyConditionsEnterprise extends ActionsPolicyConditions {
   final ActionsPolicyEnterpriseConditions value;
   const ActionsPolicyConditionsEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

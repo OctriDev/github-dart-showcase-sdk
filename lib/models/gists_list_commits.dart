@@ -10,36 +10,46 @@ class GistCommitChangeStatus implements SdkJsonModel {
 
   const GistCommitChangeStatus({this.total, this.additions, this.deletions});
 
-  GistCommitChangeStatus Function({int? total, int? additions, int? deletions}) get copyWith => _copyWith;
+  GistCommitChangeStatus Function({int? total, int? additions, int? deletions})
+      get copyWith => _copyWith;
 
   GistCommitChangeStatus _copyWith({
     Object? total = sdkOmittedValue,
     Object? additions = sdkOmittedValue,
     Object? deletions = sdkOmittedValue,
-  }) => GistCommitChangeStatus(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-  );
+  }) =>
+      GistCommitChangeStatus(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int?,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int?,
+      );
 
-  factory GistCommitChangeStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistCommitChangeStatus(
-    total: (json['total'] as num?)?.toInt(),
-    additions: (json['additions'] as num?)?.toInt(),
-    deletions: (json['deletions'] as num?)?.toInt(),
-  ), json);
+  factory GistCommitChangeStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistCommitChangeStatus(
+            total: (json['total'] as num?)?.toInt(),
+            additions: (json['additions'] as num?)?.toInt(),
+            deletions: (json['deletions'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (total case final value?) 'total': value,
-    if (additions case final value?) 'additions': value,
-    if (deletions case final value?) 'deletions': value,
-  };
+        if (total case final value?) 'total': value,
+        if (additions case final value?) 'additions': value,
+        if (deletions case final value?) 'deletions': value,
+      };
 }
 
 /// Gist Commit
 class GistCommit implements SdkJsonModel {
   final String url;
   final String version;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final GistCommitChangeStatus changeStatus;
@@ -67,33 +77,48 @@ class GistCommit implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? changeStatus = sdkOmittedValue,
     Object? committedAt = sdkOmittedValue,
-  }) => GistCommit(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    changeStatus: identical(changeStatus, sdkOmittedValue) ? this.changeStatus : changeStatus as GistCommitChangeStatus,
-    committedAt: identical(committedAt, sdkOmittedValue) ? this.committedAt : committedAt as String,
-  );
+  }) =>
+      GistCommit(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        changeStatus: identical(changeStatus, sdkOmittedValue)
+            ? this.changeStatus
+            : changeStatus as GistCommitChangeStatus,
+        committedAt: identical(committedAt, sdkOmittedValue)
+            ? this.committedAt
+            : committedAt as String,
+      );
 
-  factory GistCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistCommit(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    changeStatus: sdkRequired<GistCommitChangeStatus>(
-      json['change_status'] != null ? GistCommitChangeStatus.fromJson(
-        json['change_status'] as Map<String, dynamic>
-      ) : null,
-      'change_status',
-    ),
-    committedAt: sdkRequired<String>(json['committed_at'] as String?, 'committed_at'),
-  ), json);
+  factory GistCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GistCommit(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        version: sdkRequired<String>(json['version'] as String?, 'version'),
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        changeStatus: sdkRequired<GistCommitChangeStatus>(
+          json['change_status'] != null
+              ? GistCommitChangeStatus.fromJson(
+                  json['change_status'] as Map<String, dynamic>)
+              : null,
+          'change_status',
+        ),
+        committedAt: sdkRequired<String>(
+            json['committed_at'] as String?, 'committed_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'version': version,
-    'user': user?.toJson(),
-    'change_status': changeStatus.toJson(),
-    'committed_at': committedAt,
-  };
+        'url': url,
+        'version': version,
+        'user': user?.toJson(),
+        'change_status': changeStatus.toJson(),
+        'committed_at': committedAt,
+      };
 }

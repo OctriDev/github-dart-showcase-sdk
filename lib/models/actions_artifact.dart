@@ -10,7 +10,12 @@ class ArtifactWorkflowRun implements SdkJsonModel {
   final String? headBranch;
   final String? headSha;
 
-  const ArtifactWorkflowRun({this.id, this.repositoryId, this.headRepositoryId, this.headBranch, this.headSha});
+  const ArtifactWorkflowRun(
+      {this.id,
+      this.repositoryId,
+      this.headRepositoryId,
+      this.headBranch,
+      this.headSha});
 
   ArtifactWorkflowRun Function({
     int? id,
@@ -26,47 +31,63 @@ class ArtifactWorkflowRun implements SdkJsonModel {
     Object? headRepositoryId = sdkOmittedValue,
     Object? headBranch = sdkOmittedValue,
     Object? headSha = sdkOmittedValue,
-  }) => ArtifactWorkflowRun(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    headRepositoryId: identical(headRepositoryId, sdkOmittedValue) ? this.headRepositoryId : headRepositoryId as int?,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String?,
-  );
+  }) =>
+      ArtifactWorkflowRun(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        headRepositoryId: identical(headRepositoryId, sdkOmittedValue)
+            ? this.headRepositoryId
+            : headRepositoryId as int?,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String?,
+      );
 
-  factory ArtifactWorkflowRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ArtifactWorkflowRun(
-    id: (json['id'] as num?)?.toInt(),
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    headRepositoryId: (json['head_repository_id'] as num?)?.toInt(),
-    headBranch: json['head_branch'] as String?,
-    headSha: json['head_sha'] as String?,
-  ), json);
+  factory ArtifactWorkflowRun.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ArtifactWorkflowRun(
+            id: (json['id'] as num?)?.toInt(),
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            headRepositoryId: (json['head_repository_id'] as num?)?.toInt(),
+            headBranch: json['head_branch'] as String?,
+            headSha: json['head_sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (repositoryId case final value?) 'repository_id': value,
-    if (headRepositoryId case final value?) 'head_repository_id': value,
-    if (headBranch case final value?) 'head_branch': value,
-    if (headSha case final value?) 'head_sha': value,
-  };
+        if (id case final value?) 'id': value,
+        if (repositoryId case final value?) 'repository_id': value,
+        if (headRepositoryId case final value?) 'head_repository_id': value,
+        if (headBranch case final value?) 'head_branch': value,
+        if (headSha case final value?) 'head_sha': value,
+      };
 }
 
 /// An artifact
 class Artifact implements SdkJsonModel {
   final int id;
   final String nodeId;
+
   /// The name of the artifact.
   final String name;
+
   /// The size in bytes of the artifact.
   final int sizeInBytes;
   final String url;
   final String archiveDownloadUrl;
+
   /// Whether or not the artifact has expired.
   final bool expired;
   final String? createdAt;
   final String? expiresAt;
   final String? updatedAt;
+
   /// The SHA256 digest of the artifact. This field will only be populated on artifacts uploaded with upload-artifact v4
   /// or newer. For older versions, this field will be null.
   final String? digest;
@@ -115,54 +136,77 @@ class Artifact implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? digest = sdkOmittedValue,
     Object? workflowRun = sdkOmittedValue,
-  }) => Artifact(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sizeInBytes: identical(sizeInBytes, sdkOmittedValue) ? this.sizeInBytes : sizeInBytes as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    archiveDownloadUrl: identical(
-      archiveDownloadUrl,
-      sdkOmittedValue,
-    ) ? this.archiveDownloadUrl : archiveDownloadUrl as String,
-    expired: identical(expired, sdkOmittedValue) ? this.expired : expired as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    workflowRun: identical(workflowRun, sdkOmittedValue) ? this.workflowRun : workflowRun as ArtifactWorkflowRun?,
-  );
+  }) =>
+      Artifact(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sizeInBytes: identical(sizeInBytes, sdkOmittedValue)
+            ? this.sizeInBytes
+            : sizeInBytes as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        archiveDownloadUrl: identical(
+          archiveDownloadUrl,
+          sdkOmittedValue,
+        )
+            ? this.archiveDownloadUrl
+            : archiveDownloadUrl as String,
+        expired: identical(expired, sdkOmittedValue)
+            ? this.expired
+            : expired as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        workflowRun: identical(workflowRun, sdkOmittedValue)
+            ? this.workflowRun
+            : workflowRun as ArtifactWorkflowRun?,
+      );
 
-  factory Artifact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Artifact(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sizeInBytes: sdkRequired<int>((json['size_in_bytes'] as num?)?.toInt(), 'size_in_bytes'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    archiveDownloadUrl: sdkRequired<String>(json['archive_download_url'] as String?, 'archive_download_url'),
-    expired: sdkRequired<bool>(json['expired'] as bool?, 'expired'),
-    createdAt: json['created_at'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    digest: json['digest'] as String?,
-    workflowRun: json['workflow_run'] != null ? ArtifactWorkflowRun.fromJson(
-      json['workflow_run'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Artifact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Artifact(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        sizeInBytes: sdkRequired<int>(
+            (json['size_in_bytes'] as num?)?.toInt(), 'size_in_bytes'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        archiveDownloadUrl: sdkRequired<String>(
+            json['archive_download_url'] as String?, 'archive_download_url'),
+        expired: sdkRequired<bool>(json['expired'] as bool?, 'expired'),
+        createdAt: json['created_at'] as String?,
+        expiresAt: json['expires_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        digest: json['digest'] as String?,
+        workflowRun: json['workflow_run'] != null
+            ? ArtifactWorkflowRun.fromJson(
+                json['workflow_run'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'size_in_bytes': sizeInBytes,
-    'url': url,
-    'archive_download_url': archiveDownloadUrl,
-    'expired': expired,
-    'created_at': createdAt,
-    'expires_at': expiresAt,
-    'updated_at': updatedAt,
-    if (digest case final value?) 'digest': value,
-    if (workflowRun case final value?) 'workflow_run': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'size_in_bytes': sizeInBytes,
+        'url': url,
+        'archive_download_url': archiveDownloadUrl,
+        'expired': expired,
+        'created_at': createdAt,
+        'expires_at': expiresAt,
+        'updated_at': updatedAt,
+        if (digest case final value?) 'digest': value,
+        if (workflowRun case final value?) 'workflow_run': value.toJson(),
+      };
 }

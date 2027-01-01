@@ -9,23 +9,29 @@ class BranchShortCommit implements SdkJsonModel {
 
   const BranchShortCommit({required this.sha, required this.url});
 
-  BranchShortCommit Function({String sha, String url}) get copyWith => _copyWith;
+  BranchShortCommit Function({String sha, String url}) get copyWith =>
+      _copyWith;
 
-  BranchShortCommit _copyWith({Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) => BranchShortCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  BranchShortCommit _copyWith(
+          {Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      BranchShortCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory BranchShortCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BranchShortCommit(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory BranchShortCommit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchShortCommit(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Branch Short
@@ -34,33 +40,45 @@ class BranchShort implements SdkJsonModel {
   final BranchShortCommit commit;
   final bool protected;
 
-  const BranchShort({required this.name, required this.commit, required this.protected});
+  const BranchShort(
+      {required this.name, required this.commit, required this.protected});
 
-  BranchShort Function({String name, BranchShortCommit commit, bool protected}) get copyWith => _copyWith;
+  BranchShort Function({String name, BranchShortCommit commit, bool protected})
+      get copyWith => _copyWith;
 
   BranchShort _copyWith({
     Object? name = sdkOmittedValue,
     Object? commit = sdkOmittedValue,
     Object? protected = sdkOmittedValue,
-  }) => BranchShort(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as BranchShortCommit,
-    protected: identical(protected, sdkOmittedValue) ? this.protected : protected as bool,
-  );
+  }) =>
+      BranchShort(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as BranchShortCommit,
+        protected: identical(protected, sdkOmittedValue)
+            ? this.protected
+            : protected as bool,
+      );
 
-  factory BranchShort.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BranchShort(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    commit: sdkRequired<BranchShortCommit>(
-      json['commit'] != null ? BranchShortCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
-  ), json);
+  factory BranchShort.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BranchShort(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        commit: sdkRequired<BranchShortCommit>(
+          json['commit'] != null
+              ? BranchShortCommit.fromJson(
+                  json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+        protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'commit': commit.toJson(),
-    'protected': protected,
-  };
+        'name': name,
+        'commit': commit.toJson(),
+        'protected': protected,
+      };
 }

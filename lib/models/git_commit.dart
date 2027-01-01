@@ -7,74 +7,89 @@ part of 'git.dart';
 class GitCommitAuthor implements SdkJsonModel {
   /// Timestamp of the commit
   final String date;
+
   /// Git email address of the user
   final String email;
+
   /// Name of the git user
   final String name;
 
-  const GitCommitAuthor({required this.date, required this.email, required this.name});
+  const GitCommitAuthor(
+      {required this.date, required this.email, required this.name});
 
-  GitCommitAuthor Function({String date, String email, String name}) get copyWith => _copyWith;
+  GitCommitAuthor Function({String date, String email, String name})
+      get copyWith => _copyWith;
 
   GitCommitAuthor _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => GitCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      GitCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory GitCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommitAuthor(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory GitCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitCommitAuthor(
+        date: sdkRequired<String>(json['date'] as String?, 'date'),
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+      };
 }
 
 /// Identifying information for the git-user
 class GitCommitCommitter implements SdkJsonModel {
   /// Timestamp of the commit
   final String date;
+
   /// Git email address of the user
   final String email;
+
   /// Name of the git user
   final String name;
 
-  const GitCommitCommitter({required this.date, required this.email, required this.name});
+  const GitCommitCommitter(
+      {required this.date, required this.email, required this.name});
 
-  GitCommitCommitter Function({String date, String email, String name}) get copyWith => _copyWith;
+  GitCommitCommitter Function({String date, String email, String name})
+      get copyWith => _copyWith;
 
   GitCommitCommitter _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => GitCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      GitCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory GitCommitCommitter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommitCommitter(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory GitCommitCommitter.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCommitCommitter(
+            date: sdkRequired<String>(json['date'] as String?, 'date'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+      };
 }
 
 class GitCommitTree implements SdkJsonModel {
@@ -86,21 +101,25 @@ class GitCommitTree implements SdkJsonModel {
 
   GitCommitTree Function({String sha, String url}) get copyWith => _copyWith;
 
-  GitCommitTree _copyWith({Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) => GitCommitTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  GitCommitTree _copyWith(
+          {Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      GitCommitTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory GitCommitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommitTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory GitCommitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitCommitTree(
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 class GitCommitVerification implements SdkJsonModel {
@@ -132,30 +151,43 @@ class GitCommitVerification implements SdkJsonModel {
     Object? signature = sdkOmittedValue,
     Object? payload = sdkOmittedValue,
     Object? verifiedAt = sdkOmittedValue,
-  }) => GitCommitVerification(
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    verifiedAt: identical(verifiedAt, sdkOmittedValue) ? this.verifiedAt : verifiedAt as String?,
-  );
+  }) =>
+      GitCommitVerification(
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        verifiedAt: identical(verifiedAt, sdkOmittedValue)
+            ? this.verifiedAt
+            : verifiedAt as String?,
+      );
 
-  factory GitCommitVerification.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommitVerification(
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-    signature: json['signature'] as String?,
-    payload: json['payload'] as String?,
-    verifiedAt: json['verified_at'] as String?,
-  ), json);
+  factory GitCommitVerification.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCommitVerification(
+            verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+            reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+            signature: json['signature'] as String?,
+            payload: json['payload'] as String?,
+            verifiedAt: json['verified_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'verified': verified,
-    'reason': reason,
-    'signature': signature,
-    'payload': payload,
-    'verified_at': verifiedAt,
-  };
+        'verified': verified,
+        'reason': reason,
+        'signature': signature,
+        'payload': payload,
+        'verified_at': verifiedAt,
+      };
 }
 
 class GitCommitParentsItem implements SdkJsonModel {
@@ -164,32 +196,41 @@ class GitCommitParentsItem implements SdkJsonModel {
   final String url;
   final String htmlUrl;
 
-  const GitCommitParentsItem({required this.sha, required this.url, required this.htmlUrl});
+  const GitCommitParentsItem(
+      {required this.sha, required this.url, required this.htmlUrl});
 
-  GitCommitParentsItem Function({String sha, String url, String htmlUrl}) get copyWith => _copyWith;
+  GitCommitParentsItem Function({String sha, String url, String htmlUrl})
+      get copyWith => _copyWith;
 
   GitCommitParentsItem _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => GitCommitParentsItem(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-  );
+  }) =>
+      GitCommitParentsItem(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+      );
 
-  factory GitCommitParentsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommitParentsItem(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-  ), json);
+  factory GitCommitParentsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCommitParentsItem(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-    'html_url': htmlUrl,
-  };
+        'sha': sha,
+        'url': url,
+        'html_url': htmlUrl,
+      };
 }
 
 /// Low-level Git commit operations within a repository
@@ -198,10 +239,13 @@ class GitCommit implements SdkJsonModel {
   final String sha;
   final String nodeId;
   final String url;
+
   /// Identifying information for the git-user
   final GitCommitAuthor author;
+
   /// Identifying information for the git-user
   final GitCommitCommitter committer;
+
   /// Message describing the purpose of the commit
   final String message;
   final GitCommitTree tree;
@@ -246,60 +290,89 @@ class GitCommit implements SdkJsonModel {
     Object? parents = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => GitCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as GitCommitAuthor,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as GitCommitCommitter,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as GitCommitTree,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<GitCommitParentsItem>,
-    verification: identical(verification, sdkOmittedValue) ? this.verification : verification as GitCommitVerification,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-  );
+  }) =>
+      GitCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as GitCommitAuthor,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as GitCommitCommitter,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as GitCommitTree,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<GitCommitParentsItem>,
+        verification: identical(verification, sdkOmittedValue)
+            ? this.verification
+            : verification as GitCommitVerification,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+      );
 
-  factory GitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCommit(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    author: sdkRequired<GitCommitAuthor>(
-      json['author'] != null ? GitCommitAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-      'author',
-    ),
-    committer: sdkRequired<GitCommitCommitter>(
-      json['committer'] != null ? GitCommitCommitter.fromJson(json['committer'] as Map<String, dynamic>) : null,
-      'committer',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    tree: sdkRequired<GitCommitTree>(
-      json['tree'] != null ? GitCommitTree.fromJson(json['tree'] as Map<String, dynamic>) : null,
-      'tree',
-    ),
-    parents: sdkRequired<List<GitCommitParentsItem>>(
-      (json['parents'] as List?)?.map((e) => GitCommitParentsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'parents',
-    ),
-    verification: sdkRequired<GitCommitVerification>(
-      json['verification'] != null ? GitCommitVerification.fromJson(
-        json['verification'] as Map<String, dynamic>
-      ) : null,
-      'verification',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-  ), json);
+  factory GitCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitCommit(
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        author: sdkRequired<GitCommitAuthor>(
+          json['author'] != null
+              ? GitCommitAuthor.fromJson(json['author'] as Map<String, dynamic>)
+              : null,
+          'author',
+        ),
+        committer: sdkRequired<GitCommitCommitter>(
+          json['committer'] != null
+              ? GitCommitCommitter.fromJson(
+                  json['committer'] as Map<String, dynamic>)
+              : null,
+          'committer',
+        ),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        tree: sdkRequired<GitCommitTree>(
+          json['tree'] != null
+              ? GitCommitTree.fromJson(json['tree'] as Map<String, dynamic>)
+              : null,
+          'tree',
+        ),
+        parents: sdkRequired<List<GitCommitParentsItem>>(
+          (json['parents'] as List?)
+              ?.map((e) =>
+                  GitCommitParentsItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'parents',
+        ),
+        verification: sdkRequired<GitCommitVerification>(
+          json['verification'] != null
+              ? GitCommitVerification.fromJson(
+                  json['verification'] as Map<String, dynamic>)
+              : null,
+          'verification',
+        ),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'node_id': nodeId,
-    'url': url,
-    'author': author.toJson(),
-    'committer': committer.toJson(),
-    'message': message,
-    'tree': tree.toJson(),
-    'parents': parents.map((item) => item.toJson()).toList(),
-    'verification': verification.toJson(),
-    'html_url': htmlUrl,
-  };
+        'sha': sha,
+        'node_id': nodeId,
+        'url': url,
+        'author': author.toJson(),
+        'committer': committer.toJson(),
+        'message': message,
+        'tree': tree.toJson(),
+        'parents': parents.map((item) => item.toJson()).toList(),
+        'verification': verification.toJson(),
+        'html_url': htmlUrl,
+      };
 }

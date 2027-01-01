@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// Where the dependency is utilized. `development` means that the dependency is only utilized in the development
 /// environment. `runtime` means that the dependency is utilized at runtime and in the development environment.
 final class DependencyGraphDiffItemScope {
-
   final String value;
 
   const DependencyGraphDiffItemScope._(this.value);
 
-  factory DependencyGraphDiffItemScope.fromJson(String value) => DependencyGraphDiffItemScope._(value);
+  factory DependencyGraphDiffItemScope.fromJson(String value) =>
+      DependencyGraphDiffItemScope._(value);
 
   static const unknown = DependencyGraphDiffItemScope._('unknown');
   static const runtime = DependencyGraphDiffItemScope._('runtime');
@@ -20,68 +20,78 @@ final class DependencyGraphDiffItemScope {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DependencyGraphDiffItemScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DependencyGraphDiffItemScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether this rule targets a branch or tag.
 final class DeploymentBranchPolicyType {
-
   final String value;
 
   const DeploymentBranchPolicyType._(this.value);
 
-  factory DeploymentBranchPolicyType.fromJson(String value) => DeploymentBranchPolicyType._(value);
+  factory DeploymentBranchPolicyType.fromJson(String value) =>
+      DeploymentBranchPolicyType._(value);
 
   static const branch = DeploymentBranchPolicyType._('branch');
   static const tag = DeploymentBranchPolicyType._('tag');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeploymentBranchPolicyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeploymentBranchPolicyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether this rule targets a branch or tag
 final class DeploymentBranchPolicyNamePatternWithTypeType {
-
   final String value;
 
   const DeploymentBranchPolicyNamePatternWithTypeType._(this.value);
 
-  factory DeploymentBranchPolicyNamePatternWithTypeType.fromJson(String value) =>
-    DeploymentBranchPolicyNamePatternWithTypeType._(value);
+  factory DeploymentBranchPolicyNamePatternWithTypeType.fromJson(
+          String value) =>
+      DeploymentBranchPolicyNamePatternWithTypeType._(value);
 
-  static const branch = DeploymentBranchPolicyNamePatternWithTypeType._('branch');
+  static const branch =
+      DeploymentBranchPolicyNamePatternWithTypeType._('branch');
   static const tag = DeploymentBranchPolicyNamePatternWithTypeType._('tag');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DeploymentBranchPolicyNamePatternWithTypeType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DeploymentBranchPolicyNamePatternWithTypeType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state of the status.
 final class DeploymentStatusState {
-
   final String value;
 
   const DeploymentStatusState._(this.value);
 
-  factory DeploymentStatusState.fromJson(String value) => DeploymentStatusState._(value);
+  factory DeploymentStatusState.fromJson(String value) =>
+      DeploymentStatusState._(value);
 
   static const error = DeploymentStatusState._('error');
   static const failure = DeploymentStatusState._('failure');
@@ -93,16 +103,18 @@ final class DeploymentStatusState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DeploymentStatusState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DeploymentStatusState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DiffEntryStatus {
-
   final String value;
 
   const DiffEntryStatus._(this.value);
@@ -119,21 +131,24 @@ final class DiffEntryStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiffEntryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiffEntryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DiscussionAnswerChosenByType {
-
   final String value;
 
   const DiscussionAnswerChosenByType._(this.value);
 
-  factory DiscussionAnswerChosenByType.fromJson(String value) => DiscussionAnswerChosenByType._(value);
+  factory DiscussionAnswerChosenByType.fromJson(String value) =>
+      DiscussionAnswerChosenByType._(value);
 
   static const bot = DiscussionAnswerChosenByType._('Bot');
   static const user = DiscussionAnswerChosenByType._('User');
@@ -141,27 +156,31 @@ final class DiscussionAnswerChosenByType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiscussionAnswerChosenByType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiscussionAnswerChosenByType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the author is associated with the repository.
 final class DiscussionAuthorAssociation {
-
   final String value;
 
   const DiscussionAuthorAssociation._(this.value);
 
-  factory DiscussionAuthorAssociation.fromJson(String value) => DiscussionAuthorAssociation._(value);
+  factory DiscussionAuthorAssociation.fromJson(String value) =>
+      DiscussionAuthorAssociation._(value);
 
   static const collaborator = DiscussionAuthorAssociation._('COLLABORATOR');
   static const contributor = DiscussionAuthorAssociation._('CONTRIBUTOR');
   static const firstTimer = DiscussionAuthorAssociation._('FIRST_TIMER');
-  static const firstTimeContributor = DiscussionAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
+  static const firstTimeContributor =
+      DiscussionAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
   static const mannequin = DiscussionAuthorAssociation._('MANNEQUIN');
   static const member = DiscussionAuthorAssociation._('MEMBER');
   static const none = DiscussionAuthorAssociation._('NONE');
@@ -169,19 +188,21 @@ final class DiscussionAuthorAssociation {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiscussionAuthorAssociation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiscussionAuthorAssociation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current state of the discussion.
 /// `converting` means that the discussion is being converted from an issue.
 /// `transferring` means that the discussion is being transferred from another repository.
 final class DiscussionState {
-
   final String value;
 
   const DiscussionState._(this.value);
@@ -196,22 +217,25 @@ final class DiscussionState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiscussionState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiscussionState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason for the current state
 final class DiscussionStateReason {
-
   final String value;
 
   const DiscussionStateReason._(this.value);
 
-  factory DiscussionStateReason.fromJson(String value) => DiscussionStateReason._(value);
+  factory DiscussionStateReason.fromJson(String value) =>
+      DiscussionStateReason._(value);
 
   static const resolved = DiscussionStateReason._('resolved');
   static const outdated = DiscussionStateReason._('outdated');
@@ -220,21 +244,24 @@ final class DiscussionStateReason {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiscussionStateReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiscussionStateReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DiscussionUserType {
-
   final String value;
 
   const DiscussionUserType._(this.value);
 
-  factory DiscussionUserType.fromJson(String value) => DiscussionUserType._(value);
+  factory DiscussionUserType.fromJson(String value) =>
+      DiscussionUserType._(value);
 
   static const bot = DiscussionUserType._('Bot');
   static const user = DiscussionUserType._('User');
@@ -242,44 +269,52 @@ final class DiscussionUserType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DiscussionUserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DiscussionUserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether team members will receive notifications when the team is mentioned.
 final class EnterpriseTeamNotificationSetting {
-
   final String value;
 
   const EnterpriseTeamNotificationSetting._(this.value);
 
-  factory EnterpriseTeamNotificationSetting.fromJson(String value) => EnterpriseTeamNotificationSetting._(value);
+  factory EnterpriseTeamNotificationSetting.fromJson(String value) =>
+      EnterpriseTeamNotificationSetting._(value);
 
-  static const notificationsEnabled = EnterpriseTeamNotificationSetting._('notifications_enabled');
-  static const notificationsDisabled = EnterpriseTeamNotificationSetting._('notifications_disabled');
+  static const notificationsEnabled =
+      EnterpriseTeamNotificationSetting._('notifications_enabled');
+  static const notificationsDisabled =
+      EnterpriseTeamNotificationSetting._('notifications_disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnterpriseTeamNotificationSetting && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnterpriseTeamNotificationSetting && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether deployment to the environment(s) was approved or rejected or pending (with comments)
 final class EnvironmentApprovalsState {
-
   final String value;
 
   const EnvironmentApprovalsState._(this.value);
 
-  factory EnvironmentApprovalsState.fromJson(String value) => EnvironmentApprovalsState._(value);
+  factory EnvironmentApprovalsState.fromJson(String value) =>
+      EnvironmentApprovalsState._(value);
 
   static const approved = EnvironmentApprovalsState._('approved');
   static const rejected = EnvironmentApprovalsState._('rejected');
@@ -287,10 +322,13 @@ final class EnvironmentApprovalsState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnvironmentApprovalsState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnvironmentApprovalsState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -4,22 +4,25 @@
 part of 'apps.dart';
 
 final class AppsListAccountsForPlanDirection {
-
   final String value;
 
   const AppsListAccountsForPlanDirection._(this.value);
 
-  factory AppsListAccountsForPlanDirection.fromJson(String value) => AppsListAccountsForPlanDirection._(value);
+  factory AppsListAccountsForPlanDirection.fromJson(String value) =>
+      AppsListAccountsForPlanDirection._(value);
 
   static const asc = AppsListAccountsForPlanDirection._('asc');
   static const desc = AppsListAccountsForPlanDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsListAccountsForPlanDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsListAccountsForPlanDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -12,15 +12,21 @@ class Topic implements SdkJsonModel {
   Topic Function({List<String> names}) get copyWith => _copyWith;
 
   Topic _copyWith({Object? names = sdkOmittedValue}) => Topic(
-    names: identical(names, sdkOmittedValue) ? this.names : names as List<String>,
-  );
+        names: identical(names, sdkOmittedValue)
+            ? this.names
+            : names as List<String>,
+      );
 
-  factory Topic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Topic(
-    names: sdkRequired<List<String>>((json['names'] as List?)?.map((e) => e as String).toList(), 'names'),
-  ), json);
+  factory Topic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Topic(
+        names: sdkRequired<List<String>>(
+            (json['names'] as List?)?.map((e) => e as String).toList(),
+            'names'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'names': names,
-  };
+        'names': names,
+      };
 }

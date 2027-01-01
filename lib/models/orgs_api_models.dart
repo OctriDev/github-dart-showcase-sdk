@@ -4,86 +4,111 @@
 part of 'orgs_api.dart';
 
 final class ApiInsightsGetRouteStatsByActorActorType {
-
   final String value;
 
   const ApiInsightsGetRouteStatsByActorActorType._(this.value);
 
   factory ApiInsightsGetRouteStatsByActorActorType.fromJson(String value) =>
-    ApiInsightsGetRouteStatsByActorActorType._(value);
+      ApiInsightsGetRouteStatsByActorActorType._(value);
 
-  static const installation = ApiInsightsGetRouteStatsByActorActorType._('installation');
-  static const classicPat = ApiInsightsGetRouteStatsByActorActorType._('classic_pat');
-  static const fineGrainedPat = ApiInsightsGetRouteStatsByActorActorType._('fine_grained_pat');
-  static const oauthApp = ApiInsightsGetRouteStatsByActorActorType._('oauth_app');
-  static const githubAppUserToServer = ApiInsightsGetRouteStatsByActorActorType._('github_app_user_to_server');
+  static const installation =
+      ApiInsightsGetRouteStatsByActorActorType._('installation');
+  static const classicPat =
+      ApiInsightsGetRouteStatsByActorActorType._('classic_pat');
+  static const fineGrainedPat =
+      ApiInsightsGetRouteStatsByActorActorType._('fine_grained_pat');
+  static const oauthApp =
+      ApiInsightsGetRouteStatsByActorActorType._('oauth_app');
+  static const githubAppUserToServer =
+      ApiInsightsGetRouteStatsByActorActorType._('github_app_user_to_server');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiInsightsGetRouteStatsByActorActorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiInsightsGetRouteStatsByActorActorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ApiInsightsGetRouteStatsByActorSort {
-
   final String value;
 
   const ApiInsightsGetRouteStatsByActorSort._(this.value);
 
-  factory ApiInsightsGetRouteStatsByActorSort.fromJson(String value) => ApiInsightsGetRouteStatsByActorSort._(value);
+  factory ApiInsightsGetRouteStatsByActorSort.fromJson(String value) =>
+      ApiInsightsGetRouteStatsByActorSort._(value);
 
-  static const lastRateLimitedTimestamp = ApiInsightsGetRouteStatsByActorSort._('last_rate_limited_timestamp');
-  static const lastRequestTimestamp = ApiInsightsGetRouteStatsByActorSort._('last_request_timestamp');
-  static const rateLimitedRequestCount = ApiInsightsGetRouteStatsByActorSort._('rate_limited_request_count');
-  static const httpMethod = ApiInsightsGetRouteStatsByActorSort._('http_method');
+  static const lastRateLimitedTimestamp =
+      ApiInsightsGetRouteStatsByActorSort._('last_rate_limited_timestamp');
+  static const lastRequestTimestamp =
+      ApiInsightsGetRouteStatsByActorSort._('last_request_timestamp');
+  static const rateLimitedRequestCount =
+      ApiInsightsGetRouteStatsByActorSort._('rate_limited_request_count');
+  static const httpMethod =
+      ApiInsightsGetRouteStatsByActorSort._('http_method');
   static const apiRoute = ApiInsightsGetRouteStatsByActorSort._('api_route');
-  static const totalRequestCount = ApiInsightsGetRouteStatsByActorSort._('total_request_count');
+  static const totalRequestCount =
+      ApiInsightsGetRouteStatsByActorSort._('total_request_count');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiInsightsGetRouteStatsByActorSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiInsightsGetRouteStatsByActorSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ApiInsightsGetSubjectStatsSort {
-
   final String value;
 
   const ApiInsightsGetSubjectStatsSort._(this.value);
 
-  factory ApiInsightsGetSubjectStatsSort.fromJson(String value) => ApiInsightsGetSubjectStatsSort._(value);
+  factory ApiInsightsGetSubjectStatsSort.fromJson(String value) =>
+      ApiInsightsGetSubjectStatsSort._(value);
 
-  static const lastRateLimitedTimestamp = ApiInsightsGetSubjectStatsSort._('last_rate_limited_timestamp');
-  static const lastRequestTimestamp = ApiInsightsGetSubjectStatsSort._('last_request_timestamp');
-  static const rateLimitedRequestCount = ApiInsightsGetSubjectStatsSort._('rate_limited_request_count');
+  static const lastRateLimitedTimestamp =
+      ApiInsightsGetSubjectStatsSort._('last_rate_limited_timestamp');
+  static const lastRequestTimestamp =
+      ApiInsightsGetSubjectStatsSort._('last_request_timestamp');
+  static const rateLimitedRequestCount =
+      ApiInsightsGetSubjectStatsSort._('rate_limited_request_count');
   static const subjectName = ApiInsightsGetSubjectStatsSort._('subject_name');
-  static const totalRequestCount = ApiInsightsGetSubjectStatsSort._('total_request_count');
+  static const totalRequestCount =
+      ApiInsightsGetSubjectStatsSort._('total_request_count');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiInsightsGetSubjectStatsSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiInsightsGetSubjectStatsSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class ApiInsightsRouteStatsItem implements SdkJsonModel {
   /// The HTTP method
   final String? httpMethod;
+
   /// The API path's route template
   final String? apiRoute;
+
   /// The total number of requests within the queried time period
   final int? totalRequestCount;
+
   /// The total number of requests that were rate limited within the queried time period
   final int? rateLimitedRequestCount;
   final String? lastRateLimitedTimestamp;
@@ -114,45 +139,66 @@ class ApiInsightsRouteStatsItem implements SdkJsonModel {
     Object? rateLimitedRequestCount = sdkOmittedValue,
     Object? lastRateLimitedTimestamp = sdkOmittedValue,
     Object? lastRequestTimestamp = sdkOmittedValue,
-  }) => ApiInsightsRouteStatsItem(
-    httpMethod: identical(httpMethod, sdkOmittedValue) ? this.httpMethod : httpMethod as String?,
-    apiRoute: identical(apiRoute, sdkOmittedValue) ? this.apiRoute : apiRoute as String?,
-    totalRequestCount: identical(
-      totalRequestCount,
-      sdkOmittedValue,
-    ) ? this.totalRequestCount : totalRequestCount as int?,
-    rateLimitedRequestCount: identical(
-      rateLimitedRequestCount,
-      sdkOmittedValue,
-    ) ? this.rateLimitedRequestCount : rateLimitedRequestCount as int?,
-    lastRateLimitedTimestamp: identical(
-      lastRateLimitedTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRateLimitedTimestamp : lastRateLimitedTimestamp as String?,
-    lastRequestTimestamp: identical(
-      lastRequestTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRequestTimestamp : lastRequestTimestamp as String?,
-  );
+  }) =>
+      ApiInsightsRouteStatsItem(
+        httpMethod: identical(httpMethod, sdkOmittedValue)
+            ? this.httpMethod
+            : httpMethod as String?,
+        apiRoute: identical(apiRoute, sdkOmittedValue)
+            ? this.apiRoute
+            : apiRoute as String?,
+        totalRequestCount: identical(
+          totalRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.totalRequestCount
+            : totalRequestCount as int?,
+        rateLimitedRequestCount: identical(
+          rateLimitedRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.rateLimitedRequestCount
+            : rateLimitedRequestCount as int?,
+        lastRateLimitedTimestamp: identical(
+          lastRateLimitedTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRateLimitedTimestamp
+            : lastRateLimitedTimestamp as String?,
+        lastRequestTimestamp: identical(
+          lastRequestTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRequestTimestamp
+            : lastRequestTimestamp as String?,
+      );
 
-  factory ApiInsightsRouteStatsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiInsightsRouteStatsItem(
-    httpMethod: json['http_method'] as String?,
-    apiRoute: json['api_route'] as String?,
-    totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
-    rateLimitedRequestCount: (json['rate_limited_request_count'] as num?)?.toInt(),
-    lastRateLimitedTimestamp: json['last_rate_limited_timestamp'] as String?,
-    lastRequestTimestamp: json['last_request_timestamp'] as String?,
-  ), json);
+  factory ApiInsightsRouteStatsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiInsightsRouteStatsItem(
+            httpMethod: json['http_method'] as String?,
+            apiRoute: json['api_route'] as String?,
+            totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
+            rateLimitedRequestCount:
+                (json['rate_limited_request_count'] as num?)?.toInt(),
+            lastRateLimitedTimestamp:
+                json['last_rate_limited_timestamp'] as String?,
+            lastRequestTimestamp: json['last_request_timestamp'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (httpMethod case final value?) 'http_method': value,
-    if (apiRoute case final value?) 'api_route': value,
-    if (totalRequestCount case final value?) 'total_request_count': value,
-    if (rateLimitedRequestCount case final value?) 'rate_limited_request_count': value,
-    if (lastRateLimitedTimestamp case final value?) 'last_rate_limited_timestamp': value,
-    if (lastRequestTimestamp case final value?) 'last_request_timestamp': value,
-  };
+        if (httpMethod case final value?) 'http_method': value,
+        if (apiRoute case final value?) 'api_route': value,
+        if (totalRequestCount case final value?) 'total_request_count': value,
+        if (rateLimitedRequestCount case final value?)
+          'rate_limited_request_count': value,
+        if (lastRateLimitedTimestamp case final value?)
+          'last_rate_limited_timestamp': value,
+        if (lastRequestTimestamp case final value?)
+          'last_request_timestamp': value,
+      };
 }
 
 // ApiInsightsRouteStats = List<ApiInsightsRouteStatsItem>
@@ -194,48 +240,71 @@ class ApiInsightsSubjectStatsItem implements SdkJsonModel {
     Object? rateLimitedRequestCount = sdkOmittedValue,
     Object? lastRateLimitedTimestamp = sdkOmittedValue,
     Object? lastRequestTimestamp = sdkOmittedValue,
-  }) => ApiInsightsSubjectStatsItem(
-    subjectType: identical(subjectType, sdkOmittedValue) ? this.subjectType : subjectType as String?,
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String?,
-    subjectId: identical(subjectId, sdkOmittedValue) ? this.subjectId : subjectId as int?,
-    totalRequestCount: identical(
-      totalRequestCount,
-      sdkOmittedValue,
-    ) ? this.totalRequestCount : totalRequestCount as int?,
-    rateLimitedRequestCount: identical(
-      rateLimitedRequestCount,
-      sdkOmittedValue,
-    ) ? this.rateLimitedRequestCount : rateLimitedRequestCount as int?,
-    lastRateLimitedTimestamp: identical(
-      lastRateLimitedTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRateLimitedTimestamp : lastRateLimitedTimestamp as String?,
-    lastRequestTimestamp: identical(
-      lastRequestTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRequestTimestamp : lastRequestTimestamp as String?,
-  );
+  }) =>
+      ApiInsightsSubjectStatsItem(
+        subjectType: identical(subjectType, sdkOmittedValue)
+            ? this.subjectType
+            : subjectType as String?,
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String?,
+        subjectId: identical(subjectId, sdkOmittedValue)
+            ? this.subjectId
+            : subjectId as int?,
+        totalRequestCount: identical(
+          totalRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.totalRequestCount
+            : totalRequestCount as int?,
+        rateLimitedRequestCount: identical(
+          rateLimitedRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.rateLimitedRequestCount
+            : rateLimitedRequestCount as int?,
+        lastRateLimitedTimestamp: identical(
+          lastRateLimitedTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRateLimitedTimestamp
+            : lastRateLimitedTimestamp as String?,
+        lastRequestTimestamp: identical(
+          lastRequestTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRequestTimestamp
+            : lastRequestTimestamp as String?,
+      );
 
-  factory ApiInsightsSubjectStatsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiInsightsSubjectStatsItem(
-    subjectType: json['subject_type'] as String?,
-    subjectName: json['subject_name'] as String?,
-    subjectId: (json['subject_id'] as num?)?.toInt(),
-    totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
-    rateLimitedRequestCount: (json['rate_limited_request_count'] as num?)?.toInt(),
-    lastRateLimitedTimestamp: json['last_rate_limited_timestamp'] as String?,
-    lastRequestTimestamp: json['last_request_timestamp'] as String?,
-  ), json);
+  factory ApiInsightsSubjectStatsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiInsightsSubjectStatsItem(
+            subjectType: json['subject_type'] as String?,
+            subjectName: json['subject_name'] as String?,
+            subjectId: (json['subject_id'] as num?)?.toInt(),
+            totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
+            rateLimitedRequestCount:
+                (json['rate_limited_request_count'] as num?)?.toInt(),
+            lastRateLimitedTimestamp:
+                json['last_rate_limited_timestamp'] as String?,
+            lastRequestTimestamp: json['last_request_timestamp'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subjectType case final value?) 'subject_type': value,
-    if (subjectName case final value?) 'subject_name': value,
-    if (subjectId case final value?) 'subject_id': value,
-    if (totalRequestCount case final value?) 'total_request_count': value,
-    if (rateLimitedRequestCount case final value?) 'rate_limited_request_count': value,
-    if (lastRateLimitedTimestamp case final value?) 'last_rate_limited_timestamp': value,
-    if (lastRequestTimestamp case final value?) 'last_request_timestamp': value,
-  };
+        if (subjectType case final value?) 'subject_type': value,
+        if (subjectName case final value?) 'subject_name': value,
+        if (subjectId case final value?) 'subject_id': value,
+        if (totalRequestCount case final value?) 'total_request_count': value,
+        if (rateLimitedRequestCount case final value?)
+          'rate_limited_request_count': value,
+        if (lastRateLimitedTimestamp case final value?)
+          'last_rate_limited_timestamp': value,
+        if (lastRequestTimestamp case final value?)
+          'last_request_timestamp': value,
+      };
 }
 
 // ApiInsightsSubjectStats = List<ApiInsightsSubjectStatsItem>
@@ -244,37 +313,51 @@ class ApiInsightsSubjectStatsItem implements SdkJsonModel {
 class ApiInsightsSummaryStats implements SdkJsonModel {
   /// The total number of requests within the queried time period
   final int? totalRequestCount;
+
   /// The total number of requests that were rate limited within the queried time period
   final int? rateLimitedRequestCount;
 
-  const ApiInsightsSummaryStats({this.totalRequestCount, this.rateLimitedRequestCount});
+  const ApiInsightsSummaryStats(
+      {this.totalRequestCount, this.rateLimitedRequestCount});
 
-  ApiInsightsSummaryStats Function({int? totalRequestCount, int? rateLimitedRequestCount}) get copyWith => _copyWith;
+  ApiInsightsSummaryStats Function(
+      {int? totalRequestCount,
+      int? rateLimitedRequestCount}) get copyWith => _copyWith;
 
   ApiInsightsSummaryStats _copyWith({
     Object? totalRequestCount = sdkOmittedValue,
     Object? rateLimitedRequestCount = sdkOmittedValue,
-  }) => ApiInsightsSummaryStats(
-    totalRequestCount: identical(
-      totalRequestCount,
-      sdkOmittedValue,
-    ) ? this.totalRequestCount : totalRequestCount as int?,
-    rateLimitedRequestCount: identical(
-      rateLimitedRequestCount,
-      sdkOmittedValue,
-    ) ? this.rateLimitedRequestCount : rateLimitedRequestCount as int?,
-  );
+  }) =>
+      ApiInsightsSummaryStats(
+        totalRequestCount: identical(
+          totalRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.totalRequestCount
+            : totalRequestCount as int?,
+        rateLimitedRequestCount: identical(
+          rateLimitedRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.rateLimitedRequestCount
+            : rateLimitedRequestCount as int?,
+      );
 
-  factory ApiInsightsSummaryStats.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiInsightsSummaryStats(
-    totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
-    rateLimitedRequestCount: (json['rate_limited_request_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiInsightsSummaryStats.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiInsightsSummaryStats(
+            totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
+            rateLimitedRequestCount:
+                (json['rate_limited_request_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalRequestCount case final value?) 'total_request_count': value,
-    if (rateLimitedRequestCount case final value?) 'rate_limited_request_count': value,
-  };
+        if (totalRequestCount case final value?) 'total_request_count': value,
+        if (rateLimitedRequestCount case final value?)
+          'rate_limited_request_count': value,
+      };
 }
 
 class ApiInsightsTimeStatsItem implements SdkJsonModel {
@@ -282,7 +365,8 @@ class ApiInsightsTimeStatsItem implements SdkJsonModel {
   final int? totalRequestCount;
   final int? rateLimitedRequestCount;
 
-  const ApiInsightsTimeStatsItem({this.timestamp, this.totalRequestCount, this.rateLimitedRequestCount});
+  const ApiInsightsTimeStatsItem(
+      {this.timestamp, this.totalRequestCount, this.rateLimitedRequestCount});
 
   ApiInsightsTimeStatsItem Function({
     String? timestamp,
@@ -294,30 +378,42 @@ class ApiInsightsTimeStatsItem implements SdkJsonModel {
     Object? timestamp = sdkOmittedValue,
     Object? totalRequestCount = sdkOmittedValue,
     Object? rateLimitedRequestCount = sdkOmittedValue,
-  }) => ApiInsightsTimeStatsItem(
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String?,
-    totalRequestCount: identical(
-      totalRequestCount,
-      sdkOmittedValue,
-    ) ? this.totalRequestCount : totalRequestCount as int?,
-    rateLimitedRequestCount: identical(
-      rateLimitedRequestCount,
-      sdkOmittedValue,
-    ) ? this.rateLimitedRequestCount : rateLimitedRequestCount as int?,
-  );
+  }) =>
+      ApiInsightsTimeStatsItem(
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String?,
+        totalRequestCount: identical(
+          totalRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.totalRequestCount
+            : totalRequestCount as int?,
+        rateLimitedRequestCount: identical(
+          rateLimitedRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.rateLimitedRequestCount
+            : rateLimitedRequestCount as int?,
+      );
 
-  factory ApiInsightsTimeStatsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiInsightsTimeStatsItem(
-    timestamp: json['timestamp'] as String?,
-    totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
-    rateLimitedRequestCount: (json['rate_limited_request_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiInsightsTimeStatsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiInsightsTimeStatsItem(
+            timestamp: json['timestamp'] as String?,
+            totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
+            rateLimitedRequestCount:
+                (json['rate_limited_request_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (timestamp case final value?) 'timestamp': value,
-    if (totalRequestCount case final value?) 'total_request_count': value,
-    if (rateLimitedRequestCount case final value?) 'rate_limited_request_count': value,
-  };
+        if (timestamp case final value?) 'timestamp': value,
+        if (totalRequestCount case final value?) 'total_request_count': value,
+        if (rateLimitedRequestCount case final value?)
+          'rate_limited_request_count': value,
+      };
 }
 
 // ApiInsightsTimeStats = List<ApiInsightsTimeStatsItem>
@@ -367,57 +463,84 @@ class ApiInsightsUserStatsItem implements SdkJsonModel {
     Object? rateLimitedRequestCount = sdkOmittedValue,
     Object? lastRateLimitedTimestamp = sdkOmittedValue,
     Object? lastRequestTimestamp = sdkOmittedValue,
-  }) => ApiInsightsUserStatsItem(
-    actorType: identical(actorType, sdkOmittedValue) ? this.actorType : actorType as String?,
-    actorName: identical(actorName, sdkOmittedValue) ? this.actorName : actorName as String?,
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as int?,
-    integrationId: identical(integrationId, sdkOmittedValue) ? this.integrationId : integrationId as int?,
-    oauthApplicationId: identical(
-      oauthApplicationId,
-      sdkOmittedValue,
-    ) ? this.oauthApplicationId : oauthApplicationId as int?,
-    totalRequestCount: identical(
-      totalRequestCount,
-      sdkOmittedValue,
-    ) ? this.totalRequestCount : totalRequestCount as int?,
-    rateLimitedRequestCount: identical(
-      rateLimitedRequestCount,
-      sdkOmittedValue,
-    ) ? this.rateLimitedRequestCount : rateLimitedRequestCount as int?,
-    lastRateLimitedTimestamp: identical(
-      lastRateLimitedTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRateLimitedTimestamp : lastRateLimitedTimestamp as String?,
-    lastRequestTimestamp: identical(
-      lastRequestTimestamp,
-      sdkOmittedValue,
-    ) ? this.lastRequestTimestamp : lastRequestTimestamp as String?,
-  );
+  }) =>
+      ApiInsightsUserStatsItem(
+        actorType: identical(actorType, sdkOmittedValue)
+            ? this.actorType
+            : actorType as String?,
+        actorName: identical(actorName, sdkOmittedValue)
+            ? this.actorName
+            : actorName as String?,
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as int?,
+        integrationId: identical(integrationId, sdkOmittedValue)
+            ? this.integrationId
+            : integrationId as int?,
+        oauthApplicationId: identical(
+          oauthApplicationId,
+          sdkOmittedValue,
+        )
+            ? this.oauthApplicationId
+            : oauthApplicationId as int?,
+        totalRequestCount: identical(
+          totalRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.totalRequestCount
+            : totalRequestCount as int?,
+        rateLimitedRequestCount: identical(
+          rateLimitedRequestCount,
+          sdkOmittedValue,
+        )
+            ? this.rateLimitedRequestCount
+            : rateLimitedRequestCount as int?,
+        lastRateLimitedTimestamp: identical(
+          lastRateLimitedTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRateLimitedTimestamp
+            : lastRateLimitedTimestamp as String?,
+        lastRequestTimestamp: identical(
+          lastRequestTimestamp,
+          sdkOmittedValue,
+        )
+            ? this.lastRequestTimestamp
+            : lastRequestTimestamp as String?,
+      );
 
-  factory ApiInsightsUserStatsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiInsightsUserStatsItem(
-    actorType: json['actor_type'] as String?,
-    actorName: json['actor_name'] as String?,
-    actorId: (json['actor_id'] as num?)?.toInt(),
-    integrationId: (json['integration_id'] as num?)?.toInt(),
-    oauthApplicationId: (json['oauth_application_id'] as num?)?.toInt(),
-    totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
-    rateLimitedRequestCount: (json['rate_limited_request_count'] as num?)?.toInt(),
-    lastRateLimitedTimestamp: json['last_rate_limited_timestamp'] as String?,
-    lastRequestTimestamp: json['last_request_timestamp'] as String?,
-  ), json);
+  factory ApiInsightsUserStatsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiInsightsUserStatsItem(
+            actorType: json['actor_type'] as String?,
+            actorName: json['actor_name'] as String?,
+            actorId: (json['actor_id'] as num?)?.toInt(),
+            integrationId: (json['integration_id'] as num?)?.toInt(),
+            oauthApplicationId: (json['oauth_application_id'] as num?)?.toInt(),
+            totalRequestCount: (json['total_request_count'] as num?)?.toInt(),
+            rateLimitedRequestCount:
+                (json['rate_limited_request_count'] as num?)?.toInt(),
+            lastRateLimitedTimestamp:
+                json['last_rate_limited_timestamp'] as String?,
+            lastRequestTimestamp: json['last_request_timestamp'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actorType case final value?) 'actor_type': value,
-    if (actorName case final value?) 'actor_name': value,
-    if (actorId case final value?) 'actor_id': value,
-    if (integrationId case final value?) 'integration_id': value,
-    if (oauthApplicationId case final value?) 'oauth_application_id': value,
-    if (totalRequestCount case final value?) 'total_request_count': value,
-    if (rateLimitedRequestCount case final value?) 'rate_limited_request_count': value,
-    if (lastRateLimitedTimestamp case final value?) 'last_rate_limited_timestamp': value,
-    if (lastRequestTimestamp case final value?) 'last_request_timestamp': value,
-  };
+        if (actorType case final value?) 'actor_type': value,
+        if (actorName case final value?) 'actor_name': value,
+        if (actorId case final value?) 'actor_id': value,
+        if (integrationId case final value?) 'integration_id': value,
+        if (oauthApplicationId case final value?) 'oauth_application_id': value,
+        if (totalRequestCount case final value?) 'total_request_count': value,
+        if (rateLimitedRequestCount case final value?)
+          'rate_limited_request_count': value,
+        if (lastRateLimitedTimestamp case final value?)
+          'last_rate_limited_timestamp': value,
+        if (lastRequestTimestamp case final value?)
+          'last_request_timestamp': value,
+      };
 }
 
 // ApiInsightsUserStats = List<ApiInsightsUserStatsItem>

@@ -5,10 +5,13 @@ part of 'repos_repository_rule.dart';
 
 class RepositoryRuleDetailedCreation implements SdkJsonModel {
   final RepositoryRuleCreationType type;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -31,45 +34,63 @@ class RepositoryRuleDetailedCreation implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedCreation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCreationType,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedCreation(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCreationType,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
   factory RepositoryRuleDetailedCreation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedCreation(
-    type: sdkRequired<RepositoryRuleCreationType>(
-      json['type'] != null ? RepositoryRuleCreationType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleDetailedCreation(
+            type: sdkRequired<RepositoryRuleCreationType>(
+              json['type'] != null
+                  ? RepositoryRuleCreationType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedUpdate implements SdkJsonModel {
   final RepositoryRuleUpdateType type;
   final RepositoryRuleUpdateParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -95,52 +116,73 @@ class RepositoryRuleDetailedUpdate implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedUpdate(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleUpdateType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleUpdateParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedUpdate(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleUpdateType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleUpdateParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
   factory RepositoryRuleDetailedUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedUpdate(
-    type: sdkRequired<RepositoryRuleUpdateType>(
-      json['type'] != null ? RepositoryRuleUpdateType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleUpdateParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleDetailedUpdate(
+            type: sdkRequired<RepositoryRuleUpdateType>(
+              json['type'] != null
+                  ? RepositoryRuleUpdateType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleUpdateParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedDeletion implements SdkJsonModel {
   final RepositoryRuleDeletionType type;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -163,44 +205,62 @@ class RepositoryRuleDetailedDeletion implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedDeletion(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleDeletionType,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedDeletion(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleDeletionType,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
   factory RepositoryRuleDetailedDeletion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedDeletion(
-    type: sdkRequired<RepositoryRuleDeletionType>(
-      json['type'] != null ? RepositoryRuleDeletionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleDetailedDeletion(
+            type: sdkRequired<RepositoryRuleDeletionType>(
+              json['type'] != null
+                  ? RepositoryRuleDeletionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedRequiredLinearHistory implements SdkJsonModel {
   final RepositoryRuleRequiredLinearHistoryType type;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -223,45 +283,65 @@ class RepositoryRuleDetailedRequiredLinearHistory implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedRequiredLinearHistory(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredLinearHistoryType,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedRequiredLinearHistory(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredLinearHistoryType,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedRequiredLinearHistory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedRequiredLinearHistory(
-    type: sdkRequired<RepositoryRuleRequiredLinearHistoryType>(
-      json['type'] != null ? RepositoryRuleRequiredLinearHistoryType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedRequiredLinearHistory.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedRequiredLinearHistory(
+            type: sdkRequired<RepositoryRuleRequiredLinearHistoryType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredLinearHistoryType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedMergeQueue implements SdkJsonModel {
   final RepositoryRuleMergeQueueType type;
   final RepositoryRuleMergeQueueParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -287,53 +367,76 @@ class RepositoryRuleDetailedMergeQueue implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedMergeQueue(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMergeQueueType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMergeQueueParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedMergeQueue(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMergeQueueType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMergeQueueParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedMergeQueue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedMergeQueue(
-    type: sdkRequired<RepositoryRuleMergeQueueType>(
-      json['type'] != null ? RepositoryRuleMergeQueueType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMergeQueueParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedMergeQueue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedMergeQueue(
+            type: sdkRequired<RepositoryRuleMergeQueueType>(
+              json['type'] != null
+                  ? RepositoryRuleMergeQueueType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMergeQueueParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedRequiredDeployments implements SdkJsonModel {
   final RepositoryRuleRequiredDeploymentsType type;
   final RepositoryRuleRequiredDeploymentsParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -359,52 +462,75 @@ class RepositoryRuleDetailedRequiredDeployments implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedRequiredDeployments(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredDeploymentsType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleRequiredDeploymentsParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedRequiredDeployments(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredDeploymentsType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleRequiredDeploymentsParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedRequiredDeployments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedRequiredDeployments(
-    type: sdkRequired<RepositoryRuleRequiredDeploymentsType>(
-      json['type'] != null ? RepositoryRuleRequiredDeploymentsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleRequiredDeploymentsParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedRequiredDeployments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedRequiredDeployments(
+            type: sdkRequired<RepositoryRuleRequiredDeploymentsType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredDeploymentsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleRequiredDeploymentsParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedRequiredSignatures implements SdkJsonModel {
   final RepositoryRuleRequiredSignaturesType type;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -427,34 +553,51 @@ class RepositoryRuleDetailedRequiredSignatures implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedRequiredSignatures(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredSignaturesType,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedRequiredSignatures(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredSignaturesType,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedRequiredSignatures.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedRequiredSignatures(
-    type: sdkRequired<RepositoryRuleRequiredSignaturesType>(
-      json['type'] != null ? RepositoryRuleRequiredSignaturesType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedRequiredSignatures.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedRequiredSignatures(
+            type: sdkRequired<RepositoryRuleRequiredSignaturesType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredSignaturesType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }

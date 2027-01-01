@@ -12,16 +12,23 @@ class ExternalProperty implements SdkJsonModel {
 
   ExternalProperty Function({String propertyName}) get copyWith => _copyWith;
 
-  ExternalProperty _copyWith({Object? propertyName = sdkOmittedValue}) => ExternalProperty(
-    propertyName: identical(propertyName, sdkOmittedValue) ? this.propertyName : propertyName as String,
-  );
+  ExternalProperty _copyWith({Object? propertyName = sdkOmittedValue}) =>
+      ExternalProperty(
+        propertyName: identical(propertyName, sdkOmittedValue)
+            ? this.propertyName
+            : propertyName as String,
+      );
 
-  factory ExternalProperty.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExternalProperty(
-    propertyName: sdkRequired<String>(json['property_name'] as String?, 'property_name'),
-  ), json);
+  factory ExternalProperty.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExternalProperty(
+            propertyName: sdkRequired<String>(
+                json['property_name'] as String?, 'property_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'property_name': propertyName,
-  };
+        'property_name': propertyName,
+      };
 }

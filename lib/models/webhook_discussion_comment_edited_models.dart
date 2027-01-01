@@ -8,23 +8,27 @@ class WebhookDiscussionCommentEditedChangesBody implements SdkJsonModel {
 
   const WebhookDiscussionCommentEditedChangesBody({required this.from});
 
-  WebhookDiscussionCommentEditedChangesBody Function({String from}) get copyWith => _copyWith;
+  WebhookDiscussionCommentEditedChangesBody Function({String from})
+      get copyWith => _copyWith;
 
   WebhookDiscussionCommentEditedChangesBody _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookDiscussionCommentEditedChangesBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookDiscussionCommentEditedChangesBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookDiscussionCommentEditedChangesBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCommentEditedChangesBody(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookDiscussionCommentEditedChangesBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCommentEditedChangesBody(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookDiscussionCommentEditedChanges implements SdkJsonModel {
@@ -32,53 +36,65 @@ class WebhookDiscussionCommentEditedChanges implements SdkJsonModel {
 
   const WebhookDiscussionCommentEditedChanges({required this.body});
 
-  WebhookDiscussionCommentEditedChanges Function({
-    WebhookDiscussionCommentEditedChangesBody body
-  }) get copyWith => _copyWith;
+  WebhookDiscussionCommentEditedChanges Function(
+          {WebhookDiscussionCommentEditedChangesBody body})
+      get copyWith => _copyWith;
 
   WebhookDiscussionCommentEditedChanges _copyWith(
-    {Object? body = sdkOmittedValue}
-  ) => WebhookDiscussionCommentEditedChanges(
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhookDiscussionCommentEditedChangesBody,
-  );
+          {Object? body = sdkOmittedValue}) =>
+      WebhookDiscussionCommentEditedChanges(
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhookDiscussionCommentEditedChangesBody,
+      );
 
-  factory WebhookDiscussionCommentEditedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCommentEditedChanges(
-    body: sdkRequired<WebhookDiscussionCommentEditedChangesBody>(
-      json['body'] != null
-        ? WebhookDiscussionCommentEditedChangesBody.fromJson(json['body'] as Map<String, dynamic>)
-        : null,
-      'body',
-    ),
-  ), json);
+  factory WebhookDiscussionCommentEditedChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDiscussionCommentEditedChanges(
+            body: sdkRequired<WebhookDiscussionCommentEditedChangesBody>(
+              json['body'] != null
+                  ? WebhookDiscussionCommentEditedChangesBody.fromJson(
+                      json['body'] as Map<String, dynamic>)
+                  : null,
+              'body',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body.toJson(),
-  };
+        'body': body.toJson(),
+      };
 }
 
 class WebhookDiscussionCommentEdited implements SdkJsonModel {
   final WebhookDiscussionCommentEditedAction action;
   final WebhookDiscussionCommentEditedChanges changes;
   final WebhooksComment comment;
+
   /// A Discussion in a repository.
   final Discussion discussion;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -116,70 +132,109 @@ class WebhookDiscussionCommentEdited implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookDiscussionCommentEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookDiscussionCommentEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookDiscussionCommentEditedChanges,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as WebhooksComment,
-    discussion: identical(discussion, sdkOmittedValue) ? this.discussion : discussion as Discussion,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookDiscussionCommentEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookDiscussionCommentEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookDiscussionCommentEditedChanges,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as WebhooksComment,
+        discussion: identical(discussion, sdkOmittedValue)
+            ? this.discussion
+            : discussion as Discussion,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
   factory WebhookDiscussionCommentEdited.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDiscussionCommentEdited(
-    action: sdkRequired<WebhookDiscussionCommentEditedAction>(
-      json['action'] != null ? WebhookDiscussionCommentEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookDiscussionCommentEditedChanges>(
-      json['changes'] != null
-        ? WebhookDiscussionCommentEditedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    comment: sdkRequired<WebhooksComment>(
-      json['comment'] != null ? WebhooksComment.fromJson(json['comment'] as Map<String, dynamic>) : null,
-      'comment',
-    ),
-    discussion: sdkRequired<Discussion>(
-      json['discussion'] != null ? Discussion.fromJson(json['discussion'] as Map<String, dynamic>) : null,
-      'discussion',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookDiscussionCommentEdited(
+            action: sdkRequired<WebhookDiscussionCommentEditedAction>(
+              json['action'] != null
+                  ? WebhookDiscussionCommentEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookDiscussionCommentEditedChanges>(
+              json['changes'] != null
+                  ? WebhookDiscussionCommentEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            comment: sdkRequired<WebhooksComment>(
+              json['comment'] != null
+                  ? WebhooksComment.fromJson(
+                      json['comment'] as Map<String, dynamic>)
+                  : null,
+              'comment',
+            ),
+            discussion: sdkRequired<Discussion>(
+              json['discussion'] != null
+                  ? Discussion.fromJson(
+                      json['discussion'] as Map<String, dynamic>)
+                  : null,
+              'discussion',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    'comment': comment.toJson(),
-    'discussion': discussion.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        'comment': comment.toJson(),
+        'discussion': discussion.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

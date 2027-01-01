@@ -5,23 +5,29 @@ part of 'webhook_release_published.dart';
 
 class WebhookReleasePublished implements SdkJsonModel {
   final WebhookReleasePublishedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
   final WebhooksRelease1 release;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -53,52 +59,84 @@ class WebhookReleasePublished implements SdkJsonModel {
     Object? release = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookReleasePublished(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookReleasePublishedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    release: identical(release, sdkOmittedValue) ? this.release : release as WebhooksRelease1,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookReleasePublished(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookReleasePublishedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        release: identical(release, sdkOmittedValue)
+            ? this.release
+            : release as WebhooksRelease1,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookReleasePublished.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookReleasePublished(
-    action: sdkRequired<WebhookReleasePublishedAction>(
-      json['action'] != null ? WebhookReleasePublishedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    release: sdkRequired<WebhooksRelease1>(
-      json['release'] != null ? WebhooksRelease1.fromJson(json['release'] as Map<String, dynamic>) : null,
-      'release',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookReleasePublished.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookReleasePublished(
+            action: sdkRequired<WebhookReleasePublishedAction>(
+              json['action'] != null
+                  ? WebhookReleasePublishedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            release: sdkRequired<WebhooksRelease1>(
+              json['release'] != null
+                  ? WebhooksRelease1.fromJson(
+                      json['release'] as Map<String, dynamic>)
+                  : null,
+              'release',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'release': release.toJson(),
-    'repository': repository.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'release': release.toJson(),
+        'repository': repository.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

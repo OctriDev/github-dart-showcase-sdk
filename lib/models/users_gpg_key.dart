@@ -9,23 +9,33 @@ class GpgKeyEmailsItem implements SdkJsonModel {
 
   const GpgKeyEmailsItem({this.email, this.verified});
 
-  GpgKeyEmailsItem Function({String? email, bool? verified}) get copyWith => _copyWith;
+  GpgKeyEmailsItem Function({String? email, bool? verified}) get copyWith =>
+      _copyWith;
 
-  GpgKeyEmailsItem _copyWith({Object? email = sdkOmittedValue, Object? verified = sdkOmittedValue}) => GpgKeyEmailsItem(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool?,
-  );
+  GpgKeyEmailsItem _copyWith(
+          {Object? email = sdkOmittedValue,
+          Object? verified = sdkOmittedValue}) =>
+      GpgKeyEmailsItem(
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool?,
+      );
 
-  factory GpgKeyEmailsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpgKeyEmailsItem(
-    email: json['email'] as String?,
-    verified: json['verified'] as bool?,
-  ), json);
+  factory GpgKeyEmailsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GpgKeyEmailsItem(
+            email: json['email'] as String?,
+            verified: json['verified'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (email case final value?) 'email': value,
-    if (verified case final value?) 'verified': value,
-  };
+        if (email case final value?) 'email': value,
+        if (verified case final value?) 'verified': value,
+      };
 }
 
 class GpgKeySubkeysItemEmailsItem implements SdkJsonModel {
@@ -34,26 +44,34 @@ class GpgKeySubkeysItemEmailsItem implements SdkJsonModel {
 
   const GpgKeySubkeysItemEmailsItem({this.email, this.verified});
 
-  GpgKeySubkeysItemEmailsItem Function({String? email, bool? verified}) get copyWith => _copyWith;
+  GpgKeySubkeysItemEmailsItem Function({String? email, bool? verified})
+      get copyWith => _copyWith;
 
   GpgKeySubkeysItemEmailsItem _copyWith({
     Object? email = sdkOmittedValue,
     Object? verified = sdkOmittedValue,
-  }) => GpgKeySubkeysItemEmailsItem(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool?,
-  );
+  }) =>
+      GpgKeySubkeysItemEmailsItem(
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool?,
+      );
 
-  factory GpgKeySubkeysItemEmailsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpgKeySubkeysItemEmailsItem(
-    email: json['email'] as String?,
-    verified: json['verified'] as bool?,
-  ), json);
+  factory GpgKeySubkeysItemEmailsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GpgKeySubkeysItemEmailsItem(
+            email: json['email'] as String?,
+            verified: json['verified'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (email case final value?) 'email': value,
-    if (verified case final value?) 'verified': value,
-  };
+        if (email case final value?) 'email': value,
+        if (verified case final value?) 'verified': value,
+      };
 }
 
 class GpgKeySubkeysItem implements SdkJsonModel {
@@ -121,62 +139,93 @@ class GpgKeySubkeysItem implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? rawKey = sdkOmittedValue,
     Object? revoked = sdkOmittedValue,
-  }) => GpgKeySubkeysItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    primaryKeyId: identical(primaryKeyId, sdkOmittedValue) ? this.primaryKeyId : primaryKeyId as int?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
-    publicKey: identical(publicKey, sdkOmittedValue) ? this.publicKey : publicKey as String?,
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<GpgKeySubkeysItemEmailsItem>?,
-    subkeys: identical(subkeys, sdkOmittedValue) ? this.subkeys : subkeys as List<dynamic>?,
-    canSign: identical(canSign, sdkOmittedValue) ? this.canSign : canSign as bool?,
-    canEncryptComms: identical(canEncryptComms, sdkOmittedValue) ? this.canEncryptComms : canEncryptComms as bool?,
-    canEncryptStorage: identical(
-      canEncryptStorage,
-      sdkOmittedValue,
-    ) ? this.canEncryptStorage : canEncryptStorage as bool?,
-    canCertify: identical(canCertify, sdkOmittedValue) ? this.canCertify : canCertify as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    rawKey: identical(rawKey, sdkOmittedValue) ? this.rawKey : rawKey as String?,
-    revoked: identical(revoked, sdkOmittedValue) ? this.revoked : revoked as bool?,
-  );
+  }) =>
+      GpgKeySubkeysItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        primaryKeyId: identical(primaryKeyId, sdkOmittedValue)
+            ? this.primaryKeyId
+            : primaryKeyId as int?,
+        keyId:
+            identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
+        publicKey: identical(publicKey, sdkOmittedValue)
+            ? this.publicKey
+            : publicKey as String?,
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<GpgKeySubkeysItemEmailsItem>?,
+        subkeys: identical(subkeys, sdkOmittedValue)
+            ? this.subkeys
+            : subkeys as List<dynamic>?,
+        canSign: identical(canSign, sdkOmittedValue)
+            ? this.canSign
+            : canSign as bool?,
+        canEncryptComms: identical(canEncryptComms, sdkOmittedValue)
+            ? this.canEncryptComms
+            : canEncryptComms as bool?,
+        canEncryptStorage: identical(
+          canEncryptStorage,
+          sdkOmittedValue,
+        )
+            ? this.canEncryptStorage
+            : canEncryptStorage as bool?,
+        canCertify: identical(canCertify, sdkOmittedValue)
+            ? this.canCertify
+            : canCertify as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        rawKey: identical(rawKey, sdkOmittedValue)
+            ? this.rawKey
+            : rawKey as String?,
+        revoked: identical(revoked, sdkOmittedValue)
+            ? this.revoked
+            : revoked as bool?,
+      );
 
-  factory GpgKeySubkeysItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpgKeySubkeysItem(
-    id: (json['id'] as num?)?.toInt(),
-    primaryKeyId: (json['primary_key_id'] as num?)?.toInt(),
-    keyId: json['key_id'] as String?,
-    publicKey: json['public_key'] as String?,
-    emails: (json['emails'] as List?)?.map(
-      (e) => GpgKeySubkeysItemEmailsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    subkeys: (json['subkeys'] as List?)?.map((e) => e).toList(),
-    canSign: json['can_sign'] as bool?,
-    canEncryptComms: json['can_encrypt_comms'] as bool?,
-    canEncryptStorage: json['can_encrypt_storage'] as bool?,
-    canCertify: json['can_certify'] as bool?,
-    createdAt: json['created_at'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    rawKey: json['raw_key'] as String?,
-    revoked: json['revoked'] as bool?,
-  ), json);
+  factory GpgKeySubkeysItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GpgKeySubkeysItem(
+            id: (json['id'] as num?)?.toInt(),
+            primaryKeyId: (json['primary_key_id'] as num?)?.toInt(),
+            keyId: json['key_id'] as String?,
+            publicKey: json['public_key'] as String?,
+            emails: (json['emails'] as List?)
+                ?.map((e) => GpgKeySubkeysItemEmailsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            subkeys: (json['subkeys'] as List?)?.map((e) => e).toList(),
+            canSign: json['can_sign'] as bool?,
+            canEncryptComms: json['can_encrypt_comms'] as bool?,
+            canEncryptStorage: json['can_encrypt_storage'] as bool?,
+            canCertify: json['can_certify'] as bool?,
+            createdAt: json['created_at'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            rawKey: json['raw_key'] as String?,
+            revoked: json['revoked'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (primaryKeyId case final value?) 'primary_key_id': value,
-    if (keyId case final value?) 'key_id': value,
-    if (publicKey case final value?) 'public_key': value,
-    if (emails case final value?) 'emails': value.map((item) => item.toJson()).toList(),
-    if (subkeys case final value?) 'subkeys': value,
-    if (canSign case final value?) 'can_sign': value,
-    if (canEncryptComms case final value?) 'can_encrypt_comms': value,
-    if (canEncryptStorage case final value?) 'can_encrypt_storage': value,
-    if (canCertify case final value?) 'can_certify': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (rawKey case final value?) 'raw_key': value,
-    if (revoked case final value?) 'revoked': value,
-  };
+        if (id case final value?) 'id': value,
+        if (primaryKeyId case final value?) 'primary_key_id': value,
+        if (keyId case final value?) 'key_id': value,
+        if (publicKey case final value?) 'public_key': value,
+        if (emails case final value?)
+          'emails': value.map((item) => item.toJson()).toList(),
+        if (subkeys case final value?) 'subkeys': value,
+        if (canSign case final value?) 'can_sign': value,
+        if (canEncryptComms case final value?) 'can_encrypt_comms': value,
+        if (canEncryptStorage case final value?) 'can_encrypt_storage': value,
+        if (canCertify case final value?) 'can_certify': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (rawKey case final value?) 'raw_key': value,
+        if (revoked case final value?) 'revoked': value,
+      };
 }
 
 /// A unique encryption key
@@ -249,67 +298,104 @@ class GpgKey implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? revoked = sdkOmittedValue,
     Object? rawKey = sdkOmittedValue,
-  }) => GpgKey(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    primaryKeyId: identical(primaryKeyId, sdkOmittedValue) ? this.primaryKeyId : primaryKeyId as int?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    publicKey: identical(publicKey, sdkOmittedValue) ? this.publicKey : publicKey as String,
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<GpgKeyEmailsItem>,
-    subkeys: identical(subkeys, sdkOmittedValue) ? this.subkeys : subkeys as List<GpgKeySubkeysItem>,
-    canSign: identical(canSign, sdkOmittedValue) ? this.canSign : canSign as bool,
-    canEncryptComms: identical(canEncryptComms, sdkOmittedValue) ? this.canEncryptComms : canEncryptComms as bool,
-    canEncryptStorage: identical(
-      canEncryptStorage,
-      sdkOmittedValue,
-    ) ? this.canEncryptStorage : canEncryptStorage as bool,
-    canCertify: identical(canCertify, sdkOmittedValue) ? this.canCertify : canCertify as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    revoked: identical(revoked, sdkOmittedValue) ? this.revoked : revoked as bool,
-    rawKey: identical(rawKey, sdkOmittedValue) ? this.rawKey : rawKey as String?,
-  );
+  }) =>
+      GpgKey(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        primaryKeyId: identical(primaryKeyId, sdkOmittedValue)
+            ? this.primaryKeyId
+            : primaryKeyId as int?,
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        publicKey: identical(publicKey, sdkOmittedValue)
+            ? this.publicKey
+            : publicKey as String,
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<GpgKeyEmailsItem>,
+        subkeys: identical(subkeys, sdkOmittedValue)
+            ? this.subkeys
+            : subkeys as List<GpgKeySubkeysItem>,
+        canSign: identical(canSign, sdkOmittedValue)
+            ? this.canSign
+            : canSign as bool,
+        canEncryptComms: identical(canEncryptComms, sdkOmittedValue)
+            ? this.canEncryptComms
+            : canEncryptComms as bool,
+        canEncryptStorage: identical(
+          canEncryptStorage,
+          sdkOmittedValue,
+        )
+            ? this.canEncryptStorage
+            : canEncryptStorage as bool,
+        canCertify: identical(canCertify, sdkOmittedValue)
+            ? this.canCertify
+            : canCertify as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        revoked: identical(revoked, sdkOmittedValue)
+            ? this.revoked
+            : revoked as bool,
+        rawKey: identical(rawKey, sdkOmittedValue)
+            ? this.rawKey
+            : rawKey as String?,
+      );
 
-  factory GpgKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpgKey(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: json['name'] as String?,
-    primaryKeyId: (json['primary_key_id'] as num?)?.toInt(),
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    publicKey: sdkRequired<String>(json['public_key'] as String?, 'public_key'),
-    emails: sdkRequired<List<GpgKeyEmailsItem>>(
-      (json['emails'] as List?)?.map((e) => GpgKeyEmailsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'emails',
-    ),
-    subkeys: sdkRequired<List<GpgKeySubkeysItem>>(
-      (json['subkeys'] as List?)?.map((e) => GpgKeySubkeysItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'subkeys',
-    ),
-    canSign: sdkRequired<bool>(json['can_sign'] as bool?, 'can_sign'),
-    canEncryptComms: sdkRequired<bool>(json['can_encrypt_comms'] as bool?, 'can_encrypt_comms'),
-    canEncryptStorage: sdkRequired<bool>(json['can_encrypt_storage'] as bool?, 'can_encrypt_storage'),
-    canCertify: sdkRequired<bool>(json['can_certify'] as bool?, 'can_certify'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    expiresAt: json['expires_at'] as String?,
-    revoked: sdkRequired<bool>(json['revoked'] as bool?, 'revoked'),
-    rawKey: json['raw_key'] as String?,
-  ), json);
+  factory GpgKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GpgKey(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: json['name'] as String?,
+        primaryKeyId: (json['primary_key_id'] as num?)?.toInt(),
+        keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+        publicKey:
+            sdkRequired<String>(json['public_key'] as String?, 'public_key'),
+        emails: sdkRequired<List<GpgKeyEmailsItem>>(
+          (json['emails'] as List?)
+              ?.map((e) => GpgKeyEmailsItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'emails',
+        ),
+        subkeys: sdkRequired<List<GpgKeySubkeysItem>>(
+          (json['subkeys'] as List?)
+              ?.map(
+                  (e) => GpgKeySubkeysItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'subkeys',
+        ),
+        canSign: sdkRequired<bool>(json['can_sign'] as bool?, 'can_sign'),
+        canEncryptComms: sdkRequired<bool>(
+            json['can_encrypt_comms'] as bool?, 'can_encrypt_comms'),
+        canEncryptStorage: sdkRequired<bool>(
+            json['can_encrypt_storage'] as bool?, 'can_encrypt_storage'),
+        canCertify:
+            sdkRequired<bool>(json['can_certify'] as bool?, 'can_certify'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        expiresAt: json['expires_at'] as String?,
+        revoked: sdkRequired<bool>(json['revoked'] as bool?, 'revoked'),
+        rawKey: json['raw_key'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (name case final value?) 'name': value,
-    'primary_key_id': primaryKeyId,
-    'key_id': keyId,
-    'public_key': publicKey,
-    'emails': emails.map((item) => item.toJson()).toList(),
-    'subkeys': subkeys.map((item) => item.toJson()).toList(),
-    'can_sign': canSign,
-    'can_encrypt_comms': canEncryptComms,
-    'can_encrypt_storage': canEncryptStorage,
-    'can_certify': canCertify,
-    'created_at': createdAt,
-    'expires_at': expiresAt,
-    'revoked': revoked,
-    'raw_key': rawKey,
-  };
+        'id': id,
+        if (name case final value?) 'name': value,
+        'primary_key_id': primaryKeyId,
+        'key_id': keyId,
+        'public_key': publicKey,
+        'emails': emails.map((item) => item.toJson()).toList(),
+        'subkeys': subkeys.map((item) => item.toJson()).toList(),
+        'can_sign': canSign,
+        'can_encrypt_comms': canEncryptComms,
+        'can_encrypt_storage': canEncryptStorage,
+        'can_certify': canCertify,
+        'created_at': createdAt,
+        'expires_at': expiresAt,
+        'revoked': revoked,
+        'raw_key': rawKey,
+      };
 }

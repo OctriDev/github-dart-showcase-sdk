@@ -7,40 +7,53 @@ sealed class RuleSuiteRuleEvaluationsItemMetadata extends SdkUnion {
   const RuleSuiteRuleEvaluationsItemMetadata();
   factory RuleSuiteRuleEvaluationsItemMetadata.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<RuleSuiteRuleEvaluationsItemMetadata>(json, [
-        () => RuleSuiteRuleEvaluationsItemMetadataPullRequest(RuleSuitePullRequest.fromJson(json)),
-        () => RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(RuleSuiteRequiredStatusChecks.fromJson(json)),
+      final closest =
+          sdkClosestMember<RuleSuiteRuleEvaluationsItemMetadata>(json, [
+        () => RuleSuiteRuleEvaluationsItemMetadataPullRequest(
+            RuleSuitePullRequest.fromJson(json)),
+        () => RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(
+            RuleSuiteRequiredStatusChecks.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["rule_type"] is String && !const {
-        "pull_request",
-        "required_status_checks",
-      }.contains(json["rule_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["rule_type"] is String &&
+        !const {
+          "pull_request",
+          "required_status_checks",
+        }.contains(json["rule_type"])) {
       return UnknownRuleSuiteRuleEvaluationsItemMetadata(json);
     }
-    throw FormatException("No variant matched for RuleSuiteRuleEvaluationsItemMetadata");
+    throw FormatException(
+        "No variant matched for RuleSuiteRuleEvaluationsItemMetadata");
   }
 }
 
-final class RuleSuiteRuleEvaluationsItemMetadataPullRequest extends RuleSuiteRuleEvaluationsItemMetadata {
+final class RuleSuiteRuleEvaluationsItemMetadataPullRequest
+    extends RuleSuiteRuleEvaluationsItemMetadata {
   final RuleSuitePullRequest value;
   const RuleSuiteRuleEvaluationsItemMetadataPullRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks extends RuleSuiteRuleEvaluationsItemMetadata {
+final class RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks
+    extends RuleSuiteRuleEvaluationsItemMetadata {
   final RuleSuiteRequiredStatusChecks value;
   const RuleSuiteRuleEvaluationsItemMetadataRequiredStatusChecks(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [RuleSuiteRuleEvaluationsItemMetadata] whose `rule_type` names no branch this SDK knows, kept as received.
-final class UnknownRuleSuiteRuleEvaluationsItemMetadata extends RuleSuiteRuleEvaluationsItemMetadata {
+final class UnknownRuleSuiteRuleEvaluationsItemMetadata
+    extends RuleSuiteRuleEvaluationsItemMetadata {
   final Map<String, dynamic> raw;
   const UnknownRuleSuiteRuleEvaluationsItemMetadata(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

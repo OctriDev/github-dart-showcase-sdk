@@ -28,9 +28,9 @@ Future<List<Migration>> migrationsListForOrg(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'exclude': exclude},
           operationId: 'migrationsListForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Migration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Migration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -87,11 +87,14 @@ Future<Migration> migrationsStartForOrg(ClientConfig config,
             'exclude': SdkUtils.optional(exclude)
           },
           operationId: 'migrationsStartForOrg',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -108,15 +111,19 @@ Future<Migration> migrationsGetStatusForOrg(ClientConfig config,
     required int migrationId,
     List<MigrationsGetStatusForOrgExclude>? exclude,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Migration>('GET',
+  return (await sdkRequest<Migration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}',
           config: config,
           query: {'exclude': exclude},
           operationId: 'migrationsGetStatusForOrg',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -131,14 +138,17 @@ Future<void> migrationsDownloadArchiveForOrg(ClientConfig config,
     {required String org,
     required int migrationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsDownloadArchiveForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -150,14 +160,17 @@ Future<void> migrationsDeleteArchiveForOrg(ClientConfig config,
     {required String org,
     required int migrationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsDeleteArchiveForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -173,7 +186,8 @@ Future<void> migrationsUnlockRepoForOrg(ClientConfig config,
     required int migrationId,
     required String repoName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
               '/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
@@ -181,7 +195,9 @@ Future<void> migrationsUnlockRepoForOrg(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsUnlockRepoForOrg',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -201,17 +217,21 @@ Future<List<MinimalRepository>> migrationsListReposForOrg(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListReposForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -240,22 +260,25 @@ Future<List<MinimalRepository>> migrationsListReposForOrg(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<Import> migrationsGetImportStatus(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('GET',
+  return (await sdkRequest<Import>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           operationId: 'migrationsGetImportStatus',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -280,7 +303,8 @@ Future<Import> migrationsGetImportStatus(ClientConfig config,
 ///   imported.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<Import> migrationsStartImport(ClientConfig config,
     {required String owner,
     required String repo,
@@ -290,7 +314,8 @@ Future<Import> migrationsStartImport(ClientConfig config,
     String? vcsPassword,
     String? tfvcProject,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PUT',
+  return (await sdkRequest<Import>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
@@ -302,12 +327,16 @@ Future<Import> migrationsStartImport(ClientConfig config,
             'tfvc_project': SdkUtils.optional(tfvcProject)
           },
           operationId: 'migrationsStartImport',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -331,7 +360,8 @@ Future<Import> migrationsStartImport(ClientConfig config,
 ///   imported.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<Import> migrationsUpdateImport(ClientConfig config,
     {required String owner,
     required String repo,
@@ -340,7 +370,8 @@ Future<Import> migrationsUpdateImport(ClientConfig config,
     MigrationsUpdateImportRequestBodyVcs? vcs,
     String? tfvcProject,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PATCH',
+  return (await sdkRequest<Import>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
@@ -351,9 +382,12 @@ Future<Import> migrationsUpdateImport(ClientConfig config,
             'tfvc_project': SdkUtils.optional(tfvcProject)
           },
           operationId: 'migrationsUpdateImport',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -367,19 +401,23 @@ Future<Import> migrationsUpdateImport(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> migrationsCancelImport(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'migrationsCancelImport',
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -399,25 +437,30 @@ Future<void> migrationsCancelImport(ClientConfig config,
 /// [since] A user ID. Only return users with an ID greater than this ID.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<List<PorterAuthor>> migrationsGetCommitAuthors(ClientConfig config,
     {required String owner,
     required String repo,
     int? since,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PorterAuthor>>('GET',
+  return (await sdkRequest<List<PorterAuthor>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import/authors',
           config: config,
           query: {'since': since},
           operationId: 'migrationsGetCommitAuthors',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PorterAuthor.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => PorterAuthor.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -438,7 +481,8 @@ Future<List<PorterAuthor>> migrationsGetCommitAuthors(ClientConfig config,
 /// [name] The new Git author name.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<PorterAuthor> migrationsMapCommitAuthor(ClientConfig config,
     {required String owner,
     required String repo,
@@ -446,7 +490,8 @@ Future<PorterAuthor> migrationsMapCommitAuthor(ClientConfig config,
     String? email,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PorterAuthor>('PATCH',
+  return (await sdkRequest<PorterAuthor>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import/authors'
               '/${SdkUtils.pathSegment('author_id', authorId)}',
@@ -456,12 +501,16 @@ Future<PorterAuthor> migrationsMapCommitAuthor(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'migrationsMapCommitAuthor',
-          fromJsonRaw: (value) => PorterAuthor.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PorterAuthor.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -476,21 +525,26 @@ Future<PorterAuthor> migrationsMapCommitAuthor(ClientConfig config,
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<List<PorterLargeFile>> migrationsGetLargeFiles(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PorterLargeFile>>('GET',
+  return (await sdkRequest<List<PorterLargeFile>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import/large_files',
           config: config,
           operationId: 'migrationsGetLargeFiles',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PorterLargeFile.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PorterLargeFile.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'503': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '503': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -509,23 +563,28 @@ Future<List<PorterLargeFile>> migrationsGetLargeFiles(ClientConfig config,
 ///   be removed during the import.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<Import> migrationsSetLfsPreference(ClientConfig config,
     {required String owner,
     required String repo,
     required MigrationsSetLfsPreferenceRequestBodyUseLfs useLfs,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Import>('PATCH',
+  return (await sdkRequest<Import>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/import/lfs',
           config: config,
           body: {'use_lfs': useLfs},
           operationId: 'migrationsSetLfsPreference',
-          fromJsonRaw: (value) => Import.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Import.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -547,13 +606,15 @@ Future<List<Migration>> migrationsListForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Migration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Migration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -602,12 +663,16 @@ Future<Migration> migrationsStartForAuthenticatedUser(ClientConfig config,
             'exclude': SdkUtils.optional(exclude)
           },
           operationId: 'migrationsStartForAuthenticatedUser',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -627,18 +692,23 @@ Future<Migration> migrationsGetStatusForAuthenticatedUser(ClientConfig config,
     {required int migrationId,
     List<String>? exclude,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Migration>('GET',
+  return (await sdkRequest<Migration>(
+          'GET',
           '/user/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}',
           config: config,
           query: {'exclude': exclude},
           operationId: 'migrationsGetStatusForAuthenticatedUser',
-          fromJsonRaw: (value) => Migration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Migration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -653,7 +723,8 @@ Future<Migration> migrationsGetStatusForAuthenticatedUser(ClientConfig config,
 /// [migrationId] The unique identifier of the migration.
 Future<void> migrationsGetArchiveForAuthenticatedUser(ClientConfig config,
     {required int migrationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/user/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
@@ -661,9 +732,9 @@ Future<void> migrationsGetArchiveForAuthenticatedUser(ClientConfig config,
           operationId: 'migrationsGetArchiveForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -676,7 +747,8 @@ Future<void> migrationsGetArchiveForAuthenticatedUser(ClientConfig config,
 /// [migrationId] The unique identifier of the migration.
 Future<void> migrationsDeleteArchiveForAuthenticatedUser(ClientConfig config,
     {required int migrationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/archive',
           config: config,
@@ -684,10 +756,10 @@ Future<void> migrationsDeleteArchiveForAuthenticatedUser(ClientConfig config,
           operationId: 'migrationsDeleteArchiveForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -703,7 +775,8 @@ Future<void> migrationsUnlockRepoForAuthenticatedUser(ClientConfig config,
     {required int migrationId,
     required String repoName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/repos'
               '/${SdkUtils.pathSegment('repo_name', repoName)}/lock',
@@ -712,10 +785,10 @@ Future<void> migrationsUnlockRepoForAuthenticatedUser(ClientConfig config,
           operationId: 'migrationsUnlockRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -728,22 +801,26 @@ Future<void> migrationsUnlockRepoForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<MinimalRepository>>
-    migrationsListReposForAuthenticatedUser(ClientConfig config,
-        {required int migrationId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+Future<List<MinimalRepository>> migrationsListReposForAuthenticatedUser(
+    ClientConfig config,
+    {required int migrationId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/user/migrations'
               '/${SdkUtils.pathSegment('migration_id', migrationId)}/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'migrationsListReposForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

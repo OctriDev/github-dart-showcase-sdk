@@ -21,24 +21,35 @@ class TimelineLineCommentedEvent implements SdkJsonModel {
     Object? event = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? comments = sdkOmittedValue,
-  }) => TimelineLineCommentedEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as List<PullRequestReviewComment>?,
-  );
+  }) =>
+      TimelineLineCommentedEvent(
+        event:
+            identical(event, sdkOmittedValue) ? this.event : event as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as List<PullRequestReviewComment>?,
+      );
 
-  factory TimelineLineCommentedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimelineLineCommentedEvent(
-    event: json['event'] as String?,
-    nodeId: json['node_id'] as String?,
-    comments: (json['comments'] as List?)?.map(
-      (e) => PullRequestReviewComment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory TimelineLineCommentedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineLineCommentedEvent(
+            event: json['event'] as String?,
+            nodeId: json['node_id'] as String?,
+            comments: (json['comments'] as List?)
+                ?.map((e) => PullRequestReviewComment.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (comments case final value?) 'comments': value.map((item) => item.toJson()).toList(),
-  };
+        if (event case final value?) 'event': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (comments case final value?)
+          'comments': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -52,43 +52,55 @@ class ReactionRollup implements SdkJsonModel {
     Object? hooray = sdkOmittedValue,
     Object? eyes = sdkOmittedValue,
     Object? rocket = sdkOmittedValue,
-  }) => ReactionRollup(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
-    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
-    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
-    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int,
-    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
-    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
-    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
-    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
-  );
+  }) =>
+      ReactionRollup(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int,
+        minus1:
+            identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int,
+        laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int,
+        confused: identical(confused, sdkOmittedValue)
+            ? this.confused
+            : confused as int,
+        heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int,
+        hooray:
+            identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int,
+        eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int,
+        rocket:
+            identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int,
+      );
 
-  factory ReactionRollup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReactionRollup(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
-    minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
-    laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
-    confused: sdkRequired<int>((json['confused'] as num?)?.toInt(), 'confused'),
-    heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
-    hooray: sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
-    eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
-    rocket: sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
-  ), json);
+  factory ReactionRollup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReactionRollup(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        totalCount: sdkRequired<int>(
+            (json['total_count'] as num?)?.toInt(), 'total_count'),
+        plus1: sdkRequired<int>((json['+1'] as num?)?.toInt(), '+1'),
+        minus1: sdkRequired<int>((json['-1'] as num?)?.toInt(), '-1'),
+        laugh: sdkRequired<int>((json['laugh'] as num?)?.toInt(), 'laugh'),
+        confused:
+            sdkRequired<int>((json['confused'] as num?)?.toInt(), 'confused'),
+        heart: sdkRequired<int>((json['heart'] as num?)?.toInt(), 'heart'),
+        hooray: sdkRequired<int>((json['hooray'] as num?)?.toInt(), 'hooray'),
+        eyes: sdkRequired<int>((json['eyes'] as num?)?.toInt(), 'eyes'),
+        rocket: sdkRequired<int>((json['rocket'] as num?)?.toInt(), 'rocket'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'total_count': totalCount,
-    '+1': plus1,
-    '-1': minus1,
-    'laugh': laugh,
-    'confused': confused,
-    'heart': heart,
-    'hooray': hooray,
-    'eyes': eyes,
-    'rocket': rocket,
-  };
+        'url': url,
+        'total_count': totalCount,
+        '+1': plus1,
+        '-1': minus1,
+        'laugh': laugh,
+        'confused': confused,
+        'heart': heart,
+        'hooray': hooray,
+        'eyes': eyes,
+        'rocket': rocket,
+      };
 }

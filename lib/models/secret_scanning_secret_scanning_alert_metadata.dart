@@ -6,32 +6,38 @@ part of 'secret_scanning_secret_scanning_alert.dart';
 class SecretScanningAlertMetadataItem implements SdkJsonModel {
   /// The metadata key.
   final String key;
+
   /// The metadata value.
   final String value;
 
-  const SecretScanningAlertMetadataItem({required this.key, required this.value});
+  const SecretScanningAlertMetadataItem(
+      {required this.key, required this.value});
 
-  SecretScanningAlertMetadataItem Function({String key, String value}) get copyWith => _copyWith;
+  SecretScanningAlertMetadataItem Function({String key, String value})
+      get copyWith => _copyWith;
 
   SecretScanningAlertMetadataItem _copyWith({
     Object? key = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => SecretScanningAlertMetadataItem(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      SecretScanningAlertMetadataItem(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
   factory SecretScanningAlertMetadataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningAlertMetadataItem(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+      sdkKeepRawJson(
+          SecretScanningAlertMetadataItem(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'value': value,
-  };
+        'key': key,
+        'value': value,
+      };
 }
 
 // SecretScanningAlertMetadata = List<SecretScanningAlertMetadataItem>

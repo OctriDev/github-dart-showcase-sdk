@@ -10,47 +10,57 @@ class PullRequestStackMinimalBase implements SdkJsonModel {
 
   PullRequestStackMinimalBase Function({String ref}) get copyWith => _copyWith;
 
-  PullRequestStackMinimalBase _copyWith({Object? ref = sdkOmittedValue}) => PullRequestStackMinimalBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-  );
+  PullRequestStackMinimalBase _copyWith({Object? ref = sdkOmittedValue}) =>
+      PullRequestStackMinimalBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+      );
 
-  factory PullRequestStackMinimalBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestStackMinimalBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-  ), json);
+  factory PullRequestStackMinimalBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackMinimalBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-  };
+        'ref': ref,
+      };
 }
 
 class PullRequestStackMinimalPullRequestsItemHead implements SdkJsonModel {
   final String ref;
   final String sha;
 
-  const PullRequestStackMinimalPullRequestsItemHead({required this.ref, required this.sha});
+  const PullRequestStackMinimalPullRequestsItemHead(
+      {required this.ref, required this.sha});
 
-  PullRequestStackMinimalPullRequestsItemHead Function({String ref, String sha}) get copyWith => _copyWith;
+  PullRequestStackMinimalPullRequestsItemHead Function({String ref, String sha})
+      get copyWith => _copyWith;
 
   PullRequestStackMinimalPullRequestsItemHead _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => PullRequestStackMinimalPullRequestsItemHead(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      PullRequestStackMinimalPullRequestsItemHead(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory PullRequestStackMinimalPullRequestsItemHead.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStackMinimalPullRequestsItemHead(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory PullRequestStackMinimalPullRequestsItemHead.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackMinimalPullRequestsItemHead(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'sha': sha,
-  };
+        'ref': ref,
+        'sha': sha,
+      };
 }
 
 class PullRequestStackMinimalPullRequestsItem implements SdkJsonModel {
@@ -82,39 +92,55 @@ class PullRequestStackMinimalPullRequestsItem implements SdkJsonModel {
     Object? draft = sdkOmittedValue,
     Object? mergedAt = sdkOmittedValue,
     Object? head = sdkOmittedValue,
-  }) => PullRequestStackMinimalPullRequestsItem(
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as PullRequestStackMinimalPullRequestsItemState,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    head: identical(head, sdkOmittedValue) ? this.head : head as PullRequestStackMinimalPullRequestsItemHead,
-  );
+  }) =>
+      PullRequestStackMinimalPullRequestsItem(
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as PullRequestStackMinimalPullRequestsItemState,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as PullRequestStackMinimalPullRequestsItemHead,
+      );
 
-  factory PullRequestStackMinimalPullRequestsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStackMinimalPullRequestsItem(
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<PullRequestStackMinimalPullRequestsItemState>(
-      json['state'] != null ? PullRequestStackMinimalPullRequestsItemState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    mergedAt: json['merged_at'] as String?,
-    head: sdkRequired<PullRequestStackMinimalPullRequestsItemHead>(
-      json['head'] != null
-        ? PullRequestStackMinimalPullRequestsItemHead.fromJson(json['head'] as Map<String, dynamic>)
-        : null,
-      'head',
-    ),
-  ), json);
+  factory PullRequestStackMinimalPullRequestsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackMinimalPullRequestsItem(
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<PullRequestStackMinimalPullRequestsItemState>(
+              json['state'] != null
+                  ? PullRequestStackMinimalPullRequestsItemState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            mergedAt: json['merged_at'] as String?,
+            head: sdkRequired<PullRequestStackMinimalPullRequestsItemHead>(
+              json['head'] != null
+                  ? PullRequestStackMinimalPullRequestsItemHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'number': number,
-    'state': state.toJson(),
-    'draft': draft,
-    'merged_at': mergedAt,
-    'head': head.toJson(),
-  };
+        'number': number,
+        'state': state.toJson(),
+        'draft': draft,
+        'merged_at': mergedAt,
+        'head': head.toJson(),
+      };
 }
 
 class PullRequestStackMinimal implements SdkJsonModel {
@@ -123,6 +149,7 @@ class PullRequestStackMinimal implements SdkJsonModel {
   final String nodeId;
   final String url;
   final PullRequestStackMinimalBase base;
+
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
   final String createdAt;
@@ -159,48 +186,67 @@ class PullRequestStackMinimal implements SdkJsonModel {
     Object? open = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
-  }) => PullRequestStackMinimal(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStackMinimalBase,
-    open: identical(open, sdkOmittedValue) ? this.open : open as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestStackMinimalPullRequestsItem>,
-  );
+  }) =>
+      PullRequestStackMinimal(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStackMinimalBase,
+        open: identical(open, sdkOmittedValue) ? this.open : open as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestStackMinimalPullRequestsItem>,
+      );
 
-  factory PullRequestStackMinimal.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestStackMinimal(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    base: sdkRequired<PullRequestStackMinimalBase>(
-      json['base'] != null ? PullRequestStackMinimalBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    open: sdkRequired<bool>(json['open'] as bool?, 'open'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    pullRequests: sdkRequired<List<PullRequestStackMinimalPullRequestsItem>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => PullRequestStackMinimalPullRequestsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-  ), json);
+  factory PullRequestStackMinimal.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStackMinimal(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            base: sdkRequired<PullRequestStackMinimalBase>(
+              json['base'] != null
+                  ? PullRequestStackMinimalBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            open: sdkRequired<bool>(json['open'] as bool?, 'open'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            pullRequests:
+                sdkRequired<List<PullRequestStackMinimalPullRequestsItem>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => PullRequestStackMinimalPullRequestsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'node_id': nodeId,
-    'url': url,
-    'base': base.toJson(),
-    'open': open,
-    'created_at': createdAt,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'node_id': nodeId,
+        'url': url,
+        'base': base.toJson(),
+        'open': open,
+        'created_at': createdAt,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+      };
 }

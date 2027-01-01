@@ -7,27 +7,36 @@ sealed class ReposCreateOrUpdateFileContentsConflictError extends SdkUnion {
   const ReposCreateOrUpdateFileContentsConflictError();
   factory ReposCreateOrUpdateFileContentsConflictError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<ReposCreateOrUpdateFileContentsConflictError>(json, [
-        () => ReposCreateOrUpdateFileContentsConflictErrorBasic(BasicError.fromJson(json)),
-        () => ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
-          RepositoryRuleViolationError.fromJson(json)
-        ),
+      final closest =
+          sdkClosestMember<ReposCreateOrUpdateFileContentsConflictError>(json, [
+        () => ReposCreateOrUpdateFileContentsConflictErrorBasic(
+            BasicError.fromJson(json)),
+        () =>
+            ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
+                RepositoryRuleViolationError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for ReposCreateOrUpdateFileContentsConflictError");
+    throw FormatException(
+        "No variant matched for ReposCreateOrUpdateFileContentsConflictError");
   }
 }
 
-final class ReposCreateOrUpdateFileContentsConflictErrorBasic extends ReposCreateOrUpdateFileContentsConflictError {
+final class ReposCreateOrUpdateFileContentsConflictErrorBasic
+    extends ReposCreateOrUpdateFileContentsConflictError {
   final BasicError value;
   const ReposCreateOrUpdateFileContentsConflictErrorBasic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation
-  extends ReposCreateOrUpdateFileContentsConflictError {
+    extends ReposCreateOrUpdateFileContentsConflictError {
   final RepositoryRuleViolationError value;
-  const ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(this.value);
-  @override Object? toJson() => value.toJson();
+  const ReposCreateOrUpdateFileContentsConflictErrorRepositoryRuleViolation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

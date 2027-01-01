@@ -11,20 +11,26 @@ sealed class NullableIntegrationOwner extends SdkUnion {
         () => NullableIntegrationOwnerSimpleUser(SimpleUser.fromJson(json)),
         () => NullableIntegrationOwnerEnterprise(Enterprise.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for NullableIntegrationOwner");
   }
 }
 
-final class NullableIntegrationOwnerSimpleUser extends NullableIntegrationOwner {
+final class NullableIntegrationOwnerSimpleUser
+    extends NullableIntegrationOwner {
   final SimpleUser value;
   const NullableIntegrationOwnerSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class NullableIntegrationOwnerEnterprise extends NullableIntegrationOwner {
+final class NullableIntegrationOwnerEnterprise
+    extends NullableIntegrationOwner {
   final Enterprise value;
   const NullableIntegrationOwnerEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

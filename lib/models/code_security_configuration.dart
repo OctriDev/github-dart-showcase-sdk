@@ -7,58 +7,101 @@ part of 'code_security.dart';
 class CodeSecurityConfiguration implements SdkJsonModel {
   /// The ID of the code security configuration
   final int? id;
+
   /// The name of the code security configuration. Must be unique within the organization.
   final String? name;
+
   /// The type of the code security configuration.
   final CodeSecurityConfigurationTargetType? targetType;
+
   /// A description of the code security configuration
   final String? description;
+
   /// The enablement status of GitHub Advanced Security
   final CodeSecurityConfigurationAdvancedSecurity? advancedSecurity;
+
   /// The enablement status of Dependency Graph
   final CodeSecurityConfigurationDependencyGraph? dependencyGraph;
+
   /// The enablement status of Automatic dependency submission
-  final CodeSecurityConfigurationDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction;
+  final CodeSecurityConfigurationDependencyGraphAutosubmitAction?
+      dependencyGraphAutosubmitAction;
+
   /// Feature options for Automatic dependency submission
-  final CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions;
+  final CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions?
+      dependencyGraphAutosubmitActionOptions;
+
   /// The enablement status of Dependabot alerts
   final CodeSecurityConfigurationDependabotAlerts? dependabotAlerts;
+
   /// The enablement status of Dependabot security updates
-  final CodeSecurityConfigurationDependabotSecurityUpdates? dependabotSecurityUpdates;
+  final CodeSecurityConfigurationDependabotSecurityUpdates?
+      dependabotSecurityUpdates;
+
   /// The enablement status of Dependabot delegated alert dismissal
-  final CodeSecurityConfigurationDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal;
+  final CodeSecurityConfigurationDependabotDelegatedAlertDismissal?
+      dependabotDelegatedAlertDismissal;
+
   /// Feature options for code scanning
   final CodeSecurityConfigurationCodeScanningOptions? codeScanningOptions;
+
   /// The enablement status of code scanning default setup
-  final CodeSecurityConfigurationCodeScanningDefaultSetup? codeScanningDefaultSetup;
+  final CodeSecurityConfigurationCodeScanningDefaultSetup?
+      codeScanningDefaultSetup;
+
   /// Feature options for code scanning default setup
-  final CodeSecurityConfigurationCodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions;
+  final CodeSecurityConfigurationCodeScanningDefaultSetupOptions?
+      codeScanningDefaultSetupOptions;
+
   /// The enablement status of code scanning delegated alert dismissal
-  final CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal;
+  final CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal?
+      codeScanningDelegatedAlertDismissal;
+
   /// The enablement status of secret scanning
   final CodeSecurityConfigurationSecretScanning? secretScanning;
+
   /// The enablement status of secret scanning push protection
-  final CodeSecurityConfigurationSecretScanningPushProtection? secretScanningPushProtection;
+  final CodeSecurityConfigurationSecretScanningPushProtection?
+      secretScanningPushProtection;
+
   /// The enablement status of secret scanning delegated bypass
-  final CodeSecurityConfigurationSecretScanningDelegatedBypass? secretScanningDelegatedBypass;
+  final CodeSecurityConfigurationSecretScanningDelegatedBypass?
+      secretScanningDelegatedBypass;
+
   /// Feature options for secret scanning delegated bypass
-  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions;
+  final CodeSecurityConfigurationSecretScanningDelegatedBypassOptions?
+      secretScanningDelegatedBypassOptions;
+
   /// The enablement status of secret scanning validity checks
-  final CodeSecurityConfigurationSecretScanningValidityChecks? secretScanningValidityChecks;
+  final CodeSecurityConfigurationSecretScanningValidityChecks?
+      secretScanningValidityChecks;
+
   /// The enablement status of secret scanning non-provider patterns
-  final CodeSecurityConfigurationSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns;
+  final CodeSecurityConfigurationSecretScanningNonProviderPatterns?
+      secretScanningNonProviderPatterns;
+
   /// The enablement status of Copilot secret scanning
-  final CodeSecurityConfigurationSecretScanningGenericSecrets? secretScanningGenericSecrets;
+  final CodeSecurityConfigurationSecretScanningGenericSecrets?
+      secretScanningGenericSecrets;
+
   /// The enablement status of secret scanning delegated alert dismissal
-  final CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal;
+  final CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal?
+      secretScanningDelegatedAlertDismissal;
+
   /// The enablement status of secret scanning extended metadata
-  final CodeSecurityConfigurationSecretScanningExtendedMetadata? secretScanningExtendedMetadata;
+  final CodeSecurityConfigurationSecretScanningExtendedMetadata?
+      secretScanningExtendedMetadata;
+
   /// The enablement status of private vulnerability reporting
-  final CodeSecurityConfigurationPrivateVulnerabilityReporting? privateVulnerabilityReporting;
+  final CodeSecurityConfigurationPrivateVulnerabilityReporting?
+      privateVulnerabilityReporting;
+
   /// The enforcement status for a security configuration
   final CodeSecurityConfigurationEnforcement? enforcement;
+
   /// The URL of the configuration
   final String? url;
+
   /// The URL of the configuration
   final String? htmlUrl;
   final String? createdAt;
@@ -104,25 +147,40 @@ class CodeSecurityConfiguration implements SdkJsonModel {
     String? description,
     CodeSecurityConfigurationAdvancedSecurity? advancedSecurity,
     CodeSecurityConfigurationDependencyGraph? dependencyGraph,
-    CodeSecurityConfigurationDependencyGraphAutosubmitAction? dependencyGraphAutosubmitAction,
-    CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions? dependencyGraphAutosubmitActionOptions,
+    CodeSecurityConfigurationDependencyGraphAutosubmitAction?
+        dependencyGraphAutosubmitAction,
+    CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions?
+        dependencyGraphAutosubmitActionOptions,
     CodeSecurityConfigurationDependabotAlerts? dependabotAlerts,
-    CodeSecurityConfigurationDependabotSecurityUpdates? dependabotSecurityUpdates,
-    CodeSecurityConfigurationDependabotDelegatedAlertDismissal? dependabotDelegatedAlertDismissal,
+    CodeSecurityConfigurationDependabotSecurityUpdates?
+        dependabotSecurityUpdates,
+    CodeSecurityConfigurationDependabotDelegatedAlertDismissal?
+        dependabotDelegatedAlertDismissal,
     CodeSecurityConfigurationCodeScanningOptions? codeScanningOptions,
     CodeSecurityConfigurationCodeScanningDefaultSetup? codeScanningDefaultSetup,
-    CodeSecurityConfigurationCodeScanningDefaultSetupOptions? codeScanningDefaultSetupOptions,
-    CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal? codeScanningDelegatedAlertDismissal,
+    CodeSecurityConfigurationCodeScanningDefaultSetupOptions?
+        codeScanningDefaultSetupOptions,
+    CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal?
+        codeScanningDelegatedAlertDismissal,
     CodeSecurityConfigurationSecretScanning? secretScanning,
-    CodeSecurityConfigurationSecretScanningPushProtection? secretScanningPushProtection,
-    CodeSecurityConfigurationSecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-    CodeSecurityConfigurationSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
-    CodeSecurityConfigurationSecretScanningValidityChecks? secretScanningValidityChecks,
-    CodeSecurityConfigurationSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-    CodeSecurityConfigurationSecretScanningGenericSecrets? secretScanningGenericSecrets,
-    CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-    CodeSecurityConfigurationSecretScanningExtendedMetadata? secretScanningExtendedMetadata,
-    CodeSecurityConfigurationPrivateVulnerabilityReporting? privateVulnerabilityReporting,
+    CodeSecurityConfigurationSecretScanningPushProtection?
+        secretScanningPushProtection,
+    CodeSecurityConfigurationSecretScanningDelegatedBypass?
+        secretScanningDelegatedBypass,
+    CodeSecurityConfigurationSecretScanningDelegatedBypassOptions?
+        secretScanningDelegatedBypassOptions,
+    CodeSecurityConfigurationSecretScanningValidityChecks?
+        secretScanningValidityChecks,
+    CodeSecurityConfigurationSecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    CodeSecurityConfigurationSecretScanningGenericSecrets?
+        secretScanningGenericSecrets,
+    CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    CodeSecurityConfigurationSecretScanningExtendedMetadata?
+        secretScanningExtendedMetadata,
+    CodeSecurityConfigurationPrivateVulnerabilityReporting?
+        privateVulnerabilityReporting,
     CodeSecurityConfigurationEnforcement? enforcement,
     String? url,
     String? htmlUrl,
@@ -161,276 +219,370 @@ class CodeSecurityConfiguration implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => CodeSecurityConfiguration(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    targetType: identical(
-      targetType,
-      sdkOmittedValue,
-    ) ? this.targetType : targetType as CodeSecurityConfigurationTargetType?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    advancedSecurity: identical(
-      advancedSecurity,
-      sdkOmittedValue,
-    ) ? this.advancedSecurity : advancedSecurity as CodeSecurityConfigurationAdvancedSecurity?,
-    dependencyGraph: identical(
-      dependencyGraph,
-      sdkOmittedValue,
-    ) ? this.dependencyGraph : dependencyGraph as CodeSecurityConfigurationDependencyGraph?,
-    dependencyGraphAutosubmitAction: identical(
-      dependencyGraphAutosubmitAction,
-      sdkOmittedValue,
-    )
-      ? this.dependencyGraphAutosubmitAction
-      : dependencyGraphAutosubmitAction as CodeSecurityConfigurationDependencyGraphAutosubmitAction?,
-    dependencyGraphAutosubmitActionOptions: identical(
-      dependencyGraphAutosubmitActionOptions,
-      sdkOmittedValue,
-    )
-      ? this.dependencyGraphAutosubmitActionOptions
-      : dependencyGraphAutosubmitActionOptions as CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions?,
-    dependabotAlerts: identical(
-      dependabotAlerts,
-      sdkOmittedValue,
-    ) ? this.dependabotAlerts : dependabotAlerts as CodeSecurityConfigurationDependabotAlerts?,
-    dependabotSecurityUpdates: identical(
-      dependabotSecurityUpdates,
-      sdkOmittedValue,
-    )
-      ? this.dependabotSecurityUpdates
-      : dependabotSecurityUpdates as CodeSecurityConfigurationDependabotSecurityUpdates?,
-    dependabotDelegatedAlertDismissal: identical(
-      dependabotDelegatedAlertDismissal,
-      sdkOmittedValue,
-    )
-      ? this.dependabotDelegatedAlertDismissal
-      : dependabotDelegatedAlertDismissal as CodeSecurityConfigurationDependabotDelegatedAlertDismissal?,
-    codeScanningOptions: identical(
-      codeScanningOptions,
-      sdkOmittedValue,
-    ) ? this.codeScanningOptions : codeScanningOptions as CodeSecurityConfigurationCodeScanningOptions?,
-    codeScanningDefaultSetup: identical(
-      codeScanningDefaultSetup,
-      sdkOmittedValue,
-    ) ? this.codeScanningDefaultSetup : codeScanningDefaultSetup as CodeSecurityConfigurationCodeScanningDefaultSetup?,
-    codeScanningDefaultSetupOptions: identical(
-      codeScanningDefaultSetupOptions,
-      sdkOmittedValue,
-    )
-      ? this.codeScanningDefaultSetupOptions
-      : codeScanningDefaultSetupOptions as CodeSecurityConfigurationCodeScanningDefaultSetupOptions?,
-    codeScanningDelegatedAlertDismissal: identical(
-      codeScanningDelegatedAlertDismissal,
-      sdkOmittedValue,
-    )
-      ? this.codeScanningDelegatedAlertDismissal
-      : codeScanningDelegatedAlertDismissal as CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal?,
-    secretScanning: identical(
-      secretScanning,
-      sdkOmittedValue,
-    ) ? this.secretScanning : secretScanning as CodeSecurityConfigurationSecretScanning?,
-    secretScanningPushProtection: identical(
-      secretScanningPushProtection,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningPushProtection
-      : secretScanningPushProtection as CodeSecurityConfigurationSecretScanningPushProtection?,
-    secretScanningDelegatedBypass: identical(
-      secretScanningDelegatedBypass,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypass
-      : secretScanningDelegatedBypass as CodeSecurityConfigurationSecretScanningDelegatedBypass?,
-    secretScanningDelegatedBypassOptions: identical(
-      secretScanningDelegatedBypassOptions,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypassOptions
-      : secretScanningDelegatedBypassOptions as CodeSecurityConfigurationSecretScanningDelegatedBypassOptions?,
-    secretScanningValidityChecks: identical(
-      secretScanningValidityChecks,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningValidityChecks
-      : secretScanningValidityChecks as CodeSecurityConfigurationSecretScanningValidityChecks?,
-    secretScanningNonProviderPatterns: identical(
-      secretScanningNonProviderPatterns,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningNonProviderPatterns
-      : secretScanningNonProviderPatterns as CodeSecurityConfigurationSecretScanningNonProviderPatterns?,
-    secretScanningGenericSecrets: identical(
-      secretScanningGenericSecrets,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningGenericSecrets
-      : secretScanningGenericSecrets as CodeSecurityConfigurationSecretScanningGenericSecrets?,
-    secretScanningDelegatedAlertDismissal: identical(
-      secretScanningDelegatedAlertDismissal,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedAlertDismissal
-      : secretScanningDelegatedAlertDismissal as CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal?,
-    secretScanningExtendedMetadata: identical(
-      secretScanningExtendedMetadata,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningExtendedMetadata
-      : secretScanningExtendedMetadata as CodeSecurityConfigurationSecretScanningExtendedMetadata?,
-    privateVulnerabilityReporting: identical(
-      privateVulnerabilityReporting,
-      sdkOmittedValue,
-    )
-      ? this.privateVulnerabilityReporting
-      : privateVulnerabilityReporting as CodeSecurityConfigurationPrivateVulnerabilityReporting?,
-    enforcement: identical(
-      enforcement,
-      sdkOmittedValue,
-    ) ? this.enforcement : enforcement as CodeSecurityConfigurationEnforcement?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      CodeSecurityConfiguration(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        targetType: identical(
+          targetType,
+          sdkOmittedValue,
+        )
+            ? this.targetType
+            : targetType as CodeSecurityConfigurationTargetType?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        advancedSecurity: identical(
+          advancedSecurity,
+          sdkOmittedValue,
+        )
+            ? this.advancedSecurity
+            : advancedSecurity as CodeSecurityConfigurationAdvancedSecurity?,
+        dependencyGraph: identical(
+          dependencyGraph,
+          sdkOmittedValue,
+        )
+            ? this.dependencyGraph
+            : dependencyGraph as CodeSecurityConfigurationDependencyGraph?,
+        dependencyGraphAutosubmitAction: identical(
+          dependencyGraphAutosubmitAction,
+          sdkOmittedValue,
+        )
+            ? this.dependencyGraphAutosubmitAction
+            : dependencyGraphAutosubmitAction
+                as CodeSecurityConfigurationDependencyGraphAutosubmitAction?,
+        dependencyGraphAutosubmitActionOptions: identical(
+          dependencyGraphAutosubmitActionOptions,
+          sdkOmittedValue,
+        )
+            ? this.dependencyGraphAutosubmitActionOptions
+            : dependencyGraphAutosubmitActionOptions
+                as CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions?,
+        dependabotAlerts: identical(
+          dependabotAlerts,
+          sdkOmittedValue,
+        )
+            ? this.dependabotAlerts
+            : dependabotAlerts as CodeSecurityConfigurationDependabotAlerts?,
+        dependabotSecurityUpdates: identical(
+          dependabotSecurityUpdates,
+          sdkOmittedValue,
+        )
+            ? this.dependabotSecurityUpdates
+            : dependabotSecurityUpdates
+                as CodeSecurityConfigurationDependabotSecurityUpdates?,
+        dependabotDelegatedAlertDismissal: identical(
+          dependabotDelegatedAlertDismissal,
+          sdkOmittedValue,
+        )
+            ? this.dependabotDelegatedAlertDismissal
+            : dependabotDelegatedAlertDismissal
+                as CodeSecurityConfigurationDependabotDelegatedAlertDismissal?,
+        codeScanningOptions: identical(
+          codeScanningOptions,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningOptions
+            : codeScanningOptions
+                as CodeSecurityConfigurationCodeScanningOptions?,
+        codeScanningDefaultSetup: identical(
+          codeScanningDefaultSetup,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningDefaultSetup
+            : codeScanningDefaultSetup
+                as CodeSecurityConfigurationCodeScanningDefaultSetup?,
+        codeScanningDefaultSetupOptions: identical(
+          codeScanningDefaultSetupOptions,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningDefaultSetupOptions
+            : codeScanningDefaultSetupOptions
+                as CodeSecurityConfigurationCodeScanningDefaultSetupOptions?,
+        codeScanningDelegatedAlertDismissal: identical(
+          codeScanningDelegatedAlertDismissal,
+          sdkOmittedValue,
+        )
+            ? this.codeScanningDelegatedAlertDismissal
+            : codeScanningDelegatedAlertDismissal
+                as CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal?,
+        secretScanning: identical(
+          secretScanning,
+          sdkOmittedValue,
+        )
+            ? this.secretScanning
+            : secretScanning as CodeSecurityConfigurationSecretScanning?,
+        secretScanningPushProtection: identical(
+          secretScanningPushProtection,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningPushProtection
+            : secretScanningPushProtection
+                as CodeSecurityConfigurationSecretScanningPushProtection?,
+        secretScanningDelegatedBypass: identical(
+          secretScanningDelegatedBypass,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypass
+            : secretScanningDelegatedBypass
+                as CodeSecurityConfigurationSecretScanningDelegatedBypass?,
+        secretScanningDelegatedBypassOptions: identical(
+          secretScanningDelegatedBypassOptions,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypassOptions
+            : secretScanningDelegatedBypassOptions
+                as CodeSecurityConfigurationSecretScanningDelegatedBypassOptions?,
+        secretScanningValidityChecks: identical(
+          secretScanningValidityChecks,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningValidityChecks
+            : secretScanningValidityChecks
+                as CodeSecurityConfigurationSecretScanningValidityChecks?,
+        secretScanningNonProviderPatterns: identical(
+          secretScanningNonProviderPatterns,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningNonProviderPatterns
+            : secretScanningNonProviderPatterns
+                as CodeSecurityConfigurationSecretScanningNonProviderPatterns?,
+        secretScanningGenericSecrets: identical(
+          secretScanningGenericSecrets,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningGenericSecrets
+            : secretScanningGenericSecrets
+                as CodeSecurityConfigurationSecretScanningGenericSecrets?,
+        secretScanningDelegatedAlertDismissal: identical(
+          secretScanningDelegatedAlertDismissal,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedAlertDismissal
+            : secretScanningDelegatedAlertDismissal
+                as CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal?,
+        secretScanningExtendedMetadata: identical(
+          secretScanningExtendedMetadata,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningExtendedMetadata
+            : secretScanningExtendedMetadata
+                as CodeSecurityConfigurationSecretScanningExtendedMetadata?,
+        privateVulnerabilityReporting: identical(
+          privateVulnerabilityReporting,
+          sdkOmittedValue,
+        )
+            ? this.privateVulnerabilityReporting
+            : privateVulnerabilityReporting
+                as CodeSecurityConfigurationPrivateVulnerabilityReporting?,
+        enforcement: identical(
+          enforcement,
+          sdkOmittedValue,
+        )
+            ? this.enforcement
+            : enforcement as CodeSecurityConfigurationEnforcement?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory CodeSecurityConfiguration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeSecurityConfiguration(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    targetType: json['target_type'] != null
-      ? CodeSecurityConfigurationTargetType.fromJson(json['target_type'] as String)
-      : null,
-    description: json['description'] as String?,
-    advancedSecurity: json['advanced_security'] != null
-      ? CodeSecurityConfigurationAdvancedSecurity.fromJson(json['advanced_security'] as String)
-      : null,
-    dependencyGraph: json['dependency_graph'] != null
-      ? CodeSecurityConfigurationDependencyGraph.fromJson(json['dependency_graph'] as String)
-      : null,
-    dependencyGraphAutosubmitAction: json['dependency_graph_autosubmit_action'] != null
-      ? CodeSecurityConfigurationDependencyGraphAutosubmitAction.fromJson(
-      json['dependency_graph_autosubmit_action'] as String
-    ) : null,
-    dependencyGraphAutosubmitActionOptions: json[
-      'dependency_graph_autosubmit_action_options'
-    ] != null ? CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions.fromJson(
-      json['dependency_graph_autosubmit_action_options'] as Map<String, dynamic>
-    ) : null,
-    dependabotAlerts: json['dependabot_alerts'] != null
-      ? CodeSecurityConfigurationDependabotAlerts.fromJson(json['dependabot_alerts'] as String)
-      : null,
-    dependabotSecurityUpdates: json['dependabot_security_updates'] != null
-      ? CodeSecurityConfigurationDependabotSecurityUpdates.fromJson(
-      json['dependabot_security_updates'] as String
-    ) : null,
-    dependabotDelegatedAlertDismissal: json['dependabot_delegated_alert_dismissal'] != null
-      ? CodeSecurityConfigurationDependabotDelegatedAlertDismissal.fromJson(
-      json['dependabot_delegated_alert_dismissal'] as String
-    ) : null,
-    codeScanningOptions: json['code_scanning_options'] != null ? CodeSecurityConfigurationCodeScanningOptions.fromJson(
-      json['code_scanning_options'] as Map<String, dynamic>
-    ) : null,
-    codeScanningDefaultSetup: json['code_scanning_default_setup'] != null
-      ? CodeSecurityConfigurationCodeScanningDefaultSetup.fromJson(
-      json['code_scanning_default_setup'] as String
-    ) : null,
-    codeScanningDefaultSetupOptions: json['code_scanning_default_setup_options'] != null
-      ? CodeSecurityConfigurationCodeScanningDefaultSetupOptions.fromJson(
-      json['code_scanning_default_setup_options'] as Map<String, dynamic>
-    ) : null,
-    codeScanningDelegatedAlertDismissal: json[
-      'code_scanning_delegated_alert_dismissal'
-    ] != null ? CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal.fromJson(
-      json['code_scanning_delegated_alert_dismissal'] as String
-    ) : null,
-    secretScanning: json['secret_scanning'] != null
-      ? CodeSecurityConfigurationSecretScanning.fromJson(json['secret_scanning'] as String)
-      : null,
-    secretScanningPushProtection: json['secret_scanning_push_protection'] != null
-      ? CodeSecurityConfigurationSecretScanningPushProtection.fromJson(
-      json['secret_scanning_push_protection'] as String
-    ) : null,
-    secretScanningDelegatedBypass: json['secret_scanning_delegated_bypass'] != null
-      ? CodeSecurityConfigurationSecretScanningDelegatedBypass.fromJson(
-      json['secret_scanning_delegated_bypass'] as String
-    ) : null,
-    secretScanningDelegatedBypassOptions: json[
-      'secret_scanning_delegated_bypass_options'
-    ] != null ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptions.fromJson(
-      json['secret_scanning_delegated_bypass_options'] as Map<String, dynamic>
-    ) : null,
-    secretScanningValidityChecks: json['secret_scanning_validity_checks'] != null
-      ? CodeSecurityConfigurationSecretScanningValidityChecks.fromJson(
-      json['secret_scanning_validity_checks'] as String
-    ) : null,
-    secretScanningNonProviderPatterns: json['secret_scanning_non_provider_patterns'] != null
-      ? CodeSecurityConfigurationSecretScanningNonProviderPatterns.fromJson(
-      json['secret_scanning_non_provider_patterns'] as String
-    ) : null,
-    secretScanningGenericSecrets: json['secret_scanning_generic_secrets'] != null
-      ? CodeSecurityConfigurationSecretScanningGenericSecrets.fromJson(
-      json['secret_scanning_generic_secrets'] as String
-    ) : null,
-    secretScanningDelegatedAlertDismissal: json[
-      'secret_scanning_delegated_alert_dismissal'
-    ] != null ? CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal.fromJson(
-      json['secret_scanning_delegated_alert_dismissal'] as String
-    ) : null,
-    secretScanningExtendedMetadata: json['secret_scanning_extended_metadata'] != null
-      ? CodeSecurityConfigurationSecretScanningExtendedMetadata.fromJson(
-      json['secret_scanning_extended_metadata'] as String
-    ) : null,
-    privateVulnerabilityReporting: json['private_vulnerability_reporting'] != null
-      ? CodeSecurityConfigurationPrivateVulnerabilityReporting.fromJson(
-      json['private_vulnerability_reporting'] as String
-    ) : null,
-    enforcement: json['enforcement'] != null
-      ? CodeSecurityConfigurationEnforcement.fromJson(json['enforcement'] as String)
-      : null,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory CodeSecurityConfiguration.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfiguration(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            targetType: json['target_type'] != null
+                ? CodeSecurityConfigurationTargetType.fromJson(
+                    json['target_type'] as String)
+                : null,
+            description: json['description'] as String?,
+            advancedSecurity: json['advanced_security'] != null
+                ? CodeSecurityConfigurationAdvancedSecurity.fromJson(
+                    json['advanced_security'] as String)
+                : null,
+            dependencyGraph: json['dependency_graph'] != null
+                ? CodeSecurityConfigurationDependencyGraph.fromJson(
+                    json['dependency_graph'] as String)
+                : null,
+            dependencyGraphAutosubmitAction:
+                json['dependency_graph_autosubmit_action'] != null
+                    ? CodeSecurityConfigurationDependencyGraphAutosubmitAction
+                        .fromJson(json['dependency_graph_autosubmit_action']
+                            as String)
+                    : null,
+            dependencyGraphAutosubmitActionOptions: json[
+                        'dependency_graph_autosubmit_action_options'] !=
+                    null
+                ? CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions
+                    .fromJson(json['dependency_graph_autosubmit_action_options']
+                        as Map<String, dynamic>)
+                : null,
+            dependabotAlerts: json['dependabot_alerts'] != null
+                ? CodeSecurityConfigurationDependabotAlerts.fromJson(
+                    json['dependabot_alerts'] as String)
+                : null,
+            dependabotSecurityUpdates: json['dependabot_security_updates'] !=
+                    null
+                ? CodeSecurityConfigurationDependabotSecurityUpdates.fromJson(
+                    json['dependabot_security_updates'] as String)
+                : null,
+            dependabotDelegatedAlertDismissal:
+                json['dependabot_delegated_alert_dismissal'] != null
+                    ? CodeSecurityConfigurationDependabotDelegatedAlertDismissal
+                        .fromJson(json['dependabot_delegated_alert_dismissal']
+                            as String)
+                    : null,
+            codeScanningOptions: json['code_scanning_options'] != null
+                ? CodeSecurityConfigurationCodeScanningOptions.fromJson(
+                    json['code_scanning_options'] as Map<String, dynamic>)
+                : null,
+            codeScanningDefaultSetup: json['code_scanning_default_setup'] !=
+                    null
+                ? CodeSecurityConfigurationCodeScanningDefaultSetup.fromJson(
+                    json['code_scanning_default_setup'] as String)
+                : null,
+            codeScanningDefaultSetupOptions:
+                json['code_scanning_default_setup_options'] != null
+                    ? CodeSecurityConfigurationCodeScanningDefaultSetupOptions
+                        .fromJson(json['code_scanning_default_setup_options']
+                            as Map<String, dynamic>)
+                    : null,
+            codeScanningDelegatedAlertDismissal: json[
+                        'code_scanning_delegated_alert_dismissal'] !=
+                    null
+                ? CodeSecurityConfigurationCodeScanningDelegatedAlertDismissal
+                    .fromJson(json['code_scanning_delegated_alert_dismissal']
+                        as String)
+                : null,
+            secretScanning: json['secret_scanning'] != null
+                ? CodeSecurityConfigurationSecretScanning.fromJson(
+                    json['secret_scanning'] as String)
+                : null,
+            secretScanningPushProtection:
+                json['secret_scanning_push_protection'] != null
+                    ? CodeSecurityConfigurationSecretScanningPushProtection
+                        .fromJson(
+                            json['secret_scanning_push_protection'] as String)
+                    : null,
+            secretScanningDelegatedBypass:
+                json['secret_scanning_delegated_bypass'] != null
+                    ? CodeSecurityConfigurationSecretScanningDelegatedBypass
+                        .fromJson(
+                            json['secret_scanning_delegated_bypass'] as String)
+                    : null,
+            secretScanningDelegatedBypassOptions: json[
+                        'secret_scanning_delegated_bypass_options'] !=
+                    null
+                ? CodeSecurityConfigurationSecretScanningDelegatedBypassOptions
+                    .fromJson(json['secret_scanning_delegated_bypass_options']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningValidityChecks:
+                json['secret_scanning_validity_checks'] != null
+                    ? CodeSecurityConfigurationSecretScanningValidityChecks
+                        .fromJson(
+                            json['secret_scanning_validity_checks'] as String)
+                    : null,
+            secretScanningNonProviderPatterns:
+                json['secret_scanning_non_provider_patterns'] != null
+                    ? CodeSecurityConfigurationSecretScanningNonProviderPatterns
+                        .fromJson(json['secret_scanning_non_provider_patterns']
+                            as String)
+                    : null,
+            secretScanningGenericSecrets:
+                json['secret_scanning_generic_secrets'] != null
+                    ? CodeSecurityConfigurationSecretScanningGenericSecrets
+                        .fromJson(
+                            json['secret_scanning_generic_secrets'] as String)
+                    : null,
+            secretScanningDelegatedAlertDismissal: json[
+                        'secret_scanning_delegated_alert_dismissal'] !=
+                    null
+                ? CodeSecurityConfigurationSecretScanningDelegatedAlertDismissal
+                    .fromJson(json['secret_scanning_delegated_alert_dismissal']
+                        as String)
+                : null,
+            secretScanningExtendedMetadata:
+                json['secret_scanning_extended_metadata'] != null
+                    ? CodeSecurityConfigurationSecretScanningExtendedMetadata
+                        .fromJson(
+                            json['secret_scanning_extended_metadata'] as String)
+                    : null,
+            privateVulnerabilityReporting:
+                json['private_vulnerability_reporting'] != null
+                    ? CodeSecurityConfigurationPrivateVulnerabilityReporting
+                        .fromJson(
+                            json['private_vulnerability_reporting'] as String)
+                    : null,
+            enforcement: json['enforcement'] != null
+                ? CodeSecurityConfigurationEnforcement.fromJson(
+                    json['enforcement'] as String)
+                : null,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (targetType case final value?) 'target_type': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (advancedSecurity case final value?) 'advanced_security': value.toJson(),
-    if (dependencyGraph case final value?) 'dependency_graph': value.toJson(),
-    if (dependencyGraphAutosubmitAction case final value?) 'dependency_graph_autosubmit_action': value.toJson(),
-    if (
-      dependencyGraphAutosubmitActionOptions case final value?
-    ) 'dependency_graph_autosubmit_action_options': value.toJson(),
-    if (dependabotAlerts case final value?) 'dependabot_alerts': value.toJson(),
-    if (dependabotSecurityUpdates case final value?) 'dependabot_security_updates': value.toJson(),
-    if (dependabotDelegatedAlertDismissal case final value?) 'dependabot_delegated_alert_dismissal': value.toJson(),
-    if (codeScanningOptions case final value?) 'code_scanning_options': value.toJson(),
-    if (codeScanningDefaultSetup case final value?) 'code_scanning_default_setup': value.toJson(),
-    if (codeScanningDefaultSetupOptions case final value?) 'code_scanning_default_setup_options': value.toJson(),
-    if (
-      codeScanningDelegatedAlertDismissal case final value?
-    ) 'code_scanning_delegated_alert_dismissal': value.toJson(),
-    if (secretScanning case final value?) 'secret_scanning': value.toJson(),
-    if (secretScanningPushProtection case final value?) 'secret_scanning_push_protection': value.toJson(),
-    if (secretScanningDelegatedBypass case final value?) 'secret_scanning_delegated_bypass': value.toJson(),
-    if (
-      secretScanningDelegatedBypassOptions case final value?
-    ) 'secret_scanning_delegated_bypass_options': value.toJson(),
-    if (secretScanningValidityChecks case final value?) 'secret_scanning_validity_checks': value.toJson(),
-    if (secretScanningNonProviderPatterns case final value?) 'secret_scanning_non_provider_patterns': value.toJson(),
-    if (secretScanningGenericSecrets case final value?) 'secret_scanning_generic_secrets': value.toJson(),
-    if (
-      secretScanningDelegatedAlertDismissal case final value?
-    ) 'secret_scanning_delegated_alert_dismissal': value.toJson(),
-    if (secretScanningExtendedMetadata case final value?) 'secret_scanning_extended_metadata': value.toJson(),
-    if (privateVulnerabilityReporting case final value?) 'private_vulnerability_reporting': value.toJson(),
-    if (enforcement case final value?) 'enforcement': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (targetType case final value?) 'target_type': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (advancedSecurity case final value?)
+          'advanced_security': value.toJson(),
+        if (dependencyGraph case final value?)
+          'dependency_graph': value.toJson(),
+        if (dependencyGraphAutosubmitAction case final value?)
+          'dependency_graph_autosubmit_action': value.toJson(),
+        if (dependencyGraphAutosubmitActionOptions case final value?)
+          'dependency_graph_autosubmit_action_options': value.toJson(),
+        if (dependabotAlerts case final value?)
+          'dependabot_alerts': value.toJson(),
+        if (dependabotSecurityUpdates case final value?)
+          'dependabot_security_updates': value.toJson(),
+        if (dependabotDelegatedAlertDismissal case final value?)
+          'dependabot_delegated_alert_dismissal': value.toJson(),
+        if (codeScanningOptions case final value?)
+          'code_scanning_options': value.toJson(),
+        if (codeScanningDefaultSetup case final value?)
+          'code_scanning_default_setup': value.toJson(),
+        if (codeScanningDefaultSetupOptions case final value?)
+          'code_scanning_default_setup_options': value.toJson(),
+        if (codeScanningDelegatedAlertDismissal case final value?)
+          'code_scanning_delegated_alert_dismissal': value.toJson(),
+        if (secretScanning case final value?) 'secret_scanning': value.toJson(),
+        if (secretScanningPushProtection case final value?)
+          'secret_scanning_push_protection': value.toJson(),
+        if (secretScanningDelegatedBypass case final value?)
+          'secret_scanning_delegated_bypass': value.toJson(),
+        if (secretScanningDelegatedBypassOptions case final value?)
+          'secret_scanning_delegated_bypass_options': value.toJson(),
+        if (secretScanningValidityChecks case final value?)
+          'secret_scanning_validity_checks': value.toJson(),
+        if (secretScanningNonProviderPatterns case final value?)
+          'secret_scanning_non_provider_patterns': value.toJson(),
+        if (secretScanningGenericSecrets case final value?)
+          'secret_scanning_generic_secrets': value.toJson(),
+        if (secretScanningDelegatedAlertDismissal case final value?)
+          'secret_scanning_delegated_alert_dismissal': value.toJson(),
+        if (secretScanningExtendedMetadata case final value?)
+          'secret_scanning_extended_metadata': value.toJson(),
+        if (privateVulnerabilityReporting case final value?)
+          'private_vulnerability_reporting': value.toJson(),
+        if (enforcement case final value?) 'enforcement': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

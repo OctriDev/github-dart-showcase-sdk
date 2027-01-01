@@ -3,35 +3,51 @@
 
 part of 'issues_issues.dart';
 
-sealed class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue extends SdkUnion {
+sealed class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue
+    extends SdkUnion {
   const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue();
-  factory IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueString(json); }
-    if (json is num) { return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueDouble(json.toDouble()); }
-    if (json is List) {
-      return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueList(json.map((item) => item as String).toList());
+  factory IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueString(
+          json);
     }
-    throw FormatException("No variant matched for IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue");
+    if (json is num) {
+      return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueDouble(
+          json.toDouble());
+    }
+    if (json is List) {
+      return IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue");
   }
 }
 
 final class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueString
-  extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
+    extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
   final String value;
-  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueString(this.value);
-  @override Object? toJson() => value;
+  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueDouble
-  extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
+    extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
   final double value;
-  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueDouble(this.value);
-  @override Object? toJson() => value;
+  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueList
-  extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
+    extends IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
   final List<String> value;
-  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueList(this.value);
-  @override Object? toJson() => value;
+  const IssuesUpdateResponseSuggestionsIssueFieldValuesItemValueList(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

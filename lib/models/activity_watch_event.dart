@@ -11,15 +11,18 @@ class WatchEvent implements SdkJsonModel {
   WatchEvent Function({String action}) get copyWith => _copyWith;
 
   WatchEvent _copyWith({Object? action = sdkOmittedValue}) => WatchEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-  );
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+      );
 
-  factory WatchEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WatchEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-  ), json);
+  factory WatchEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WatchEvent(
+        action: sdkRequired<String>(json['action'] as String?, 'action'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-  };
+        'action': action,
+      };
 }

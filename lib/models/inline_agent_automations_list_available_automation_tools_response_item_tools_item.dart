@@ -5,17 +5,22 @@ part of 'inline.dart';
 
 // Inline operation models
 /// A tool that can be selected in an Automation.
-class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem
+    implements SdkJsonModel {
   /// The exact tool identifier accepted by Automation create and edit requests. The catalog is authoritative and
   /// open-ended; clients must accept identifiers they have not seen before.
   final String id;
+
   /// The human-readable tool title.
   final String title;
+
   /// A short description of what the tool does.
   final String description;
+
   /// The tool's behavior level. `read` tools only retrieve data. `write` tools can change data. This describes tool
   /// behavior, not a specific GitHub token permission.
-  final AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope? scope;
+  final AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope?
+      scope;
 
   const AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem({
     required this.id,
@@ -28,7 +33,8 @@ class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem implemen
     String id,
     String title,
     String description,
-    AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope? scope,
+    AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope?
+        scope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem _copyWith({
@@ -36,44 +42,59 @@ class AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem implemen
     Object? title = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    scope: identical(
-      scope,
-      sdkOmittedValue,
-    ) ? this.scope : scope as AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope?,
-  );
+  }) =>
+      AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        scope: identical(
+          scope,
+          sdkOmittedValue,
+        )
+            ? this.scope
+            : scope
+                as AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope?,
+      );
 
-  factory AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    scope: json['scope'] != null
-      ? AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope.fromJson(json['scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            scope: json['scope'] != null
+                ? AgentAutomationsListAvailableAutomationToolsResponseItemToolsItemScope
+                    .fromJson(json['scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'description': description,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        'id': id,
+        'title': title,
+        'description': description,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }
 
 /// A CMC-controlled presentation category for Automation tools. Clients must not depend on group identifiers,
 /// membership, or ordering remaining stable.
-class AgentAutomationsListAvailableAutomationToolsResponseItem implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationToolsResponseItem
+    implements SdkJsonModel {
   /// A presentation-category identifier controlled by CMC.
   final String id;
+
   /// The human-readable group title.
   final String title;
+
   /// The tools currently presented in this group.
-  final List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem> tools;
+  final List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>
+      tools;
 
   const AgentAutomationsListAvailableAutomationToolsResponseItem({
     required this.id,
@@ -84,54 +105,72 @@ class AgentAutomationsListAvailableAutomationToolsResponseItem implements SdkJso
   AgentAutomationsListAvailableAutomationToolsResponseItem Function({
     String id,
     String title,
-    List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem> tools,
+    List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>
+        tools,
   }) get copyWith => _copyWith;
 
   AgentAutomationsListAvailableAutomationToolsResponseItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationToolsResponseItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    tools: identical(
-      tools,
-      sdkOmittedValue,
-    ) ? this.tools : tools as List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>,
-  );
+  }) =>
+      AgentAutomationsListAvailableAutomationToolsResponseItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        tools: identical(
+          tools,
+          sdkOmittedValue,
+        )
+            ? this.tools
+            : tools as List<
+                AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>,
+      );
 
-  factory AgentAutomationsListAvailableAutomationToolsResponseItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationToolsResponseItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    tools: sdkRequired<List<AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>>(
-      (json['tools'] as List?)?.map(
-        (e) => AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'tools',
-    ),
-  ), json);
+  factory AgentAutomationsListAvailableAutomationToolsResponseItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationToolsResponseItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            tools: sdkRequired<
+                List<
+                    AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem>>(
+              (json['tools'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsListAvailableAutomationToolsResponseItemToolsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'title': title,
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A configurable field in a public Automation trigger definition.
-class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
+    implements SdkJsonModel {
   /// The stable field identifier used in configured triggers.
   final String id;
+
   /// The human-readable field label.
   final String label;
+
   /// Whether the field must be provided.
   final bool required_;
+
   /// Markdown guidance for configuring the field.
   final String? description;
+
   /// A restricted JSON Schema fragment describing the field value accepted by Automation create and update requests.
-  final AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema schema;
+  final AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
+      schema;
 
   const AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem({
     required this.id,
@@ -141,65 +180,90 @@ class AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem impl
     required this.schema,
   });
 
-  AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem Function({
+  AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
+      Function({
     String id,
     String label,
     bool required_,
     String? description,
-    AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema schema,
+    AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
+        schema,
   }) get copyWith => _copyWith;
 
-  AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem _copyWith({
+  AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
+      _copyWith({
     Object? id = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    schema: identical(
-      schema,
-      sdkOmittedValue,
-    ) ? this.schema : schema as AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema,
-  );
+  }) =>
+          AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem(
+            id: identical(id, sdkOmittedValue) ? this.id : id as String,
+            label: identical(label, sdkOmittedValue)
+                ? this.label
+                : label as String,
+            required_: identical(required_, sdkOmittedValue)
+                ? this.required_
+                : required_ as bool,
+            description: identical(description, sdkOmittedValue)
+                ? this.description
+                : description as String?,
+            schema: identical(
+              schema,
+              sdkOmittedValue,
+            )
+                ? this.schema
+                : schema
+                    as AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema,
+          );
 
-  factory AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-    required_: sdkRequired<bool>(json['required'] as bool?, 'required'),
-    description: json['description'] as String?,
-    schema: sdkRequired<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema>(
-      json['schema'] != null
-        ? AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema.fromJson(json['schema'])
-        : null,
-      'schema',
-    ),
-  ), json);
+  factory AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+            required_: sdkRequired<bool>(json['required'] as bool?, 'required'),
+            description: json['description'] as String?,
+            schema: sdkRequired<
+                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema>(
+              json['schema'] != null
+                  ? AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema
+                      .fromJson(json['schema'])
+                  : null,
+              'schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'label': label,
-    'required': required_,
-    if (description case final value?) 'description': value,
-    'schema': schema.toJson(),
-  };
+        'id': id,
+        'label': label,
+        'required': required_,
+        if (description case final value?) 'description': value,
+        'schema': schema.toJson(),
+      };
 }
 
 /// A public Automation trigger and its configurable fields.
-class AgentAutomationsListAvailableAutomationTriggersResponseItem implements SdkJsonModel {
+class AgentAutomationsListAvailableAutomationTriggersResponseItem
+    implements SdkJsonModel {
   /// The stable public trigger identifier.
   final String id;
+
   /// The human-readable trigger title.
   final String title;
+
   /// A short description of when the trigger fires.
   final String description;
+
   /// The trigger-specific public configuration fields.
-  final List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem> fields;
+  final List<
+          AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>
+      fields;
+
   /// Whether this trigger supports event-specific Run now simulation. Omit to indicate support.
   final bool? supportsRunNow;
 
@@ -215,7 +279,8 @@ class AgentAutomationsListAvailableAutomationTriggersResponseItem implements Sdk
     String id,
     String title,
     String description,
-    List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem> fields,
+    List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>
+        fields,
     bool? supportsRunNow,
   }) get copyWith => _copyWith;
 
@@ -225,51 +290,70 @@ class AgentAutomationsListAvailableAutomationTriggersResponseItem implements Sdk
     Object? description = sdkOmittedValue,
     Object? fields = sdkOmittedValue,
     Object? supportsRunNow = sdkOmittedValue,
-  }) => AgentAutomationsListAvailableAutomationTriggersResponseItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    fields: identical(
-      fields,
-      sdkOmittedValue,
-    ) ? this.fields : fields as List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>,
-    supportsRunNow: identical(supportsRunNow, sdkOmittedValue) ? this.supportsRunNow : supportsRunNow as bool?,
-  );
+  }) =>
+      AgentAutomationsListAvailableAutomationTriggersResponseItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        fields: identical(
+          fields,
+          sdkOmittedValue,
+        )
+            ? this.fields
+            : fields as List<
+                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>,
+        supportsRunNow: identical(supportsRunNow, sdkOmittedValue)
+            ? this.supportsRunNow
+            : supportsRunNow as bool?,
+      );
 
-  factory AgentAutomationsListAvailableAutomationTriggersResponseItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAvailableAutomationTriggersResponseItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    fields: sdkRequired<List<AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>>(
-      (json['fields'] as List?)?.map(
-        (e) => AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'fields',
-    ),
-    supportsRunNow: json['supports_run_now'] as bool?,
-  ), json);
+  factory AgentAutomationsListAvailableAutomationTriggersResponseItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAvailableAutomationTriggersResponseItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            fields: sdkRequired<
+                List<
+                    AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem>>(
+              (json['fields'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'fields',
+            ),
+            supportsRunNow: json['supports_run_now'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'description': description,
-    'fields': fields.map((item) => item.toJson()).toList(),
-    if (supportsRunNow case final value?) 'supports_run_now': value,
-  };
+        'id': id,
+        'title': title,
+        'description': description,
+        'fields': fields.map((item) => item.toJson()).toList(),
+        if (supportsRunNow case final value?) 'supports_run_now': value,
+      };
 }
 
 /// Repository identity for an automation in cross-repository list responses.
 class AgentAutomationsGetAutomationResponseRepository implements SdkJsonModel {
   /// The unique identifier of the repository.
   final int id;
+
   /// The repository owner login.
   final String owner;
+
   /// The repository name.
   final String name;
 
-  const AgentAutomationsGetAutomationResponseRepository({required this.id, required this.owner, required this.name});
+  const AgentAutomationsGetAutomationResponseRepository(
+      {required this.id, required this.owner, required this.name});
 
   AgentAutomationsGetAutomationResponseRepository Function({
     int id,
@@ -281,42 +365,54 @@ class AgentAutomationsGetAutomationResponseRepository implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? owner = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponseRepository(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponseRepository(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        owner: identical(owner, sdkOmittedValue) ? this.owner : owner as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory AgentAutomationsGetAutomationResponseRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseRepository(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    owner: sdkRequired<String>(json['owner'] as String?, 'owner'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory AgentAutomationsGetAutomationResponseRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseRepository(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            owner: sdkRequired<String>(json['owner'] as String?, 'owner'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'owner': owner,
-    'name': name,
-  };
+        'id': id,
+        'owner': owner,
+        'name': name,
+      };
 }
 
-class AgentAutomationsGetAutomationResponseTriggersInterval implements SdkJsonModel {
+class AgentAutomationsGetAutomationResponseTriggersInterval
+    implements SdkJsonModel {
   /// One or more schedules on which the Automation runs.
-  final List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem> cadence;
+  final List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>
+      cadence;
+
   /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
   /// (midnight UTC).
   final int? hourUtc;
+
   /// UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values default to
   /// Monday (`1`).
   final int? dayOfWeek;
+
   /// UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be omitted
   /// whenever `cadence` includes `hourly`.
-  final AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc? minuteUtc;
+  final AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc?
+      minuteUtc;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope? writeScope;
+  final AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope?
+      writeScope;
 
   const AgentAutomationsGetAutomationResponseTriggersInterval({
     required this.cadence,
@@ -327,7 +423,8 @@ class AgentAutomationsGetAutomationResponseTriggersInterval implements SdkJsonMo
   });
 
   AgentAutomationsGetAutomationResponseTriggersInterval Function({
-    List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem> cadence,
+    List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>
+        cadence,
     int? hourUtc,
     int? dayOfWeek,
     AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc? minuteUtc,
@@ -340,135 +437,189 @@ class AgentAutomationsGetAutomationResponseTriggersInterval implements SdkJsonMo
     Object? dayOfWeek = sdkOmittedValue,
     Object? minuteUtc = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponseTriggersInterval(
-    cadence: identical(
-      cadence,
-      sdkOmittedValue,
-    ) ? this.cadence : cadence as List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>,
-    hourUtc: identical(hourUtc, sdkOmittedValue) ? this.hourUtc : hourUtc as int?,
-    dayOfWeek: identical(dayOfWeek, sdkOmittedValue) ? this.dayOfWeek : dayOfWeek as int?,
-    minuteUtc: identical(
-      minuteUtc,
-      sdkOmittedValue,
-    ) ? this.minuteUtc : minuteUtc as AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope?,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponseTriggersInterval(
+        cadence: identical(
+          cadence,
+          sdkOmittedValue,
+        )
+            ? this.cadence
+            : cadence as List<
+                AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>,
+        hourUtc: identical(hourUtc, sdkOmittedValue)
+            ? this.hourUtc
+            : hourUtc as int?,
+        dayOfWeek: identical(dayOfWeek, sdkOmittedValue)
+            ? this.dayOfWeek
+            : dayOfWeek as int?,
+        minuteUtc: identical(
+          minuteUtc,
+          sdkOmittedValue,
+        )
+            ? this.minuteUtc
+            : minuteUtc
+                as AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope?,
+      );
 
-  factory AgentAutomationsGetAutomationResponseTriggersInterval.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseTriggersInterval(
-    cadence: sdkRequired<List<AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>>(
-      (json['cadence'] as List?)?.map(
-        (e) => AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem.fromJson(e as String)
-      ).toList(),
-      'cadence',
-    ),
-    hourUtc: (json['hour_utc'] as num?)?.toInt(),
-    dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
-    minuteUtc: json['minute_utc'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc.fromJson((json['minute_utc'] as num).toInt())
-      : null,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsGetAutomationResponseTriggersInterval.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseTriggersInterval(
+            cadence: sdkRequired<
+                List<
+                    AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem>>(
+              (json['cadence'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsGetAutomationResponseTriggersIntervalCadenceItem
+                          .fromJson(e as String))
+                  .toList(),
+              'cadence',
+            ),
+            hourUtc: (json['hour_utc'] as num?)?.toInt(),
+            dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
+            minuteUtc: json['minute_utc'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIntervalMinuteUtc
+                    .fromJson((json['minute_utc'] as num).toInt())
+                : null,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cadence': cadence.map((item) => item.toJson()).toList(),
-    if (hourUtc case final value?) 'hour_utc': value,
-    if (dayOfWeek case final value?) 'day_of_week': value,
-    if (minuteUtc case final value?) 'minute_utc': value.toJson(),
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'cadence': cadence.map((item) => item.toJson()).toList(),
+        if (hourUtc case final value?) 'hour_utc': value,
+        if (dayOfWeek case final value?) 'day_of_week': value,
+        if (minuteUtc case final value?) 'minute_utc': value.toJson(),
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsGetAutomationResponseTriggersIssueOpened implements SdkJsonModel {
+class AgentAutomationsGetAutomationResponseTriggersIssueOpened
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope? writeScope;
+  final AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope?
+      writeScope;
 
-  const AgentAutomationsGetAutomationResponseTriggersIssueOpened({this.query, this.writeScope});
+  const AgentAutomationsGetAutomationResponseTriggersIssueOpened(
+      {this.query, this.writeScope});
 
   AgentAutomationsGetAutomationResponseTriggersIssueOpened Function({
     String? query,
-    AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope? writeScope,
+    AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsGetAutomationResponseTriggersIssueOpened _copyWith({
     Object? query = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponseTriggersIssueOpened(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope?,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponseTriggersIssueOpened(
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope?,
+      );
 
-  factory AgentAutomationsGetAutomationResponseTriggersIssueOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseTriggersIssueOpened(
-    query: json['query'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsGetAutomationResponseTriggersIssueOpened.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseTriggersIssueOpened(
+            query: json['query'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueOpenedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsGetAutomationResponseTriggersIssueLabeled implements SdkJsonModel {
+class AgentAutomationsGetAutomationResponseTriggersIssueLabeled
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match
   /// every added label.
   final List<String>? labels;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope? writeScope;
+  final AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope?
+      writeScope;
 
-  const AgentAutomationsGetAutomationResponseTriggersIssueLabeled({this.query, this.labels, this.writeScope});
+  const AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
+      {this.query, this.labels, this.writeScope});
 
   AgentAutomationsGetAutomationResponseTriggersIssueLabeled Function({
     String? query,
     List<String>? labels,
-    AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope? writeScope,
+    AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsGetAutomationResponseTriggersIssueLabeled _copyWith({
     Object? query = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope?,
-  );
+  }) =>
+      AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope?,
+      );
 
-  factory AgentAutomationsGetAutomationResponseTriggersIssueLabeled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
-    query: json['query'] as String?,
-    labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsGetAutomationResponseTriggersIssueLabeled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsGetAutomationResponseTriggersIssueLabeled(
+            query: json['query'] as String?,
+            labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsGetAutomationResponseTriggersIssueLabeledWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (labels case final value?) 'labels': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (labels case final value?) 'labels': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }

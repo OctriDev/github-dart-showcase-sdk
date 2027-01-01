@@ -51,7 +51,8 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestSimple>>('GET',
+  return (await sdkRequest<List<PullRequestSimple>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
@@ -65,11 +66,15 @@ Future<List<PullRequestSimple>> pullsList(ClientConfig config,
             'page': page
           },
           operationId: 'pullsList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PullRequestSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -132,7 +137,8 @@ Future<PullRequest> pullsCreate(ClientConfig config,
     bool? draft,
     int? issue,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('POST',
+  return (await sdkRequest<PullRequest>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls',
           config: config,
@@ -147,11 +153,14 @@ Future<PullRequest> pullsCreate(ClientConfig config,
             'issue': SdkUtils.optional(issue)
           },
           operationId: 'pullsCreate',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -183,21 +192,22 @@ Future<PullRequest> pullsCreate(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<PullRequestReviewComment>>
-    pullsListReviewCommentsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        PullsListReviewCommentsForRepoSort? sort,
-        PullsListReviewCommentsForRepoDirection? direction,
-        String? since,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<PullRequestReviewComment>> pullsListReviewCommentsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    PullsListReviewCommentsForRepoSort? sort,
+    PullsListReviewCommentsForRepoDirection? direction,
+    String? since,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<PullRequestReviewComment>>('GET',
+  return (await sdkRequest<List<PullRequestReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments',
           config: config,
@@ -209,9 +219,10 @@ Future<List<PullRequestReviewComment>>
             'page': page
           },
           operationId: 'pullsListReviewCommentsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestReviewComment.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -235,15 +246,19 @@ Future<PullRequestReviewComment> pullsGetReviewComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('GET',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'pullsGetReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -268,14 +283,16 @@ Future<PullRequestReviewComment> pullsUpdateReviewComment(ClientConfig config,
     required int commentId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('PATCH',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -294,7 +311,8 @@ Future<void> pullsDeleteReviewComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
@@ -302,7 +320,9 @@ Future<void> pullsDeleteReviewComment(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'pullsDeleteReviewComment',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -336,21 +356,25 @@ Future<PullRequest> pullsGet(ClientConfig config,
     required String repo,
     required int pullNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('GET',
+  return (await sdkRequest<PullRequest>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
           config: config,
           operationId: 'pullsGet',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '406': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '406': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -393,7 +417,8 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
     String? base,
     bool? maintainerCanModify,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequest>('PATCH',
+  return (await sdkRequest<PullRequest>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}',
@@ -406,11 +431,14 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
             'maintainer_can_modify': SdkUtils.optional(maintainerCanModify)
           },
           operationId: 'pullsUpdate',
-          fromJsonRaw: (value) => PullRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -440,22 +468,23 @@ Future<PullRequest> pullsUpdate(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<PullRequestReviewComment>>
-    pullsListReviewComments(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        AppsListAccountsForPlanSort? sort,
-        PullsListReviewCommentsDirection? direction,
-        String? since,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<PullRequestReviewComment>> pullsListReviewComments(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    AppsListAccountsForPlanSort? sort,
+    PullsListReviewCommentsDirection? direction,
+    String? since,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<List<PullRequestReviewComment>>('GET',
+  return (await sdkRequest<List<PullRequestReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
@@ -468,9 +497,10 @@ Future<List<PullRequestReviewComment>>
             'page': page
           },
           operationId: 'pullsListReviewComments',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestReviewComment.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -555,7 +585,8 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
     int? inReplyTo,
     PullsCreateReviewCommentRequestBodySubjectType? subjectType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('POST',
+  return (await sdkRequest<PullRequestReviewComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments',
@@ -573,11 +604,14 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
             'subject_type': SdkUtils.optional(subjectType)
           },
           operationId: 'pullsCreateReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -606,15 +640,16 @@ Future<PullRequestReviewComment> pullsCreateReviewComment(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [commentId] The unique identifier of the comment.
 /// [body] The text of the review comment.
-Future<PullRequestReviewComment>
-    pullsCreateReplyForReviewComment(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        required int commentId,
-        required String body,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewComment>('POST',
+Future<PullRequestReviewComment> pullsCreateReplyForReviewComment(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    required int commentId,
+    required String body,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestReviewComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/comments'
@@ -622,9 +657,12 @@ Future<PullRequestReviewComment>
           config: config,
           body: {'body': body},
           operationId: 'pullsCreateReplyForReviewComment',
-          fromJsonRaw: (value) => PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -656,14 +694,17 @@ Future<List<Commit>> pullsListCommits(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Commit>>('GET',
+  return (await sdkRequest<List<Commit>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/commits',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommits',
-          fromJsonRaw: (value) => (value as List).map((item) => Commit.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Commit.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -696,21 +737,25 @@ Future<List<DiffEntry>> pullsListFiles(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DiffEntry>>('GET',
+  return (await sdkRequest<List<DiffEntry>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/files',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListFiles',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DiffEntry.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DiffEntry.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -727,7 +772,8 @@ Future<void> pullsCheckIfMerged(ClientConfig config,
     required String repo,
     required int pullNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
@@ -766,7 +812,8 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
     String? sha,
     PullsMergeRequestBodyMergeMethod? mergeMethod,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeResult>('PUT',
+  return (await sdkRequest<PullRequestMergeResult>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge',
@@ -778,14 +825,20 @@ Future<PullRequestMergeResult> pullsMerge(ClientConfig config,
             'merge_method': SdkUtils.optional(mergeMethod)
           },
           operationId: 'pullsMerge',
-          fromJsonRaw: (value) => PullRequestMergeResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestMergeResult.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '405': (value) => PullsMergeStatus405Error.fromJson(value as Map<String, dynamic>),
-            '409': (value) => PullsMergeConflictError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '405': (value) => PullsMergeStatus405Error.fromJson(
+                value as Map<String, dynamic>),
+            '409': (value) =>
+                PullsMergeConflictError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -835,7 +888,8 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
     PullsMergeAsyncRequestBodyMergeAction? mergeAction,
     bool? bypassRules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeAsyncResult>('PUT',
+  return (await sdkRequest<PullRequestMergeAsyncResult>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async',
@@ -849,14 +903,20 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
             'bypass_rules': SdkUtils.optional(bypassRules)
           },
           operationId: 'pullsMergeAsync',
-          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) => PullRequestMergeAsyncResult.fromJson(
+                value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) => PullRequestMergeAsyncResult.fromJson(
+                value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -879,26 +939,28 @@ Future<PullRequestMergeAsyncResult> pullsMergeAsync(ClientConfig config,
 /// [pullNumber] The number that identifies the pull request.
 /// [uuid] The UUID of the asynchronous merge request, as returned when the
 ///   merge was requested.
-Future<PullRequestMergeAsyncResult>
-    pullsGetMergeAsyncResult(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        required String uuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestMergeAsyncResult>('GET',
+Future<PullRequestMergeAsyncResult> pullsGetMergeAsyncResult(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    required String uuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestMergeAsyncResult>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/merge-async'
               '/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'pullsGetMergeAsyncResult',
-          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestMergeAsyncResult.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -910,20 +972,22 @@ Future<PullRequestMergeAsyncResult>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [pullNumber] The number that identifies the pull request.
-Future<PullRequestReviewRequest>
-    pullsListRequestedReviewers(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReviewRequest>('GET',
+Future<PullRequestReviewRequest> pullsListRequestedReviewers(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestReviewRequest>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
               '/requested_reviewers',
           config: config,
           operationId: 'pullsListRequestedReviewers',
-          fromJsonRaw: (value) => PullRequestReviewRequest.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReviewRequest.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -949,7 +1013,8 @@ Future<PullRequestSimple> pullsRequestReviewers(ClientConfig config,
     List<String>? reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('POST',
+  return (await sdkRequest<PullRequestSimple>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
@@ -960,11 +1025,14 @@ Future<PullRequestSimple> pullsRequestReviewers(ClientConfig config,
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRequestReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -984,7 +1052,8 @@ Future<PullRequestSimple> pullsRemoveRequestedReviewers(ClientConfig config,
     required List<String> reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('DELETE',
+  return (await sdkRequest<PullRequestSimple>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
@@ -995,9 +1064,13 @@ Future<PullRequestSimple> pullsRemoveRequestedReviewers(ClientConfig config,
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRemoveRequestedReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1022,7 +1095,8 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
     List<String>? reviewers,
     List<String>? teamReviewers,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestSimple>('POST',
+  return (await sdkRequest<PullRequestSimple>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}'
@@ -1033,9 +1107,12 @@ Future<PullRequestSimple> pullsRerequestReviewers(ClientConfig config,
             'team_reviewers': SdkUtils.optional(teamReviewers)
           },
           operationId: 'pullsRerequestReviewers',
-          fromJsonRaw: (value) => PullRequestSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1066,16 +1143,18 @@ Future<List<PullRequestReview>> pullsListReviews(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestReview>>('GET',
+  return (await sdkRequest<List<PullRequestReview>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListReviews',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestReview.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PullRequestReview.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1129,7 +1208,8 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
     PullsCreateReviewRequestBodyEvent? event,
     List<PullsCreateReviewRequestBodyCommentsItem>? comments,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('POST',
+  return (await sdkRequest<PullRequestReview>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews',
@@ -1141,11 +1221,14 @@ Future<PullRequestReview> pullsCreateReview(ClientConfig config,
             'comments': SdkUtils.optional(comments)
           },
           operationId: 'pullsCreateReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1171,16 +1254,20 @@ Future<PullRequestReview> pullsGetReview(ClientConfig config,
     required int pullNumber,
     required int reviewId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('GET',
+  return (await sdkRequest<PullRequestReview>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
               '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsGetReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1207,7 +1294,8 @@ Future<PullRequestReview> pullsUpdateReview(ClientConfig config,
     required int reviewId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('PUT',
+  return (await sdkRequest<PullRequestReview>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
@@ -1215,9 +1303,13 @@ Future<PullRequestReview> pullsUpdateReview(ClientConfig config,
           config: config,
           body: {'body': body},
           operationId: 'pullsUpdateReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1242,19 +1334,22 @@ Future<PullRequestReview> pullsDeletePendingReview(ClientConfig config,
     required int pullNumber,
     required int reviewId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('DELETE',
+  return (await sdkRequest<PullRequestReview>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
               '/${SdkUtils.pathSegment('review_id', reviewId)}',
           config: config,
           operationId: 'pullsDeletePendingReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1287,7 +1382,8 @@ Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ReviewComment>>('GET',
+  return (await sdkRequest<List<ReviewComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
@@ -1295,11 +1391,14 @@ Future<List<ReviewComment>> pullsListCommentsForReview(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'pullsListCommentsForReview',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ReviewComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ReviewComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1333,7 +1432,8 @@ Future<PullRequestReview> pullsDismissReview(ClientConfig config,
     required String message,
     PullsDismissReviewRequestBodyEvent? event,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('PUT',
+  return (await sdkRequest<PullRequestReview>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
@@ -1341,11 +1441,14 @@ Future<PullRequestReview> pullsDismissReview(ClientConfig config,
           config: config,
           body: {'message': message, 'event': SdkUtils.optional(event)},
           operationId: 'pullsDismissReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1381,7 +1484,8 @@ Future<PullRequestReview> pullsSubmitReview(ClientConfig config,
     required PullsSubmitReviewRequestBodyEvent event,
     String? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestReview>('POST',
+  return (await sdkRequest<PullRequestReview>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/reviews'
@@ -1389,12 +1493,16 @@ Future<PullRequestReview> pullsSubmitReview(ClientConfig config,
           config: config,
           body: {'event': event, 'body': SdkUtils.optional(body)},
           operationId: 'pullsSubmitReview',
-          fromJsonRaw: (value) => PullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullRequestReview.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1420,18 +1528,22 @@ Future<PullsUpdateBranchResponse> pullsUpdateBranch(ClientConfig config,
     required int pullNumber,
     String? expectedHeadSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullsUpdateBranchResponse>('PUT',
+  return (await sdkRequest<PullsUpdateBranchResponse>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/update-branch',
           config: config,
           body: {'expected_head_sha': SdkUtils.optional(expectedHeadSha)},
           operationId: 'pullsUpdateBranch',
-          fromJsonRaw: (value) => PullsUpdateBranchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PullsUpdateBranchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1459,7 +1571,8 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestStackMinimal>>('GET',
+  return (await sdkRequest<List<PullRequestStackMinimal>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
@@ -1469,13 +1582,16 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
             'page': page
           },
           operationId: 'pullRequestStacksList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestStackMinimal.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PullRequestStackMinimal.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1488,25 +1604,30 @@ Future<List<PullRequestStackMinimal>> pullRequestStacksList(ClientConfig config,
 ///   not case sensitive.
 /// [pullRequests] An ordered list of pull request numbers forming the stack
 ///   from bottom to top.
-Future<PullRequestStacksCreateResponse>
-    pullRequestStacksCreate(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required List<int> pullRequests,
-        RequestOptions? requestOptions}) async {
+Future<PullRequestStacksCreateResponse> pullRequestStacksCreate(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required List<int> pullRequests,
+    RequestOptions? requestOptions}) async {
   validateItems('pull_requests', pullRequests, min: 2, max: 100);
 
-  return (await sdkRequest<PullRequestStacksCreateResponse>('POST',
+  return (await sdkRequest<PullRequestStacksCreateResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stacks',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksCreate',
-          fromJsonRaw: (value) => PullRequestStacksCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => PullRequestStacksCreateUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                PullRequestStacksCreateUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1522,15 +1643,19 @@ Future<PullRequestStacksGetResponse> pullRequestStacksGet(ClientConfig config,
     required String repo,
     required int stackNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestStacksGetResponse>('GET',
+  return (await sdkRequest<PullRequestStacksGetResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stacks'
               '/${SdkUtils.pathSegment('stack_number', stackNumber)}',
           config: config,
           operationId: 'pullRequestStacksGet',
-          fromJsonRaw: (value) => PullRequestStacksGetResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksGetResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1552,19 +1677,25 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateItems('pull_requests', pullRequests, min: 1, max: 100);
 
-  return (await sdkRequest<PullRequestStacksAddResponse>('POST',
+  return (await sdkRequest<PullRequestStacksAddResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stacks'
               '/${SdkUtils.pathSegment('stack_number', stackNumber)}/add',
           config: config,
           body: {'pull_requests': pullRequests},
           operationId: 'pullRequestStacksAdd',
-          fromJsonRaw: (value) => PullRequestStacksAddResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksAddResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => PullRequestStacksAddUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                PullRequestStacksAddUnprocessableEntityError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1577,24 +1708,27 @@ Future<PullRequestStacksAddResponse> pullRequestStacksAdd(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [stackNumber] The number that identifies the pull request stack.
-Future<PullRequestStacksUnstackResponse>
-    pullRequestStacksUnstack(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int stackNumber,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PullRequestStacksUnstackResponse>('POST',
+Future<PullRequestStacksUnstackResponse> pullRequestStacksUnstack(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int stackNumber,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PullRequestStacksUnstackResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stacks'
               '/${SdkUtils.pathSegment('stack_number', stackNumber)}/unstack',
           config: config,
           operationId: 'pullRequestStacksUnstack',
-          fromJsonRaw: (value) => PullRequestStacksUnstackResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PullRequestStacksUnstackResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -7,10 +7,13 @@ part of 'repos.dart';
 class CustomDeploymentRuleApp implements SdkJsonModel {
   /// The unique identifier of the deployment protection rule integration.
   final int id;
+
   /// The slugified name of the deployment protection rule integration.
   final String slug;
+
   /// The URL for the endpoint to get details about the app.
   final String integrationUrl;
+
   /// The node ID for the deployment protection rule integration.
   final String nodeId;
 
@@ -33,25 +36,33 @@ class CustomDeploymentRuleApp implements SdkJsonModel {
     Object? slug = sdkOmittedValue,
     Object? integrationUrl = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => CustomDeploymentRuleApp(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    integrationUrl: identical(integrationUrl, sdkOmittedValue) ? this.integrationUrl : integrationUrl as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      CustomDeploymentRuleApp(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        integrationUrl: identical(integrationUrl, sdkOmittedValue)
+            ? this.integrationUrl
+            : integrationUrl as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory CustomDeploymentRuleApp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomDeploymentRuleApp(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    integrationUrl: sdkRequired<String>(json['integration_url'] as String?, 'integration_url'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory CustomDeploymentRuleApp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomDeploymentRuleApp(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            integrationUrl: sdkRequired<String>(
+                json['integration_url'] as String?, 'integration_url'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'slug': slug,
-    'integration_url': integrationUrl,
-    'node_id': nodeId,
-  };
+        'id': id,
+        'slug': slug,
+        'integration_url': integrationUrl,
+        'node_id': nodeId,
+      };
 }

@@ -8,28 +8,36 @@ class WebhookSecurityAndAnalysisChangesFrom implements SdkJsonModel {
 
   const WebhookSecurityAndAnalysisChangesFrom({this.securityAndAnalysis});
 
-  WebhookSecurityAndAnalysisChangesFrom Function({SecurityAndAnalysis? securityAndAnalysis}) get copyWith => _copyWith;
+  WebhookSecurityAndAnalysisChangesFrom Function(
+      {SecurityAndAnalysis? securityAndAnalysis}) get copyWith => _copyWith;
 
-  WebhookSecurityAndAnalysisChangesFrom _copyWith({
-    Object? securityAndAnalysis = sdkOmittedValue
-  }) => WebhookSecurityAndAnalysisChangesFrom(
-    securityAndAnalysis: identical(
-      securityAndAnalysis,
-      sdkOmittedValue,
-    ) ? this.securityAndAnalysis : securityAndAnalysis as SecurityAndAnalysis?,
-  );
+  WebhookSecurityAndAnalysisChangesFrom _copyWith(
+          {Object? securityAndAnalysis = sdkOmittedValue}) =>
+      WebhookSecurityAndAnalysisChangesFrom(
+        securityAndAnalysis: identical(
+          securityAndAnalysis,
+          sdkOmittedValue,
+        )
+            ? this.securityAndAnalysis
+            : securityAndAnalysis as SecurityAndAnalysis?,
+      );
 
-  factory WebhookSecurityAndAnalysisChangesFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSecurityAndAnalysisChangesFrom(
-    securityAndAnalysis: json['security_and_analysis'] != null ? SecurityAndAnalysis.fromJson(
-      json['security_and_analysis'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookSecurityAndAnalysisChangesFrom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSecurityAndAnalysisChangesFrom(
+            securityAndAnalysis: json['security_and_analysis'] != null
+                ? SecurityAndAnalysis.fromJson(
+                    json['security_and_analysis'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (securityAndAnalysis case final value?) 'security_and_analysis': value.toJson(),
-  };
+        if (securityAndAnalysis case final value?)
+          'security_and_analysis': value.toJson(),
+      };
 }
 
 class WebhookSecurityAndAnalysisChanges implements SdkJsonModel {
@@ -37,41 +45,55 @@ class WebhookSecurityAndAnalysisChanges implements SdkJsonModel {
 
   const WebhookSecurityAndAnalysisChanges({this.from});
 
-  WebhookSecurityAndAnalysisChanges Function({WebhookSecurityAndAnalysisChangesFrom? from}) get copyWith => _copyWith;
+  WebhookSecurityAndAnalysisChanges Function(
+      {WebhookSecurityAndAnalysisChangesFrom? from}) get copyWith => _copyWith;
 
-  WebhookSecurityAndAnalysisChanges _copyWith({Object? from = sdkOmittedValue}) => WebhookSecurityAndAnalysisChanges(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookSecurityAndAnalysisChangesFrom?,
-  );
+  WebhookSecurityAndAnalysisChanges _copyWith(
+          {Object? from = sdkOmittedValue}) =>
+      WebhookSecurityAndAnalysisChanges(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhookSecurityAndAnalysisChangesFrom?,
+      );
 
-  factory WebhookSecurityAndAnalysisChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSecurityAndAnalysisChanges(
-    from: json['from'] != null
-      ? WebhookSecurityAndAnalysisChangesFrom.fromJson(json['from'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookSecurityAndAnalysisChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSecurityAndAnalysisChanges(
+            from: json['from'] != null
+                ? WebhookSecurityAndAnalysisChangesFrom.fromJson(
+                    json['from'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value.toJson(),
-  };
+        if (from case final value?) 'from': value.toJson(),
+      };
 }
 
 class WebhookSecurityAndAnalysis implements SdkJsonModel {
   final WebhookSecurityAndAnalysisChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// Full Repository
   final FullRepository repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -100,48 +122,73 @@ class WebhookSecurityAndAnalysis implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookSecurityAndAnalysis(
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookSecurityAndAnalysisChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as FullRepository,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookSecurityAndAnalysis(
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookSecurityAndAnalysisChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as FullRepository,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
-  factory WebhookSecurityAndAnalysis.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookSecurityAndAnalysis(
-    changes: sdkRequired<WebhookSecurityAndAnalysisChanges>(
-      json['changes'] != null
-        ? WebhookSecurityAndAnalysisChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<FullRepository>(
-      json['repository'] != null ? FullRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookSecurityAndAnalysis.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSecurityAndAnalysis(
+            changes: sdkRequired<WebhookSecurityAndAnalysisChanges>(
+              json['changes'] != null
+                  ? WebhookSecurityAndAnalysisChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<FullRepository>(
+              json['repository'] != null
+                  ? FullRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

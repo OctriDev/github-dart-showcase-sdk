@@ -7,9 +7,11 @@ class PullRequestEvent implements SdkJsonModel {
   final String action;
   final int number;
   final PullRequestMinimal pullRequest;
+
   /// A GitHub user.
   final SimpleUser? assignee;
   final List<SimpleUser>? assignees;
+
   /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
   final Label? label;
   final List<Label>? labels;
@@ -42,37 +44,65 @@ class PullRequestEvent implements SdkJsonModel {
     Object? assignees = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => PullRequestEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as PullRequestMinimal,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as SimpleUser?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as Label?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<Label>?,
-  );
+  }) =>
+      PullRequestEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as PullRequestMinimal,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as SimpleUser?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        label: identical(label, sdkOmittedValue) ? this.label : label as Label?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<Label>?,
+      );
 
-  factory PullRequestEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    pullRequest: sdkRequired<PullRequestMinimal>(
-      json['pull_request'] != null ? PullRequestMinimal.fromJson(json['pull_request'] as Map<String, dynamic>) : null,
-      'pull_request',
-    ),
-    assignee: json['assignee'] != null ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    label: json['label'] != null ? Label.fromJson(json['label'] as Map<String, dynamic>) : null,
-    labels: (json['labels'] as List?)?.map((e) => Label.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory PullRequestEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestEvent(
+            action: sdkRequired<String>(json['action'] as String?, 'action'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            pullRequest: sdkRequired<PullRequestMinimal>(
+              json['pull_request'] != null
+                  ? PullRequestMinimal.fromJson(
+                      json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            assignee: json['assignee'] != null
+                ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            label: json['label'] != null
+                ? Label.fromJson(json['label'] as Map<String, dynamic>)
+                : null,
+            labels: (json['labels'] as List?)
+                ?.map((e) => Label.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'number': number,
-    'pull_request': pullRequest.toJson(),
-    if (assignee case final value?) 'assignee': value.toJson(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    if (label case final value?) 'label': value.toJson(),
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-  };
+        'action': action,
+        'number': number,
+        'pull_request': pullRequest.toJson(),
+        if (assignee case final value?) 'assignee': value.toJson(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        if (label case final value?) 'label': value.toJson(),
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -7,15 +7,19 @@ part of 'inline.dart';
 class OrgsCreateWebhookRequestBody implements SdkJsonModel {
   /// Must be passed as "web".
   final String name;
+
   /// Key/value pairs to provide settings for this webhook.
   final OrgsCreateWebhookRequestBodyConfig config;
+
   /// Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. Set to
   /// `["*"]` to receive all possible events.
   final List<String>? events;
+
   /// Determines if notifications are sent when the webhook is triggered. Set to `true` to send notifications.
   final bool? active;
 
-  const OrgsCreateWebhookRequestBody({required this.name, required this.config, this.events, this.active});
+  const OrgsCreateWebhookRequestBody(
+      {required this.name, required this.config, this.events, this.active});
 
   OrgsCreateWebhookRequestBody Function({
     String name,
@@ -29,47 +33,59 @@ class OrgsCreateWebhookRequestBody implements SdkJsonModel {
     Object? config = sdkOmittedValue,
     Object? events = sdkOmittedValue,
     Object? active = sdkOmittedValue,
-  }) => OrgsCreateWebhookRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    config: identical(config, sdkOmittedValue) ? this.config : config as OrgsCreateWebhookRequestBodyConfig,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>?,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool?,
-  );
+  }) =>
+      OrgsCreateWebhookRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as OrgsCreateWebhookRequestBodyConfig,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>?,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool?,
+      );
 
   factory OrgsCreateWebhookRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCreateWebhookRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    config: sdkRequired<OrgsCreateWebhookRequestBodyConfig>(
-      json['config'] != null
-        ? OrgsCreateWebhookRequestBodyConfig.fromJson(json['config'] as Map<String, dynamic>)
-        : null,
-      'config',
-    ),
-    events: (json['events'] as List?)?.map((e) => e as String).toList(),
-    active: json['active'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          OrgsCreateWebhookRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            config: sdkRequired<OrgsCreateWebhookRequestBodyConfig>(
+              json['config'] != null
+                  ? OrgsCreateWebhookRequestBodyConfig.fromJson(
+                      json['config'] as Map<String, dynamic>)
+                  : null,
+              'config',
+            ),
+            events: (json['events'] as List?)?.map((e) => e as String).toList(),
+            active: json['active'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'config': config.toJson(),
-    if (events case final value?) 'events': value,
-    if (active case final value?) 'active': value,
-  };
+        'name': name,
+        'config': config.toJson(),
+        if (events case final value?) 'events': value,
+        if (active case final value?) 'active': value,
+      };
 }
 
 /// Key/value pairs to provide settings for this webhook.
 class OrgsUpdateWebhookRequestBodyConfig implements SdkJsonModel {
   /// The URL to which the payloads will be delivered.
   final String url;
+
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
+
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
   final WebhookConfigInsecureSsl? insecureSsl;
 
-  const OrgsUpdateWebhookRequestBodyConfig({required this.url, this.contentType, this.secret, this.insecureSsl});
+  const OrgsUpdateWebhookRequestBodyConfig(
+      {required this.url, this.contentType, this.secret, this.insecureSsl});
 
   OrgsUpdateWebhookRequestBodyConfig Function({
     String url,
@@ -83,40 +99,55 @@ class OrgsUpdateWebhookRequestBodyConfig implements SdkJsonModel {
     Object? contentType = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
     Object? insecureSsl = sdkOmittedValue,
-  }) => OrgsUpdateWebhookRequestBodyConfig(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as WebhookConfigInsecureSsl?,
-  );
+  }) =>
+      OrgsUpdateWebhookRequestBodyConfig(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as WebhookConfigInsecureSsl?,
+      );
 
-  factory OrgsUpdateWebhookRequestBodyConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsUpdateWebhookRequestBodyConfig(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    contentType: json['content_type'] as String?,
-    secret: json['secret'] as String?,
-    insecureSsl: json['insecure_ssl'] != null ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl']) : null,
-  ), json);
+  factory OrgsUpdateWebhookRequestBodyConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsUpdateWebhookRequestBodyConfig(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            contentType: json['content_type'] as String?,
+            secret: json['secret'] as String?,
+            insecureSsl: json['insecure_ssl'] != null
+                ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (contentType case final value?) 'content_type': value,
-    if (secret case final value?) 'secret': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
-  };
+        'url': url,
+        if (contentType case final value?) 'content_type': value,
+        if (secret case final value?) 'secret': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
+      };
 }
 
 class OrgsUpdateWebhookRequestBody implements SdkJsonModel {
   /// Key/value pairs to provide settings for this webhook.
   final OrgsUpdateWebhookRequestBodyConfig? config;
+
   /// Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for.
   final List<String>? events;
+
   /// Determines if notifications are sent when the webhook is triggered. Set to `true` to send notifications.
   final bool? active;
   final String? name;
 
-  const OrgsUpdateWebhookRequestBody({this.config, this.events, this.active, this.name});
+  const OrgsUpdateWebhookRequestBody(
+      {this.config, this.events, this.active, this.name});
 
   OrgsUpdateWebhookRequestBody Function({
     OrgsUpdateWebhookRequestBodyConfig? config,
@@ -130,43 +161,55 @@ class OrgsUpdateWebhookRequestBody implements SdkJsonModel {
     Object? events = sdkOmittedValue,
     Object? active = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => OrgsUpdateWebhookRequestBody(
-    config: identical(config, sdkOmittedValue) ? this.config : config as OrgsUpdateWebhookRequestBodyConfig?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>?,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      OrgsUpdateWebhookRequestBody(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as OrgsUpdateWebhookRequestBodyConfig?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>?,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory OrgsUpdateWebhookRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsUpdateWebhookRequestBody(
-    config: json['config'] != null
-      ? OrgsUpdateWebhookRequestBodyConfig.fromJson(json['config'] as Map<String, dynamic>)
-      : null,
-    events: (json['events'] as List?)?.map((e) => e as String).toList(),
-    active: json['active'] as bool?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          OrgsUpdateWebhookRequestBody(
+            config: json['config'] != null
+                ? OrgsUpdateWebhookRequestBodyConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+            events: (json['events'] as List?)?.map((e) => e as String).toList(),
+            active: json['active'] as bool?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (events case final value?) 'events': value,
-    if (active case final value?) 'active': value,
-    if (name case final value?) 'name': value,
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (events case final value?) 'events': value,
+        if (active case final value?) 'active': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class OrgsUpdateWebhookConfigForOrgRequestBody implements SdkJsonModel {
   /// The URL to which the payloads will be delivered.
   final String? url;
+
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
+
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
   final WebhookConfigInsecureSsl? insecureSsl;
 
-  const OrgsUpdateWebhookConfigForOrgRequestBody({this.url, this.contentType, this.secret, this.insecureSsl});
+  const OrgsUpdateWebhookConfigForOrgRequestBody(
+      {this.url, this.contentType, this.secret, this.insecureSsl});
 
   OrgsUpdateWebhookConfigForOrgRequestBody Function({
     String? url,
@@ -180,35 +223,48 @@ class OrgsUpdateWebhookConfigForOrgRequestBody implements SdkJsonModel {
     Object? contentType = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
     Object? insecureSsl = sdkOmittedValue,
-  }) => OrgsUpdateWebhookConfigForOrgRequestBody(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as WebhookConfigInsecureSsl?,
-  );
+  }) =>
+      OrgsUpdateWebhookConfigForOrgRequestBody(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as WebhookConfigInsecureSsl?,
+      );
 
-  factory OrgsUpdateWebhookConfigForOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsUpdateWebhookConfigForOrgRequestBody(
-    url: json['url'] as String?,
-    contentType: json['content_type'] as String?,
-    secret: json['secret'] as String?,
-    insecureSsl: json['insecure_ssl'] != null ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl']) : null,
-  ), json);
+  factory OrgsUpdateWebhookConfigForOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsUpdateWebhookConfigForOrgRequestBody(
+            url: json['url'] as String?,
+            contentType: json['content_type'] as String?,
+            secret: json['secret'] as String?,
+            insecureSsl: json['insecure_ssl'] != null
+                ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (contentType case final value?) 'content_type': value,
-    if (secret case final value?) 'secret': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
-  };
+        if (url case final value?) 'url': value,
+        if (contentType case final value?) 'content_type': value,
+        if (secret case final value?) 'secret': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
+      };
 }
 
 class OrgsListAppInstallationsResponse implements SdkJsonModel {
   final int totalCount;
   final List<Installation> installations;
 
-  const OrgsListAppInstallationsResponse({required this.totalCount, required this.installations});
+  const OrgsListAppInstallationsResponse(
+      {required this.totalCount, required this.installations});
 
   OrgsListAppInstallationsResponse Function({
     int totalCount,
@@ -218,33 +274,46 @@ class OrgsListAppInstallationsResponse implements SdkJsonModel {
   OrgsListAppInstallationsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? installations = sdkOmittedValue,
-  }) => OrgsListAppInstallationsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    installations: identical(installations, sdkOmittedValue) ? this.installations : installations as List<Installation>,
-  );
+  }) =>
+      OrgsListAppInstallationsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        installations: identical(installations, sdkOmittedValue)
+            ? this.installations
+            : installations as List<Installation>,
+      );
 
-  factory OrgsListAppInstallationsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsListAppInstallationsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    installations: sdkRequired<List<Installation>>(
-      (json['installations'] as List?)?.map((e) => Installation.fromJson(e as Map<String, dynamic>)).toList(),
-      'installations',
-    ),
-  ), json);
+  factory OrgsListAppInstallationsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsListAppInstallationsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            installations: sdkRequired<List<Installation>>(
+              (json['installations'] as List?)
+                  ?.map((e) => Installation.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'installations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'installations': installations.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'installations': installations.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OrgsCreateInvitationRequestBody implements SdkJsonModel {
   /// **Required unless you provide `email`**. GitHub user ID for the person you are inviting.
   final int? inviteeId;
+
   /// **Required unless you provide `invitee_id`**. Email address of the person you are inviting, which can be an
   /// existing GitHub user.
   final String? email;
+
   /// The role for the new member.
   ///  * `admin` - Organization owners with full administrative rights to the organization and complete access to all
   ///    repositories and teams.
@@ -255,10 +324,12 @@ class OrgsCreateInvitationRequestBody implements SdkJsonModel {
   ///  * `reinstate` - The previous role assigned to the invitee before they were removed from your organization. Can
   ///    be one of the roles listed above. Only works if the invitee was previously part of your organization.
   final OrgsCreateInvitationRequestBodyRole? role;
+
   /// Specify IDs for the teams you want to invite new members to.
   final List<int>? teamIds;
 
-  const OrgsCreateInvitationRequestBody({this.inviteeId, this.email, this.role, this.teamIds});
+  const OrgsCreateInvitationRequestBody(
+      {this.inviteeId, this.email, this.role, this.teamIds});
 
   OrgsCreateInvitationRequestBody Function({
     int? inviteeId,
@@ -272,28 +343,43 @@ class OrgsCreateInvitationRequestBody implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? role = sdkOmittedValue,
     Object? teamIds = sdkOmittedValue,
-  }) => OrgsCreateInvitationRequestBody(
-    inviteeId: identical(inviteeId, sdkOmittedValue) ? this.inviteeId : inviteeId as int?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as OrgsCreateInvitationRequestBodyRole?,
-    teamIds: identical(teamIds, sdkOmittedValue) ? this.teamIds : teamIds as List<int>?,
-  );
+  }) =>
+      OrgsCreateInvitationRequestBody(
+        inviteeId: identical(inviteeId, sdkOmittedValue)
+            ? this.inviteeId
+            : inviteeId as int?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as OrgsCreateInvitationRequestBodyRole?,
+        teamIds: identical(teamIds, sdkOmittedValue)
+            ? this.teamIds
+            : teamIds as List<int>?,
+      );
 
   factory OrgsCreateInvitationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCreateInvitationRequestBody(
-    inviteeId: (json['invitee_id'] as num?)?.toInt(),
-    email: json['email'] as String?,
-    role: json['role'] != null ? OrgsCreateInvitationRequestBodyRole.fromJson(json['role'] as String) : null,
-    teamIds: (json['team_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+      sdkKeepRawJson(
+          OrgsCreateInvitationRequestBody(
+            inviteeId: (json['invitee_id'] as num?)?.toInt(),
+            email: json['email'] as String?,
+            role: json['role'] != null
+                ? OrgsCreateInvitationRequestBodyRole.fromJson(
+                    json['role'] as String)
+                : null,
+            teamIds: (json['team_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (inviteeId case final value?) 'invitee_id': value,
-    if (email case final value?) 'email': value,
-    if (role case final value?) 'role': value.toJson(),
-    if (teamIds case final value?) 'team_ids': value,
-  };
+        if (inviteeId case final value?) 'invitee_id': value,
+        if (email case final value?) 'email': value,
+        if (role case final value?) 'role': value.toJson(),
+        if (teamIds case final value?) 'team_ids': value,
+      };
 }
 
 class OrgsSetMembershipForUserRequestBody implements SdkJsonModel {
@@ -304,79 +390,108 @@ class OrgsSetMembershipForUserRequestBody implements SdkJsonModel {
 
   const OrgsSetMembershipForUserRequestBody({this.role});
 
-  OrgsSetMembershipForUserRequestBody Function({
-    OrgsSetMembershipForUserRequestBodyRole? role
-  }) get copyWith => _copyWith;
+  OrgsSetMembershipForUserRequestBody Function(
+          {OrgsSetMembershipForUserRequestBodyRole? role})
+      get copyWith => _copyWith;
 
   OrgsSetMembershipForUserRequestBody _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => OrgsSetMembershipForUserRequestBody(
-    role: identical(role, sdkOmittedValue) ? this.role : role as OrgsSetMembershipForUserRequestBodyRole?,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      OrgsSetMembershipForUserRequestBody(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as OrgsSetMembershipForUserRequestBodyRole?,
+      );
 
-  factory OrgsSetMembershipForUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsSetMembershipForUserRequestBody(
-    role: json['role'] != null ? OrgsSetMembershipForUserRequestBodyRole.fromJson(json['role'] as String) : null,
-  ), json);
+  factory OrgsSetMembershipForUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsSetMembershipForUserRequestBody(
+            role: json['role'] != null
+                ? OrgsSetMembershipForUserRequestBodyRole.fromJson(
+                    json['role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value.toJson(),
-  };
+        if (role case final value?) 'role': value.toJson(),
+      };
 }
 
 class OrgsListOrgRolesResponse implements SdkJsonModel {
   /// The total number of organization roles available to the organization.
   final int? totalCount;
+
   /// The list of organization roles available to the organization.
   final List<OrganizationRole>? roles;
 
   const OrgsListOrgRolesResponse({this.totalCount, this.roles});
 
-  OrgsListOrgRolesResponse Function({int? totalCount, List<OrganizationRole>? roles}) get copyWith => _copyWith;
+  OrgsListOrgRolesResponse Function(
+      {int? totalCount,
+      List<OrganizationRole>? roles}) get copyWith => _copyWith;
 
   OrgsListOrgRolesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? roles = sdkOmittedValue,
-  }) => OrgsListOrgRolesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    roles: identical(roles, sdkOmittedValue) ? this.roles : roles as List<OrganizationRole>?,
-  );
+  }) =>
+      OrgsListOrgRolesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        roles: identical(roles, sdkOmittedValue)
+            ? this.roles
+            : roles as List<OrganizationRole>?,
+      );
 
-  factory OrgsListOrgRolesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrgsListOrgRolesResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    roles: (json['roles'] as List?)?.map((e) => OrganizationRole.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OrgsListOrgRolesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsListOrgRolesResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            roles: (json['roles'] as List?)
+                ?.map(
+                    (e) => OrganizationRole.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (roles case final value?) 'roles': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (roles case final value?)
+          'roles': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class OrgsConvertMemberToOutsideCollaboratorRequestBody implements SdkJsonModel {
+class OrgsConvertMemberToOutsideCollaboratorRequestBody
+    implements SdkJsonModel {
   /// When set to `true`, the request will be performed asynchronously. Returns a 202 status code when the job is
   /// successfully queued.
   final bool? async_;
 
   const OrgsConvertMemberToOutsideCollaboratorRequestBody({this.async_});
 
-  OrgsConvertMemberToOutsideCollaboratorRequestBody Function({bool? async_}) get copyWith => _copyWith;
+  OrgsConvertMemberToOutsideCollaboratorRequestBody Function({bool? async_})
+      get copyWith => _copyWith;
 
   OrgsConvertMemberToOutsideCollaboratorRequestBody _copyWith(
-    {Object? async_ = sdkOmittedValue}
-  ) => OrgsConvertMemberToOutsideCollaboratorRequestBody(
-    async_: identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
-  );
+          {Object? async_ = sdkOmittedValue}) =>
+      OrgsConvertMemberToOutsideCollaboratorRequestBody(
+        async_:
+            identical(async_, sdkOmittedValue) ? this.async_ : async_ as bool?,
+      );
 
-  factory OrgsConvertMemberToOutsideCollaboratorRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsConvertMemberToOutsideCollaboratorRequestBody(
-    async_: json['async'] as bool?,
-  ), json);
+  factory OrgsConvertMemberToOutsideCollaboratorRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsConvertMemberToOutsideCollaboratorRequestBody(
+            async_: json['async'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (async_ case final value?) 'async': value,
-  };
+        if (async_ case final value?) 'async': value,
+      };
 }

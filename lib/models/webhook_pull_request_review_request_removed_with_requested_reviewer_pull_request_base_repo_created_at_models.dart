@@ -3,31 +3,38 @@
 
 part of 'webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo_created_at.dart';
 
-sealed class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt();
-  factory WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt.fromJson(Object? json) {
+  factory WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt.fromJson(
+      Object? json) {
     if (json is String) {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtString(json);
+      return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtString(
+          json);
     }
     if (json is num) {
-      return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtInt(json.toInt());
+      return WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtInt(
+          json.toInt());
     }
     throw FormatException(
-      "No variant matched for WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt"
-    );
+        "No variant matched for WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtInt
-  extends WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
   final int value;
-  const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtString
-  extends WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
   final String value;
-  const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

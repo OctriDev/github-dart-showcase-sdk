@@ -9,9 +9,12 @@ sealed class CopilotSpaceOwner extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CopilotSpaceOwner>(json, [
         () => CopilotSpaceOwnerSimpleUser(SimpleUser.fromJson(json)),
-        () => CopilotSpaceOwnerOrganizationSimple(OrganizationSimple.fromJson(json)),
+        () => CopilotSpaceOwnerOrganizationSimple(
+            OrganizationSimple.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for CopilotSpaceOwner");
   }
@@ -20,11 +23,13 @@ sealed class CopilotSpaceOwner extends SdkUnion {
 final class CopilotSpaceOwnerSimpleUser extends CopilotSpaceOwner {
   final SimpleUser value;
   const CopilotSpaceOwnerSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CopilotSpaceOwnerOrganizationSimple extends CopilotSpaceOwner {
   final OrganizationSimple value;
   const CopilotSpaceOwnerOrganizationSimple(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

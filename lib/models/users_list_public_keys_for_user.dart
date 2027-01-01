@@ -10,34 +10,43 @@ class KeySimple implements SdkJsonModel {
   final String? createdAt;
   final String? lastUsed;
 
-  const KeySimple({required this.id, required this.key, this.createdAt, this.lastUsed});
+  const KeySimple(
+      {required this.id, required this.key, this.createdAt, this.lastUsed});
 
-  KeySimple Function({int id, String key, String? createdAt, String? lastUsed}) get copyWith => _copyWith;
+  KeySimple Function({int id, String key, String? createdAt, String? lastUsed})
+      get copyWith => _copyWith;
 
   KeySimple _copyWith({
     Object? id = sdkOmittedValue,
     Object? key = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? lastUsed = sdkOmittedValue,
-  }) => KeySimple(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    lastUsed: identical(lastUsed, sdkOmittedValue) ? this.lastUsed : lastUsed as String?,
-  );
+  }) =>
+      KeySimple(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        lastUsed: identical(lastUsed, sdkOmittedValue)
+            ? this.lastUsed
+            : lastUsed as String?,
+      );
 
-  factory KeySimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeySimple(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    createdAt: json['created_at'] as String?,
-    lastUsed: json['last_used'] as String?,
-  ), json);
+  factory KeySimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeySimple(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        createdAt: json['created_at'] as String?,
+        lastUsed: json['last_used'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'key': key,
-    if (createdAt case final value?) 'created_at': value,
-    if (lastUsed case final value?) 'last_used': value,
-  };
+        'id': id,
+        'key': key,
+        if (createdAt case final value?) 'created_at': value,
+        if (lastUsed case final value?) 'last_used': value,
+      };
 }

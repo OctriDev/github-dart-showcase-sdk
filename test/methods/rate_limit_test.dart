@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/methods/rate_limit.dart' as rate_limit_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,7 +17,8 @@ void main() {
 
     test('rateLimitGet answers 404 with its declared error body', () async {
       final example = MethodExample('rateLimitGet', '404');
-      await example.expectError(404, () => rate_limit_methods.rateLimitGet(config));
+      await example.expectError(
+          404, () => rate_limit_methods.rateLimitGet(config));
     });
   });
 }

@@ -7,22 +7,31 @@ part of 'copilot_spaces.dart';
 class CopilotSpaceResourcesAttributesItemMetadata implements SdkJsonModel {
   /// Repository ID for repository or file resources.
   final int? repositoryId;
+
   /// File path for file resources.
   final String? filePath;
+
   /// Text content for free text resources.
   final String? text;
+
   /// Name for the resource.
   final String? name;
+
   /// Issue or PR number.
   final int? number;
+
   /// Chat attachment ID for uploaded files or media.
   final int? copilotChatAttachmentId;
+
   /// Media type for media content resources.
   final String? mediaType;
+
   /// URL for media content resources.
   final String? url;
+
   /// Height for media content resources.
   final int? height;
+
   /// Width for media content resources.
   final int? width;
 
@@ -63,62 +72,83 @@ class CopilotSpaceResourcesAttributesItemMetadata implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? height = sdkOmittedValue,
     Object? width = sdkOmittedValue,
-  }) => CopilotSpaceResourcesAttributesItemMetadata(
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    filePath: identical(filePath, sdkOmittedValue) ? this.filePath : filePath as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int?,
-    copilotChatAttachmentId: identical(
-      copilotChatAttachmentId,
-      sdkOmittedValue,
-    ) ? this.copilotChatAttachmentId : copilotChatAttachmentId as int?,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    height: identical(height, sdkOmittedValue) ? this.height : height as int?,
-    width: identical(width, sdkOmittedValue) ? this.width : width as int?,
-  );
+  }) =>
+      CopilotSpaceResourcesAttributesItemMetadata(
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        filePath: identical(filePath, sdkOmittedValue)
+            ? this.filePath
+            : filePath as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int?,
+        copilotChatAttachmentId: identical(
+          copilotChatAttachmentId,
+          sdkOmittedValue,
+        )
+            ? this.copilotChatAttachmentId
+            : copilotChatAttachmentId as int?,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        height:
+            identical(height, sdkOmittedValue) ? this.height : height as int?,
+        width: identical(width, sdkOmittedValue) ? this.width : width as int?,
+      );
 
-  factory CopilotSpaceResourcesAttributesItemMetadata.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpaceResourcesAttributesItemMetadata(
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    filePath: json['file_path'] as String?,
-    text: json['text'] as String?,
-    name: json['name'] as String?,
-    number: (json['number'] as num?)?.toInt(),
-    copilotChatAttachmentId: (json['copilot_chat_attachment_id'] as num?)?.toInt(),
-    mediaType: json['media_type'] as String?,
-    url: json['url'] as String?,
-    height: (json['height'] as num?)?.toInt(),
-    width: (json['width'] as num?)?.toInt(),
-  ), json);
+  factory CopilotSpaceResourcesAttributesItemMetadata.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpaceResourcesAttributesItemMetadata(
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            filePath: json['file_path'] as String?,
+            text: json['text'] as String?,
+            name: json['name'] as String?,
+            number: (json['number'] as num?)?.toInt(),
+            copilotChatAttachmentId:
+                (json['copilot_chat_attachment_id'] as num?)?.toInt(),
+            mediaType: json['media_type'] as String?,
+            url: json['url'] as String?,
+            height: (json['height'] as num?)?.toInt(),
+            width: (json['width'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositoryId case final value?) 'repository_id': value,
-    if (filePath case final value?) 'file_path': value,
-    if (text case final value?) 'text': value,
-    if (name case final value?) 'name': value,
-    if (number case final value?) 'number': value,
-    if (copilotChatAttachmentId case final value?) 'copilot_chat_attachment_id': value,
-    if (mediaType case final value?) 'media_type': value,
-    if (url case final value?) 'url': value,
-    if (height case final value?) 'height': value,
-    if (width case final value?) 'width': value,
-  };
+        if (repositoryId case final value?) 'repository_id': value,
+        if (filePath case final value?) 'file_path': value,
+        if (text case final value?) 'text': value,
+        if (name case final value?) 'name': value,
+        if (number case final value?) 'number': value,
+        if (copilotChatAttachmentId case final value?)
+          'copilot_chat_attachment_id': value,
+        if (mediaType case final value?) 'media_type': value,
+        if (url case final value?) 'url': value,
+        if (height case final value?) 'height': value,
+        if (width case final value?) 'width': value,
+      };
 }
 
 class CopilotSpaceResourcesAttributesItem implements SdkJsonModel {
   /// The unique identifier of the resource.
   final int? id;
+
   /// The type of resource.
   final CopilotSpaceResourcesAttributesItemResourceType? resourceType;
+
   /// The unique identifier of the chat attachment for uploaded files or media content.
   final int? copilotChatAttachmentId;
+
   /// The date and time the resource was created.
   final String? createdAt;
+
   /// The date and time the resource was last updated.
   final String? updatedAt;
+
   /// Metadata specific to the resource type.
   final CopilotSpaceResourcesAttributesItemMetadata? metadata;
 
@@ -147,79 +177,109 @@ class CopilotSpaceResourcesAttributesItem implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CopilotSpaceResourcesAttributesItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as CopilotSpaceResourcesAttributesItemResourceType?,
-    copilotChatAttachmentId: identical(
-      copilotChatAttachmentId,
-      sdkOmittedValue,
-    ) ? this.copilotChatAttachmentId : copilotChatAttachmentId as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    metadata: identical(
-      metadata,
-      sdkOmittedValue,
-    ) ? this.metadata : metadata as CopilotSpaceResourcesAttributesItemMetadata?,
-  );
+  }) =>
+      CopilotSpaceResourcesAttributesItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType as CopilotSpaceResourcesAttributesItemResourceType?,
+        copilotChatAttachmentId: identical(
+          copilotChatAttachmentId,
+          sdkOmittedValue,
+        )
+            ? this.copilotChatAttachmentId
+            : copilotChatAttachmentId as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        metadata: identical(
+          metadata,
+          sdkOmittedValue,
+        )
+            ? this.metadata
+            : metadata as CopilotSpaceResourcesAttributesItemMetadata?,
+      );
 
-  factory CopilotSpaceResourcesAttributesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSpaceResourcesAttributesItem(
-    id: (json['id'] as num?)?.toInt(),
-    resourceType: json['resource_type'] != null
-      ? CopilotSpaceResourcesAttributesItemResourceType.fromJson(json['resource_type'] as String)
-      : null,
-    copilotChatAttachmentId: (json['copilot_chat_attachment_id'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    metadata: json['metadata'] != null ? CopilotSpaceResourcesAttributesItemMetadata.fromJson(
-      json['metadata'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CopilotSpaceResourcesAttributesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpaceResourcesAttributesItem(
+            id: (json['id'] as num?)?.toInt(),
+            resourceType: json['resource_type'] != null
+                ? CopilotSpaceResourcesAttributesItemResourceType.fromJson(
+                    json['resource_type'] as String)
+                : null,
+            copilotChatAttachmentId:
+                (json['copilot_chat_attachment_id'] as num?)?.toInt(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            metadata: json['metadata'] != null
+                ? CopilotSpaceResourcesAttributesItemMetadata.fromJson(
+                    json['metadata'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (resourceType case final value?) 'resource_type': value.toJson(),
-    if (copilotChatAttachmentId case final value?) 'copilot_chat_attachment_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (metadata case final value?) 'metadata': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (resourceType case final value?) 'resource_type': value.toJson(),
+        if (copilotChatAttachmentId case final value?)
+          'copilot_chat_attachment_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (metadata case final value?) 'metadata': value.toJson(),
+      };
 }
 
 /// A GitHub Copilot Space represents an interactive AI workspace where users can ask questions and get assistance.
 class CopilotSpace implements SdkJsonModel {
   /// The unique identifier of the space.
   final int id;
+
   /// The number that identifies the space within its owner.
   final int number;
+
   /// The display name of the space.
   final String name;
+
   /// A description of the space.
   final String? description;
+
   /// General instructions for the Copilot Space.
   final String? generalInstructions;
+
   /// The base role that determines default permissions.
   /// - `no_access`: No default access
   /// - `reader`: Default read permissions
   /// - `writer`: Default write permissions (organization spaces only)
   /// - `admin`: Default admin permissions (organization spaces only)
   final CopilotSpaceBaseRole baseRole;
+
   /// The user or organization that owns this space.
   final CopilotSpaceOwner owner;
+
   /// A GitHub user.
   final SimpleUser creator;
+
   /// The date and time the space was created.
   final String createdAt;
+
   /// The date and time the space was last updated.
   final String updatedAt;
+
   /// The HTML URL of the space.
   final String htmlUrl;
+
   /// The API URL of the space.
   final String apiUrl;
+
   /// Resources attached to the space.
   final List<CopilotSpaceResourcesAttributesItem>? resourcesAttributes;
 
@@ -269,69 +329,103 @@ class CopilotSpace implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? apiUrl = sdkOmittedValue,
     Object? resourcesAttributes = sdkOmittedValue,
-  }) => CopilotSpace(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    generalInstructions: identical(
-      generalInstructions,
-      sdkOmittedValue,
-    ) ? this.generalInstructions : generalInstructions as String?,
-    baseRole: identical(baseRole, sdkOmittedValue) ? this.baseRole : baseRole as CopilotSpaceBaseRole,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as CopilotSpaceOwner,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as SimpleUser,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    apiUrl: identical(apiUrl, sdkOmittedValue) ? this.apiUrl : apiUrl as String,
-    resourcesAttributes: identical(
-      resourcesAttributes,
-      sdkOmittedValue,
-    ) ? this.resourcesAttributes : resourcesAttributes as List<CopilotSpaceResourcesAttributesItem>?,
-  );
+  }) =>
+      CopilotSpace(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        generalInstructions: identical(
+          generalInstructions,
+          sdkOmittedValue,
+        )
+            ? this.generalInstructions
+            : generalInstructions as String?,
+        baseRole: identical(baseRole, sdkOmittedValue)
+            ? this.baseRole
+            : baseRole as CopilotSpaceBaseRole,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as CopilotSpaceOwner,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as SimpleUser,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        apiUrl:
+            identical(apiUrl, sdkOmittedValue) ? this.apiUrl : apiUrl as String,
+        resourcesAttributes: identical(
+          resourcesAttributes,
+          sdkOmittedValue,
+        )
+            ? this.resourcesAttributes
+            : resourcesAttributes as List<CopilotSpaceResourcesAttributesItem>?,
+      );
 
-  factory CopilotSpace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CopilotSpace(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    generalInstructions: json['general_instructions'] as String?,
-    baseRole: sdkRequired<CopilotSpaceBaseRole>(
-      json['base_role'] != null ? CopilotSpaceBaseRole.fromJson(json['base_role'] as String) : null,
-      'base_role',
-    ),
-    owner: sdkRequired<CopilotSpaceOwner>(
-      json['owner'] != null ? CopilotSpaceOwner.fromJson(json['owner']) : null,
-      'owner',
-    ),
-    creator: sdkRequired<SimpleUser>(
-      json['creator'] != null ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-      'creator',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    apiUrl: sdkRequired<String>(json['api_url'] as String?, 'api_url'),
-    resourcesAttributes: (json['resources_attributes'] as List?)?.map(
-      (e) => CopilotSpaceResourcesAttributesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CopilotSpace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CopilotSpace(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description: json['description'] as String?,
+        generalInstructions: json['general_instructions'] as String?,
+        baseRole: sdkRequired<CopilotSpaceBaseRole>(
+          json['base_role'] != null
+              ? CopilotSpaceBaseRole.fromJson(json['base_role'] as String)
+              : null,
+          'base_role',
+        ),
+        owner: sdkRequired<CopilotSpaceOwner>(
+          json['owner'] != null
+              ? CopilotSpaceOwner.fromJson(json['owner'])
+              : null,
+          'owner',
+        ),
+        creator: sdkRequired<SimpleUser>(
+          json['creator'] != null
+              ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>)
+              : null,
+          'creator',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        apiUrl: sdkRequired<String>(json['api_url'] as String?, 'api_url'),
+        resourcesAttributes: (json['resources_attributes'] as List?)
+            ?.map((e) => CopilotSpaceResourcesAttributesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (generalInstructions case final value?) 'general_instructions': value,
-    'base_role': baseRole.toJson(),
-    'owner': owner.toJson(),
-    'creator': creator.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'html_url': htmlUrl,
-    'api_url': apiUrl,
-    if (resourcesAttributes case final value?) 'resources_attributes': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (generalInstructions case final value?)
+          'general_instructions': value,
+        'base_role': baseRole.toJson(),
+        'owner': owner.toJson(),
+        'creator': creator.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'html_url': htmlUrl,
+        'api_url': apiUrl,
+        if (resourcesAttributes case final value?)
+          'resources_attributes': value.map((item) => item.toJson()).toList(),
+      };
 }

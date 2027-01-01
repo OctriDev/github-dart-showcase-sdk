@@ -31,11 +31,13 @@ Future<List<BaseGist>> gistsList(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage, 'page': page},
           operationId: 'gistsList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => BaseGist.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => BaseGist.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -60,12 +62,16 @@ Future<GistSimple> gistsCreate(ClientConfig config,
             'public': SdkUtils.optional(public)
           },
           operationId: 'gistsCreate',
-          fromJsonRaw: (value) => GistSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -96,13 +102,15 @@ Future<List<BaseGist>> gistsListPublic(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage, 'page': page},
           operationId: 'gistsListPublic',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => BaseGist.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => BaseGist.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -134,13 +142,15 @@ Future<List<BaseGist>> gistsListStarred(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage, 'page': page},
           operationId: 'gistsListStarred',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => BaseGist.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => BaseGist.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -157,12 +167,13 @@ Future<GistSimple> gistsGet(ClientConfig config,
           'GET', '/gists/${SdkUtils.pathSegment('gist_id', gistId)}',
           config: config,
           operationId: 'gistsGet',
-          fromJsonRaw: (value) => GistSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => ForbiddenGist.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => ForbiddenGist.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -193,11 +204,14 @@ Future<GistSimple> gistsUpdate(ClientConfig config,
             'files': SdkUtils.optional(files)
           },
           operationId: 'gistsUpdate',
-          fromJsonRaw: (value) => GistSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -215,9 +229,9 @@ Future<void> gistsDelete(ClientConfig config,
           operationId: 'gistsDelete',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -243,13 +257,15 @@ Future<List<GistComment>> gistsListComments(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'gistsListComments',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => GistComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GistComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -272,11 +288,14 @@ Future<GistComment> gistsCreateComment(ClientConfig config,
           config: config,
           body: {'body': body},
           operationId: 'gistsCreateComment',
-          fromJsonRaw: (value) => GistComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -292,17 +311,19 @@ Future<GistComment> gistsGetComment(ClientConfig config,
     {required String gistId,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GistComment>('GET',
+  return (await sdkRequest<GistComment>(
+          'GET',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'gistsGetComment',
-          fromJsonRaw: (value) => GistComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => ForbiddenGist.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => ForbiddenGist.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -321,15 +342,19 @@ Future<GistComment> gistsUpdateComment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateLength('body', body, max: 65535);
 
-  return (await sdkRequest<GistComment>('PATCH',
+  return (await sdkRequest<GistComment>(
+          'PATCH',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'gistsUpdateComment',
-          fromJsonRaw: (value) => GistComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -342,7 +367,8 @@ Future<void> gistsDeleteComment(ClientConfig config,
     {required String gistId,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
@@ -350,9 +376,9 @@ Future<void> gistsDeleteComment(ClientConfig config,
           operationId: 'gistsDeleteComment',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -376,13 +402,15 @@ Future<List<GistCommit>> gistsListCommits(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'gistsListCommits',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => GistCommit.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GistCommit.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -406,13 +434,15 @@ Future<List<GistSimple>> gistsListForks(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'gistsListForks',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => GistSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GistSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -427,13 +457,15 @@ Future<BaseGist> gistsFork(ClientConfig config,
           'POST', '/gists/${SdkUtils.pathSegment('gist_id', gistId)}/forks',
           config: config,
           operationId: 'gistsFork',
-          fromJsonRaw: (value) => BaseGist.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BaseGist.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -449,7 +481,9 @@ Future<void> gistsCheckIsStarred(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'gistsCheckIsStarred',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -466,9 +500,9 @@ Future<void> gistsStar(ClientConfig config,
           operationId: 'gistsStar',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -485,9 +519,9 @@ Future<void> gistsUnstar(ClientConfig config,
           operationId: 'gistsUnstar',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -505,18 +539,21 @@ Future<GistSimple> gistsGetRevision(ClientConfig config,
     {required String gistId,
     required String sha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GistSimple>('GET',
+  return (await sdkRequest<GistSimple>(
+          'GET',
           '/gists/${SdkUtils.pathSegment('gist_id', gistId)}'
               '/${SdkUtils.pathSegment('sha', sha)}',
           config: config,
           operationId: 'gistsGetRevision',
-          fromJsonRaw: (value) => GistSimple.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GistSimple.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -550,10 +587,13 @@ Future<List<BaseGist>> gistsListForUser(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage, 'page': page},
           operationId: 'gistsListForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => BaseGist.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => BaseGist.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

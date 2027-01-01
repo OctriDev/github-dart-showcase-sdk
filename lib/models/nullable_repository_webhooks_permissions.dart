@@ -32,34 +32,42 @@ class NullableRepositoryWebhooksPermissions implements SdkJsonModel {
     Object? triage = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
-  }) => NullableRepositoryWebhooksPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-  );
+  }) =>
+      NullableRepositoryWebhooksPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+      );
 
-  factory NullableRepositoryWebhooksPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableRepositoryWebhooksPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-  ), json);
+  factory NullableRepositoryWebhooksPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableRepositoryWebhooksPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-  };
+        'admin': admin,
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+      };
 }
 
-class NullableRepositoryWebhooksTemplateRepositoryOwner implements SdkJsonModel {
+class NullableRepositoryWebhooksTemplateRepositoryOwner
+    implements SdkJsonModel {
   final String? login;
   final int? id;
   final String? nodeId;
@@ -140,82 +148,116 @@ class NullableRepositoryWebhooksTemplateRepositoryOwner implements SdkJsonModel 
     Object? receivedEventsUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? siteAdmin = sdkOmittedValue,
-  }) => NullableRepositoryWebhooksTemplateRepositoryOwner(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-  );
+  }) =>
+      NullableRepositoryWebhooksTemplateRepositoryOwner(
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+      );
 
-  factory NullableRepositoryWebhooksTemplateRepositoryOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableRepositoryWebhooksTemplateRepositoryOwner(
-    login: json['login'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    avatarUrl: json['avatar_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    type: json['type'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-  ), json);
+  factory NullableRepositoryWebhooksTemplateRepositoryOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableRepositoryWebhooksTemplateRepositoryOwner(
+            login: json['login'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            avatarUrl: json['avatar_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            type: json['type'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (type case final value?) 'type': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-  };
+        if (login case final value?) 'login': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (type case final value?) 'type': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+      };
 }
 
-class NullableRepositoryWebhooksTemplateRepositoryPermissions implements SdkJsonModel {
+class NullableRepositoryWebhooksTemplateRepositoryPermissions
+    implements SdkJsonModel {
   final bool? admin;
   final bool? maintain;
   final bool? push;
@@ -244,29 +286,36 @@ class NullableRepositoryWebhooksTemplateRepositoryPermissions implements SdkJson
     Object? push = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
-  }) => NullableRepositoryWebhooksTemplateRepositoryPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
-  );
+  }) =>
+      NullableRepositoryWebhooksTemplateRepositoryPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
+      );
 
-  factory NullableRepositoryWebhooksTemplateRepositoryPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableRepositoryWebhooksTemplateRepositoryPermissions(
-    admin: json['admin'] as bool?,
-    maintain: json['maintain'] as bool?,
-    push: json['push'] as bool?,
-    triage: json['triage'] as bool?,
-    pull: json['pull'] as bool?,
-  ), json);
+  factory NullableRepositoryWebhooksTemplateRepositoryPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableRepositoryWebhooksTemplateRepositoryPermissions(
+            admin: json['admin'] as bool?,
+            maintain: json['maintain'] as bool?,
+            push: json['push'] as bool?,
+            triage: json['triage'] as bool?,
+            pull: json['pull'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (admin case final value?) 'admin': value,
-    if (maintain case final value?) 'maintain': value,
-    if (push case final value?) 'push': value,
-    if (triage case final value?) 'triage': value,
-    if (pull case final value?) 'pull': value,
-  };
+        if (admin case final value?) 'admin': value,
+        if (maintain case final value?) 'maintain': value,
+        if (push case final value?) 'push': value,
+        if (triage case final value?) 'triage': value,
+        if (pull case final value?) 'pull': value,
+      };
 }

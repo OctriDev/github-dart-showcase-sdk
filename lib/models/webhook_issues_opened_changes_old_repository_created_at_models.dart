@@ -5,23 +5,31 @@ part of 'webhook_issues_opened_changes_old_repository_created_at.dart';
 
 sealed class WebhookIssuesOpenedChangesOldRepositoryCreatedAt extends SdkUnion {
   const WebhookIssuesOpenedChangesOldRepositoryCreatedAt();
-  factory WebhookIssuesOpenedChangesOldRepositoryCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookIssuesOpenedChangesOldRepositoryCreatedAtString(json); }
-    if (json is num) { return WebhookIssuesOpenedChangesOldRepositoryCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookIssuesOpenedChangesOldRepositoryCreatedAt");
+  factory WebhookIssuesOpenedChangesOldRepositoryCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookIssuesOpenedChangesOldRepositoryCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookIssuesOpenedChangesOldRepositoryCreatedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookIssuesOpenedChangesOldRepositoryCreatedAt");
   }
 }
 
 final class WebhookIssuesOpenedChangesOldRepositoryCreatedAtInt
-  extends WebhookIssuesOpenedChangesOldRepositoryCreatedAt {
+    extends WebhookIssuesOpenedChangesOldRepositoryCreatedAt {
   final int value;
   const WebhookIssuesOpenedChangesOldRepositoryCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookIssuesOpenedChangesOldRepositoryCreatedAtString
-  extends WebhookIssuesOpenedChangesOldRepositoryCreatedAt {
+    extends WebhookIssuesOpenedChangesOldRepositoryCreatedAt {
   final String value;
   const WebhookIssuesOpenedChangesOldRepositoryCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -5,11 +5,14 @@ part of 'activity.dart';
 
 class IssuesEvent implements SdkJsonModel {
   final String action;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue issue;
+
   /// A GitHub user.
   final SimpleUser? assignee;
   final List<SimpleUser>? assignees;
+
   /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
   final Label? label;
   final List<Label>? labels;
@@ -39,34 +42,56 @@ class IssuesEvent implements SdkJsonModel {
     Object? assignees = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => IssuesEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as SimpleUser?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as Label?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<Label>?,
-  );
+  }) =>
+      IssuesEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as SimpleUser?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        label: identical(label, sdkOmittedValue) ? this.label : label as Label?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<Label>?,
+      );
 
-  factory IssuesEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssuesEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    issue: sdkRequired<Issue>(
-      json['issue'] != null ? Issue.fromJson(json['issue'] as Map<String, dynamic>) : null,
-      'issue',
-    ),
-    assignee: json['assignee'] != null ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    label: json['label'] != null ? Label.fromJson(json['label'] as Map<String, dynamic>) : null,
-    labels: (json['labels'] as List?)?.map((e) => Label.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory IssuesEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssuesEvent(
+        action: sdkRequired<String>(json['action'] as String?, 'action'),
+        issue: sdkRequired<Issue>(
+          json['issue'] != null
+              ? Issue.fromJson(json['issue'] as Map<String, dynamic>)
+              : null,
+          'issue',
+        ),
+        assignee: json['assignee'] != null
+            ? SimpleUser.fromJson(json['assignee'] as Map<String, dynamic>)
+            : null,
+        assignees: (json['assignees'] as List?)
+            ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        label: json['label'] != null
+            ? Label.fromJson(json['label'] as Map<String, dynamic>)
+            : null,
+        labels: (json['labels'] as List?)
+            ?.map((e) => Label.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'issue': issue.toJson(),
-    if (assignee case final value?) 'assignee': value.toJson(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    if (label case final value?) 'label': value.toJson(),
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-  };
+        'action': action,
+        'issue': issue.toJson(),
+        if (assignee case final value?) 'assignee': value.toJson(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        if (label case final value?) 'label': value.toJson(),
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+      };
 }

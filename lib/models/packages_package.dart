@@ -7,16 +7,20 @@ part of 'packages.dart';
 class Package implements SdkJsonModel {
   /// Unique identifier of the package.
   final int id;
+
   /// The name of the package.
   final String name;
   final PackagePackageType packageType;
   final String url;
   final String htmlUrl;
+
   /// The number of versions of the package.
   final int versionCount;
   final PackageVisibility visibility;
+
   /// A GitHub user.
   final NullableSimpleUser? owner;
+
   /// Minimal Repository
   final NullableMinimalRepository? repository;
   final String createdAt;
@@ -62,51 +66,82 @@ class Package implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Package(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    packageType: identical(packageType, sdkOmittedValue) ? this.packageType : packageType as PackagePackageType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    versionCount: identical(versionCount, sdkOmittedValue) ? this.versionCount : versionCount as int,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as PackageVisibility,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as NullableSimpleUser?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as NullableMinimalRepository?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      Package(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        packageType: identical(packageType, sdkOmittedValue)
+            ? this.packageType
+            : packageType as PackagePackageType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        versionCount: identical(versionCount, sdkOmittedValue)
+            ? this.versionCount
+            : versionCount as int,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as PackageVisibility,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as NullableSimpleUser?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as NullableMinimalRepository?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory Package.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Package(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    packageType: sdkRequired<PackagePackageType>(json['package_type'] != null ? PackagePackageType.fromJson(json['package_type'] as String) : null, 'package_type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    versionCount: sdkRequired<int>((json['version_count'] as num?)?.toInt(), 'version_count'),
-    visibility: sdkRequired<PackageVisibility>(
-      json['visibility'] != null ? PackageVisibility.fromJson(json['visibility'] as String) : null,
-      'visibility',
-    ),
-    owner: json['owner'] != null ? NullableSimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-    repository: json['repository'] != null ? NullableMinimalRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory Package.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Package(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        packageType: sdkRequired<PackagePackageType>(
+            json['package_type'] != null
+                ? PackagePackageType.fromJson(json['package_type'] as String)
+                : null,
+            'package_type'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        versionCount: sdkRequired<int>(
+            (json['version_count'] as num?)?.toInt(), 'version_count'),
+        visibility: sdkRequired<PackageVisibility>(
+          json['visibility'] != null
+              ? PackageVisibility.fromJson(json['visibility'] as String)
+              : null,
+          'visibility',
+        ),
+        owner: json['owner'] != null
+            ? NullableSimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+            : null,
+        repository: json['repository'] != null
+            ? NullableMinimalRepository.fromJson(
+                json['repository'] as Map<String, dynamic>)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'package_type': packageType.toJson(),
-    'url': url,
-    'html_url': htmlUrl,
-    'version_count': versionCount,
-    'visibility': visibility.toJson(),
-    if (owner case final value?) 'owner': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'name': name,
+        'package_type': packageType.toJson(),
+        'url': url,
+        'html_url': htmlUrl,
+        'version_count': versionCount,
+        'visibility': visibility.toJson(),
+        if (owner case final value?) 'owner': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

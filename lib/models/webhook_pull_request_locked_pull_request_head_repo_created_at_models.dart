@@ -3,25 +3,35 @@
 
 part of 'webhook_pull_request_locked_pull_request_head_repo_created_at.dart';
 
-sealed class WebhookPullRequestLockedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestLockedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestLockedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestLockedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestLockedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestLockedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestLockedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestLockedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestLockedPullRequestHeadRepoCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestLockedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestLockedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestLockedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestLockedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestLockedPullRequestHeadRepoCreatedAt {
   final int value;
   const WebhookPullRequestLockedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestLockedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestLockedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestLockedPullRequestHeadRepoCreatedAt {
   final String value;
   const WebhookPullRequestLockedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -3,100 +3,129 @@
 
 part of 'copilot.dart';
 
-class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch implements SdkJsonModel {
+class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch
+    implements SdkJsonModel {
   final List<String> ifAnyMatch;
 
-  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch({required this.ifAnyMatch});
+  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch(
+      {required this.ifAnyMatch});
 
-  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch Function(
-    {List<String> ifAnyMatch}
-  ) get copyWith => _copyWith;
+  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch
+      Function({List<String> ifAnyMatch}) get copyWith => _copyWith;
 
-  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch _copyWith(
-    {Object? ifAnyMatch = sdkOmittedValue}
-  ) => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch(
-    ifAnyMatch: identical(ifAnyMatch, sdkOmittedValue) ? this.ifAnyMatch : ifAnyMatch as List<String>,
-  );
+  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch
+      _copyWith({Object? ifAnyMatch = sdkOmittedValue}) =>
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch(
+            ifAnyMatch: identical(ifAnyMatch, sdkOmittedValue)
+                ? this.ifAnyMatch
+                : ifAnyMatch as List<String>,
+          );
 
-  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch(
-    ifAnyMatch: sdkRequired<List<String>>(
-      (json['ifAnyMatch'] as List?)?.map((e) => e as String).toList(),
-      'ifAnyMatch',
-    ),
-  ), json);
+  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch(
+            ifAnyMatch: sdkRequired<List<String>>(
+              (json['ifAnyMatch'] as List?)?.map((e) => e as String).toList(),
+              'ifAnyMatch',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ifAnyMatch': ifAnyMatch,
-  };
+        'ifAnyMatch': ifAnyMatch,
+      };
 }
 
-class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch implements SdkJsonModel {
+class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch
+    implements SdkJsonModel {
   final List<String> ifNoneMatch;
 
-  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch({required this.ifNoneMatch});
+  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch(
+      {required this.ifNoneMatch});
 
-  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch Function(
-    {List<String> ifNoneMatch}
-  ) get copyWith => _copyWith;
+  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch
+      Function({List<String> ifNoneMatch}) get copyWith => _copyWith;
 
-  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch _copyWith(
-    {Object? ifNoneMatch = sdkOmittedValue}
-  ) => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch(
-    ifNoneMatch: identical(ifNoneMatch, sdkOmittedValue) ? this.ifNoneMatch : ifNoneMatch as List<String>,
-  );
+  CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch
+      _copyWith({Object? ifNoneMatch = sdkOmittedValue}) =>
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch(
+            ifNoneMatch: identical(ifNoneMatch, sdkOmittedValue)
+                ? this.ifNoneMatch
+                : ifNoneMatch as List<String>,
+          );
 
-  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch(
-    ifNoneMatch: sdkRequired<List<String>>(
-      (json['ifNoneMatch'] as List?)?.map((e) => e as String).toList(),
-      'ifNoneMatch',
-    ),
-  ), json);
+  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch(
+            ifNoneMatch: sdkRequired<List<String>>(
+              (json['ifNoneMatch'] as List?)?.map((e) => e as String).toList(),
+              'ifNoneMatch',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ifNoneMatch': ifNoneMatch,
-  };
+        'ifNoneMatch': ifNoneMatch,
+      };
 }
 
-sealed class CopilotSetCopilotContentExclusionForOrganizationBodyValueItem extends SdkUnion {
+sealed class CopilotSetCopilotContentExclusionForOrganizationBodyValueItem
+    extends SdkUnion {
   const CopilotSetCopilotContentExclusionForOrganizationBodyValueItem();
-  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItem.fromJson(Object? json) {
-    if (json is String) { return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString(json); }
-    if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>(json, [
-        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(
-          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch.fromJson(json)
-        ),
-        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(
-          CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch.fromJson(json)
-        ),
-      ]);
-      if (closest != null) { return closest; }
+  factory CopilotSetCopilotContentExclusionForOrganizationBodyValueItem.fromJson(
+      Object? json) {
+    if (json is String) {
+      return CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString(
+          json);
     }
-    throw FormatException("No variant matched for CopilotSetCopilotContentExclusionForOrganizationBodyValueItem");
+    if (json is Map<String, dynamic>) {
+      final closest = sdkClosestMember<
+          CopilotSetCopilotContentExclusionForOrganizationBodyValueItem>(json, [
+        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(
+            CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch
+                .fromJson(json)),
+        () => CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(
+            CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch
+                .fromJson(json)),
+      ]);
+      if (closest != null) {
+        return closest;
+      }
+    }
+    throw FormatException(
+        "No variant matched for CopilotSetCopilotContentExclusionForOrganizationBodyValueItem");
   }
 }
 
 final class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString
-  extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
+    extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
   final String value;
-  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString(this.value);
-  @override Object? toJson() => value;
+  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel
-  extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
-  final CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch value;
-  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
+  final CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatch
+      value;
+  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfAnyMatchModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel
-  extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
-  final CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch value;
-  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends CopilotSetCopilotContentExclusionForOrganizationBodyValueItem {
+  final CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatch
+      value;
+  const CopilotSetCopilotContentExclusionForOrganizationBodyValueItemWithIfNoneMatchModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -3,41 +3,51 @@
 
 part of 'webhook_registry_package_published_registry_package_package_version_nuget_metadata_item_id.dart';
 
-sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId extends SdkUnion {
+sealed class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId
+    extends SdkUnion {
   const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId();
-  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId.fromJson(Object? json) {
+  factory WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId.fromJson(
+      Object? json) {
     if (json is String) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdString(json);
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdString(
+          json);
     }
     if (json is num) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdInt(json.toInt());
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdInt(
+          json.toInt());
     }
     if (json is Map) {
-      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdMap(Map<String, Object?>.from(json));
+      return WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdMap(
+          Map<String, Object?>.from(json));
     }
     throw FormatException(
-      "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId"
-    );
+        "No variant matched for WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId");
   }
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdString
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
   final String value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdString(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdMap
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
   final Map<String, Object?> value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdMap(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdMap(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdInt
-  extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
+    extends WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId {
   final int value;
-  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemIdInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

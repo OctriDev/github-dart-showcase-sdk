@@ -9,43 +9,53 @@ class ActionsForkPrContributorApproval implements SdkJsonModel {
 
   const ActionsForkPrContributorApproval({required this.approvalPolicy});
 
-  ActionsForkPrContributorApproval Function({
-    ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy
-  }) get copyWith => _copyWith;
+  ActionsForkPrContributorApproval Function(
+          {ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy})
+      get copyWith => _copyWith;
 
-  ActionsForkPrContributorApproval _copyWith({
-    Object? approvalPolicy = sdkOmittedValue
-  }) => ActionsForkPrContributorApproval(
-    approvalPolicy: identical(
-      approvalPolicy,
-      sdkOmittedValue,
-    ) ? this.approvalPolicy : approvalPolicy as ActionsForkPrContributorApprovalApprovalPolicy,
-  );
+  ActionsForkPrContributorApproval _copyWith(
+          {Object? approvalPolicy = sdkOmittedValue}) =>
+      ActionsForkPrContributorApproval(
+        approvalPolicy: identical(
+          approvalPolicy,
+          sdkOmittedValue,
+        )
+            ? this.approvalPolicy
+            : approvalPolicy as ActionsForkPrContributorApprovalApprovalPolicy,
+      );
 
-  factory ActionsForkPrContributorApproval.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsForkPrContributorApproval(
-    approvalPolicy: sdkRequired<ActionsForkPrContributorApprovalApprovalPolicy>(
-      json['approval_policy'] != null
-        ? ActionsForkPrContributorApprovalApprovalPolicy.fromJson(json['approval_policy'] as String)
-        : null,
-      'approval_policy',
-    ),
-  ), json);
+  factory ActionsForkPrContributorApproval.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsForkPrContributorApproval(
+            approvalPolicy:
+                sdkRequired<ActionsForkPrContributorApprovalApprovalPolicy>(
+              json['approval_policy'] != null
+                  ? ActionsForkPrContributorApprovalApprovalPolicy.fromJson(
+                      json['approval_policy'] as String)
+                  : null,
+              'approval_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'approval_policy': approvalPolicy.toJson(),
-  };
+        'approval_policy': approvalPolicy.toJson(),
+      };
 }
 
 class ActionsForkPrWorkflowsPrivateRepos implements SdkJsonModel {
   /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
   final bool runWorkflowsFromForkPullRequests;
+
   /// Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow triggered
   /// by a fork pull request.
   final bool sendWriteTokensToWorkflows;
+
   /// Whether to make secrets and variables available to workflows triggered by pull requests from forks.
   final bool sendSecretsAndVariables;
+
   /// Whether workflows triggered by pull requests from forks require approval from a repository administrator to run.
   final bool requireApprovalForForkPrWorkflows;
 
@@ -68,62 +78,79 @@ class ActionsForkPrWorkflowsPrivateRepos implements SdkJsonModel {
     Object? sendWriteTokensToWorkflows = sdkOmittedValue,
     Object? sendSecretsAndVariables = sdkOmittedValue,
     Object? requireApprovalForForkPrWorkflows = sdkOmittedValue,
-  }) => ActionsForkPrWorkflowsPrivateRepos(
-    runWorkflowsFromForkPullRequests: identical(
-      runWorkflowsFromForkPullRequests,
-      sdkOmittedValue,
-    ) ? this.runWorkflowsFromForkPullRequests : runWorkflowsFromForkPullRequests as bool,
-    sendWriteTokensToWorkflows: identical(
-      sendWriteTokensToWorkflows,
-      sdkOmittedValue,
-    ) ? this.sendWriteTokensToWorkflows : sendWriteTokensToWorkflows as bool,
-    sendSecretsAndVariables: identical(
-      sendSecretsAndVariables,
-      sdkOmittedValue,
-    ) ? this.sendSecretsAndVariables : sendSecretsAndVariables as bool,
-    requireApprovalForForkPrWorkflows: identical(
-      requireApprovalForForkPrWorkflows,
-      sdkOmittedValue,
-    ) ? this.requireApprovalForForkPrWorkflows : requireApprovalForForkPrWorkflows as bool,
-  );
+  }) =>
+      ActionsForkPrWorkflowsPrivateRepos(
+        runWorkflowsFromForkPullRequests: identical(
+          runWorkflowsFromForkPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.runWorkflowsFromForkPullRequests
+            : runWorkflowsFromForkPullRequests as bool,
+        sendWriteTokensToWorkflows: identical(
+          sendWriteTokensToWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.sendWriteTokensToWorkflows
+            : sendWriteTokensToWorkflows as bool,
+        sendSecretsAndVariables: identical(
+          sendSecretsAndVariables,
+          sdkOmittedValue,
+        )
+            ? this.sendSecretsAndVariables
+            : sendSecretsAndVariables as bool,
+        requireApprovalForForkPrWorkflows: identical(
+          requireApprovalForForkPrWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.requireApprovalForForkPrWorkflows
+            : requireApprovalForForkPrWorkflows as bool,
+      );
 
-  factory ActionsForkPrWorkflowsPrivateRepos.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsForkPrWorkflowsPrivateRepos(
-    runWorkflowsFromForkPullRequests: sdkRequired<bool>(
-      json['run_workflows_from_fork_pull_requests'] as bool?,
-      'run_workflows_from_fork_pull_requests',
-    ),
-    sendWriteTokensToWorkflows: sdkRequired<bool>(
-      json['send_write_tokens_to_workflows'] as bool?,
-      'send_write_tokens_to_workflows',
-    ),
-    sendSecretsAndVariables: sdkRequired<bool>(
-      json['send_secrets_and_variables'] as bool?,
-      'send_secrets_and_variables',
-    ),
-    requireApprovalForForkPrWorkflows: sdkRequired<bool>(
-      json['require_approval_for_fork_pr_workflows'] as bool?,
-      'require_approval_for_fork_pr_workflows',
-    ),
-  ), json);
+  factory ActionsForkPrWorkflowsPrivateRepos.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsForkPrWorkflowsPrivateRepos(
+            runWorkflowsFromForkPullRequests: sdkRequired<bool>(
+              json['run_workflows_from_fork_pull_requests'] as bool?,
+              'run_workflows_from_fork_pull_requests',
+            ),
+            sendWriteTokensToWorkflows: sdkRequired<bool>(
+              json['send_write_tokens_to_workflows'] as bool?,
+              'send_write_tokens_to_workflows',
+            ),
+            sendSecretsAndVariables: sdkRequired<bool>(
+              json['send_secrets_and_variables'] as bool?,
+              'send_secrets_and_variables',
+            ),
+            requireApprovalForForkPrWorkflows: sdkRequired<bool>(
+              json['require_approval_for_fork_pr_workflows'] as bool?,
+              'require_approval_for_fork_pr_workflows',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
-    'send_write_tokens_to_workflows': sendWriteTokensToWorkflows,
-    'send_secrets_and_variables': sendSecretsAndVariables,
-    'require_approval_for_fork_pr_workflows': requireApprovalForForkPrWorkflows,
-  };
+        'run_workflows_from_fork_pull_requests':
+            runWorkflowsFromForkPullRequests,
+        'send_write_tokens_to_workflows': sendWriteTokensToWorkflows,
+        'send_secrets_and_variables': sendSecretsAndVariables,
+        'require_approval_for_fork_pr_workflows':
+            requireApprovalForForkPrWorkflows,
+      };
 }
 
 class ActionsForkPrWorkflowsPrivateReposRequest implements SdkJsonModel {
   /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
   final bool runWorkflowsFromForkPullRequests;
+
   /// Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow triggered
   /// by a fork pull request.
   final bool? sendWriteTokensToWorkflows;
+
   /// Whether to make secrets and variables available to workflows triggered by pull requests from forks.
   final bool? sendSecretsAndVariables;
+
   /// Whether workflows triggered by pull requests from forks require approval from a repository administrator to run.
   final bool? requireApprovalForForkPrWorkflows;
 
@@ -146,41 +173,60 @@ class ActionsForkPrWorkflowsPrivateReposRequest implements SdkJsonModel {
     Object? sendWriteTokensToWorkflows = sdkOmittedValue,
     Object? sendSecretsAndVariables = sdkOmittedValue,
     Object? requireApprovalForForkPrWorkflows = sdkOmittedValue,
-  }) => ActionsForkPrWorkflowsPrivateReposRequest(
-    runWorkflowsFromForkPullRequests: identical(
-      runWorkflowsFromForkPullRequests,
-      sdkOmittedValue,
-    ) ? this.runWorkflowsFromForkPullRequests : runWorkflowsFromForkPullRequests as bool,
-    sendWriteTokensToWorkflows: identical(
-      sendWriteTokensToWorkflows,
-      sdkOmittedValue,
-    ) ? this.sendWriteTokensToWorkflows : sendWriteTokensToWorkflows as bool?,
-    sendSecretsAndVariables: identical(
-      sendSecretsAndVariables,
-      sdkOmittedValue,
-    ) ? this.sendSecretsAndVariables : sendSecretsAndVariables as bool?,
-    requireApprovalForForkPrWorkflows: identical(
-      requireApprovalForForkPrWorkflows,
-      sdkOmittedValue,
-    ) ? this.requireApprovalForForkPrWorkflows : requireApprovalForForkPrWorkflows as bool?,
-  );
+  }) =>
+      ActionsForkPrWorkflowsPrivateReposRequest(
+        runWorkflowsFromForkPullRequests: identical(
+          runWorkflowsFromForkPullRequests,
+          sdkOmittedValue,
+        )
+            ? this.runWorkflowsFromForkPullRequests
+            : runWorkflowsFromForkPullRequests as bool,
+        sendWriteTokensToWorkflows: identical(
+          sendWriteTokensToWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.sendWriteTokensToWorkflows
+            : sendWriteTokensToWorkflows as bool?,
+        sendSecretsAndVariables: identical(
+          sendSecretsAndVariables,
+          sdkOmittedValue,
+        )
+            ? this.sendSecretsAndVariables
+            : sendSecretsAndVariables as bool?,
+        requireApprovalForForkPrWorkflows: identical(
+          requireApprovalForForkPrWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.requireApprovalForForkPrWorkflows
+            : requireApprovalForForkPrWorkflows as bool?,
+      );
 
-  factory ActionsForkPrWorkflowsPrivateReposRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsForkPrWorkflowsPrivateReposRequest(
-    runWorkflowsFromForkPullRequests: sdkRequired<bool>(
-      json['run_workflows_from_fork_pull_requests'] as bool?,
-      'run_workflows_from_fork_pull_requests',
-    ),
-    sendWriteTokensToWorkflows: json['send_write_tokens_to_workflows'] as bool?,
-    sendSecretsAndVariables: json['send_secrets_and_variables'] as bool?,
-    requireApprovalForForkPrWorkflows: json['require_approval_for_fork_pr_workflows'] as bool?,
-  ), json);
+  factory ActionsForkPrWorkflowsPrivateReposRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsForkPrWorkflowsPrivateReposRequest(
+            runWorkflowsFromForkPullRequests: sdkRequired<bool>(
+              json['run_workflows_from_fork_pull_requests'] as bool?,
+              'run_workflows_from_fork_pull_requests',
+            ),
+            sendWriteTokensToWorkflows:
+                json['send_write_tokens_to_workflows'] as bool?,
+            sendSecretsAndVariables:
+                json['send_secrets_and_variables'] as bool?,
+            requireApprovalForForkPrWorkflows:
+                json['require_approval_for_fork_pr_workflows'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'run_workflows_from_fork_pull_requests': runWorkflowsFromForkPullRequests,
-    if (sendWriteTokensToWorkflows case final value?) 'send_write_tokens_to_workflows': value,
-    if (sendSecretsAndVariables case final value?) 'send_secrets_and_variables': value,
-    if (requireApprovalForForkPrWorkflows case final value?) 'require_approval_for_fork_pr_workflows': value,
-  };
+        'run_workflows_from_fork_pull_requests':
+            runWorkflowsFromForkPullRequests,
+        if (sendWriteTokensToWorkflows case final value?)
+          'send_write_tokens_to_workflows': value,
+        if (sendSecretsAndVariables case final value?)
+          'send_secrets_and_variables': value,
+        if (requireApprovalForForkPrWorkflows case final value?)
+          'require_approval_for_fork_pr_workflows': value,
+      };
 }

@@ -3,84 +3,114 @@
 
 part of 'shared_repository.dart';
 
-class RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty implements SdkJsonModel {
+class RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+    implements SdkJsonModel {
   /// The repository properties and values to include. All of these properties must match for the condition to pass.
   final List<RepositoryRulesetConditionsRepositoryPropertySpec>? include;
+
   /// The repository properties and values to exclude. The condition will not pass if any of these properties match.
   final List<RepositoryRulesetConditionsRepositoryPropertySpec>? exclude;
 
-  const RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty({this.include, this.exclude});
+  const RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
+      {this.include, this.exclude});
 
-  RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty Function({
+  RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+      Function({
     List<RepositoryRulesetConditionsRepositoryPropertySpec>? include,
     List<RepositoryRulesetConditionsRepositoryPropertySpec>? exclude,
   }) get copyWith => _copyWith;
 
-  RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty _copyWith({
+  RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+      _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
-    include: identical(
-      include,
-      sdkOmittedValue,
-    ) ? this.include : include as List<RepositoryRulesetConditionsRepositoryPropertySpec>?,
-    exclude: identical(
-      exclude,
-      sdkOmittedValue,
-    ) ? this.exclude : exclude as List<RepositoryRulesetConditionsRepositoryPropertySpec>?,
-  );
+  }) =>
+          RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
+            include: identical(
+              include,
+              sdkOmittedValue,
+            )
+                ? this.include
+                : include
+                    as List<RepositoryRulesetConditionsRepositoryPropertySpec>?,
+            exclude: identical(
+              exclude,
+              sdkOmittedValue,
+            )
+                ? this.exclude
+                : exclude
+                    as List<RepositoryRulesetConditionsRepositoryPropertySpec>?,
+          );
 
-  factory RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
-    include: (json['include'] as List?)?.map(
-      (e) => RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    exclude: (json['exclude'] as List?)?.map(
-      (e) => RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty(
+            include: (json['include'] as List?)
+                ?.map((e) =>
+                    RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            exclude: (json['exclude'] as List?)
+                ?.map((e) =>
+                    RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (include case final value?) 'include': value.map((item) => item.toJson()).toList(),
-    if (exclude case final value?) 'exclude': value.map((item) => item.toJson()).toList(),
-  };
+        if (include case final value?)
+          'include': value.map((item) => item.toJson()).toList(),
+        if (exclude case final value?)
+          'exclude': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Parameters for a repository property condition
-class RepositoryRulesetConditionsRepositoryPropertyTarget implements SdkJsonModel {
-  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
+class RepositoryRulesetConditionsRepositoryPropertyTarget
+    implements SdkJsonModel {
+  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+      repositoryProperty;
 
-  const RepositoryRulesetConditionsRepositoryPropertyTarget({required this.repositoryProperty});
+  const RepositoryRulesetConditionsRepositoryPropertyTarget(
+      {required this.repositoryProperty});
 
-  RepositoryRulesetConditionsRepositoryPropertyTarget Function({
-    RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty
-  }) get copyWith => _copyWith;
+  RepositoryRulesetConditionsRepositoryPropertyTarget Function(
+      {RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+          repositoryProperty}) get copyWith => _copyWith;
 
-  RepositoryRulesetConditionsRepositoryPropertyTarget _copyWith({
-    Object? repositoryProperty = sdkOmittedValue
-  }) => RepositoryRulesetConditionsRepositoryPropertyTarget(
-    repositoryProperty: identical(
-      repositoryProperty,
-      sdkOmittedValue,
-    )
-      ? this.repositoryProperty
-      : repositoryProperty as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-  );
+  RepositoryRulesetConditionsRepositoryPropertyTarget _copyWith(
+          {Object? repositoryProperty = sdkOmittedValue}) =>
+      RepositoryRulesetConditionsRepositoryPropertyTarget(
+        repositoryProperty: identical(
+          repositoryProperty,
+          sdkOmittedValue,
+        )
+            ? this.repositoryProperty
+            : repositoryProperty
+                as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryPropertyTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryPropertyTarget(
-    repositoryProperty: sdkRequired<RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
-      json['repository_property'] != null
-        ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty.fromJson(
-        json['repository_property'] as Map<String, dynamic>
-      ) : null,
-      'repository_property',
-    ),
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryPropertyTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryPropertyTarget(
+            repositoryProperty: sdkRequired<
+                RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
+              json['repository_property'] != null
+                  ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+                      .fromJson(
+                          json['repository_property'] as Map<String, dynamic>)
+                  : null,
+              'repository_property',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_property': repositoryProperty.toJson(),
-  };
+        'repository_property': repositoryProperty.toJson(),
+      };
 }

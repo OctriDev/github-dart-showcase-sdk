@@ -6,70 +6,85 @@ part of 'repository_rule_params.dart';
 /// Require a fresh authentication before a pull request can be merged.
 class RepositoryRuleParamsProofOfPresence implements SdkJsonModel {
   /// The level of authentication required before a pull request can be merged.
-  final RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel requiredAuthenticationLevel;
+  final RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel
+      requiredAuthenticationLevel;
 
-  const RepositoryRuleParamsProofOfPresence({required this.requiredAuthenticationLevel});
+  const RepositoryRuleParamsProofOfPresence(
+      {required this.requiredAuthenticationLevel});
 
-  RepositoryRuleParamsProofOfPresence Function({
-    RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel requiredAuthenticationLevel
-  }) get copyWith => _copyWith;
+  RepositoryRuleParamsProofOfPresence Function(
+      {RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel
+          requiredAuthenticationLevel}) get copyWith => _copyWith;
 
-  RepositoryRuleParamsProofOfPresence _copyWith({
-    Object? requiredAuthenticationLevel = sdkOmittedValue
-  }) => RepositoryRuleParamsProofOfPresence(
-    requiredAuthenticationLevel: identical(
-      requiredAuthenticationLevel,
-      sdkOmittedValue,
-    )
-      ? this.requiredAuthenticationLevel
-      : requiredAuthenticationLevel as RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel,
-  );
+  RepositoryRuleParamsProofOfPresence _copyWith(
+          {Object? requiredAuthenticationLevel = sdkOmittedValue}) =>
+      RepositoryRuleParamsProofOfPresence(
+        requiredAuthenticationLevel: identical(
+          requiredAuthenticationLevel,
+          sdkOmittedValue,
+        )
+            ? this.requiredAuthenticationLevel
+            : requiredAuthenticationLevel
+                as RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel,
+      );
 
-  factory RepositoryRuleParamsProofOfPresence.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsProofOfPresence(
-    requiredAuthenticationLevel: sdkRequired<RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel>(
-      json['required_authentication_level'] != null
-        ? RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel.fromJson(
-        json['required_authentication_level'] as String
-      ) : null,
-      'required_authentication_level',
-    ),
-  ), json);
+  factory RepositoryRuleParamsProofOfPresence.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsProofOfPresence(
+            requiredAuthenticationLevel: sdkRequired<
+                RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel>(
+              json['required_authentication_level'] != null
+                  ? RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel
+                      .fromJson(json['required_authentication_level'] as String)
+                  : null,
+              'required_authentication_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'required_authentication_level': requiredAuthenticationLevel.toJson(),
-  };
+        'required_authentication_level': requiredAuthenticationLevel.toJson(),
+      };
 }
 
 /// Restricted commit
 class RepositoryRuleParamsRestrictedCommits implements SdkJsonModel {
   /// Full or abbreviated commit hash to reject
   final String oid;
+
   /// Reason for restriction
   final String? reason;
 
   const RepositoryRuleParamsRestrictedCommits({required this.oid, this.reason});
 
-  RepositoryRuleParamsRestrictedCommits Function({String oid, String? reason}) get copyWith => _copyWith;
+  RepositoryRuleParamsRestrictedCommits Function({String oid, String? reason})
+      get copyWith => _copyWith;
 
   RepositoryRuleParamsRestrictedCommits _copyWith({
     Object? oid = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => RepositoryRuleParamsRestrictedCommits(
-    oid: identical(oid, sdkOmittedValue) ? this.oid : oid as String,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  }) =>
+      RepositoryRuleParamsRestrictedCommits(
+        oid: identical(oid, sdkOmittedValue) ? this.oid : oid as String,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
-  factory RepositoryRuleParamsRestrictedCommits.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsRestrictedCommits(
-    oid: sdkRequired<String>(json['oid'] as String?, 'oid'),
-    reason: json['reason'] as String?,
-  ), json);
+  factory RepositoryRuleParamsRestrictedCommits.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsRestrictedCommits(
+            oid: sdkRequired<String>(json['oid'] as String?, 'oid'),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'oid': oid,
-    if (reason case final value?) 'reason': value,
-  };
+        'oid': oid,
+        if (reason case final value?) 'reason': value,
+      };
 }

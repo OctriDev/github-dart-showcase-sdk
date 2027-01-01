@@ -36,33 +36,36 @@ class GitTreeTreeItem implements SdkJsonModel {
     Object? sha = sdkOmittedValue,
     Object? size = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => GitTreeTreeItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      GitTreeTreeItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        mode: identical(mode, sdkOmittedValue) ? this.mode : mode as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory GitTreeTreeItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitTreeTreeItem(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    mode: sdkRequired<String>(json['mode'] as String?, 'mode'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    size: (json['size'] as num?)?.toInt(),
-    url: json['url'] as String?,
-  ), json);
+  factory GitTreeTreeItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitTreeTreeItem(
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        mode: sdkRequired<String>(json['mode'] as String?, 'mode'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        size: (json['size'] as num?)?.toInt(),
+        url: json['url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    'mode': mode,
-    'type': type,
-    'sha': sha,
-    if (size case final value?) 'size': value,
-    if (url case final value?) 'url': value,
-  };
+        'path': path,
+        'mode': mode,
+        'type': type,
+        'sha': sha,
+        if (size case final value?) 'size': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// The hierarchy between files in a Git repository.
@@ -70,40 +73,58 @@ class GitTree implements SdkJsonModel {
   final String sha;
   final String? url;
   final bool truncated;
+
   /// Objects specifying a tree structure
   final List<GitTreeTreeItem> tree;
 
-  const GitTree({required this.sha, this.url, required this.truncated, required this.tree});
+  const GitTree(
+      {required this.sha,
+      this.url,
+      required this.truncated,
+      required this.tree});
 
-  GitTree Function({String sha, String? url, bool truncated, List<GitTreeTreeItem> tree}) get copyWith => _copyWith;
+  GitTree Function(
+      {String sha,
+      String? url,
+      bool truncated,
+      List<GitTreeTreeItem> tree}) get copyWith => _copyWith;
 
   GitTree _copyWith({
     Object? sha = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? truncated = sdkOmittedValue,
     Object? tree = sdkOmittedValue,
-  }) => GitTree(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    truncated: identical(truncated, sdkOmittedValue) ? this.truncated : truncated as bool,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as List<GitTreeTreeItem>,
-  );
+  }) =>
+      GitTree(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        truncated: identical(truncated, sdkOmittedValue)
+            ? this.truncated
+            : truncated as bool,
+        tree: identical(tree, sdkOmittedValue)
+            ? this.tree
+            : tree as List<GitTreeTreeItem>,
+      );
 
-  factory GitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitTree(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: json['url'] as String?,
-    truncated: sdkRequired<bool>(json['truncated'] as bool?, 'truncated'),
-    tree: sdkRequired<List<GitTreeTreeItem>>(
-      (json['tree'] as List?)?.map((e) => GitTreeTreeItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'tree',
-    ),
-  ), json);
+  factory GitTree.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitTree(
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: json['url'] as String?,
+        truncated: sdkRequired<bool>(json['truncated'] as bool?, 'truncated'),
+        tree: sdkRequired<List<GitTreeTreeItem>>(
+          (json['tree'] as List?)
+              ?.map((e) => GitTreeTreeItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'tree',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    if (url case final value?) 'url': value,
-    'truncated': truncated,
-    'tree': tree.map((item) => item.toJson()).toList(),
-  };
+        'sha': sha,
+        if (url case final value?) 'url': value,
+        'truncated': truncated,
+        'tree': tree.map((item) => item.toJson()).toList(),
+      };
 }

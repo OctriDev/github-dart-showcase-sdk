@@ -9,6 +9,7 @@ class OrganizationActionsSecret implements SdkJsonModel {
   final String name;
   final String createdAt;
   final String updatedAt;
+
   /// Visibility of a secret
   final OrganizationActionsSecretVisibility visibility;
   final String? selectedRepositoriesUrl;
@@ -35,51 +36,74 @@ class OrganizationActionsSecret implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoriesUrl = sdkOmittedValue,
-  }) => OrganizationActionsSecret(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as OrganizationActionsSecretVisibility,
-    selectedRepositoriesUrl: identical(
-      selectedRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoriesUrl : selectedRepositoriesUrl as String?,
-  );
+  }) =>
+      OrganizationActionsSecret(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as OrganizationActionsSecretVisibility,
+        selectedRepositoriesUrl: identical(
+          selectedRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoriesUrl
+            : selectedRepositoriesUrl as String?,
+      );
 
-  factory OrganizationActionsSecret.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationActionsSecret(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    visibility: sdkRequired<OrganizationActionsSecretVisibility>(
-      json['visibility'] != null ? OrganizationActionsSecretVisibility.fromJson(json['visibility'] as String) : null,
-      'visibility',
-    ),
-    selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
-  ), json);
+  factory OrganizationActionsSecret.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationActionsSecret(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            visibility: sdkRequired<OrganizationActionsSecretVisibility>(
+              json['visibility'] != null
+                  ? OrganizationActionsSecretVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoriesUrl:
+                json['selected_repositories_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoriesUrl case final value?) 'selected_repositories_url': value,
-  };
+        'name': name,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoriesUrl case final value?)
+          'selected_repositories_url': value,
+      };
 }
 
 /// Organization variable for GitHub Actions.
 class OrganizationActionsVariable implements SdkJsonModel {
   /// The name of the variable.
   final String name;
+
   /// The value of the variable.
   final String value;
+
   /// The date and time at which the variable was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String createdAt;
+
   /// The date and time at which the variable was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
   final String updatedAt;
+
   /// Visibility of a variable
   final OrganizationActionsVariableVisibility visibility;
   final String? selectedRepositoriesUrl;
@@ -109,42 +133,61 @@ class OrganizationActionsVariable implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoriesUrl = sdkOmittedValue,
-  }) => OrganizationActionsVariable(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as OrganizationActionsVariableVisibility,
-    selectedRepositoriesUrl: identical(
-      selectedRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoriesUrl : selectedRepositoriesUrl as String?,
-  );
+  }) =>
+      OrganizationActionsVariable(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as OrganizationActionsVariableVisibility,
+        selectedRepositoriesUrl: identical(
+          selectedRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoriesUrl
+            : selectedRepositoriesUrl as String?,
+      );
 
-  factory OrganizationActionsVariable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationActionsVariable(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    visibility: sdkRequired<OrganizationActionsVariableVisibility>(
-      json['visibility'] != null ? OrganizationActionsVariableVisibility.fromJson(json['visibility'] as String) : null,
-      'visibility',
-    ),
-    selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
-  ), json);
+  factory OrganizationActionsVariable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationActionsVariable(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            visibility: sdkRequired<OrganizationActionsVariableVisibility>(
+              json['visibility'] != null
+                  ? OrganizationActionsVariableVisibility.fromJson(
+                      json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoriesUrl:
+                json['selected_repositories_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoriesUrl case final value?) 'selected_repositories_url': value,
-  };
+        'name': name,
+        'value': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoriesUrl case final value?)
+          'selected_repositories_url': value,
+      };
 }
 
 /// Organization Invitation
@@ -156,6 +199,7 @@ class OrganizationInvitation implements SdkJsonModel {
   final String createdAt;
   final String? failedAt;
   final String? failedReason;
+
   /// A GitHub user.
   final SimpleUser inviter;
   final int teamCount;
@@ -206,60 +250,87 @@ class OrganizationInvitation implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? invitationTeamsUrl = sdkOmittedValue,
     Object? invitationSource = sdkOmittedValue,
-  }) => OrganizationInvitation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    failedAt: identical(failedAt, sdkOmittedValue) ? this.failedAt : failedAt as String?,
-    failedReason: identical(failedReason, sdkOmittedValue) ? this.failedReason : failedReason as String?,
-    inviter: identical(inviter, sdkOmittedValue) ? this.inviter : inviter as SimpleUser,
-    teamCount: identical(teamCount, sdkOmittedValue) ? this.teamCount : teamCount as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    invitationTeamsUrl: identical(
-      invitationTeamsUrl,
-      sdkOmittedValue,
-    ) ? this.invitationTeamsUrl : invitationTeamsUrl as String,
-    invitationSource: identical(
-      invitationSource,
-      sdkOmittedValue,
-    ) ? this.invitationSource : invitationSource as String?,
-  );
+  }) =>
+      OrganizationInvitation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        failedAt: identical(failedAt, sdkOmittedValue)
+            ? this.failedAt
+            : failedAt as String?,
+        failedReason: identical(failedReason, sdkOmittedValue)
+            ? this.failedReason
+            : failedReason as String?,
+        inviter: identical(inviter, sdkOmittedValue)
+            ? this.inviter
+            : inviter as SimpleUser,
+        teamCount: identical(teamCount, sdkOmittedValue)
+            ? this.teamCount
+            : teamCount as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        invitationTeamsUrl: identical(
+          invitationTeamsUrl,
+          sdkOmittedValue,
+        )
+            ? this.invitationTeamsUrl
+            : invitationTeamsUrl as String,
+        invitationSource: identical(
+          invitationSource,
+          sdkOmittedValue,
+        )
+            ? this.invitationSource
+            : invitationSource as String?,
+      );
 
-  factory OrganizationInvitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationInvitation(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: json['login'] as String?,
-    email: json['email'] as String?,
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    failedAt: json['failed_at'] as String?,
-    failedReason: json['failed_reason'] as String?,
-    inviter: sdkRequired<SimpleUser>(
-      json['inviter'] != null ? SimpleUser.fromJson(json['inviter'] as Map<String, dynamic>) : null,
-      'inviter',
-    ),
-    teamCount: sdkRequired<int>((json['team_count'] as num?)?.toInt(), 'team_count'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    invitationTeamsUrl: sdkRequired<String>(json['invitation_teams_url'] as String?, 'invitation_teams_url'),
-    invitationSource: json['invitation_source'] as String?,
-  ), json);
+  factory OrganizationInvitation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationInvitation(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: json['login'] as String?,
+            email: json['email'] as String?,
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            failedAt: json['failed_at'] as String?,
+            failedReason: json['failed_reason'] as String?,
+            inviter: sdkRequired<SimpleUser>(
+              json['inviter'] != null
+                  ? SimpleUser.fromJson(json['inviter'] as Map<String, dynamic>)
+                  : null,
+              'inviter',
+            ),
+            teamCount: sdkRequired<int>(
+                (json['team_count'] as num?)?.toInt(), 'team_count'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            invitationTeamsUrl: sdkRequired<String>(
+                json['invitation_teams_url'] as String?,
+                'invitation_teams_url'),
+            invitationSource: json['invitation_source'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'login': login,
-    'email': email,
-    'role': role,
-    'created_at': createdAt,
-    if (failedAt case final value?) 'failed_at': value,
-    if (failedReason case final value?) 'failed_reason': value,
-    'inviter': inviter.toJson(),
-    'team_count': teamCount,
-    'node_id': nodeId,
-    'invitation_teams_url': invitationTeamsUrl,
-    if (invitationSource case final value?) 'invitation_source': value,
-  };
+        'id': id,
+        'login': login,
+        'email': email,
+        'role': role,
+        'created_at': createdAt,
+        if (failedAt case final value?) 'failed_at': value,
+        if (failedReason case final value?) 'failed_reason': value,
+        'inviter': inviter.toJson(),
+        'team_count': teamCount,
+        'node_id': nodeId,
+        'invitation_teams_url': invitationTeamsUrl,
+        if (invitationSource case final value?) 'invitation_source': value,
+      };
 }
 
 /// A GitHub organization.
@@ -320,49 +391,77 @@ class OrganizationSimple implements SdkJsonModel {
     Object? publicMembersUrl = sdkOmittedValue,
     Object? avatarUrl = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => OrganizationSimple(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue) ? this.publicMembersUrl : publicMembersUrl as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      OrganizationSimple(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue)
+            ? this.publicMembersUrl
+            : publicMembersUrl as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory OrganizationSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationSimple(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    hooksUrl: sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    publicMembersUrl: sdkRequired<String>(json['public_members_url'] as String?, 'public_members_url'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    description: json['description'] as String?,
-  ), json);
+  factory OrganizationSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationSimple(
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            hooksUrl:
+                sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
+            issuesUrl: sdkRequired<String>(
+                json['issues_url'] as String?, 'issues_url'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            publicMembersUrl: sdkRequired<String>(
+                json['public_members_url'] as String?, 'public_members_url'),
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'hooks_url': hooksUrl,
-    'issues_url': issuesUrl,
-    'members_url': membersUrl,
-    'public_members_url': publicMembersUrl,
-    'avatar_url': avatarUrl,
-    'description': description,
-  };
+        'login': login,
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'hooks_url': hooksUrl,
+        'issues_url': issuesUrl,
+        'members_url': membersUrl,
+        'public_members_url': publicMembersUrl,
+        'avatar_url': avatarUrl,
+        'description': description,
+      };
 }

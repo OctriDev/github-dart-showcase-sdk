@@ -4,13 +4,12 @@
 part of 'orgs_orgs.dart';
 
 final class OrgsListPendingInvitationsInvitationSource {
-
   final String value;
 
   const OrgsListPendingInvitationsInvitationSource._(this.value);
 
   factory OrgsListPendingInvitationsInvitationSource.fromJson(String value) =>
-    OrgsListPendingInvitationsInvitationSource._(value);
+      OrgsListPendingInvitationsInvitationSource._(value);
 
   static const all = OrgsListPendingInvitationsInvitationSource._('all');
   static const member = OrgsListPendingInvitationsInvitationSource._('member');
@@ -18,35 +17,43 @@ final class OrgsListPendingInvitationsInvitationSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrgsListPendingInvitationsInvitationSource && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrgsListPendingInvitationsInvitationSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class OrgsListPendingInvitationsRole {
-
   final String value;
 
   const OrgsListPendingInvitationsRole._(this.value);
 
-  factory OrgsListPendingInvitationsRole.fromJson(String value) => OrgsListPendingInvitationsRole._(value);
+  factory OrgsListPendingInvitationsRole.fromJson(String value) =>
+      OrgsListPendingInvitationsRole._(value);
 
   static const all = OrgsListPendingInvitationsRole._('all');
   static const admin = OrgsListPendingInvitationsRole._('admin');
   static const directMember = OrgsListPendingInvitationsRole._('direct_member');
-  static const billingManager = OrgsListPendingInvitationsRole._('billing_manager');
-  static const hiringManager = OrgsListPendingInvitationsRole._('hiring_manager');
+  static const billingManager =
+      OrgsListPendingInvitationsRole._('billing_manager');
+  static const hiringManager =
+      OrgsListPendingInvitationsRole._('hiring_manager');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrgsListPendingInvitationsRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsListPendingInvitationsRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -6,20 +6,30 @@ part of 'projects.dart';
 sealed class ProjectsListItemsForOrgFields extends SdkUnion {
   const ProjectsListItemsForOrgFields();
   factory ProjectsListItemsForOrgFields.fromJson(Object? json) {
-    if (json is String) { return ProjectsListItemsForOrgFieldsString(json); }
-    if (json is List) { return ProjectsListItemsForOrgFieldsList(json.map((item) => item as String).toList()); }
-    throw FormatException("No variant matched for ProjectsListItemsForOrgFields");
+    if (json is String) {
+      return ProjectsListItemsForOrgFieldsString(json);
+    }
+    if (json is List) {
+      return ProjectsListItemsForOrgFieldsList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for ProjectsListItemsForOrgFields");
   }
 }
 
-final class ProjectsListItemsForOrgFieldsString extends ProjectsListItemsForOrgFields {
+final class ProjectsListItemsForOrgFieldsString
+    extends ProjectsListItemsForOrgFields {
   final String value;
   const ProjectsListItemsForOrgFieldsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ProjectsListItemsForOrgFieldsList extends ProjectsListItemsForOrgFields {
+final class ProjectsListItemsForOrgFieldsList
+    extends ProjectsListItemsForOrgFields {
   final List<String> value;
   const ProjectsListItemsForOrgFieldsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -10,39 +10,45 @@ class EventRepo implements SdkJsonModel {
 
   const EventRepo({required this.id, required this.name, required this.url});
 
-  EventRepo Function({int id, String name, String url}) get copyWith => _copyWith;
+  EventRepo Function({int id, String name, String url}) get copyWith =>
+      _copyWith;
 
   EventRepo _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => EventRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      EventRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory EventRepo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EventRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory EventRepo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EventRepo(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+      };
 }
 
 /// Event
 class Event implements SdkJsonModel {
   final String id;
   final String? type;
+
   /// Actor
   final Actor actor;
   final EventRepo repo;
+
   /// Actor
   final Actor? org;
   final EventPayload payload;
@@ -80,46 +86,62 @@ class Event implements SdkJsonModel {
     Object? payload = sdkOmittedValue,
     Object? public = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Event(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as Actor,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as EventRepo,
-    org: identical(org, sdkOmittedValue) ? this.org : org as Actor?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as EventPayload,
-    public: identical(public, sdkOmittedValue) ? this.public : public as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      Event(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        actor: identical(actor, sdkOmittedValue) ? this.actor : actor as Actor,
+        repo: identical(repo, sdkOmittedValue) ? this.repo : repo as EventRepo,
+        org: identical(org, sdkOmittedValue) ? this.org : org as Actor?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as EventPayload,
+        public:
+            identical(public, sdkOmittedValue) ? this.public : public as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory Event.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Event(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: json['type'] as String?,
-    actor: sdkRequired<Actor>(
-      json['actor'] != null ? Actor.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    repo: sdkRequired<EventRepo>(
-      json['repo'] != null ? EventRepo.fromJson(json['repo'] as Map<String, dynamic>) : null,
-      'repo',
-    ),
-    org: json['org'] != null ? Actor.fromJson(json['org'] as Map<String, dynamic>) : null,
-    payload: sdkRequired<EventPayload>(
-      json['payload'] != null ? EventPayload.fromJson(json['payload']) : null,
-      'payload',
-    ),
-    public: sdkRequired<bool>(json['public'] as bool?, 'public'),
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory Event.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Event(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: json['type'] as String?,
+        actor: sdkRequired<Actor>(
+          json['actor'] != null
+              ? Actor.fromJson(json['actor'] as Map<String, dynamic>)
+              : null,
+          'actor',
+        ),
+        repo: sdkRequired<EventRepo>(
+          json['repo'] != null
+              ? EventRepo.fromJson(json['repo'] as Map<String, dynamic>)
+              : null,
+          'repo',
+        ),
+        org: json['org'] != null
+            ? Actor.fromJson(json['org'] as Map<String, dynamic>)
+            : null,
+        payload: sdkRequired<EventPayload>(
+          json['payload'] != null
+              ? EventPayload.fromJson(json['payload'])
+              : null,
+          'payload',
+        ),
+        public: sdkRequired<bool>(json['public'] as bool?, 'public'),
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type,
-    'actor': actor.toJson(),
-    'repo': repo.toJson(),
-    if (org case final value?) 'org': value.toJson(),
-    'payload': payload.toJson(),
-    'public': public,
-    'created_at': createdAt,
-  };
+        'id': id,
+        'type': type,
+        'actor': actor.toJson(),
+        'repo': repo.toJson(),
+        if (org case final value?) 'org': value.toJson(),
+        'payload': payload.toJson(),
+        'public': public,
+        'created_at': createdAt,
+      };
 }

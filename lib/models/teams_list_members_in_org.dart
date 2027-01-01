@@ -4,12 +4,12 @@
 part of 'teams.dart';
 
 final class TeamsListMembersInOrgRole {
-
   final String value;
 
   const TeamsListMembersInOrgRole._(this.value);
 
-  factory TeamsListMembersInOrgRole.fromJson(String value) => TeamsListMembersInOrgRole._(value);
+  factory TeamsListMembersInOrgRole.fromJson(String value) =>
+      TeamsListMembersInOrgRole._(value);
 
   static const member = TeamsListMembersInOrgRole._('member');
   static const maintainer = TeamsListMembersInOrgRole._('maintainer');
@@ -17,10 +17,13 @@ final class TeamsListMembersInOrgRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamsListMembersInOrgRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamsListMembersInOrgRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

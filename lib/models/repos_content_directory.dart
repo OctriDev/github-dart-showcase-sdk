@@ -8,32 +8,38 @@ class ContentDirectoryItemLinks implements SdkJsonModel {
   final String? html;
   final String self;
 
-  const ContentDirectoryItemLinks({required this.git, required this.html, required this.self});
+  const ContentDirectoryItemLinks(
+      {required this.git, required this.html, required this.self});
 
-  ContentDirectoryItemLinks Function({String? git, String? html, String self}) get copyWith => _copyWith;
+  ContentDirectoryItemLinks Function({String? git, String? html, String self})
+      get copyWith => _copyWith;
 
   ContentDirectoryItemLinks _copyWith({
     Object? git = sdkOmittedValue,
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => ContentDirectoryItemLinks(
-    git: identical(git, sdkOmittedValue) ? this.git : git as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      ContentDirectoryItemLinks(
+        git: identical(git, sdkOmittedValue) ? this.git : git as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory ContentDirectoryItemLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentDirectoryItemLinks(
-    git: json['git'] as String?,
-    html: json['html'] as String?,
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory ContentDirectoryItemLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentDirectoryItemLinks(
+            git: json['git'] as String?,
+            html: json['html'] as String?,
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'git': git,
-    'html': html,
-    'self': self,
-  };
+        'git': git,
+        'html': html,
+        'self': self,
+      };
 }
 
 class ContentDirectoryItem implements SdkJsonModel {
@@ -89,54 +95,75 @@ class ContentDirectoryItem implements SdkJsonModel {
     Object? htmlUrl = sdkOmittedValue,
     Object? downloadUrl = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => ContentDirectoryItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentDirectoryItemType,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    gitUrl: identical(gitUrl, sdkOmittedValue) ? this.gitUrl : gitUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ContentDirectoryItemLinks,
-  );
+  }) =>
+      ContentDirectoryItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentDirectoryItemType,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        gitUrl: identical(gitUrl, sdkOmittedValue)
+            ? this.gitUrl
+            : gitUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ContentDirectoryItemLinks,
+      );
 
-  factory ContentDirectoryItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentDirectoryItem(
-    type: sdkRequired<ContentDirectoryItemType>(
-      json['type'] != null ? ContentDirectoryItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    content: json['content'] as String?,
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    gitUrl: json['git_url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    links: sdkRequired<ContentDirectoryItemLinks>(
-      json['_links'] != null ? ContentDirectoryItemLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-  ), json);
+  factory ContentDirectoryItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentDirectoryItem(
+            type: sdkRequired<ContentDirectoryItemType>(
+              json['type'] != null
+                  ? ContentDirectoryItemType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            content: json['content'] as String?,
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            gitUrl: json['git_url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            downloadUrl: json['download_url'] as String?,
+            links: sdkRequired<ContentDirectoryItemLinks>(
+              json['_links'] != null
+                  ? ContentDirectoryItemLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'size': size,
-    'name': name,
-    'path': path,
-    if (content case final value?) 'content': value,
-    'sha': sha,
-    'url': url,
-    'git_url': gitUrl,
-    'html_url': htmlUrl,
-    'download_url': downloadUrl,
-    '_links': links.toJson(),
-  };
+        'type': type.toJson(),
+        'size': size,
+        'name': name,
+        'path': path,
+        if (content case final value?) 'content': value,
+        'sha': sha,
+        'url': url,
+        'git_url': gitUrl,
+        'html_url': htmlUrl,
+        'download_url': downloadUrl,
+        '_links': links.toJson(),
+      };
 }
 
 // ContentDirectory = List<ContentDirectoryItem>

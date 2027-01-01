@@ -9,22 +9,31 @@ class RepositoryRuleNonFastForward implements SdkJsonModel {
 
   const RepositoryRuleNonFastForward({required this.type});
 
-  RepositoryRuleNonFastForward Function({RepositoryRuleNonFastForwardType type}) get copyWith => _copyWith;
+  RepositoryRuleNonFastForward Function({RepositoryRuleNonFastForwardType type})
+      get copyWith => _copyWith;
 
-  RepositoryRuleNonFastForward _copyWith({Object? type = sdkOmittedValue}) => RepositoryRuleNonFastForward(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleNonFastForwardType,
-  );
+  RepositoryRuleNonFastForward _copyWith({Object? type = sdkOmittedValue}) =>
+      RepositoryRuleNonFastForward(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleNonFastForwardType,
+      );
 
   factory RepositoryRuleNonFastForward.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleNonFastForward(
-    type: sdkRequired<RepositoryRuleNonFastForwardType>(
-      json['type'] != null ? RepositoryRuleNonFastForwardType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleNonFastForward(
+            type: sdkRequired<RepositoryRuleNonFastForwardType>(
+              json['type'] != null
+                  ? RepositoryRuleNonFastForwardType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

@@ -4,12 +4,12 @@
 part of 'checks.dart';
 
 final class ChecksListForSuiteStatus {
-
   final String value;
 
   const ChecksListForSuiteStatus._(this.value);
 
-  factory ChecksListForSuiteStatus.fromJson(String value) => ChecksListForSuiteStatus._(value);
+  factory ChecksListForSuiteStatus.fromJson(String value) =>
+      ChecksListForSuiteStatus._(value);
 
   static const queued = ChecksListForSuiteStatus._('queued');
   static const inProgress = ChecksListForSuiteStatus._('in_progress');
@@ -17,10 +17,13 @@ final class ChecksListForSuiteStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksListForSuiteStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksListForSuiteStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

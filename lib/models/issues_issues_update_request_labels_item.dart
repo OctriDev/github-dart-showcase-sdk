@@ -8,12 +8,16 @@ class IssuesUpdateRequestLabelsItemObject implements SdkJsonModel {
   final String? name;
   final String? description;
   final String? color;
+
   /// Optional reasoning for selecting this label.
   final String? rationale;
+
   /// If `true`, the change is stored as a pending suggestion for human review rather than applied directly.
   final bool? suggest;
+
   /// The confidence level for this label choice.
   final IssuesUpdateRequestLabelsItemObjectConfidence? confidence;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -46,67 +50,88 @@ class IssuesUpdateRequestLabelsItemObject implements SdkJsonModel {
     Object? rationale = sdkOmittedValue,
     Object? suggest = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => IssuesUpdateRequestLabelsItemObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesUpdateRequestLabelsItemObjectConfidence?,
-    clear: clear,
-  );
+  }) =>
+      IssuesUpdateRequestLabelsItemObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence as IssuesUpdateRequestLabelsItemObjectConfidence?,
+        clear: clear,
+      );
 
-  factory IssuesUpdateRequestLabelsItemObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesUpdateRequestLabelsItemObject(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    color: json['color'] as String?,
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesUpdateRequestLabelsItemObjectConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+  factory IssuesUpdateRequestLabelsItemObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateRequestLabelsItemObject(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            color: json['color'] as String?,
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesUpdateRequestLabelsItemObjectConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'color'}),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (color case final value?) 'color': value,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'description', 'color'}),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (color case final value?) 'color': value,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }
 
 sealed class IssuesUpdateRequestLabelsItem extends SdkUnion {
   const IssuesUpdateRequestLabelsItem();
   factory IssuesUpdateRequestLabelsItem.fromJson(Object? json) {
-    if (json is String) { return IssuesUpdateRequestLabelsItemString(json); }
+    if (json is String) {
+      return IssuesUpdateRequestLabelsItemString(json);
+    }
     try {
       return IssuesUpdateRequestLabelsItemObjectModel(
-        IssuesUpdateRequestLabelsItemObject.fromJson(json as Map<String, dynamic>)
-      );
+          IssuesUpdateRequestLabelsItemObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for IssuesUpdateRequestLabelsItem");
+    throw FormatException(
+        "No variant matched for IssuesUpdateRequestLabelsItem");
   }
 }
 
-final class IssuesUpdateRequestLabelsItemString extends IssuesUpdateRequestLabelsItem {
+final class IssuesUpdateRequestLabelsItemString
+    extends IssuesUpdateRequestLabelsItem {
   final String value;
   const IssuesUpdateRequestLabelsItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssuesUpdateRequestLabelsItemObjectModel extends IssuesUpdateRequestLabelsItem {
+final class IssuesUpdateRequestLabelsItemObjectModel
+    extends IssuesUpdateRequestLabelsItem {
   final IssuesUpdateRequestLabelsItemObject value;
   const IssuesUpdateRequestLabelsItemObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -13,29 +13,50 @@ sealed class IssueEventForIssue extends SdkUnion {
         () => IssueEventForIssueAssigned(AssignedIssueEvent.fromJson(json)),
         () => IssueEventForIssueUnassigned(UnassignedIssueEvent.fromJson(json)),
         () => IssueEventForIssueMilestoned(MilestonedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueDemilestoned(DemilestonedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueDemilestoned(
+            DemilestonedIssueEvent.fromJson(json)),
         () => IssueEventForIssueRenamed(RenamedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueReviewRequested(ReviewRequestedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueReviewRequestRemoved(ReviewRequestRemovedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueReviewDismissed(ReviewDismissedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewRequested(
+            ReviewRequestedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewRequestRemoved(
+            ReviewRequestRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueReviewDismissed(
+            ReviewDismissedIssueEvent.fromJson(json)),
         () => IssueEventForIssueLocked(LockedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueAddedToProject(AddedToProjectIssueEvent.fromJson(json)),
-        () => IssueEventForIssueMovedColumnInProject(MovedColumnInProjectIssueEvent.fromJson(json)),
-        () => IssueEventForIssueRemovedFromProject(RemovedFromProjectIssueEvent.fromJson(json)),
-        () => IssueEventForIssueConvertedNoteTo(ConvertedNoteToIssueIssueEvent.fromJson(json)),
-        () => IssueEventForIssueTypeAdded(IssueTypeAddedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueTypeRemoved(IssueTypeRemovedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueTypeChanged(IssueTypeChangedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueSubAdded(SubIssueAddedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueSubRemoved(SubIssueRemovedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueParentAdded(ParentIssueAddedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueParentRemoved(ParentIssueRemovedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueBlockedByAdded(BlockedByAddedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueBlockedByRemoved(BlockedByRemovedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueBlockingAdded(BlockingAddedIssueEvent.fromJson(json)),
-        () => IssueEventForIssueBlockingRemoved(BlockingRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueAddedToProject(
+            AddedToProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueMovedColumnInProject(
+            MovedColumnInProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueRemovedFromProject(
+            RemovedFromProjectIssueEvent.fromJson(json)),
+        () => IssueEventForIssueConvertedNoteTo(
+            ConvertedNoteToIssueIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeAdded(
+            IssueTypeAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeRemoved(
+            IssueTypeRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueTypeChanged(
+            IssueTypeChangedIssueEvent.fromJson(json)),
+        () =>
+            IssueEventForIssueSubAdded(SubIssueAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueSubRemoved(
+            SubIssueRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueParentAdded(
+            ParentIssueAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueParentRemoved(
+            ParentIssueRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockedByAdded(
+            BlockedByAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockedByRemoved(
+            BlockedByRemovedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockingAdded(
+            BlockingAddedIssueEvent.fromJson(json)),
+        () => IssueEventForIssueBlockingRemoved(
+            BlockingRemovedIssueEvent.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for IssueEventForIssue");
   }
@@ -44,155 +65,181 @@ sealed class IssueEventForIssue extends SdkUnion {
 final class IssueEventForIssueLabeled extends IssueEventForIssue {
   final LabeledIssueEvent value;
   const IssueEventForIssueLabeled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueUnlabeled extends IssueEventForIssue {
   final UnlabeledIssueEvent value;
   const IssueEventForIssueUnlabeled(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueAssigned extends IssueEventForIssue {
   final AssignedIssueEvent value;
   const IssueEventForIssueAssigned(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueUnassigned extends IssueEventForIssue {
   final UnassignedIssueEvent value;
   const IssueEventForIssueUnassigned(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueMilestoned extends IssueEventForIssue {
   final MilestonedIssueEvent value;
   const IssueEventForIssueMilestoned(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueDemilestoned extends IssueEventForIssue {
   final DemilestonedIssueEvent value;
   const IssueEventForIssueDemilestoned(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueRenamed extends IssueEventForIssue {
   final RenamedIssueEvent value;
   const IssueEventForIssueRenamed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueReviewRequested extends IssueEventForIssue {
   final ReviewRequestedIssueEvent value;
   const IssueEventForIssueReviewRequested(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueReviewRequestRemoved extends IssueEventForIssue {
   final ReviewRequestRemovedIssueEvent value;
   const IssueEventForIssueReviewRequestRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueReviewDismissed extends IssueEventForIssue {
   final ReviewDismissedIssueEvent value;
   const IssueEventForIssueReviewDismissed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueLocked extends IssueEventForIssue {
   final LockedIssueEvent value;
   const IssueEventForIssueLocked(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueAddedToProject extends IssueEventForIssue {
   final AddedToProjectIssueEvent value;
   const IssueEventForIssueAddedToProject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueMovedColumnInProject extends IssueEventForIssue {
   final MovedColumnInProjectIssueEvent value;
   const IssueEventForIssueMovedColumnInProject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueRemovedFromProject extends IssueEventForIssue {
   final RemovedFromProjectIssueEvent value;
   const IssueEventForIssueRemovedFromProject(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueConvertedNoteTo extends IssueEventForIssue {
   final ConvertedNoteToIssueIssueEvent value;
   const IssueEventForIssueConvertedNoteTo(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueTypeAdded extends IssueEventForIssue {
   final IssueTypeAddedIssueEvent value;
   const IssueEventForIssueTypeAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueTypeRemoved extends IssueEventForIssue {
   final IssueTypeRemovedIssueEvent value;
   const IssueEventForIssueTypeRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueTypeChanged extends IssueEventForIssue {
   final IssueTypeChangedIssueEvent value;
   const IssueEventForIssueTypeChanged(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueSubAdded extends IssueEventForIssue {
   final SubIssueAddedIssueEvent value;
   const IssueEventForIssueSubAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueSubRemoved extends IssueEventForIssue {
   final SubIssueRemovedIssueEvent value;
   const IssueEventForIssueSubRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueParentAdded extends IssueEventForIssue {
   final ParentIssueAddedIssueEvent value;
   const IssueEventForIssueParentAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueParentRemoved extends IssueEventForIssue {
   final ParentIssueRemovedIssueEvent value;
   const IssueEventForIssueParentRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueBlockedByAdded extends IssueEventForIssue {
   final BlockedByAddedIssueEvent value;
   const IssueEventForIssueBlockedByAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueBlockedByRemoved extends IssueEventForIssue {
   final BlockedByRemovedIssueEvent value;
   const IssueEventForIssueBlockedByRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueBlockingAdded extends IssueEventForIssue {
   final BlockingAddedIssueEvent value;
   const IssueEventForIssueBlockingAdded(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssueEventForIssueBlockingRemoved extends IssueEventForIssue {
   final BlockingRemovedIssueEvent value;
   const IssueEventForIssueBlockingRemoved(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,30 +8,42 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationIssueTitle implements SdkJsonModel {
   /// The API URL to get the issue where the secret was detected.
   final String issueTitleUrl;
+
   /// The GitHub URL for the issue where the secret was detected.
   final String? htmlUrl;
 
-  const SecretScanningLocationIssueTitle({required this.issueTitleUrl, this.htmlUrl});
+  const SecretScanningLocationIssueTitle(
+      {required this.issueTitleUrl, this.htmlUrl});
 
-  SecretScanningLocationIssueTitle Function({String issueTitleUrl, String? htmlUrl}) get copyWith => _copyWith;
+  SecretScanningLocationIssueTitle Function(
+      {String issueTitleUrl, String? htmlUrl}) get copyWith => _copyWith;
 
   SecretScanningLocationIssueTitle _copyWith({
     Object? issueTitleUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationIssueTitle(
-    issueTitleUrl: identical(issueTitleUrl, sdkOmittedValue) ? this.issueTitleUrl : issueTitleUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationIssueTitle(
+        issueTitleUrl: identical(issueTitleUrl, sdkOmittedValue)
+            ? this.issueTitleUrl
+            : issueTitleUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SecretScanningLocationIssueTitle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationIssueTitle(
-    issueTitleUrl: sdkRequired<String>(json['issue_title_url'] as String?, 'issue_title_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SecretScanningLocationIssueTitle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationIssueTitle(
+            issueTitleUrl: sdkRequired<String>(
+                json['issue_title_url'] as String?, 'issue_title_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'issue_title_url': issueTitleUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'issue_title_url': issueTitleUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

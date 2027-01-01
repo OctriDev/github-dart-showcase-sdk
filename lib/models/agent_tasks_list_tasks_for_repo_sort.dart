@@ -4,22 +4,25 @@
 part of 'agent_tasks.dart';
 
 final class AgentTasksListTasksForRepoSort {
-
   final String value;
 
   const AgentTasksListTasksForRepoSort._(this.value);
 
-  factory AgentTasksListTasksForRepoSort.fromJson(String value) => AgentTasksListTasksForRepoSort._(value);
+  factory AgentTasksListTasksForRepoSort.fromJson(String value) =>
+      AgentTasksListTasksForRepoSort._(value);
 
   static const updatedAt = AgentTasksListTasksForRepoSort._('updated_at');
   static const createdAt = AgentTasksListTasksForRepoSort._('created_at');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AgentTasksListTasksForRepoSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AgentTasksListTasksForRepoSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

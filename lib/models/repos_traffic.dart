@@ -8,30 +8,40 @@ class Traffic implements SdkJsonModel {
   final int uniques;
   final int count;
 
-  const Traffic({required this.timestamp, required this.uniques, required this.count});
+  const Traffic(
+      {required this.timestamp, required this.uniques, required this.count});
 
-  Traffic Function({String timestamp, int uniques, int count}) get copyWith => _copyWith;
+  Traffic Function({String timestamp, int uniques, int count}) get copyWith =>
+      _copyWith;
 
   Traffic _copyWith({
     Object? timestamp = sdkOmittedValue,
     Object? uniques = sdkOmittedValue,
     Object? count = sdkOmittedValue,
-  }) => Traffic(
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    uniques: identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-  );
+  }) =>
+      Traffic(
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        uniques:
+            identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+      );
 
-  factory Traffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Traffic(
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    uniques: sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-  ), json);
+  factory Traffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Traffic(
+        timestamp:
+            sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+        uniques:
+            sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
+        count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timestamp': timestamp,
-    'uniques': uniques,
-    'count': count,
-  };
+        'timestamp': timestamp,
+        'uniques': uniques,
+        'count': count,
+      };
 }

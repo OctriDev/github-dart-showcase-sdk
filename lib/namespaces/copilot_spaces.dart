@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CopilotSpacesNamespace {
   final ClientConfig _config;
   CopilotSpacesNamespace(ClientConfig config) : _config = config;
+
   /// Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the organization's
   /// Copilot Spaces. Only Spaces that are readable by the authenticated user are returned. This includes public Spaces
   /// and internal Spaces if the user is a member of the organization. OAuth app tokens and personal access tokens
@@ -41,7 +42,8 @@ class CopilotSpacesNamespace {
       String? description,
       String? generalInstructions,
       CopilotSpacesCreateForOrgRequestBodyBaseRole? baseRole,
-      List<CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem>? resourcesAttributes,
+      List<CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem>?
+          resourcesAttributes,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesCreateForOrg(
       _config,
@@ -86,7 +88,8 @@ class CopilotSpacesNamespace {
       String? description,
       String? generalInstructions,
       CopilotSpacesUpdateForOrgRequestBodyBaseRole? baseRole,
-      List<CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem>? resourcesAttributes,
+      List<CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem>?
+          resourcesAttributes,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesUpdateForOrg(
       _config,
@@ -127,11 +130,10 @@ class CopilotSpacesNamespace {
   /// personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained tokens and GitHub
   /// App user access tokens must have been granted access to the organization that owns the space. They must also have
   /// been granted access to every repository referenced by resources in the space.
-  Future<CopilotSpacesListCollaboratorsForOrgResponse>
-      listCollaboratorsForOrg(
-          {required String org,
-          required int spaceNumber,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotSpacesListCollaboratorsForOrgResponse> listCollaboratorsForOrg(
+      {required String org,
+      required int spaceNumber,
+      RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesListCollaboratorsForOrg(
       _config,
       org: org,
@@ -214,11 +216,10 @@ class CopilotSpacesNamespace {
   /// `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
   /// granted access to the organization that owns the space. They must also have been granted access to every
   /// repository referenced by resources in the space.
-  Future<CopilotSpacesListResourcesForOrgResponse>
-      listResourcesForOrg(
-          {required String org,
-          required int spaceNumber,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotSpacesListResourcesForOrgResponse> listResourcesForOrg(
+      {required String org,
+      required int spaceNumber,
+      RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesListResourcesForOrg(
       _config,
       org: org,
@@ -238,7 +239,8 @@ class CopilotSpacesNamespace {
   Future<CopilotSpaceResource> createResourceForOrg(
       {required String org,
       required int spaceNumber,
-      required CopilotSpacesCreateResourceForOrgRequestBodyResourceType resourceType,
+      required CopilotSpacesCreateResourceForOrgRequestBodyResourceType
+          resourceType,
       required Map<String, Object?> metadata,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesCreateResourceForOrg(
@@ -339,7 +341,8 @@ class CopilotSpacesNamespace {
       String? description,
       String? generalInstructions,
       CopilotSpacesCreateForUserRequestBodyBaseRole? baseRole,
-      List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+      List<CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem>?
+          resourcesAttributes,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesCreateForUser(
       _config,
@@ -379,7 +382,8 @@ class CopilotSpacesNamespace {
       String? description,
       String? generalInstructions,
       CopilotSpacesUpdateForUserRequestBodyBaseRole? baseRole,
-      List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>? resourcesAttributes,
+      List<CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem>?
+          resourcesAttributes,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesUpdateForUser(
       _config,
@@ -433,7 +437,8 @@ class CopilotSpacesNamespace {
   Future<CopilotSpaceCollaborator> addCollaboratorForUser(
       {required String username,
       required int spaceNumber,
-      required CopilotSpacesAddCollaboratorForUserRequestBodyActorType actorType,
+      required CopilotSpacesAddCollaboratorForUserRequestBodyActorType
+          actorType,
       required String actorIdentifier,
       required CopilotSpacesAddCollaboratorForUserRequestBodyRole role,
       RequestOptions? requestOptions}) async {
@@ -491,11 +496,10 @@ class CopilotSpacesNamespace {
   /// Lists all resources attached to a specific Copilot Space owned by a user. The authenticated user must have
   /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
   /// `read:user` scope to use this endpoint.
-  Future<CopilotSpacesListResourcesForUserResponse>
-      listResourcesForUser(
-          {required String username,
-          required int spaceNumber,
-          RequestOptions? requestOptions}) async {
+  Future<CopilotSpacesListResourcesForUserResponse> listResourcesForUser(
+      {required String username,
+      required int spaceNumber,
+      RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesListResourcesForUser(
       _config,
       username: username,
@@ -513,7 +517,8 @@ class CopilotSpacesNamespace {
   Future<CopilotSpaceResource> createResourceForUser(
       {required String username,
       required int spaceNumber,
-      required CopilotSpacesCreateResourceForUserRequestBodyResourceType resourceType,
+      required CopilotSpacesCreateResourceForUserRequestBodyResourceType
+          resourceType,
       required Map<String, Object?> metadata,
       RequestOptions? requestOptions}) async {
     return copilot_spaces_methods.copilotSpacesCreateResourceForUser(
@@ -578,5 +583,4 @@ class CopilotSpacesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

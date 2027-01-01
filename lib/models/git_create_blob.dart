@@ -7,26 +7,37 @@ sealed class GitCreateBlobUnprocessableEntityError extends SdkUnion {
   const GitCreateBlobUnprocessableEntityError();
   factory GitCreateBlobUnprocessableEntityError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<GitCreateBlobUnprocessableEntityError>(json, [
-        () => GitCreateBlobUnprocessableEntityErrorValidation(ValidationError.fromJson(json)),
-        () => GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(RepositoryRuleViolationError.fromJson(json)),
+      final closest =
+          sdkClosestMember<GitCreateBlobUnprocessableEntityError>(json, [
+        () => GitCreateBlobUnprocessableEntityErrorValidation(
+            ValidationError.fromJson(json)),
+        () => GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
+            RepositoryRuleViolationError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for GitCreateBlobUnprocessableEntityError");
+    throw FormatException(
+        "No variant matched for GitCreateBlobUnprocessableEntityError");
   }
 }
 
-final class GitCreateBlobUnprocessableEntityErrorValidation extends GitCreateBlobUnprocessableEntityError {
+final class GitCreateBlobUnprocessableEntityErrorValidation
+    extends GitCreateBlobUnprocessableEntityError {
   final ValidationError value;
   const GitCreateBlobUnprocessableEntityErrorValidation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation extends GitCreateBlobUnprocessableEntityError {
+final class GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation
+    extends GitCreateBlobUnprocessableEntityError {
   final RepositoryRuleViolationError value;
-  const GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(this.value);
-  @override Object? toJson() => value.toJson();
+  const GitCreateBlobUnprocessableEntityErrorRepositoryRuleViolation(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Short Blob
@@ -38,19 +49,23 @@ class ShortBlob implements SdkJsonModel {
 
   ShortBlob Function({String url, String sha}) get copyWith => _copyWith;
 
-  ShortBlob _copyWith({Object? url = sdkOmittedValue, Object? sha = sdkOmittedValue}) => ShortBlob(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  ShortBlob _copyWith(
+          {Object? url = sdkOmittedValue, Object? sha = sdkOmittedValue}) =>
+      ShortBlob(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory ShortBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShortBlob(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory ShortBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ShortBlob(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'sha': sha,
-  };
+        'url': url,
+        'sha': sha,
+      };
 }

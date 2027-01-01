@@ -3,7 +3,8 @@
 
 part of 'webhook_organization_member_invited.dart';
 
-class WebhookOrganizationMemberInvitedInvitationInviter implements SdkJsonModel {
+class WebhookOrganizationMemberInvitedInvitationInviter
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -100,93 +101,133 @@ class WebhookOrganizationMemberInvitedInvitationInviter implements SdkJsonModel 
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookOrganizationMemberInvitedInvitationInviter(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookOrganizationMemberInvitedInvitationInviterType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookOrganizationMemberInvitedInvitationInviter(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookOrganizationMemberInvitedInvitationInviterType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookOrganizationMemberInvitedInvitationInviter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookOrganizationMemberInvitedInvitationInviter(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookOrganizationMemberInvitedInvitationInviterType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookOrganizationMemberInvitedInvitationInviter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookOrganizationMemberInvitedInvitationInviter(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookOrganizationMemberInvitedInvitationInviterType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// The invitation for the user or email if the action is `member_invited`.
@@ -247,84 +288,116 @@ class WebhookOrganizationMemberInvitedInvitation implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? teamCount = sdkOmittedValue,
     Object? invitationSource = sdkOmittedValue,
-  }) => WebhookOrganizationMemberInvitedInvitation(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    failedAt: identical(failedAt, sdkOmittedValue) ? this.failedAt : failedAt as String?,
-    failedReason: identical(failedReason, sdkOmittedValue) ? this.failedReason : failedReason as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    invitationTeamsUrl: identical(
-      invitationTeamsUrl,
-      sdkOmittedValue,
-    ) ? this.invitationTeamsUrl : invitationTeamsUrl as String,
-    inviter: identical(
-      inviter,
-      sdkOmittedValue,
-    ) ? this.inviter : inviter as WebhookOrganizationMemberInvitedInvitationInviter?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String,
-    teamCount: identical(teamCount, sdkOmittedValue) ? this.teamCount : teamCount as double,
-    invitationSource: identical(
-      invitationSource,
-      sdkOmittedValue,
-    ) ? this.invitationSource : invitationSource as String?,
-  );
+  }) =>
+      WebhookOrganizationMemberInvitedInvitation(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        failedAt: identical(failedAt, sdkOmittedValue)
+            ? this.failedAt
+            : failedAt as String?,
+        failedReason: identical(failedReason, sdkOmittedValue)
+            ? this.failedReason
+            : failedReason as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        invitationTeamsUrl: identical(
+          invitationTeamsUrl,
+          sdkOmittedValue,
+        )
+            ? this.invitationTeamsUrl
+            : invitationTeamsUrl as String,
+        inviter: identical(
+          inviter,
+          sdkOmittedValue,
+        )
+            ? this.inviter
+            : inviter as WebhookOrganizationMemberInvitedInvitationInviter?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String,
+        teamCount: identical(teamCount, sdkOmittedValue)
+            ? this.teamCount
+            : teamCount as double,
+        invitationSource: identical(
+          invitationSource,
+          sdkOmittedValue,
+        )
+            ? this.invitationSource
+            : invitationSource as String?,
+      );
 
-  factory WebhookOrganizationMemberInvitedInvitation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookOrganizationMemberInvitedInvitation(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    email: json['email'] as String?,
-    failedAt: json['failed_at'] as String?,
-    failedReason: json['failed_reason'] as String?,
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    invitationTeamsUrl: sdkRequired<String>(json['invitation_teams_url'] as String?, 'invitation_teams_url'),
-    inviter: json['inviter'] != null
-      ? WebhookOrganizationMemberInvitedInvitationInviter.fromJson(json['inviter'] as Map<String, dynamic>)
-      : null,
-    login: json['login'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    role: sdkRequired<String>(json['role'] as String?, 'role'),
-    teamCount: sdkRequired<double>((json['team_count'] as num?)?.toDouble(), 'team_count'),
-    invitationSource: json['invitation_source'] as String?,
-  ), json);
+  factory WebhookOrganizationMemberInvitedInvitation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookOrganizationMemberInvitedInvitation(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            email: json['email'] as String?,
+            failedAt: json['failed_at'] as String?,
+            failedReason: json['failed_reason'] as String?,
+            id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+            invitationTeamsUrl: sdkRequired<String>(
+                json['invitation_teams_url'] as String?,
+                'invitation_teams_url'),
+            inviter: json['inviter'] != null
+                ? WebhookOrganizationMemberInvitedInvitationInviter.fromJson(
+                    json['inviter'] as Map<String, dynamic>)
+                : null,
+            login: json['login'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            role: sdkRequired<String>(json['role'] as String?, 'role'),
+            teamCount: sdkRequired<double>(
+                (json['team_count'] as num?)?.toDouble(), 'team_count'),
+            invitationSource: json['invitation_source'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'email': email,
-    'failed_at': failedAt,
-    'failed_reason': failedReason,
-    'id': id,
-    'invitation_teams_url': invitationTeamsUrl,
-    'inviter': inviter?.toJson(),
-    'login': login,
-    'node_id': nodeId,
-    'role': role,
-    'team_count': teamCount,
-    if (invitationSource case final value?) 'invitation_source': value,
-  };
+        'created_at': createdAt,
+        'email': email,
+        'failed_at': failedAt,
+        'failed_reason': failedReason,
+        'id': id,
+        'invitation_teams_url': invitationTeamsUrl,
+        'inviter': inviter?.toJson(),
+        'login': login,
+        'node_id': nodeId,
+        'role': role,
+        'team_count': teamCount,
+        if (invitationSource case final value?) 'invitation_source': value,
+      };
 }
 
 class WebhookOrganizationMemberInvited implements SdkJsonModel {
   final WebhookOrganizationMemberInvitedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// The invitation for the user or email if the action is `member_invited`.
   final WebhookOrganizationMemberInvitedInvitation invitation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
   final WebhooksUser? user;
@@ -360,66 +433,98 @@ class WebhookOrganizationMemberInvited implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookOrganizationMemberInvited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookOrganizationMemberInvitedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    invitation: identical(
-      invitation,
-      sdkOmittedValue,
-    ) ? this.invitation : invitation as WebhookOrganizationMemberInvitedInvitation,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhooksUser?,
-  );
+  }) =>
+      WebhookOrganizationMemberInvited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookOrganizationMemberInvitedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        invitation: identical(
+          invitation,
+          sdkOmittedValue,
+        )
+            ? this.invitation
+            : invitation as WebhookOrganizationMemberInvitedInvitation,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhooksUser?,
+      );
 
-  factory WebhookOrganizationMemberInvited.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookOrganizationMemberInvited(
-    action: sdkRequired<WebhookOrganizationMemberInvitedAction>(
-      json['action'] != null ? WebhookOrganizationMemberInvitedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    invitation: sdkRequired<WebhookOrganizationMemberInvitedInvitation>(
-      json['invitation'] != null ? WebhookOrganizationMemberInvitedInvitation.fromJson(
-        json['invitation'] as Map<String, dynamic>
-      ) : null,
-      'invitation',
-    ),
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    user: json['user'] != null ? WebhooksUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhookOrganizationMemberInvited.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookOrganizationMemberInvited(
+            action: sdkRequired<WebhookOrganizationMemberInvitedAction>(
+              json['action'] != null
+                  ? WebhookOrganizationMemberInvitedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            invitation: sdkRequired<WebhookOrganizationMemberInvitedInvitation>(
+              json['invitation'] != null
+                  ? WebhookOrganizationMemberInvitedInvitation.fromJson(
+                      json['invitation'] as Map<String, dynamic>)
+                  : null,
+              'invitation',
+            ),
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            user: json['user'] != null
+                ? WebhooksUser.fromJson(json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'invitation': invitation.toJson(),
-    'organization': organization.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-    if (user case final value?) 'user': value.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'invitation': invitation.toJson(),
+        'organization': organization.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+        if (user case final value?) 'user': value.toJson(),
+      };
 }

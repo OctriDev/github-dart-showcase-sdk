@@ -7,87 +7,107 @@ class WebhooksSecurityAdvisoryCvss implements SdkJsonModel {
   final double score;
   final String? vectorString;
 
-  const WebhooksSecurityAdvisoryCvss({required this.score, required this.vectorString});
+  const WebhooksSecurityAdvisoryCvss(
+      {required this.score, required this.vectorString});
 
-  WebhooksSecurityAdvisoryCvss Function({double score, String? vectorString}) get copyWith => _copyWith;
+  WebhooksSecurityAdvisoryCvss Function({double score, String? vectorString})
+      get copyWith => _copyWith;
 
   WebhooksSecurityAdvisoryCvss _copyWith({
     Object? score = sdkOmittedValue,
     Object? vectorString = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisoryCvss(
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    vectorString: identical(vectorString, sdkOmittedValue) ? this.vectorString : vectorString as String?,
-  );
+  }) =>
+      WebhooksSecurityAdvisoryCvss(
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        vectorString: identical(vectorString, sdkOmittedValue)
+            ? this.vectorString
+            : vectorString as String?,
+      );
 
   factory WebhooksSecurityAdvisoryCvss.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryCvss(
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    vectorString: json['vector_string'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryCvss(
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            vectorString: json['vector_string'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'score': score,
-    'vector_string': vectorString,
-  };
+        'score': score,
+        'vector_string': vectorString,
+      };
 }
 
 class WebhooksSecurityAdvisoryCwesItem implements SdkJsonModel {
   final String cweId;
   final String name;
 
-  const WebhooksSecurityAdvisoryCwesItem({required this.cweId, required this.name});
+  const WebhooksSecurityAdvisoryCwesItem(
+      {required this.cweId, required this.name});
 
-  WebhooksSecurityAdvisoryCwesItem Function({String cweId, String name}) get copyWith => _copyWith;
+  WebhooksSecurityAdvisoryCwesItem Function({String cweId, String name})
+      get copyWith => _copyWith;
 
   WebhooksSecurityAdvisoryCwesItem _copyWith({
     Object? cweId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisoryCwesItem(
-    cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      WebhooksSecurityAdvisoryCwesItem(
+        cweId: identical(cweId, sdkOmittedValue) ? this.cweId : cweId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory WebhooksSecurityAdvisoryCwesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryCwesItem(
-    cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory WebhooksSecurityAdvisoryCwesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryCwesItem(
+            cweId: sdkRequired<String>(json['cwe_id'] as String?, 'cwe_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cwe_id': cweId,
-    'name': name,
-  };
+        'cwe_id': cweId,
+        'name': name,
+      };
 }
 
 class WebhooksSecurityAdvisoryIdentifiersItem implements SdkJsonModel {
   final String type;
   final String value;
 
-  const WebhooksSecurityAdvisoryIdentifiersItem({required this.type, required this.value});
+  const WebhooksSecurityAdvisoryIdentifiersItem(
+      {required this.type, required this.value});
 
-  WebhooksSecurityAdvisoryIdentifiersItem Function({String type, String value}) get copyWith => _copyWith;
+  WebhooksSecurityAdvisoryIdentifiersItem Function({String type, String value})
+      get copyWith => _copyWith;
 
   WebhooksSecurityAdvisoryIdentifiersItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisoryIdentifiersItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      WebhooksSecurityAdvisoryIdentifiersItem(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory WebhooksSecurityAdvisoryIdentifiersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryIdentifiersItem(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory WebhooksSecurityAdvisoryIdentifiersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryIdentifiersItem(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'value': value,
-  };
+        'type': type,
+        'value': value,
+      };
 }
 
 class WebhooksSecurityAdvisoryReferencesItem implements SdkJsonModel {
@@ -95,56 +115,69 @@ class WebhooksSecurityAdvisoryReferencesItem implements SdkJsonModel {
 
   const WebhooksSecurityAdvisoryReferencesItem({required this.url});
 
-  WebhooksSecurityAdvisoryReferencesItem Function({String url}) get copyWith => _copyWith;
+  WebhooksSecurityAdvisoryReferencesItem Function({String url}) get copyWith =>
+      _copyWith;
 
   WebhooksSecurityAdvisoryReferencesItem _copyWith(
-    {Object? url = sdkOmittedValue}
-  ) => WebhooksSecurityAdvisoryReferencesItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+          {Object? url = sdkOmittedValue}) =>
+      WebhooksSecurityAdvisoryReferencesItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksSecurityAdvisoryReferencesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryReferencesItem(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksSecurityAdvisoryReferencesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryReferencesItem(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-  };
+        'url': url,
+      };
 }
 
-class WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion implements SdkJsonModel {
+class WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion
+    implements SdkJsonModel {
   final String identifier;
 
-  const WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion({required this.identifier});
+  const WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
+      {required this.identifier});
 
   WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion Function(
-    {String identifier}
-  ) get copyWith => _copyWith;
+      {String identifier}) get copyWith => _copyWith;
 
   WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion _copyWith(
-    {Object? identifier = sdkOmittedValue}
-  ) => WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
-    identifier: identical(identifier, sdkOmittedValue) ? this.identifier : identifier as String,
-  );
+          {Object? identifier = sdkOmittedValue}) =>
+      WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
+        identifier: identical(identifier, sdkOmittedValue)
+            ? this.identifier
+            : identifier as String,
+      );
 
-  factory WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
-    identifier: sdkRequired<String>(json['identifier'] as String?, 'identifier'),
-  ), json);
+  factory WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion(
+            identifier: sdkRequired<String>(
+                json['identifier'] as String?, 'identifier'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'identifier': identifier,
-  };
+        'identifier': identifier,
+      };
 }
 
-class WebhooksSecurityAdvisoryVulnerabilitiesItemPackage implements SdkJsonModel {
+class WebhooksSecurityAdvisoryVulnerabilitiesItemPackage
+    implements SdkJsonModel {
   final String ecosystem;
   final String name;
 
-  const WebhooksSecurityAdvisoryVulnerabilitiesItemPackage({required this.ecosystem, required this.name});
+  const WebhooksSecurityAdvisoryVulnerabilitiesItemPackage(
+      {required this.ecosystem, required this.name});
 
   WebhooksSecurityAdvisoryVulnerabilitiesItemPackage Function({
     String ecosystem,
@@ -154,26 +187,34 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItemPackage implements SdkJsonModel
   WebhooksSecurityAdvisoryVulnerabilitiesItemPackage _copyWith({
     Object? ecosystem = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisoryVulnerabilitiesItemPackage(
-    ecosystem: identical(ecosystem, sdkOmittedValue) ? this.ecosystem : ecosystem as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      WebhooksSecurityAdvisoryVulnerabilitiesItemPackage(
+        ecosystem: identical(ecosystem, sdkOmittedValue)
+            ? this.ecosystem
+            : ecosystem as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory WebhooksSecurityAdvisoryVulnerabilitiesItemPackage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryVulnerabilitiesItemPackage(
-    ecosystem: sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory WebhooksSecurityAdvisoryVulnerabilitiesItemPackage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryVulnerabilitiesItemPackage(
+            ecosystem:
+                sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ecosystem': ecosystem,
-    'name': name,
-  };
+        'ecosystem': ecosystem,
+        'name': name,
+      };
 }
 
 class WebhooksSecurityAdvisoryVulnerabilitiesItem implements SdkJsonModel {
-  final WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion? firstPatchedVersion;
+  final WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?
+      firstPatchedVersion;
   final WebhooksSecurityAdvisoryVulnerabilitiesItemPackage package;
   final String severity;
   final String vulnerableVersionRange;
@@ -186,7 +227,8 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItem implements SdkJsonModel {
   });
 
   WebhooksSecurityAdvisoryVulnerabilitiesItem Function({
-    WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion? firstPatchedVersion,
+    WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?
+        firstPatchedVersion,
     WebhooksSecurityAdvisoryVulnerabilitiesItemPackage package,
     String severity,
     String vulnerableVersionRange,
@@ -197,42 +239,61 @@ class WebhooksSecurityAdvisoryVulnerabilitiesItem implements SdkJsonModel {
     Object? package = sdkOmittedValue,
     Object? severity = sdkOmittedValue,
     Object? vulnerableVersionRange = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisoryVulnerabilitiesItem(
-    firstPatchedVersion: identical(
-      firstPatchedVersion,
-      sdkOmittedValue,
-    )
-      ? this.firstPatchedVersion
-      : firstPatchedVersion as WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?,
-    package: identical(package, sdkOmittedValue) ? this.package : package as WebhooksSecurityAdvisoryVulnerabilitiesItemPackage,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as String,
-    vulnerableVersionRange: identical(
-      vulnerableVersionRange,
-      sdkOmittedValue,
-    ) ? this.vulnerableVersionRange : vulnerableVersionRange as String,
-  );
+  }) =>
+      WebhooksSecurityAdvisoryVulnerabilitiesItem(
+        firstPatchedVersion: identical(
+          firstPatchedVersion,
+          sdkOmittedValue,
+        )
+            ? this.firstPatchedVersion
+            : firstPatchedVersion
+                as WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?,
+        package: identical(package, sdkOmittedValue)
+            ? this.package
+            : package as WebhooksSecurityAdvisoryVulnerabilitiesItemPackage,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as String,
+        vulnerableVersionRange: identical(
+          vulnerableVersionRange,
+          sdkOmittedValue,
+        )
+            ? this.vulnerableVersionRange
+            : vulnerableVersionRange as String,
+      );
 
-  factory WebhooksSecurityAdvisoryVulnerabilitiesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksSecurityAdvisoryVulnerabilitiesItem(
-    firstPatchedVersion: json['first_patched_version'] != null
-      ? WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion.fromJson(
-      json['first_patched_version'] as Map<String, dynamic>
-    ) : null,
-    package: sdkRequired<WebhooksSecurityAdvisoryVulnerabilitiesItemPackage>(json['package'] != null ? WebhooksSecurityAdvisoryVulnerabilitiesItemPackage.fromJson(json['package'] as Map<String, dynamic>) : null, 'package'),
-    severity: sdkRequired<String>(json['severity'] as String?, 'severity'),
-    vulnerableVersionRange: sdkRequired<String>(
-      json['vulnerable_version_range'] as String?,
-      'vulnerable_version_range',
-    ),
-  ), json);
+  factory WebhooksSecurityAdvisoryVulnerabilitiesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisoryVulnerabilitiesItem(
+            firstPatchedVersion: json['first_patched_version'] != null
+                ? WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion
+                    .fromJson(
+                        json['first_patched_version'] as Map<String, dynamic>)
+                : null,
+            package:
+                sdkRequired<WebhooksSecurityAdvisoryVulnerabilitiesItemPackage>(
+                    json['package'] != null
+                        ? WebhooksSecurityAdvisoryVulnerabilitiesItemPackage
+                            .fromJson(json['package'] as Map<String, dynamic>)
+                        : null,
+                    'package'),
+            severity:
+                sdkRequired<String>(json['severity'] as String?, 'severity'),
+            vulnerableVersionRange: sdkRequired<String>(
+              json['vulnerable_version_range'] as String?,
+              'vulnerable_version_range',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'first_patched_version': firstPatchedVersion?.toJson(),
-    'package': package.toJson(),
-    'severity': severity,
-    'vulnerable_version_range': vulnerableVersionRange,
-  };
+        'first_patched_version': firstPatchedVersion?.toJson(),
+        'package': package.toJson(),
+        'severity': severity,
+        'vulnerable_version_range': vulnerableVersionRange,
+      };
 }
 
 /// The details of the security advisory, including summary, description, and severity.
@@ -297,89 +358,136 @@ class WebhooksSecurityAdvisory implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? vulnerabilities = sdkOmittedValue,
     Object? withdrawnAt = sdkOmittedValue,
-  }) => WebhooksSecurityAdvisory(
-    cvss: identical(cvss, sdkOmittedValue) ? this.cvss : cvss as WebhooksSecurityAdvisoryCvss,
-    cvssSeverities: identical(
-      cvssSeverities,
-      sdkOmittedValue,
-    ) ? this.cvssSeverities : cvssSeverities as CvssSeverities?,
-    cwes: identical(cwes, sdkOmittedValue) ? this.cwes : cwes as List<WebhooksSecurityAdvisoryCwesItem>,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    ghsaId: identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
-    identifiers: identical(
-      identifiers,
-      sdkOmittedValue,
-    ) ? this.identifiers : identifiers as List<WebhooksSecurityAdvisoryIdentifiersItem>,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String,
-    references: identical(
-      references,
-      sdkOmittedValue,
-    ) ? this.references : references as List<WebhooksSecurityAdvisoryReferencesItem>,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as String,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    vulnerabilities: identical(
-      vulnerabilities,
-      sdkOmittedValue,
-    ) ? this.vulnerabilities : vulnerabilities as List<WebhooksSecurityAdvisoryVulnerabilitiesItem>,
-    withdrawnAt: identical(withdrawnAt, sdkOmittedValue) ? this.withdrawnAt : withdrawnAt as String?,
-  );
+  }) =>
+      WebhooksSecurityAdvisory(
+        cvss: identical(cvss, sdkOmittedValue)
+            ? this.cvss
+            : cvss as WebhooksSecurityAdvisoryCvss,
+        cvssSeverities: identical(
+          cvssSeverities,
+          sdkOmittedValue,
+        )
+            ? this.cvssSeverities
+            : cvssSeverities as CvssSeverities?,
+        cwes: identical(cwes, sdkOmittedValue)
+            ? this.cwes
+            : cwes as List<WebhooksSecurityAdvisoryCwesItem>,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        ghsaId:
+            identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
+        identifiers: identical(
+          identifiers,
+          sdkOmittedValue,
+        )
+            ? this.identifiers
+            : identifiers as List<WebhooksSecurityAdvisoryIdentifiersItem>,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String,
+        references: identical(
+          references,
+          sdkOmittedValue,
+        )
+            ? this.references
+            : references as List<WebhooksSecurityAdvisoryReferencesItem>,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as String,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        vulnerabilities: identical(
+          vulnerabilities,
+          sdkOmittedValue,
+        )
+            ? this.vulnerabilities
+            : vulnerabilities
+                as List<WebhooksSecurityAdvisoryVulnerabilitiesItem>,
+        withdrawnAt: identical(withdrawnAt, sdkOmittedValue)
+            ? this.withdrawnAt
+            : withdrawnAt as String?,
+      );
 
-  factory WebhooksSecurityAdvisory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksSecurityAdvisory(
-    cvss: sdkRequired<WebhooksSecurityAdvisoryCvss>(
-      json['cvss'] != null ? WebhooksSecurityAdvisoryCvss.fromJson(json['cvss'] as Map<String, dynamic>) : null,
-      'cvss',
-    ),
-    cvssSeverities: json['cvss_severities'] != null ? CvssSeverities.fromJson(
-      json['cvss_severities'] as Map<String, dynamic>
-    ) : null,
-    cwes: sdkRequired<List<WebhooksSecurityAdvisoryCwesItem>>(
-      (json['cwes'] as List?)?.map(
-        (e) => WebhooksSecurityAdvisoryCwesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'cwes',
-    ),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
-    identifiers: sdkRequired<List<WebhooksSecurityAdvisoryIdentifiersItem>>(
-      (json['identifiers'] as List?)?.map(
-        (e) => WebhooksSecurityAdvisoryIdentifiersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'identifiers',
-    ),
-    publishedAt: sdkRequired<String>(json['published_at'] as String?, 'published_at'),
-    references: sdkRequired<List<WebhooksSecurityAdvisoryReferencesItem>>(
-      (json['references'] as List?)?.map(
-        (e) => WebhooksSecurityAdvisoryReferencesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'references',
-    ),
-    severity: sdkRequired<String>(json['severity'] as String?, 'severity'),
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    vulnerabilities: sdkRequired<List<WebhooksSecurityAdvisoryVulnerabilitiesItem>>(
-      (json['vulnerabilities'] as List?)?.map(
-        (e) => WebhooksSecurityAdvisoryVulnerabilitiesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'vulnerabilities',
-    ),
-    withdrawnAt: json['withdrawn_at'] as String?,
-  ), json);
+  factory WebhooksSecurityAdvisory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksSecurityAdvisory(
+            cvss: sdkRequired<WebhooksSecurityAdvisoryCvss>(
+              json['cvss'] != null
+                  ? WebhooksSecurityAdvisoryCvss.fromJson(
+                      json['cvss'] as Map<String, dynamic>)
+                  : null,
+              'cvss',
+            ),
+            cvssSeverities: json['cvss_severities'] != null
+                ? CvssSeverities.fromJson(
+                    json['cvss_severities'] as Map<String, dynamic>)
+                : null,
+            cwes: sdkRequired<List<WebhooksSecurityAdvisoryCwesItem>>(
+              (json['cwes'] as List?)
+                  ?.map((e) => WebhooksSecurityAdvisoryCwesItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'cwes',
+            ),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
+            identifiers:
+                sdkRequired<List<WebhooksSecurityAdvisoryIdentifiersItem>>(
+              (json['identifiers'] as List?)
+                  ?.map((e) => WebhooksSecurityAdvisoryIdentifiersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'identifiers',
+            ),
+            publishedAt: sdkRequired<String>(
+                json['published_at'] as String?, 'published_at'),
+            references:
+                sdkRequired<List<WebhooksSecurityAdvisoryReferencesItem>>(
+              (json['references'] as List?)
+                  ?.map((e) => WebhooksSecurityAdvisoryReferencesItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'references',
+            ),
+            severity:
+                sdkRequired<String>(json['severity'] as String?, 'severity'),
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            vulnerabilities:
+                sdkRequired<List<WebhooksSecurityAdvisoryVulnerabilitiesItem>>(
+              (json['vulnerabilities'] as List?)
+                  ?.map((e) =>
+                      WebhooksSecurityAdvisoryVulnerabilitiesItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'vulnerabilities',
+            ),
+            withdrawnAt: json['withdrawn_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cvss': cvss.toJson(),
-    if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
-    'cwes': cwes.map((item) => item.toJson()).toList(),
-    'description': description,
-    'ghsa_id': ghsaId,
-    'identifiers': identifiers.map((item) => item.toJson()).toList(),
-    'published_at': publishedAt,
-    'references': references.map((item) => item.toJson()).toList(),
-    'severity': severity,
-    'summary': summary,
-    'updated_at': updatedAt,
-    'vulnerabilities': vulnerabilities.map((item) => item.toJson()).toList(),
-    'withdrawn_at': withdrawnAt,
-  };
+        'cvss': cvss.toJson(),
+        if (cvssSeverities case final value?) 'cvss_severities': value.toJson(),
+        'cwes': cwes.map((item) => item.toJson()).toList(),
+        'description': description,
+        'ghsa_id': ghsaId,
+        'identifiers': identifiers.map((item) => item.toJson()).toList(),
+        'published_at': publishedAt,
+        'references': references.map((item) => item.toJson()).toList(),
+        'severity': severity,
+        'summary': summary,
+        'updated_at': updatedAt,
+        'vulnerabilities':
+            vulnerabilities.map((item) => item.toJson()).toList(),
+        'withdrawn_at': withdrawnAt,
+      };
 }

@@ -4,12 +4,12 @@
 part of 'repos_repos.dart';
 
 final class ReposListForksSort {
-
   final String value;
 
   const ReposListForksSort._(this.value);
 
-  factory ReposListForksSort.fromJson(String value) => ReposListForksSort._(value);
+  factory ReposListForksSort.fromJson(String value) =>
+      ReposListForksSort._(value);
 
   static const newest = ReposListForksSort._('newest');
   static const oldest = ReposListForksSort._('oldest');
@@ -18,10 +18,13 @@ final class ReposListForksSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForksSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForksSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/agents.dart' as agents_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -34,10 +35,12 @@ void main() {
         org: 'org',
         name: 'USERNAME',
         value_: 'octocat',
-        visibility: AgentsCreateOrgVariableRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            AgentsCreateOrgVariableRequestBodyVisibility.fromJson('selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -50,10 +53,12 @@ void main() {
         secretName: 'Example Name',
         encryptedValue: 'c2VjcmV0',
         keyId: '012345678912345678',
-        visibility: AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility: AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+            'selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -84,11 +89,13 @@ void main() {
     });
 
     test('agentsDeleteOrgSecret', () async {
-      await agents_methods.agentsDeleteOrgSecret(config, org: 'org', secretName: 'Example Name');
+      await agents_methods.agentsDeleteOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
     });
 
     test('agentsDeleteOrgVariable', () async {
-      await agents_methods.agentsDeleteOrgVariable(config, org: 'org', name: 'Example Name');
+      await agents_methods.agentsDeleteOrgVariable(config,
+          org: 'org', name: 'Example Name');
     });
 
     test('agentsDeleteRepoSecret', () async {
@@ -111,25 +118,29 @@ void main() {
 
     test('agentsGetOrgPublicKey', () async {
       final example = MethodExample('agentsGetOrgPublicKey');
-      final actual = await agents_methods.agentsGetOrgPublicKey(config, org: 'org');
+      final actual =
+          await agents_methods.agentsGetOrgPublicKey(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('agentsGetOrgSecret', () async {
       final example = MethodExample('agentsGetOrgSecret');
-      final actual = await agents_methods.agentsGetOrgSecret(config, org: 'org', secretName: 'Example Name');
+      final actual = await agents_methods.agentsGetOrgSecret(config,
+          org: 'org', secretName: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('agentsGetOrgVariable', () async {
       final example = MethodExample('agentsGetOrgVariable');
-      final actual = await agents_methods.agentsGetOrgVariable(config, org: 'org', name: 'Example Name');
+      final actual = await agents_methods.agentsGetOrgVariable(config,
+          org: 'org', name: 'Example Name');
       example.expectAnswer(actual);
     });
 
     test('agentsGetRepoPublicKey', () async {
       final example = MethodExample('agentsGetRepoPublicKey');
-      final actual = await agents_methods.agentsGetRepoPublicKey(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await agents_methods.agentsGetRepoPublicKey(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -157,13 +168,15 @@ void main() {
 
     test('agentsListOrgSecrets', () async {
       final example = MethodExample('agentsListOrgSecrets');
-      final actual = await agents_methods.agentsListOrgSecrets(config, org: 'org', perPage: 30, page: 1);
+      final actual = await agents_methods.agentsListOrgSecrets(config,
+          org: 'org', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
     test('agentsListOrgVariables', () async {
       final example = MethodExample('agentsListOrgVariables');
-      final actual = await agents_methods.agentsListOrgVariables(config, org: 'org', perPage: 10, page: 1);
+      final actual = await agents_methods.agentsListOrgVariables(config,
+          org: 'org', perPage: 10, page: 1);
       example.expectAnswer(actual);
     });
 
@@ -263,9 +276,10 @@ void main() {
         config,
         org: 'org',
         secretName: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -275,9 +289,10 @@ void main() {
         config,
         org: 'org',
         name: 'Example Name',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
@@ -289,10 +304,12 @@ void main() {
         name: 'Example Name',
         name_2: 'USERNAME',
         value_: 'octocat',
-        visibility: AgentsUpdateOrgVariableRequestBodyVisibility.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        visibility:
+            AgentsUpdateOrgVariableRequestBodyVisibility.fromJson('selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 

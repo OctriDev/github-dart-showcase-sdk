@@ -5,23 +5,32 @@ part of 'webhook_package_published_package_package_version_body.dart';
 
 sealed class WebhookPackagePublishedPackagePackageVersionBody extends SdkUnion {
   const WebhookPackagePublishedPackagePackageVersionBody();
-  factory WebhookPackagePublishedPackagePackageVersionBody.fromJson(Object? json) {
-    if (json is String) { return WebhookPackagePublishedPackagePackageVersionBodyString(json); }
-    if (json is Map) { return WebhookPackagePublishedPackagePackageVersionBodyMap(Map<String, Object?>.from(json)); }
-    throw FormatException("No variant matched for WebhookPackagePublishedPackagePackageVersionBody");
+  factory WebhookPackagePublishedPackagePackageVersionBody.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPackagePublishedPackagePackageVersionBodyString(json);
+    }
+    if (json is Map) {
+      return WebhookPackagePublishedPackagePackageVersionBodyMap(
+          Map<String, Object?>.from(json));
+    }
+    throw FormatException(
+        "No variant matched for WebhookPackagePublishedPackagePackageVersionBody");
   }
 }
 
 final class WebhookPackagePublishedPackagePackageVersionBodyString
-  extends WebhookPackagePublishedPackagePackageVersionBody {
+    extends WebhookPackagePublishedPackagePackageVersionBody {
   final String value;
   const WebhookPackagePublishedPackagePackageVersionBodyString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPackagePublishedPackagePackageVersionBodyMap
-  extends WebhookPackagePublishedPackagePackageVersionBody {
+    extends WebhookPackagePublishedPackagePackageVersionBody {
   final Map<String, Object?> value;
   const WebhookPackagePublishedPackagePackageVersionBodyMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -7,17 +7,21 @@ part of 'secret_scanning_secret_scanning_scan.dart';
 class SecretScanningScan implements SdkJsonModel {
   /// The type of scan
   final String? type;
+
   /// The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
   /// "failed": this scan type has hit its retry limit and has been marked permanently failed.
   /// This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support.
   /// "unknown": the scan is in an unrecognized or currently unhandled state.
   final String? status;
+
   /// The time that the scan was completed. Empty if the scan is running
   final String? completedAt;
+
   /// The time that the scan was started. Empty if the scan is pending
   final String? startedAt;
 
-  const SecretScanningScan({this.type, this.status, this.completedAt, this.startedAt});
+  const SecretScanningScan(
+      {this.type, this.status, this.completedAt, this.startedAt});
 
   SecretScanningScan Function({
     String? type,
@@ -31,43 +35,59 @@ class SecretScanningScan implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
-  }) => SecretScanningScan(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-  );
+  }) =>
+      SecretScanningScan(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+      );
 
-  factory SecretScanningScan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecretScanningScan(
-    type: json['type'] as String?,
-    status: json['status'] as String?,
-    completedAt: json['completed_at'] as String?,
-    startedAt: json['started_at'] as String?,
-  ), json);
+  factory SecretScanningScan.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningScan(
+            type: json['type'] as String?,
+            status: json['status'] as String?,
+            completedAt: json['completed_at'] as String?,
+            startedAt: json['started_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (status case final value?) 'status': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (startedAt case final value?) 'started_at': value,
-  };
+        if (type case final value?) 'type': value,
+        if (status case final value?) 'status': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (startedAt case final value?) 'started_at': value,
+      };
 }
 
-class SecretScanningScanHistoryCustomPatternBackfillScansItem implements SdkJsonModel {
+class SecretScanningScanHistoryCustomPatternBackfillScansItem
+    implements SdkJsonModel {
   /// The type of scan
   final String? type;
+
   /// The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
   /// "failed": this scan type has hit its retry limit and has been marked permanently failed.
   /// This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support.
   /// "unknown": the scan is in an unrecognized or currently unhandled state.
   final String? status;
+
   /// The time that the scan was completed. Empty if the scan is running
   final String? completedAt;
+
   /// The time that the scan was started. Empty if the scan is pending
   final String? startedAt;
+
   /// Name of the custom pattern for custom pattern scans
   final String? patternName;
+
   /// Level at which the custom pattern is defined, one of "repository", "organization", or "enterprise"
   final String? patternScope;
 
@@ -96,41 +116,56 @@ class SecretScanningScanHistoryCustomPatternBackfillScansItem implements SdkJson
     Object? startedAt = sdkOmittedValue,
     Object? patternName = sdkOmittedValue,
     Object? patternScope = sdkOmittedValue,
-  }) => SecretScanningScanHistoryCustomPatternBackfillScansItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    patternName: identical(patternName, sdkOmittedValue) ? this.patternName : patternName as String?,
-    patternScope: identical(patternScope, sdkOmittedValue) ? this.patternScope : patternScope as String?,
-  );
+  }) =>
+      SecretScanningScanHistoryCustomPatternBackfillScansItem(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        patternName: identical(patternName, sdkOmittedValue)
+            ? this.patternName
+            : patternName as String?,
+        patternScope: identical(patternScope, sdkOmittedValue)
+            ? this.patternScope
+            : patternScope as String?,
+      );
 
-  factory SecretScanningScanHistoryCustomPatternBackfillScansItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningScanHistoryCustomPatternBackfillScansItem(
-    type: json['type'] as String?,
-    status: json['status'] as String?,
-    completedAt: json['completed_at'] as String?,
-    startedAt: json['started_at'] as String?,
-    patternName: json['pattern_name'] as String?,
-    patternScope: json['pattern_scope'] as String?,
-  ), json);
+  factory SecretScanningScanHistoryCustomPatternBackfillScansItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningScanHistoryCustomPatternBackfillScansItem(
+            type: json['type'] as String?,
+            status: json['status'] as String?,
+            completedAt: json['completed_at'] as String?,
+            startedAt: json['started_at'] as String?,
+            patternName: json['pattern_name'] as String?,
+            patternScope: json['pattern_scope'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (status case final value?) 'status': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (patternName case final value?) 'pattern_name': value,
-    if (patternScope case final value?) 'pattern_scope': value,
-  };
+        if (type case final value?) 'type': value,
+        if (status case final value?) 'status': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (patternName case final value?) 'pattern_name': value,
+        if (patternScope case final value?) 'pattern_scope': value,
+      };
 }
 
 class SecretScanningScanHistory implements SdkJsonModel {
   final List<SecretScanningScan>? incrementalScans;
   final List<SecretScanningScan>? patternUpdateScans;
   final List<SecretScanningScan>? backfillScans;
-  final List<SecretScanningScanHistoryCustomPatternBackfillScansItem>? customPatternBackfillScans;
+  final List<SecretScanningScanHistoryCustomPatternBackfillScansItem>?
+      customPatternBackfillScans;
   final List<SecretScanningScan>? genericSecretsBackfillScans;
 
   const SecretScanningScanHistory({
@@ -145,7 +180,8 @@ class SecretScanningScanHistory implements SdkJsonModel {
     List<SecretScanningScan>? incrementalScans,
     List<SecretScanningScan>? patternUpdateScans,
     List<SecretScanningScan>? backfillScans,
-    List<SecretScanningScanHistoryCustomPatternBackfillScansItem>? customPatternBackfillScans,
+    List<SecretScanningScanHistoryCustomPatternBackfillScansItem>?
+        customPatternBackfillScans,
     List<SecretScanningScan>? genericSecretsBackfillScans,
   }) get copyWith => _copyWith;
 
@@ -155,59 +191,83 @@ class SecretScanningScanHistory implements SdkJsonModel {
     Object? backfillScans = sdkOmittedValue,
     Object? customPatternBackfillScans = sdkOmittedValue,
     Object? genericSecretsBackfillScans = sdkOmittedValue,
-  }) => SecretScanningScanHistory(
-    incrementalScans: identical(
-      incrementalScans,
-      sdkOmittedValue,
-    ) ? this.incrementalScans : incrementalScans as List<SecretScanningScan>?,
-    patternUpdateScans: identical(
-      patternUpdateScans,
-      sdkOmittedValue,
-    ) ? this.patternUpdateScans : patternUpdateScans as List<SecretScanningScan>?,
-    backfillScans: identical(
-      backfillScans,
-      sdkOmittedValue,
-    ) ? this.backfillScans : backfillScans as List<SecretScanningScan>?,
-    customPatternBackfillScans: identical(
-      customPatternBackfillScans,
-      sdkOmittedValue,
-    )
-      ? this.customPatternBackfillScans
-      : customPatternBackfillScans as List<SecretScanningScanHistoryCustomPatternBackfillScansItem>?,
-    genericSecretsBackfillScans: identical(
-      genericSecretsBackfillScans,
-      sdkOmittedValue,
-    ) ? this.genericSecretsBackfillScans : genericSecretsBackfillScans as List<SecretScanningScan>?,
-  );
+  }) =>
+      SecretScanningScanHistory(
+        incrementalScans: identical(
+          incrementalScans,
+          sdkOmittedValue,
+        )
+            ? this.incrementalScans
+            : incrementalScans as List<SecretScanningScan>?,
+        patternUpdateScans: identical(
+          patternUpdateScans,
+          sdkOmittedValue,
+        )
+            ? this.patternUpdateScans
+            : patternUpdateScans as List<SecretScanningScan>?,
+        backfillScans: identical(
+          backfillScans,
+          sdkOmittedValue,
+        )
+            ? this.backfillScans
+            : backfillScans as List<SecretScanningScan>?,
+        customPatternBackfillScans: identical(
+          customPatternBackfillScans,
+          sdkOmittedValue,
+        )
+            ? this.customPatternBackfillScans
+            : customPatternBackfillScans as List<
+                SecretScanningScanHistoryCustomPatternBackfillScansItem>?,
+        genericSecretsBackfillScans: identical(
+          genericSecretsBackfillScans,
+          sdkOmittedValue,
+        )
+            ? this.genericSecretsBackfillScans
+            : genericSecretsBackfillScans as List<SecretScanningScan>?,
+      );
 
-  factory SecretScanningScanHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecretScanningScanHistory(
-    incrementalScans: (json['incremental_scans'] as List?)?.map(
-      (e) => SecretScanningScan.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    patternUpdateScans: (json['pattern_update_scans'] as List?)?.map(
-      (e) => SecretScanningScan.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    backfillScans: (json['backfill_scans'] as List?)?.map(
-      (e) => SecretScanningScan.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    customPatternBackfillScans: (json['custom_pattern_backfill_scans'] as List?)?.map(
-      (e) => SecretScanningScanHistoryCustomPatternBackfillScansItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    genericSecretsBackfillScans: (json['generic_secrets_backfill_scans'] as List?)?.map(
-      (e) => SecretScanningScan.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory SecretScanningScanHistory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningScanHistory(
+            incrementalScans: (json['incremental_scans'] as List?)
+                ?.map((e) =>
+                    SecretScanningScan.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            patternUpdateScans: (json['pattern_update_scans'] as List?)
+                ?.map((e) =>
+                    SecretScanningScan.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            backfillScans: (json['backfill_scans'] as List?)
+                ?.map((e) =>
+                    SecretScanningScan.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            customPatternBackfillScans:
+                (json['custom_pattern_backfill_scans'] as List?)
+                    ?.map((e) =>
+                        SecretScanningScanHistoryCustomPatternBackfillScansItem
+                            .fromJson(e as Map<String, dynamic>))
+                    .toList(),
+            genericSecretsBackfillScans:
+                (json['generic_secrets_backfill_scans'] as List?)
+                    ?.map((e) =>
+                        SecretScanningScan.fromJson(e as Map<String, dynamic>))
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (incrementalScans case final value?) 'incremental_scans': value.map((item) => item.toJson()).toList(),
-    if (patternUpdateScans case final value?) 'pattern_update_scans': value.map((item) => item.toJson()).toList(),
-    if (backfillScans case final value?) 'backfill_scans': value.map((item) => item.toJson()).toList(),
-    if (
-      customPatternBackfillScans case final value?
-    ) 'custom_pattern_backfill_scans': value.map((item) => item.toJson()).toList(),
-    if (
-      genericSecretsBackfillScans case final value?
-    ) 'generic_secrets_backfill_scans': value.map((item) => item.toJson()).toList(),
-  };
+        if (incrementalScans case final value?)
+          'incremental_scans': value.map((item) => item.toJson()).toList(),
+        if (patternUpdateScans case final value?)
+          'pattern_update_scans': value.map((item) => item.toJson()).toList(),
+        if (backfillScans case final value?)
+          'backfill_scans': value.map((item) => item.toJson()).toList(),
+        if (customPatternBackfillScans case final value?)
+          'custom_pattern_backfill_scans':
+              value.map((item) => item.toJson()).toList(),
+        if (genericSecretsBackfillScans case final value?)
+          'generic_secrets_backfill_scans':
+              value.map((item) => item.toJson()).toList(),
+      };
 }

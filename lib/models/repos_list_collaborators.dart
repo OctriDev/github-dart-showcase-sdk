@@ -32,30 +32,37 @@ class CollaboratorPermissions implements SdkJsonModel {
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
     Object? admin = sdkOmittedValue,
-  }) => CollaboratorPermissions(
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-  );
+  }) =>
+      CollaboratorPermissions(
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+      );
 
-  factory CollaboratorPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CollaboratorPermissions(
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-  ), json);
+  factory CollaboratorPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CollaboratorPermissions(
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-    'admin': admin,
-  };
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+        'admin': admin,
+      };
 }
 
 /// Collaborator
@@ -160,87 +167,136 @@ class Collaborator implements SdkJsonModel {
     Object? permissions = sdkOmittedValue,
     Object? roleName = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => Collaborator(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as CollaboratorPermissions?,
-    roleName: identical(roleName, sdkOmittedValue) ? this.roleName : roleName as String,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      Collaborator(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as CollaboratorPermissions?,
+        roleName: identical(roleName, sdkOmittedValue)
+            ? this.roleName
+            : roleName as String,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory Collaborator.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Collaborator(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    email: json['email'] as String?,
-    name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    gravatarId: json['gravatar_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    permissions: json['permissions'] != null ? CollaboratorPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    roleName: sdkRequired<String>(json['role_name'] as String?, 'role_name'),
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory Collaborator.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Collaborator(
+        login: sdkRequired<String>(json['login'] as String?, 'login'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        email: json['email'] as String?,
+        name: json['name'] as String?,
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        avatarUrl:
+            sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
+        gravatarId: json['gravatar_id'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        followersUrl: sdkRequired<String>(
+            json['followers_url'] as String?, 'followers_url'),
+        followingUrl: sdkRequired<String>(
+            json['following_url'] as String?, 'following_url'),
+        gistsUrl:
+            sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+        starredUrl:
+            sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
+        subscriptionsUrl: sdkRequired<String>(
+            json['subscriptions_url'] as String?, 'subscriptions_url'),
+        organizationsUrl: sdkRequired<String>(
+            json['organizations_url'] as String?, 'organizations_url'),
+        reposUrl:
+            sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+        eventsUrl:
+            sdkRequired<String>(json['events_url'] as String?, 'events_url'),
+        receivedEventsUrl: sdkRequired<String>(
+            json['received_events_url'] as String?, 'received_events_url'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+        permissions: json['permissions'] != null
+            ? CollaboratorPermissions.fromJson(
+                json['permissions'] as Map<String, dynamic>)
+            : null,
+        roleName:
+            sdkRequired<String>(json['role_name'] as String?, 'role_name'),
+        userViewType: json['user_view_type'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    if (email case final value?) 'email': value,
-    if (name case final value?) 'name': value,
-    'node_id': nodeId,
-    'avatar_url': avatarUrl,
-    'gravatar_id': gravatarId,
-    'url': url,
-    'html_url': htmlUrl,
-    'followers_url': followersUrl,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'starred_url': starredUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'organizations_url': organizationsUrl,
-    'repos_url': reposUrl,
-    'events_url': eventsUrl,
-    'received_events_url': receivedEventsUrl,
-    'type': type,
-    'site_admin': siteAdmin,
-    if (permissions case final value?) 'permissions': value.toJson(),
-    'role_name': roleName,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        'login': login,
+        'id': id,
+        if (email case final value?) 'email': value,
+        if (name case final value?) 'name': value,
+        'node_id': nodeId,
+        'avatar_url': avatarUrl,
+        'gravatar_id': gravatarId,
+        'url': url,
+        'html_url': htmlUrl,
+        'followers_url': followersUrl,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'starred_url': starredUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'organizations_url': organizationsUrl,
+        'repos_url': reposUrl,
+        'events_url': eventsUrl,
+        'received_events_url': receivedEventsUrl,
+        'type': type,
+        'site_admin': siteAdmin,
+        if (permissions case final value?) 'permissions': value.toJson(),
+        'role_name': roleName,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }

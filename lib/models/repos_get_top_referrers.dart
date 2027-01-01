@@ -9,30 +9,39 @@ class ReferrerTraffic implements SdkJsonModel {
   final int count;
   final int uniques;
 
-  const ReferrerTraffic({required this.referrer, required this.count, required this.uniques});
+  const ReferrerTraffic(
+      {required this.referrer, required this.count, required this.uniques});
 
-  ReferrerTraffic Function({String referrer, int count, int uniques}) get copyWith => _copyWith;
+  ReferrerTraffic Function({String referrer, int count, int uniques})
+      get copyWith => _copyWith;
 
   ReferrerTraffic _copyWith({
     Object? referrer = sdkOmittedValue,
     Object? count = sdkOmittedValue,
     Object? uniques = sdkOmittedValue,
-  }) => ReferrerTraffic(
-    referrer: identical(referrer, sdkOmittedValue) ? this.referrer : referrer as String,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-    uniques: identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
-  );
+  }) =>
+      ReferrerTraffic(
+        referrer: identical(referrer, sdkOmittedValue)
+            ? this.referrer
+            : referrer as String,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+        uniques:
+            identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
+      );
 
-  factory ReferrerTraffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReferrerTraffic(
-    referrer: sdkRequired<String>(json['referrer'] as String?, 'referrer'),
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-    uniques: sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
-  ), json);
+  factory ReferrerTraffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReferrerTraffic(
+        referrer: sdkRequired<String>(json['referrer'] as String?, 'referrer'),
+        count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+        uniques:
+            sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'referrer': referrer,
-    'count': count,
-    'uniques': uniques,
-  };
+        'referrer': referrer,
+        'count': count,
+        'uniques': uniques,
+      };
 }

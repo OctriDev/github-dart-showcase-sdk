@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_auto_merge_enabled_pull_request_base_repo_pushed_at.dart';
 
-sealed class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt();
-  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt");
+  factory WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtInt
-  extends WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt {
+    extends WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt {
   final int value;
-  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtString
-  extends WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt {
+    extends WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt {
   final String value;
-  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

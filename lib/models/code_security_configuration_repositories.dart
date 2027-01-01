@@ -7,6 +7,7 @@ part of 'code_security.dart';
 class CodeSecurityConfigurationRepositories implements SdkJsonModel {
   /// The attachment status of the code security configuration on the repository.
   final CodeSecurityConfigurationRepositoriesStatus? status;
+
   /// A GitHub repository.
   final SimpleRepository? repository;
 
@@ -20,24 +21,34 @@ class CodeSecurityConfigurationRepositories implements SdkJsonModel {
   CodeSecurityConfigurationRepositories _copyWith({
     Object? status = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
-  }) => CodeSecurityConfigurationRepositories(
-    status: identical(status, sdkOmittedValue) ? this.status : status as CodeSecurityConfigurationRepositoriesStatus?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as SimpleRepository?,
-  );
+  }) =>
+      CodeSecurityConfigurationRepositories(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CodeSecurityConfigurationRepositoriesStatus?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as SimpleRepository?,
+      );
 
-  factory CodeSecurityConfigurationRepositories.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationRepositories(
-    status: json['status'] != null
-      ? CodeSecurityConfigurationRepositoriesStatus.fromJson(json['status'] as String)
-      : null,
-    repository: json['repository'] != null ? SimpleRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CodeSecurityConfigurationRepositories.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationRepositories(
+            status: json['status'] != null
+                ? CodeSecurityConfigurationRepositoriesStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            repository: json['repository'] != null
+                ? SimpleRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+      };
 }

@@ -8,18 +8,25 @@ class Label implements SdkJsonModel {
   /// Unique identifier for the label.
   final int id;
   final String nodeId;
+
   /// URL for the label
   final String url;
+
   /// The name of the label.
   final String name;
+
   /// Optional description of the label, such as its purpose.
   final String? description;
+
   /// 6-character hex code, without the leading #, identifying the color
   final String color;
+
   /// Whether this label comes by default in a new repository.
   final bool default_;
+
   /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
   final String? archivedAt;
+
   /// The user who archived the label, or `null` if it has not been archived.
   final SimpleUser? archivedBy;
 
@@ -57,40 +64,54 @@ class Label implements SdkJsonModel {
     Object? default_ = sdkOmittedValue,
     Object? archivedAt = sdkOmittedValue,
     Object? archivedBy = sdkOmittedValue,
-  }) => Label(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool,
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    archivedBy: identical(archivedBy, sdkOmittedValue) ? this.archivedBy : archivedBy as SimpleUser?,
-  );
+  }) =>
+      Label(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue) ? this.color : color as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool,
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        archivedBy: identical(archivedBy, sdkOmittedValue)
+            ? this.archivedBy
+            : archivedBy as SimpleUser?,
+      );
 
-  factory Label.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Label(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    color: sdkRequired<String>(json['color'] as String?, 'color'),
-    default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
-    archivedAt: json['archived_at'] as String?,
-    archivedBy: json['archived_by'] != null ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Label.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Label(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description: json['description'] as String?,
+        color: sdkRequired<String>(json['color'] as String?, 'color'),
+        default_: sdkRequired<bool>(json['default'] as bool?, 'default'),
+        archivedAt: json['archived_at'] as String?,
+        archivedBy: json['archived_by'] != null
+            ? SimpleUser.fromJson(json['archived_by'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'name': name,
-    'description': description,
-    'color': color,
-    'default': default_,
-    'archived_at': archivedAt,
-    'archived_by': archivedBy?.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'name': name,
+        'description': description,
+        'color': color,
+        'default': default_,
+        'archived_at': archivedAt,
+        'archived_by': archivedBy?.toJson(),
+      };
 }

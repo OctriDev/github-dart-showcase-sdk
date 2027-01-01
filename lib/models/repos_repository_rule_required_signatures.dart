@@ -9,22 +9,33 @@ class RepositoryRuleRequiredSignatures implements SdkJsonModel {
 
   const RepositoryRuleRequiredSignatures({required this.type});
 
-  RepositoryRuleRequiredSignatures Function({RepositoryRuleRequiredSignaturesType type}) get copyWith => _copyWith;
+  RepositoryRuleRequiredSignatures Function(
+      {RepositoryRuleRequiredSignaturesType type}) get copyWith => _copyWith;
 
-  RepositoryRuleRequiredSignatures _copyWith({Object? type = sdkOmittedValue}) => RepositoryRuleRequiredSignatures(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredSignaturesType,
-  );
+  RepositoryRuleRequiredSignatures _copyWith(
+          {Object? type = sdkOmittedValue}) =>
+      RepositoryRuleRequiredSignatures(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredSignaturesType,
+      );
 
-  factory RepositoryRuleRequiredSignatures.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredSignatures(
-    type: sdkRequired<RepositoryRuleRequiredSignaturesType>(
-      json['type'] != null ? RepositoryRuleRequiredSignaturesType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleRequiredSignatures.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredSignatures(
+            type: sdkRequired<RepositoryRuleRequiredSignaturesType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredSignaturesType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

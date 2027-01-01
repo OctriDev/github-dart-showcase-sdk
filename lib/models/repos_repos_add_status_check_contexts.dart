@@ -9,46 +9,62 @@ class ReposAddStatusCheckContextsBodyObject implements SdkJsonModel {
 
   const ReposAddStatusCheckContextsBodyObject({required this.contexts});
 
-  ReposAddStatusCheckContextsBodyObject Function({List<String> contexts}) get copyWith => _copyWith;
+  ReposAddStatusCheckContextsBodyObject Function({List<String> contexts})
+      get copyWith => _copyWith;
 
   ReposAddStatusCheckContextsBodyObject _copyWith(
-    {Object? contexts = sdkOmittedValue}
-  ) => ReposAddStatusCheckContextsBodyObject(
-    contexts: identical(contexts, sdkOmittedValue) ? this.contexts : contexts as List<String>,
-  );
+          {Object? contexts = sdkOmittedValue}) =>
+      ReposAddStatusCheckContextsBodyObject(
+        contexts: identical(contexts, sdkOmittedValue)
+            ? this.contexts
+            : contexts as List<String>,
+      );
 
-  factory ReposAddStatusCheckContextsBodyObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposAddStatusCheckContextsBodyObject(
-    contexts: sdkRequired<List<String>>((json['contexts'] as List?)?.map((e) => e as String).toList(), 'contexts'),
-  ), json);
+  factory ReposAddStatusCheckContextsBodyObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposAddStatusCheckContextsBodyObject(
+            contexts: sdkRequired<List<String>>(
+                (json['contexts'] as List?)?.map((e) => e as String).toList(),
+                'contexts'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'contexts': contexts,
-  };
+        'contexts': contexts,
+      };
 }
 
 sealed class ReposAddStatusCheckContextsBody extends SdkUnion {
   const ReposAddStatusCheckContextsBody();
   factory ReposAddStatusCheckContextsBody.fromJson(Object? json) {
-    if (json is List) { return ReposAddStatusCheckContextsBodyList(json.map((item) => item as String).toList()); }
+    if (json is List) {
+      return ReposAddStatusCheckContextsBodyList(
+          json.map((item) => item as String).toList());
+    }
     try {
       return ReposAddStatusCheckContextsBodyObjectModel(
-        ReposAddStatusCheckContextsBodyObject.fromJson(json as Map<String, dynamic>)
-      );
+          ReposAddStatusCheckContextsBodyObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ReposAddStatusCheckContextsBody");
+    throw FormatException(
+        "No variant matched for ReposAddStatusCheckContextsBody");
   }
 }
 
-final class ReposAddStatusCheckContextsBodyObjectModel extends ReposAddStatusCheckContextsBody {
+final class ReposAddStatusCheckContextsBodyObjectModel
+    extends ReposAddStatusCheckContextsBody {
   final ReposAddStatusCheckContextsBodyObject value;
   const ReposAddStatusCheckContextsBodyObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ReposAddStatusCheckContextsBodyList extends ReposAddStatusCheckContextsBody {
+final class ReposAddStatusCheckContextsBodyList
+    extends ReposAddStatusCheckContextsBody {
   final List<String> value;
   const ReposAddStatusCheckContextsBodyList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

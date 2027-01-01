@@ -12,15 +12,17 @@ class Link implements SdkJsonModel {
   Link Function({String href}) get copyWith => _copyWith;
 
   Link _copyWith({Object? href = sdkOmittedValue}) => Link(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory Link.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Link(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory Link.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Link(
+        href: sdkRequired<String>(json['href'] as String?, 'href'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }

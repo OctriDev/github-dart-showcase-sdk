@@ -42,9 +42,10 @@ Future<List<MinimalRepository>> reposListForOrg(ClientConfig config,
             'page': page
           },
           operationId: 'reposListForOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -138,7 +139,8 @@ Future<FullRepository> reposCreateInOrg(ClientConfig config,
     bool? deleteBranchOnMerge,
     bool? useSquashPrTitleAsDefault,
     ReposCreateInOrgRequestBodySquashMergeCommitTitle? squashMergeCommitTitle,
-    ReposCreateInOrgRequestBodySquashMergeCommitMessage? squashMergeCommitMessage,
+    ReposCreateInOrgRequestBodySquashMergeCommitMessage?
+        squashMergeCommitMessage,
     ReposCreateInOrgRequestBodyMergeCommitTitle? mergeCommitTitle,
     ReposCreateInOrgRequestBodyMergeCommitMessage? mergeCommitMessage,
     Map<String, Object?>? customProperties,
@@ -166,19 +168,25 @@ Future<FullRepository> reposCreateInOrg(ClientConfig config,
             'allow_rebase_merge': SdkUtils.optional(allowRebaseMerge),
             'allow_auto_merge': SdkUtils.optional(allowAutoMerge),
             'delete_branch_on_merge': SdkUtils.optional(deleteBranchOnMerge),
-            'use_squash_pr_title_as_default': SdkUtils.optional(useSquashPrTitleAsDefault),
-            'squash_merge_commit_title': SdkUtils.optional(squashMergeCommitTitle),
-            'squash_merge_commit_message': SdkUtils.optional(squashMergeCommitMessage),
+            'use_squash_pr_title_as_default':
+                SdkUtils.optional(useSquashPrTitleAsDefault),
+            'squash_merge_commit_title':
+                SdkUtils.optional(squashMergeCommitTitle),
+            'squash_merge_commit_message':
+                SdkUtils.optional(squashMergeCommitMessage),
             'merge_commit_title': SdkUtils.optional(mergeCommitTitle),
             'merge_commit_message': SdkUtils.optional(mergeCommitMessage),
             'custom_properties': SdkUtils.optional(customProperties)
           },
           operationId: 'reposCreateInOrg',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -206,13 +214,16 @@ Future<List<RepositoryRuleset>> reposGetOrgRulesets(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'targets': targets},
           operationId: 'reposGetOrgRulesets',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryRuleset.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryRuleset.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -259,12 +270,16 @@ Future<RepositoryRuleset> reposCreateOrgRuleset(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'reposCreateOrgRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -323,13 +338,16 @@ Future<List<RuleSuitesItem>> reposGetOrgRuleSuites(ClientConfig config,
             'page': page
           },
           operationId: 'reposGetOrgRuleSuites',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RuleSuitesItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RuleSuitesItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -353,17 +371,21 @@ Future<RuleSuite> reposGetOrgRuleSuite(ClientConfig config,
     required int ruleSuiteId,
     bool? includeMetadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RuleSuite>('GET',
+  return (await sdkRequest<RuleSuite>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets/rule-suites'
               '/${SdkUtils.pathSegment('rule_suite_id', ruleSuiteId)}',
           config: config,
           query: {'include_metadata': includeMetadata},
           operationId: 'reposGetOrgRuleSuite',
-          fromJsonRaw: (value) => RuleSuite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RuleSuite.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -377,17 +399,19 @@ Future<RepositoryRuleset> reposGetOrgRuleset(ClientConfig config,
     {required String org,
     required int rulesetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryRuleset>('GET',
+  return (await sdkRequest<RepositoryRuleset>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
           config: config,
           operationId: 'reposGetOrgRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -423,7 +447,8 @@ Future<RepositoryRuleset> reposUpdateOrgRuleset(ClientConfig config,
     OrgRulesetConditions? conditions,
     List<OrgRules>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryRuleset>('PUT',
+  return (await sdkRequest<RepositoryRuleset>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
           config: config,
@@ -436,12 +461,16 @@ Future<RepositoryRuleset> reposUpdateOrgRuleset(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'reposUpdateOrgRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -457,7 +486,8 @@ Future<void> reposDeleteOrgRuleset(ClientConfig config,
     {required String org,
     required int rulesetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
           config: config,
@@ -465,9 +495,9 @@ Future<void> reposDeleteOrgRuleset(ClientConfig config,
           operationId: 'reposDeleteOrgRuleset',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -486,18 +516,20 @@ Future<FullRepository> reposGet(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FullRepository>('GET',
+  return (await sdkRequest<FullRepository>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
           operationId: 'reposGet',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -613,7 +645,8 @@ Future<FullRepository> reposUpdate(ClientConfig config,
     bool? allowForking,
     bool? webCommitSignoffRequired,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FullRepository>('PATCH',
+  return (await sdkRequest<FullRepository>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
@@ -628,7 +661,8 @@ Future<FullRepository> reposUpdate(ClientConfig config,
             'has_projects': SdkUtils.optional(hasProjects),
             'has_wiki': SdkUtils.optional(hasWiki),
             'has_pull_requests': SdkUtils.optional(hasPullRequests),
-            'pull_request_creation_policy': SdkUtils.optional(pullRequestCreationPolicy),
+            'pull_request_creation_policy':
+                SdkUtils.optional(pullRequestCreationPolicy),
             'is_template': SdkUtils.optional(isTemplate),
             'default_branch': SdkUtils.optional(defaultBranch),
             'allow_squash_merge': SdkUtils.optional(allowSquashMerge),
@@ -637,23 +671,32 @@ Future<FullRepository> reposUpdate(ClientConfig config,
             'allow_auto_merge': SdkUtils.optional(allowAutoMerge),
             'delete_branch_on_merge': SdkUtils.optional(deleteBranchOnMerge),
             'allow_update_branch': SdkUtils.optional(allowUpdateBranch),
-            'use_squash_pr_title_as_default': SdkUtils.optional(useSquashPrTitleAsDefault),
-            'squash_merge_commit_title': SdkUtils.optional(squashMergeCommitTitle),
-            'squash_merge_commit_message': SdkUtils.optional(squashMergeCommitMessage),
+            'use_squash_pr_title_as_default':
+                SdkUtils.optional(useSquashPrTitleAsDefault),
+            'squash_merge_commit_title':
+                SdkUtils.optional(squashMergeCommitTitle),
+            'squash_merge_commit_message':
+                SdkUtils.optional(squashMergeCommitMessage),
             'merge_commit_title': SdkUtils.optional(mergeCommitTitle),
             'merge_commit_message': SdkUtils.optional(mergeCommitMessage),
             'archived': SdkUtils.optional(archived),
             'allow_forking': SdkUtils.optional(allowForking),
-            'web_commit_signoff_required': SdkUtils.optional(webCommitSignoffRequired)
+            'web_commit_signoff_required':
+                SdkUtils.optional(webCommitSignoffRequired)
           },
           operationId: 'reposUpdate',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '307': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '307': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -669,7 +712,8 @@ Future<void> reposDelete(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
@@ -677,11 +721,12 @@ Future<void> reposDelete(ClientConfig config,
           operationId: 'reposDelete',
           options: requestOptions,
           errors: {
-            '307': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ReposDeletePermissionDeniedError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '307': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ReposDeletePermissionDeniedError.fromJson(
+            value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -729,7 +774,8 @@ Future<List<Activity>> reposListActivities(ClientConfig config,
     ReposListActivitiesTimePeriod? timePeriod,
     ReposListActivitiesActivityType? activityType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Activity>>('GET',
+  return (await sdkRequest<List<Activity>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/activity',
           config: config,
@@ -744,11 +790,14 @@ Future<List<Activity>> reposListActivities(ClientConfig config,
             'activity_type': activityType
           },
           operationId: 'reposListActivities',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Activity.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Activity.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -764,23 +813,27 @@ Future<List<Activity>> reposListActivities(ClientConfig config,
 /// [bundle] The attestation's Sigstore Bundle. Refer to the [Sigstore Bundle
 ///   Specification](https://github.com/sigstore/protobuf-specs/blob/main/protos/sigstore_bundle.proto)
 ///   for more information.
-Future<ReposCreateAttestationResponse>
-    reposCreateAttestation(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required ReposCreateAttestationRequestBodyBundle bundle,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposCreateAttestationResponse>('POST',
+Future<ReposCreateAttestationResponse> reposCreateAttestation(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required ReposCreateAttestationRequestBodyBundle bundle,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ReposCreateAttestationResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/attestations',
           config: config,
           body: {'bundle': bundle},
           operationId: 'reposCreateAttestation',
-          fromJsonRaw: (value) => ReposCreateAttestationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReposCreateAttestationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -824,7 +877,8 @@ Future<ReposListAttestationsResponse> reposListAttestations(ClientConfig config,
     String? after,
     String? predicateType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposListAttestationsResponse>('GET',
+  return (await sdkRequest<ReposListAttestationsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/attestations'
               '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
@@ -836,7 +890,8 @@ Future<ReposListAttestationsResponse> reposListAttestations(ClientConfig config,
             'predicate_type': predicateType
           },
           operationId: 'reposListAttestations',
-          fromJsonRaw: (value) => ReposListAttestationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReposListAttestationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -851,14 +906,15 @@ Future<List<Autolink>> reposListAutolinks(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Autolink>>('GET',
+  return (await sdkRequest<List<Autolink>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/autolinks',
           config: config,
           operationId: 'reposListAutolinks',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Autolink.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Autolink.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -884,7 +940,8 @@ Future<Autolink> reposCreateAutolink(ClientConfig config,
     required String urlTemplate,
     bool? isAlphanumeric,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Autolink>('POST',
+  return (await sdkRequest<Autolink>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/autolinks',
           config: config,
@@ -894,9 +951,13 @@ Future<Autolink> reposCreateAutolink(ClientConfig config,
             'is_alphanumeric': SdkUtils.optional(isAlphanumeric)
           },
           operationId: 'reposCreateAutolink',
-          fromJsonRaw: (value) => Autolink.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Autolink.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -912,15 +973,19 @@ Future<Autolink> reposGetAutolink(ClientConfig config,
     required String repo,
     required int autolinkId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Autolink>('GET',
+  return (await sdkRequest<Autolink>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/autolinks'
               '/${SdkUtils.pathSegment('autolink_id', autolinkId)}',
           config: config,
           operationId: 'reposGetAutolink',
-          fromJsonRaw: (value) => Autolink.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Autolink.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -936,7 +1001,8 @@ Future<void> reposDeleteAutolink(ClientConfig config,
     required String repo,
     required int autolinkId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/autolinks'
               '/${SdkUtils.pathSegment('autolink_id', autolinkId)}',
@@ -944,7 +1010,9 @@ Future<void> reposDeleteAutolink(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteAutolink',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -955,17 +1023,19 @@ Future<void> reposDeleteAutolink(ClientConfig config,
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<CheckAutomatedSecurityFixes>
-    reposCheckAutomatedSecurityFixes(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckAutomatedSecurityFixes>('GET',
+Future<CheckAutomatedSecurityFixes> reposCheckAutomatedSecurityFixes(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CheckAutomatedSecurityFixes>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/automated-security-fixes',
           config: config,
           operationId: 'reposCheckAutomatedSecurityFixes',
-          fromJsonRaw: (value) => CheckAutomatedSecurityFixes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CheckAutomatedSecurityFixes.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -981,7 +1051,8 @@ Future<void> reposEnableAutomatedSecurityFixes(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/automated-security-fixes',
           config: config,
@@ -1002,7 +1073,8 @@ Future<void> reposDisableAutomatedSecurityFixes(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/automated-security-fixes',
           config: config,
@@ -1035,17 +1107,20 @@ Future<List<ShortBranch>> reposListBranches(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ShortBranch>>('GET',
+  return (await sdkRequest<List<ShortBranch>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches',
           config: config,
           query: {'protected': protected, 'per_page': perPage, 'page': page},
           operationId: 'reposListBranches',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ShortBranch.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => ShortBranch.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1063,18 +1138,20 @@ Future<BranchWithProtection> reposGetBranch(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BranchWithProtection>('GET',
+  return (await sdkRequest<BranchWithProtection>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}',
           config: config,
           operationId: 'reposGetBranch',
-          fromJsonRaw: (value) => BranchWithProtection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BranchWithProtection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1095,15 +1172,19 @@ Future<BranchProtection> reposGetBranchProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BranchProtection>('GET',
+  return (await sdkRequest<BranchProtection>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection',
           config: config,
           operationId: 'reposGetBranchProtection',
-          fromJsonRaw: (value) => BranchProtection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BranchProtection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1168,9 +1249,11 @@ Future<ProtectedBranch> reposUpdateBranchProtection(ClientConfig config,
     {required String owner,
     required String repo,
     required String branch,
-    required ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks? requiredStatusChecks,
+    required ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks?
+        requiredStatusChecks,
     required bool? enforceAdmins,
-    required ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews? requiredPullRequestReviews,
+    required ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews?
+        requiredPullRequestReviews,
     required ReposUpdateBranchProtectionRequestBodyRestrictions? restrictions,
     bool? requiredLinearHistory,
     bool? allowForcePushes,
@@ -1180,7 +1263,8 @@ Future<ProtectedBranch> reposUpdateBranchProtection(ClientConfig config,
     bool? lockBranch,
     bool? allowForkSyncing,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranch>('PUT',
+  return (await sdkRequest<ProtectedBranch>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection',
@@ -1194,17 +1278,22 @@ Future<ProtectedBranch> reposUpdateBranchProtection(ClientConfig config,
             'allow_force_pushes': SdkUtils.optional(allowForcePushes),
             'allow_deletions': SdkUtils.optional(allowDeletions),
             'block_creations': SdkUtils.optional(blockCreations),
-            'required_conversation_resolution': SdkUtils.optional(requiredConversationResolution),
+            'required_conversation_resolution':
+                SdkUtils.optional(requiredConversationResolution),
             'lock_branch': SdkUtils.optional(lockBranch),
             'allow_fork_syncing': SdkUtils.optional(allowForkSyncing)
           },
           operationId: 'reposUpdateBranchProtection',
-          fromJsonRaw: (value) => ProtectedBranch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProtectedBranch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1226,7 +1315,8 @@ Future<void> reposDeleteBranchProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection',
@@ -1234,7 +1324,9 @@ Future<void> reposDeleteBranchProtection(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteBranchProtection',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1250,19 +1342,21 @@ Future<void> reposDeleteBranchProtection(ClientConfig config,
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<ProtectedBranchAdminEnforced>
-    reposGetAdminBranchProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchAdminEnforced>('GET',
+Future<ProtectedBranchAdminEnforced> reposGetAdminBranchProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchAdminEnforced>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/enforce_admins',
           config: config,
           operationId: 'reposGetAdminBranchProtection',
-          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1280,19 +1374,21 @@ Future<ProtectedBranchAdminEnforced>
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<ProtectedBranchAdminEnforced>
-    reposSetAdminBranchProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchAdminEnforced>('POST',
+Future<ProtectedBranchAdminEnforced> reposSetAdminBranchProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchAdminEnforced>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/enforce_admins',
           config: config,
           operationId: 'reposSetAdminBranchProtection',
-          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1315,7 +1411,8 @@ Future<void> reposDeleteAdminBranchProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/enforce_admins',
@@ -1323,7 +1420,9 @@ Future<void> reposDeleteAdminBranchProtection(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteAdminBranchProtection',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1339,20 +1438,22 @@ Future<void> reposDeleteAdminBranchProtection(ClientConfig config,
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<ProtectedBranchPullRequestReview>
-    reposGetPullRequestReviewProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchPullRequestReview>('GET',
+Future<ProtectedBranchPullRequestReview> reposGetPullRequestReviewProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchPullRequestReview>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
               '/required_pull_request_reviews',
           config: config,
           operationId: 'reposGetPullRequestReviewProtection',
-          fromJsonRaw: (value) => ProtectedBranchPullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchPullRequestReview.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1387,19 +1488,22 @@ Future<ProtectedBranchPullRequestReview>
 ///   someone other than the person who pushed it. Default: `false`
 /// [bypassPullRequestAllowances] Allow specific users, teams, or apps to bypass
 ///   pull request requirements.
-Future<ProtectedBranchPullRequestReview>
-    reposUpdatePullRequestReviewProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions? dismissalRestrictions,
-        bool? dismissStaleReviews,
-        bool? requireCodeOwnerReviews,
-        int? requiredApprovingReviewCount,
-        bool? requireLastPushApproval,
-        ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances? bypassPullRequestAllowances,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchPullRequestReview>('PATCH',
+Future<ProtectedBranchPullRequestReview> reposUpdatePullRequestReviewProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions?
+        dismissalRestrictions,
+    bool? dismissStaleReviews,
+    bool? requireCodeOwnerReviews,
+    int? requiredApprovingReviewCount,
+    bool? requireLastPushApproval,
+    ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances?
+        bypassPullRequestAllowances,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchPullRequestReview>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1408,15 +1512,23 @@ Future<ProtectedBranchPullRequestReview>
           body: {
             'dismissal_restrictions': SdkUtils.optional(dismissalRestrictions),
             'dismiss_stale_reviews': SdkUtils.optional(dismissStaleReviews),
-            'require_code_owner_reviews': SdkUtils.optional(requireCodeOwnerReviews),
-            'required_approving_review_count': SdkUtils.optional(requiredApprovingReviewCount),
-            'require_last_push_approval': SdkUtils.optional(requireLastPushApproval),
-            'bypass_pull_request_allowances': SdkUtils.optional(bypassPullRequestAllowances)
+            'require_code_owner_reviews':
+                SdkUtils.optional(requireCodeOwnerReviews),
+            'required_approving_review_count':
+                SdkUtils.optional(requiredApprovingReviewCount),
+            'require_last_push_approval':
+                SdkUtils.optional(requireLastPushApproval),
+            'bypass_pull_request_allowances':
+                SdkUtils.optional(bypassPullRequestAllowances)
           },
           operationId: 'reposUpdatePullRequestReviewProtection',
-          fromJsonRaw: (value) => ProtectedBranchPullRequestReview.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchPullRequestReview.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1437,7 +1549,8 @@ Future<void> reposDeletePullRequestReviewProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1446,7 +1559,9 @@ Future<void> reposDeletePullRequestReviewProtection(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeletePullRequestReviewProtection',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1466,22 +1581,26 @@ Future<void> reposDeletePullRequestReviewProtection(ClientConfig config,
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<ProtectedBranchAdminEnforced>
-    reposGetCommitSignatureProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchAdminEnforced>('GET',
+Future<ProtectedBranchAdminEnforced> reposGetCommitSignatureProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchAdminEnforced>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
               '/required_signatures',
           config: config,
           operationId: 'reposGetCommitSignatureProtection',
-          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1498,22 +1617,26 @@ Future<ProtectedBranchAdminEnforced>
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<ProtectedBranchAdminEnforced>
-    reposCreateCommitSignatureProtection(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ProtectedBranchAdminEnforced>('POST',
+Future<ProtectedBranchAdminEnforced> reposCreateCommitSignatureProtection(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ProtectedBranchAdminEnforced>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
               '/required_signatures',
           config: config,
           operationId: 'reposCreateCommitSignatureProtection',
-          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ProtectedBranchAdminEnforced.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1535,7 +1658,8 @@ Future<void> reposDeleteCommitSignatureProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1544,7 +1668,9 @@ Future<void> reposDeleteCommitSignatureProtection(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteCommitSignatureProtection',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1565,16 +1691,20 @@ Future<StatusCheckPolicy> reposGetStatusChecksProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<StatusCheckPolicy>('GET',
+  return (await sdkRequest<StatusCheckPolicy>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
               '/required_status_checks',
           config: config,
           operationId: 'reposGetStatusChecksProtection',
-          fromJsonRaw: (value) => StatusCheckPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              StatusCheckPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1607,7 +1737,8 @@ Future<StatusCheckPolicy> reposUpdateStatusCheckProtection(ClientConfig config,
     List<String>? contexts,
     List<ReposUpdateStatusCheckProtectionRequestBodyChecksItem>? checks,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<StatusCheckPolicy>('PATCH',
+  return (await sdkRequest<StatusCheckPolicy>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1619,11 +1750,14 @@ Future<StatusCheckPolicy> reposUpdateStatusCheckProtection(ClientConfig config,
             'checks': SdkUtils.optional(checks)
           },
           operationId: 'reposUpdateStatusCheckProtection',
-          fromJsonRaw: (value) => StatusCheckPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              StatusCheckPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1645,7 +1779,8 @@ Future<void> reposRemoveStatusCheckProtection(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1674,16 +1809,20 @@ Future<List<String>> reposGetAllStatusCheckContexts(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<String>>('GET',
+  return (await sdkRequest<List<String>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
               '/required_status_checks/contexts',
           config: config,
           operationId: 'reposGetAllStatusCheckContexts',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1709,7 +1848,8 @@ Future<List<String>> reposAddStatusCheckContexts(ClientConfig config,
     required String branch,
     ReposAddStatusCheckContextsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<String>>('POST',
+  return (await sdkRequest<List<String>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1717,13 +1857,15 @@ Future<List<String>> reposAddStatusCheckContexts(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposAddStatusCheckContexts',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1749,7 +1891,8 @@ Future<List<String>> reposSetStatusCheckContexts(ClientConfig config,
     required String branch,
     ReposSetStatusCheckContextsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<String>>('PUT',
+  return (await sdkRequest<List<String>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1757,12 +1900,14 @@ Future<List<String>> reposSetStatusCheckContexts(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposSetStatusCheckContexts',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1788,7 +1933,8 @@ Future<List<String>> reposRemoveStatusCheckContexts(ClientConfig config,
     required String branch,
     ReposRemoveStatusCheckContextsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<String>>('DELETE',
+  return (await sdkRequest<List<String>>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection'
@@ -1796,12 +1942,14 @@ Future<List<String>> reposRemoveStatusCheckContexts(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposRemoveStatusCheckContexts',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1823,15 +1971,19 @@ Future<BranchRestrictionPolicy> reposGetAccessRestrictions(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BranchRestrictionPolicy>('GET',
+  return (await sdkRequest<BranchRestrictionPolicy>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions',
           config: config,
           operationId: 'reposGetAccessRestrictions',
-          fromJsonRaw: (value) => BranchRestrictionPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BranchRestrictionPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1852,7 +2004,8 @@ Future<void> reposDeleteAccessRestrictions(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions',
@@ -1877,24 +2030,29 @@ Future<void> reposDeleteAccessRestrictions(ClientConfig config,
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<List<Integration?>>
-    reposGetAppsWithAccessToProtectedBranch(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Integration?>>('GET',
+Future<List<Integration?>> reposGetAppsWithAccessToProtectedBranch(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Integration?>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
               '/apps',
           config: config,
           operationId: 'reposGetAppsWithAccessToProtectedBranch',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : Integration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : Integration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1921,7 +2079,8 @@ Future<List<Integration?>> reposAddAppAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> apps,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Integration?>>('POST',
+  return (await sdkRequest<List<Integration?>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -1929,11 +2088,16 @@ Future<List<Integration?>> reposAddAppAccessRestrictions(ClientConfig config,
           config: config,
           body: {'apps': apps},
           operationId: 'reposAddAppAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : Integration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : Integration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1961,7 +2125,8 @@ Future<List<Integration?>> reposSetAppAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> apps,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Integration?>>('PUT',
+  return (await sdkRequest<List<Integration?>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -1969,11 +2134,16 @@ Future<List<Integration?>> reposSetAppAccessRestrictions(ClientConfig config,
           config: config,
           body: {'apps': apps},
           operationId: 'reposSetAppAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : Integration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : Integration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2000,7 +2170,8 @@ Future<List<Integration?>> reposRemoveAppAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> apps,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Integration?>>('DELETE',
+  return (await sdkRequest<List<Integration?>>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2008,11 +2179,16 @@ Future<List<Integration?>> reposRemoveAppAccessRestrictions(ClientConfig config,
           config: config,
           body: {'apps': apps},
           operationId: 'reposRemoveAppAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : Integration.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : Integration.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2033,16 +2209,21 @@ Future<List<Team>> reposGetTeamsWithAccessToProtectedBranch(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('GET',
+  return (await sdkRequest<List<Team>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
               '/teams',
           config: config,
           operationId: 'reposGetTeamsWithAccessToProtectedBranch',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2067,7 +2248,8 @@ Future<List<Team>> reposAddTeamAccessRestrictions(ClientConfig config,
     required String branch,
     ReposAddTeamAccessRestrictionsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('POST',
+  return (await sdkRequest<List<Team>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2075,9 +2257,14 @@ Future<List<Team>> reposAddTeamAccessRestrictions(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposAddTeamAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2103,7 +2290,8 @@ Future<List<Team>> reposSetTeamAccessRestrictions(ClientConfig config,
     required String branch,
     ReposSetTeamAccessRestrictionsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('PUT',
+  return (await sdkRequest<List<Team>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2111,9 +2299,14 @@ Future<List<Team>> reposSetTeamAccessRestrictions(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposSetTeamAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2139,7 +2332,8 @@ Future<List<Team>> reposRemoveTeamAccessRestrictions(ClientConfig config,
     required String branch,
     ReposRemoveTeamAccessRestrictionsBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('DELETE',
+  return (await sdkRequest<List<Team>>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2147,9 +2341,14 @@ Future<List<Team>> reposRemoveTeamAccessRestrictions(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reposRemoveTeamAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2165,24 +2364,27 @@ Future<List<Team>> reposRemoveTeamAccessRestrictions(ClientConfig config,
 /// [branch] The name of the branch. Cannot contain wildcard characters. To use
 ///   wildcard characters in branch names, use [the GraphQL
 ///   API](https://docs.github.com/graphql).
-Future<List<SimpleUser>>
-    reposGetUsersWithAccessToProtectedBranch(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String branch,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('GET',
+Future<List<SimpleUser>> reposGetUsersWithAccessToProtectedBranch(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String branch,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SimpleUser>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
               '/users',
           config: config,
           operationId: 'reposGetUsersWithAccessToProtectedBranch',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2208,7 +2410,8 @@ Future<List<SimpleUser>> reposAddUserAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> users,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('POST',
+  return (await sdkRequest<List<SimpleUser>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2216,11 +2419,14 @@ Future<List<SimpleUser>> reposAddUserAccessRestrictions(ClientConfig config,
           config: config,
           body: {'users': users},
           operationId: 'reposAddUserAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2247,7 +2453,8 @@ Future<List<SimpleUser>> reposSetUserAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> users,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('PUT',
+  return (await sdkRequest<List<SimpleUser>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2255,11 +2462,14 @@ Future<List<SimpleUser>> reposSetUserAccessRestrictions(ClientConfig config,
           config: config,
           body: {'users': users},
           operationId: 'reposSetUserAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2285,7 +2495,8 @@ Future<List<SimpleUser>> reposRemoveUserAccessRestrictions(ClientConfig config,
     required String branch,
     required List<String> users,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('DELETE',
+  return (await sdkRequest<List<SimpleUser>>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/protection/restrictions'
@@ -2293,11 +2504,14 @@ Future<List<SimpleUser>> reposRemoveUserAccessRestrictions(ClientConfig config,
           config: config,
           body: {'users': users},
           operationId: 'reposRemoveUserAccessRestrictions',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2322,19 +2536,24 @@ Future<BranchWithProtection> reposRenameBranch(ClientConfig config,
     required String branch,
     required String newName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BranchWithProtection>('POST',
+  return (await sdkRequest<BranchWithProtection>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/branches'
               '/${SdkUtils.pathSegment('branch', branch)}/rename',
           config: config,
           body: {'new_name': newName},
           operationId: 'reposRenameBranch',
-          fromJsonRaw: (value) => BranchWithProtection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BranchWithProtection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2354,13 +2573,15 @@ Future<CodeownersErrors> reposCodeownersErrors(ClientConfig config,
     required String repo,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodeownersErrors>('GET',
+  return (await sdkRequest<CodeownersErrors>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codeowners/errors',
           config: config,
           query: {'ref': ref},
           operationId: 'reposCodeownersErrors',
-          fromJsonRaw: (value) => CodeownersErrors.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodeownersErrors.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -2400,7 +2621,8 @@ Future<List<Collaborator>> reposListCollaborators(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Collaborator>>('GET',
+  return (await sdkRequest<List<Collaborator>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/collaborators',
           config: config,
@@ -2411,11 +2633,14 @@ Future<List<Collaborator>> reposListCollaborators(ClientConfig config,
             'page': page
           },
           operationId: 'reposListCollaborators',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Collaborator.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => Collaborator.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2434,7 +2659,8 @@ Future<void> reposCheckCollaborator(ClientConfig config,
     required String repo,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/collaborators'
               '/${SdkUtils.pathSegment('username', username)}',
@@ -2478,18 +2704,22 @@ Future<RepositoryInvitation> reposAddCollaborator(ClientConfig config,
     required String username,
     String? permission,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryInvitation>('PUT',
+  return (await sdkRequest<RepositoryInvitation>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/collaborators'
               '/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'permission': SdkUtils.optional(permission)},
           operationId: 'reposAddCollaborator',
-          fromJsonRaw: (value) => RepositoryInvitation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryInvitation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2516,7 +2746,8 @@ Future<void> reposRemoveCollaborator(ClientConfig config,
     required String repo,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/collaborators'
               '/${SdkUtils.pathSegment('username', username)}',
@@ -2525,9 +2756,10 @@ Future<void> reposRemoveCollaborator(ClientConfig config,
           operationId: 'reposRemoveCollaborator',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2543,21 +2775,25 @@ Future<void> reposRemoveCollaborator(ClientConfig config,
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [username] The handle for the GitHub user account.
-Future<RepositoryCollaboratorPermission>
-    reposGetCollaboratorPermissionLevel(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String username,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryCollaboratorPermission>('GET',
+Future<RepositoryCollaboratorPermission> reposGetCollaboratorPermissionLevel(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String username,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RepositoryCollaboratorPermission>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/collaborators'
               '/${SdkUtils.pathSegment('username', username)}/permission',
           config: config,
           operationId: 'reposGetCollaboratorPermissionLevel',
-          fromJsonRaw: (value) => RepositoryCollaboratorPermission.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RepositoryCollaboratorPermission.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2586,15 +2822,17 @@ Future<List<CommitComment>> reposListCommitCommentsForRepo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CommitComment>>('GET',
+  return (await sdkRequest<List<CommitComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/comments',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListCommitCommentsForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CommitComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CommitComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -2617,15 +2855,19 @@ Future<CommitComment> reposGetCommitComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CommitComment>('GET',
+  return (await sdkRequest<CommitComment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           operationId: 'reposGetCommitComment',
-          fromJsonRaw: (value) => CommitComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CommitComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2650,16 +2892,20 @@ Future<CommitComment> reposUpdateCommitComment(ClientConfig config,
     required int commentId,
     required String body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CommitComment>('PATCH',
+  return (await sdkRequest<CommitComment>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
           config: config,
           body: {'body': body},
           operationId: 'reposUpdateCommitComment',
-          fromJsonRaw: (value) => CommitComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CommitComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2675,7 +2921,8 @@ Future<void> reposDeleteCommitComment(ClientConfig config,
     required String repo,
     required int commentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/comments'
               '/${SdkUtils.pathSegment('comment_id', commentId)}',
@@ -2683,7 +2930,9 @@ Future<void> reposDeleteCommitComment(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteCommitComment',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -2750,7 +2999,8 @@ Future<List<Commit>> reposListCommits(ClientConfig config,
     sdkValidateDateTime('until', until);
   }
 
-  return (await sdkRequest<List<Commit>>('GET',
+  return (await sdkRequest<List<Commit>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits',
           config: config,
@@ -2765,15 +3015,23 @@ Future<List<Commit>> reposListCommits(ClientConfig config,
             'page': page
           },
           operationId: 'reposListCommits',
-          fromJsonRaw: (value) => (value as List).map((item) => Commit.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Commit.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2793,21 +3051,23 @@ Future<List<BranchShort>> reposListBranchesForHeadCommit(ClientConfig config,
     required String repo,
     required String commitSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<BranchShort>>('GET',
+  return (await sdkRequest<List<BranchShort>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('commit_sha', commitSha)}'
               '/branches-where-head',
           config: config,
           operationId: 'reposListBranchesForHeadCommit',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => BranchShort.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => BranchShort.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2838,16 +3098,18 @@ Future<List<CommitComment>> reposListCommentsForCommit(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CommitComment>>('GET',
+  return (await sdkRequest<List<CommitComment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('commit_sha', commitSha)}/comments',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListCommentsForCommit',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CommitComment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CommitComment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -2889,7 +3151,8 @@ Future<CommitComment> reposCreateCommitComment(ClientConfig config,
     int? position,
     int? line,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CommitComment>('POST',
+  return (await sdkRequest<CommitComment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('commit_sha', commitSha)}/comments',
@@ -2901,11 +3164,14 @@ Future<CommitComment> reposCreateCommitComment(ClientConfig config,
             'line': SdkUtils.optional(line)
           },
           operationId: 'reposCreateCommitComment',
-          fromJsonRaw: (value) => CommitComment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CommitComment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2924,26 +3190,30 @@ Future<CommitComment> reposCreateCommitComment(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<PullRequestSimple>>
-    reposListPullRequestsAssociatedWithCommit(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String commitSha,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PullRequestSimple>>('GET',
+Future<List<PullRequestSimple>> reposListPullRequestsAssociatedWithCommit(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String commitSha,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<PullRequestSimple>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('commit_sha', commitSha)}/pulls',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListPullRequestsAssociatedWithCommit',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PullRequestSimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PullRequestSimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -2988,22 +3258,30 @@ Future<Commit> reposGetCommit(ClientConfig config,
     int? page,
     int? perPage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Commit>('GET',
+  return (await sdkRequest<Commit>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('ref', ref)}',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'reposGetCommit',
-          fromJsonRaw: (value) => Commit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Commit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3034,16 +3312,20 @@ Future<CombinedCommitStatus> reposGetCombinedStatusForRef(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CombinedCommitStatus>('GET',
+  return (await sdkRequest<CombinedCommitStatus>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('ref', ref)}/status',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposGetCombinedStatusForRef',
-          fromJsonRaw: (value) => CombinedCommitStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CombinedCommitStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3072,16 +3354,21 @@ Future<List<Status>> reposListCommitStatusesForRef(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Status>>('GET',
+  return (await sdkRequest<List<Status>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('ref', ref)}/statuses',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListCommitStatusesForRef',
-          fromJsonRaw: (value) => (value as List).map((item) => Status.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Status.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'301': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3100,12 +3387,14 @@ Future<CommunityProfile> reposGetCommunityProfileMetrics(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CommunityProfile>('GET',
+  return (await sdkRequest<CommunityProfile>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/community/profile',
           config: config,
           operationId: 'reposGetCommunityProfileMetrics',
-          fromJsonRaw: (value) => CommunityProfile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CommunityProfile.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3151,20 +3440,26 @@ Future<CommitComparison> reposCompareCommits(ClientConfig config,
     int? page,
     int? perPage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CommitComparison>('GET',
+  return (await sdkRequest<CommitComparison>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/compare'
               '/${SdkUtils.pathSegment('basehead', basehead)}',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'reposCompareCommits',
-          fromJsonRaw: (value) => CommitComparison.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CommitComparison.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3205,18 +3500,22 @@ Future<ContentTree> reposGetContent(ClientConfig config,
     required String path,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContentTree>('GET',
+  return (await sdkRequest<ContentTree>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/contents'
               '/${SdkUtils.pathSegment('path', path)}',
           config: config,
           query: {'ref': ref},
           operationId: 'reposGetContent',
-          fromJsonRaw: (value) => ContentTree.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentTree.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3251,7 +3550,8 @@ Future<FileCommit> reposCreateOrUpdateFileContents(ClientConfig config,
     ReposCreateOrUpdateFileContentsRequestBodyCommitter? committer,
     ReposCreateOrUpdateFileContentsRequestBodyAuthor? author,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FileCommit>('PUT',
+  return (await sdkRequest<FileCommit>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/contents'
               '/${SdkUtils.pathSegment('path', path)}',
@@ -3265,12 +3565,16 @@ Future<FileCommit> reposCreateOrUpdateFileContents(ClientConfig config,
             'author': SdkUtils.optional(author)
           },
           operationId: 'reposCreateOrUpdateFileContents',
-          fromJsonRaw: (value) => FileCommit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FileCommit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ReposCreateOrUpdateFileContentsConflictError.fromJson(value),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ReposCreateOrUpdateFileContentsConflictError.fromJson(value),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3303,7 +3607,8 @@ Future<FileCommit> reposDeleteFile(ClientConfig config,
     ReposDeleteFileRequestBodyCommitter? committer,
     ReposDeleteFileRequestBodyAuthor? author,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FileCommit>('DELETE',
+  return (await sdkRequest<FileCommit>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/contents'
               '/${SdkUtils.pathSegment('path', path)}',
@@ -3316,13 +3621,18 @@ Future<FileCommit> reposDeleteFile(ClientConfig config,
             'author': SdkUtils.optional(author)
           },
           operationId: 'reposDeleteFile',
-          fromJsonRaw: (value) => FileCommit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FileCommit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3351,19 +3661,22 @@ Future<List<Contributor>> reposListContributors(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Contributor>>('GET',
+  return (await sdkRequest<List<Contributor>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/contributors',
           config: config,
           query: {'anon': anon, 'per_page': perPage, 'page': page},
           operationId: 'reposListContributors',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Contributor.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Contributor.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3395,7 +3708,8 @@ Future<List<Deployment>> reposListDeployments(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Deployment>>('GET',
+  return (await sdkRequest<List<Deployment>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments',
           config: config,
@@ -3408,9 +3722,9 @@ Future<List<Deployment>> reposListDeployments(ClientConfig config,
             'page': page
           },
           operationId: 'reposListDeployments',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Deployment.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Deployment.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -3473,7 +3787,8 @@ Future<Deployment> reposCreateDeployment(ClientConfig config,
     bool? transientEnvironment,
     bool? productionEnvironment,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Deployment>('POST',
+  return (await sdkRequest<Deployment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments',
           config: config,
@@ -3489,9 +3804,13 @@ Future<Deployment> reposCreateDeployment(ClientConfig config,
             'production_environment': SdkUtils.optional(productionEnvironment)
           },
           operationId: 'reposCreateDeployment',
-          fromJsonRaw: (value) => Deployment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Deployment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3507,15 +3826,19 @@ Future<Deployment> reposGetDeployment(ClientConfig config,
     required String repo,
     required int deploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Deployment>('GET',
+  return (await sdkRequest<Deployment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments'
               '/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
           config: config,
           operationId: 'reposGetDeployment',
-          fromJsonRaw: (value) => Deployment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Deployment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -3538,7 +3861,8 @@ Future<void> reposDeleteDeployment(ClientConfig config,
     required String repo,
     required int deploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments'
               '/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
@@ -3547,9 +3871,10 @@ Future<void> reposDeleteDeployment(ClientConfig config,
           operationId: 'reposDeleteDeployment',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3572,18 +3897,22 @@ Future<List<DeploymentStatus>> reposListDeploymentStatuses(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DeploymentStatus>>('GET',
+  return (await sdkRequest<List<DeploymentStatus>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments'
               '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/statuses',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListDeploymentStatuses',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DeploymentStatus.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  DeploymentStatus.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3630,7 +3959,8 @@ Future<DeploymentStatus> reposCreateDeploymentStatus(ClientConfig config,
     String? environmentUrl,
     bool? autoInactive,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentStatus>('POST',
+  return (await sdkRequest<DeploymentStatus>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments'
               '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/statuses',
@@ -3645,9 +3975,13 @@ Future<DeploymentStatus> reposCreateDeploymentStatus(ClientConfig config,
             'auto_inactive': SdkUtils.optional(autoInactive)
           },
           operationId: 'reposCreateDeploymentStatus',
-          fromJsonRaw: (value) => DeploymentStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3666,16 +4000,20 @@ Future<DeploymentStatus> reposGetDeploymentStatus(ClientConfig config,
     required int deploymentId,
     required int statusId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentStatus>('GET',
+  return (await sdkRequest<DeploymentStatus>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/deployments'
               '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/statuses'
               '/${SdkUtils.pathSegment('status_id', statusId)}',
           config: config,
           operationId: 'reposGetDeploymentStatus',
-          fromJsonRaw: (value) => DeploymentStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -3706,7 +4044,8 @@ Future<void> reposCreateDispatchEvent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateLength('event_type', eventType, min: 1, max: 100);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dispatches',
           config: config,
@@ -3718,8 +4057,10 @@ Future<void> reposCreateDispatchEvent(ClientConfig config,
           operationId: 'reposCreateDispatchEvent',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3736,20 +4077,22 @@ Future<void> reposCreateDispatchEvent(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ReposGetAllEnvironmentsResponse>
-    reposGetAllEnvironments(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposGetAllEnvironmentsResponse>('GET',
+Future<ReposGetAllEnvironmentsResponse> reposGetAllEnvironments(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ReposGetAllEnvironmentsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposGetAllEnvironments',
-          fromJsonRaw: (value) => ReposGetAllEnvironmentsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReposGetAllEnvironmentsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3769,13 +4112,15 @@ Future<Environment> reposGetEnvironment(ClientConfig config,
     required String repo,
     required String environmentName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Environment>('GET',
+  return (await sdkRequest<Environment>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}',
           config: config,
           operationId: 'reposGetEnvironment',
-          fromJsonRaw: (value) => Environment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Environment.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3811,7 +4156,8 @@ Future<Environment> reposCreateOrUpdateEnvironment(ClientConfig config,
     List<ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem>? reviewers,
     DeploymentBranchPolicySettings? deploymentBranchPolicy,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Environment>('PUT',
+  return (await sdkRequest<Environment>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}',
@@ -3820,12 +4166,16 @@ Future<Environment> reposCreateOrUpdateEnvironment(ClientConfig config,
             'wait_timer': SdkUtils.optional(waitTimer),
             'prevent_self_review': SdkUtils.optional(preventSelfReview),
             'reviewers': SdkUtils.optional(reviewers),
-            'deployment_branch_policy': SdkUtils.optional(deploymentBranchPolicy)
+            'deployment_branch_policy':
+                SdkUtils.optional(deploymentBranchPolicy)
           },
           operationId: 'reposCreateOrUpdateEnvironment',
-          fromJsonRaw: (value) => Environment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Environment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -3841,7 +4191,8 @@ Future<void> reposDeleteAnEnvironment(ClientConfig config,
     required String repo,
     required String environmentName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}',
@@ -3875,7 +4226,8 @@ Future<ReposListDeploymentBranchPoliciesResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposListDeploymentBranchPoliciesResponse>('GET',
+  return (await sdkRequest<ReposListDeploymentBranchPoliciesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -3883,7 +4235,9 @@ Future<ReposListDeploymentBranchPoliciesResponse>
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListDeploymentBranchPolicies',
-          fromJsonRaw: (value) => ReposListDeploymentBranchPoliciesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReposListDeploymentBranchPoliciesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3903,15 +4257,16 @@ Future<ReposListDeploymentBranchPoliciesResponse>
 ///   syntax, see the [Ruby File.fnmatch
 ///   documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch).
 /// [type] Whether this rule targets a branch or tag
-Future<DeploymentBranchPolicy>
-    reposCreateDeploymentBranchPolicy(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required String name,
-        DeploymentBranchPolicyNamePatternWithTypeType? type,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentBranchPolicy>('POST',
+Future<DeploymentBranchPolicy> reposCreateDeploymentBranchPolicy(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required String name,
+    DeploymentBranchPolicyNamePatternWithTypeType? type,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeploymentBranchPolicy>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -3919,7 +4274,8 @@ Future<DeploymentBranchPolicy>
           config: config,
           body: {'name': name, 'type': SdkUtils.optional(type)},
           operationId: 'reposCreateDeploymentBranchPolicy',
-          fromJsonRaw: (value) => DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3934,14 +4290,15 @@ Future<DeploymentBranchPolicy>
 /// [environmentName] The name of the environment. The name must be URL encoded.
 ///   For example, any slashes in the name must be replaced with `%2F`.
 /// [branchPolicyId] The unique identifier of the branch policy.
-Future<DeploymentBranchPolicy>
-    reposGetDeploymentBranchPolicy(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required int branchPolicyId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentBranchPolicy>('GET',
+Future<DeploymentBranchPolicy> reposGetDeploymentBranchPolicy(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required int branchPolicyId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeploymentBranchPolicy>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -3949,7 +4306,8 @@ Future<DeploymentBranchPolicy>
               '/${SdkUtils.pathSegment('branch_policy_id', branchPolicyId)}',
           config: config,
           operationId: 'reposGetDeploymentBranchPolicy',
-          fromJsonRaw: (value) => DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -3969,15 +4327,16 @@ Future<DeploymentBranchPolicy>
 ///   use `release/*/*`. For more information about pattern matching syntax, see
 ///   the [Ruby File.fnmatch
 ///   documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch).
-Future<DeploymentBranchPolicy>
-    reposUpdateDeploymentBranchPolicy(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required int branchPolicyId,
-        required String name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentBranchPolicy>('PUT',
+Future<DeploymentBranchPolicy> reposUpdateDeploymentBranchPolicy(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required int branchPolicyId,
+    required String name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeploymentBranchPolicy>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -3986,7 +4345,8 @@ Future<DeploymentBranchPolicy>
           config: config,
           body: {'name': name},
           operationId: 'reposUpdateDeploymentBranchPolicy',
-          fromJsonRaw: (value) => DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentBranchPolicy.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4006,7 +4366,8 @@ Future<void> reposDeleteDeploymentBranchPolicy(ClientConfig config,
     required String environmentName,
     required int branchPolicyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -4037,14 +4398,17 @@ Future<ReposGetAllDeploymentProtectionRulesResponse>
         required String repo,
         required String owner,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposGetAllDeploymentProtectionRulesResponse>('GET',
+  return (await sdkRequest<ReposGetAllDeploymentProtectionRulesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
               '/deployment_protection_rules',
           config: config,
           operationId: 'reposGetAllDeploymentProtectionRules',
-          fromJsonRaw: (value) => ReposGetAllDeploymentProtectionRulesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReposGetAllDeploymentProtectionRulesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4064,14 +4428,15 @@ Future<ReposGetAllDeploymentProtectionRulesResponse>
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [integrationId] The ID of the custom app that will be enabled on the
 ///   environment.
-Future<DeploymentProtectionRule>
-    reposCreateDeploymentProtectionRule(ClientConfig config,
-        {required String environmentName,
-        required String repo,
-        required String owner,
-        int? integrationId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentProtectionRule>('POST',
+Future<DeploymentProtectionRule> reposCreateDeploymentProtectionRule(
+    ClientConfig config,
+    {required String environmentName,
+    required String repo,
+    required String owner,
+    int? integrationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeploymentProtectionRule>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -4079,7 +4444,8 @@ Future<DeploymentProtectionRule>
           config: config,
           body: {'integration_id': SdkUtils.optional(integrationId)},
           operationId: 'reposCreateDeploymentProtectionRule',
-          fromJsonRaw: (value) => DeploymentProtectionRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentProtectionRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4111,7 +4477,8 @@ Future<ReposListCustomDeploymentRuleIntegrationsResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposListCustomDeploymentRuleIntegrationsResponse>('GET',
+  return (await sdkRequest<ReposListCustomDeploymentRuleIntegrationsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -4119,7 +4486,9 @@ Future<ReposListCustomDeploymentRuleIntegrationsResponse>
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'reposListCustomDeploymentRuleIntegrations',
-          fromJsonRaw: (value) => ReposListCustomDeploymentRuleIntegrationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReposListCustomDeploymentRuleIntegrationsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4137,14 +4506,15 @@ Future<ReposListCustomDeploymentRuleIntegrationsResponse>
 /// [environmentName] The name of the environment. The name must be URL encoded.
 ///   For example, any slashes in the name must be replaced with `%2F`.
 /// [protectionRuleId] The unique identifier of the protection rule.
-Future<DeploymentProtectionRule>
-    reposGetCustomDeploymentProtectionRule(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String environmentName,
-        required int protectionRuleId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeploymentProtectionRule>('GET',
+Future<DeploymentProtectionRule> reposGetCustomDeploymentProtectionRule(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String environmentName,
+    required int protectionRuleId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeploymentProtectionRule>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -4152,7 +4522,8 @@ Future<DeploymentProtectionRule>
               '/${SdkUtils.pathSegment('protection_rule_id', protectionRuleId)}',
           config: config,
           operationId: 'reposGetCustomDeploymentProtectionRule',
-          fromJsonRaw: (value) => DeploymentProtectionRule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeploymentProtectionRule.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4173,7 +4544,8 @@ Future<void> reposDisableDeploymentProtectionRule(ClientConfig config,
     required String owner,
     required int protectionRuleId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/environments'
               '/${SdkUtils.pathSegment('environment_name', environmentName)}'
@@ -4206,17 +4578,21 @@ Future<List<MinimalRepository>> reposListForks(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MinimalRepository>>('GET',
+  return (await sdkRequest<List<MinimalRepository>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/forks',
           config: config,
           query: {'sort': sort, 'per_page': perPage, 'page': page},
           operationId: 'reposListForks',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'400': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -4241,7 +4617,8 @@ Future<FullRepository> reposCreateFork(ClientConfig config,
     String? name,
     bool? defaultBranchOnly,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FullRepository>('POST',
+  return (await sdkRequest<FullRepository>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/forks',
           config: config,
@@ -4251,13 +4628,18 @@ Future<FullRepository> reposCreateFork(ClientConfig config,
             'default_branch_only': SdkUtils.optional(defaultBranchOnly)
           },
           operationId: 'reposCreateFork',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4271,17 +4653,19 @@ Future<RepositoryHashAlgorithm> reposGetHashAlgorithm(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryHashAlgorithm>('GET',
+  return (await sdkRequest<RepositoryHashAlgorithm>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hash-algorithm',
           config: config,
           operationId: 'reposGetHashAlgorithm',
-          fromJsonRaw: (value) => RepositoryHashAlgorithm.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryHashAlgorithm.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4303,15 +4687,20 @@ Future<List<Hook>> reposListWebhooks(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Hook>>('GET',
+  return (await sdkRequest<List<Hook>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListWebhooks',
-          fromJsonRaw: (value) => (value as List).map((item) => Hook.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Hook.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -4337,7 +4726,8 @@ Future<Hook> reposCreateWebhook(ClientConfig config,
     List<String>? events,
     bool? active,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Hook>('POST',
+  return (await sdkRequest<Hook>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks',
           config: config,
@@ -4351,9 +4741,12 @@ Future<Hook> reposCreateWebhook(ClientConfig config,
           fromJsonRaw: (value) => Hook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4371,7 +4764,8 @@ Future<Hook> reposGetWebhook(ClientConfig config,
     required String repo,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Hook>('GET',
+  return (await sdkRequest<Hook>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}',
@@ -4379,7 +4773,9 @@ Future<Hook> reposGetWebhook(ClientConfig config,
           operationId: 'reposGetWebhook',
           fromJsonRaw: (value) => Hook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4412,7 +4808,8 @@ Future<Hook> reposUpdateWebhook(ClientConfig config,
     List<String>? removeEvents,
     bool? active,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Hook>('PATCH',
+  return (await sdkRequest<Hook>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}',
@@ -4428,8 +4825,10 @@ Future<Hook> reposUpdateWebhook(ClientConfig config,
           fromJsonRaw: (value) => Hook.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4447,7 +4846,8 @@ Future<void> reposDeleteWebhook(ClientConfig config,
     required String repo,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}',
@@ -4455,7 +4855,9 @@ Future<void> reposDeleteWebhook(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteWebhook',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4473,13 +4875,15 @@ Future<WebhookConfig> reposGetWebhookConfigForRepo(ClientConfig config,
     required String repo,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookConfig>('GET',
+  return (await sdkRequest<WebhookConfig>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/config',
           config: config,
           operationId: 'reposGetWebhookConfigForRepo',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4516,7 +4920,8 @@ Future<WebhookConfig> reposUpdateWebhookConfigForRepo(ClientConfig config,
     sdkValidateUri('url', url);
   }
 
-  return (await sdkRequest<WebhookConfig>('PATCH',
+  return (await sdkRequest<WebhookConfig>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/config',
@@ -4528,7 +4933,8 @@ Future<WebhookConfig> reposUpdateWebhookConfigForRepo(ClientConfig config,
             'insecure_ssl': SdkUtils.optional(insecureSsl)
           },
           operationId: 'reposUpdateWebhookConfigForRepo',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4559,20 +4965,24 @@ Future<List<HookDeliveryItem>> reposListWebhookDeliveries(ClientConfig config,
     String? cursor,
     AppsListWebhookDeliveriesStatus? status,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<HookDeliveryItem>>('GET',
+  return (await sdkRequest<List<HookDeliveryItem>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries',
           config: config,
           query: {'per_page': perPage, 'cursor': cursor, 'status': status},
           operationId: 'reposListWebhookDeliveries',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => HookDeliveryItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  HookDeliveryItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4593,19 +5003,22 @@ Future<HookDelivery> reposGetWebhookDelivery(ClientConfig config,
     required int hookId,
     required int deliveryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HookDelivery>('GET',
+  return (await sdkRequest<HookDelivery>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
               '/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
           config: config,
           operationId: 'reposGetWebhookDelivery',
-          fromJsonRaw: (value) => HookDelivery.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HookDelivery.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4626,7 +5039,8 @@ Future<Map<String, dynamic>> reposRedeliverWebhookDelivery(ClientConfig config,
     required int hookId,
     required int deliveryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/deliveries'
@@ -4636,9 +5050,10 @@ Future<Map<String, dynamic>> reposRedeliverWebhookDelivery(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4654,7 +5069,8 @@ Future<void> reposPingWebhook(ClientConfig config,
     required String repo,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/pings',
@@ -4662,7 +5078,9 @@ Future<void> reposPingWebhook(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposPingWebhook',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4680,7 +5098,8 @@ Future<void> reposTestPushWebhook(ClientConfig config,
     required String repo,
     required int hookId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/hooks'
               '/${SdkUtils.pathSegment('hook_id', hookId)}/tests',
@@ -4688,7 +5107,9 @@ Future<void> reposTestPushWebhook(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposTestPushWebhook',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4702,12 +5123,14 @@ Future<CheckImmutableReleases> reposCheckImmutableReleases(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckImmutableReleases>('GET',
+  return (await sdkRequest<CheckImmutableReleases>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/immutable-releases',
           config: config,
           operationId: 'reposCheckImmutableReleases',
-          fromJsonRaw: (value) => CheckImmutableReleases.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckImmutableReleases.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4721,14 +5144,17 @@ Future<void> reposEnableImmutableReleases(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/immutable-releases',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposEnableImmutableReleases',
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4741,14 +5167,17 @@ Future<void> reposDisableImmutableReleases(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/immutable-releases',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDisableImmutableReleases',
           options: requestOptions,
-          errors: {'409': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4770,15 +5199,17 @@ Future<List<RepositoryInvitation>> reposListInvitations(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RepositoryInvitation>>('GET',
+  return (await sdkRequest<List<RepositoryInvitation>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListInvitations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -4800,14 +5231,16 @@ Future<RepositoryInvitation> reposUpdateInvitation(ClientConfig config,
     required int invitationId,
     ReposUpdateInvitationRequestBodyPermissions? permissions,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryInvitation>('PATCH',
+  return (await sdkRequest<RepositoryInvitation>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/invitations'
               '/${SdkUtils.pathSegment('invitation_id', invitationId)}',
           config: config,
           body: {'permissions': SdkUtils.optional(permissions)},
           operationId: 'reposUpdateInvitation',
-          fromJsonRaw: (value) => RepositoryInvitation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryInvitation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -4825,7 +5258,8 @@ Future<void> reposDeleteInvitation(ClientConfig config,
     required String repo,
     required int invitationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/invitations'
               '/${SdkUtils.pathSegment('invitation_id', invitationId)}',
@@ -4847,16 +5281,21 @@ Future<List<IssueType?>> reposListIssueTypes(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<IssueType?>>('GET',
+  return (await sdkRequest<List<IssueType?>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/issue-types',
           config: config,
           operationId: 'reposListIssueTypes',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => item == null ? null : IssueType.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => item == null
+                  ? null
+                  : IssueType.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4878,15 +5317,16 @@ Future<List<DeployKey>> reposListDeployKeys(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DeployKey>>('GET',
+  return (await sdkRequest<List<DeployKey>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListDeployKeys',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DeployKey.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DeployKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -4916,7 +5356,8 @@ Future<DeployKey> reposCreateDeployKey(ClientConfig config,
     String? title,
     bool? readOnly,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeployKey>('POST',
+  return (await sdkRequest<DeployKey>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/keys',
           config: config,
@@ -4926,9 +5367,13 @@ Future<DeployKey> reposCreateDeployKey(ClientConfig config,
             'read_only': SdkUtils.optional(readOnly)
           },
           operationId: 'reposCreateDeployKey',
-          fromJsonRaw: (value) => DeployKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeployKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -4944,15 +5389,19 @@ Future<DeployKey> reposGetDeployKey(ClientConfig config,
     required String repo,
     required int keyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeployKey>('GET',
+  return (await sdkRequest<DeployKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/keys'
               '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           operationId: 'reposGetDeployKey',
-          fromJsonRaw: (value) => DeployKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeployKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -4967,7 +5416,8 @@ Future<void> reposDeleteDeployKey(ClientConfig config,
     required String repo,
     required int keyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/keys'
               '/${SdkUtils.pathSegment('key_id', keyId)}',
@@ -4988,7 +5438,8 @@ Future<Map<String, dynamic>> reposListLanguages(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('GET',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/languages',
           config: config,
@@ -5009,13 +5460,15 @@ Future<MergedUpstream> reposMergeUpstream(ClientConfig config,
     required String repo,
     required String branch,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MergedUpstream>('POST',
+  return (await sdkRequest<MergedUpstream>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/merge-upstream',
           config: config,
           body: {'branch': branch},
           operationId: 'reposMergeUpstream',
-          fromJsonRaw: (value) => MergedUpstream.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MergedUpstream.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5038,7 +5491,8 @@ Future<Commit> reposMerge(ClientConfig config,
     required String head,
     String? commitMessage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Commit>('POST',
+  return (await sdkRequest<Commit>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/merges',
           config: config,
@@ -5048,11 +5502,14 @@ Future<Commit> reposMerge(ClientConfig config,
             'commit_message': SdkUtils.optional(commitMessage)
           },
           operationId: 'reposMerge',
-          fromJsonRaw: (value) => Commit.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Commit.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5067,14 +5524,17 @@ Future<Page> reposGetPages(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Page>('GET',
+  return (await sdkRequest<Page>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages',
           config: config,
           operationId: 'reposGetPages',
           fromJsonRaw: (value) => Page.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5094,7 +5554,8 @@ Future<Page> reposCreatePagesSite(ClientConfig config,
     ReposCreatePagesSiteRequestBodyBuildType? buildType,
     ReposCreatePagesSiteRequestBodySource? source,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Page>('POST',
+  return (await sdkRequest<Page>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages',
           config: config,
@@ -5106,8 +5567,10 @@ Future<Page> reposCreatePagesSite(ClientConfig config,
           fromJsonRaw: (value) => Page.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5141,7 +5604,8 @@ Future<void> reposUpdateInformationAboutPagesSite(ClientConfig config,
     ReposUpdateInformationAboutPagesSiteRequestBodyBuildType? buildType,
     ReposUpdateInformationAboutPagesSiteRequestSource? source,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages',
           config: config,
@@ -5155,9 +5619,12 @@ Future<void> reposUpdateInformationAboutPagesSite(ClientConfig config,
           operationId: 'reposUpdateInformationAboutPagesSite',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5173,7 +5640,8 @@ Future<void> reposDeletePagesSite(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages',
           config: config,
@@ -5181,10 +5649,11 @@ Future<void> reposDeletePagesSite(ClientConfig config,
           operationId: 'reposDeletePagesSite',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -5206,15 +5675,16 @@ Future<List<PageBuild>> reposListPagesBuilds(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PageBuild>>('GET',
+  return (await sdkRequest<List<PageBuild>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/builds',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListPagesBuilds',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PageBuild.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => PageBuild.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -5232,12 +5702,14 @@ Future<PageBuildStatus> reposRequestPagesBuild(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PageBuildStatus>('POST',
+  return (await sdkRequest<PageBuildStatus>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/builds',
           config: config,
           operationId: 'reposRequestPagesBuild',
-          fromJsonRaw: (value) => PageBuildStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PageBuildStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5252,12 +5724,14 @@ Future<PageBuild> reposGetLatestPagesBuild(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PageBuild>('GET',
+  return (await sdkRequest<PageBuild>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/builds/latest',
           config: config,
           operationId: 'reposGetLatestPagesBuild',
-          fromJsonRaw: (value) => PageBuild.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PageBuild.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5277,13 +5751,15 @@ Future<PageBuild> reposGetPagesBuild(ClientConfig config,
     required String repo,
     required int buildId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PageBuild>('GET',
+  return (await sdkRequest<PageBuild>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/builds'
               '/${SdkUtils.pathSegment('build_id', buildId)}',
           config: config,
           operationId: 'reposGetPagesBuild',
-          fromJsonRaw: (value) => PageBuild.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PageBuild.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5314,7 +5790,8 @@ Future<PageDeployment> reposCreatePagesDeployment(ClientConfig config,
     String? artifactUrl,
     String? environment,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PageDeployment>('POST',
+  return (await sdkRequest<PageDeployment>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/deployments',
           config: config,
@@ -5326,12 +5803,16 @@ Future<PageDeployment> reposCreatePagesDeployment(ClientConfig config,
             'environment': SdkUtils.optional(environment)
           },
           operationId: 'reposCreatePagesDeployment',
-          fromJsonRaw: (value) => PageDeployment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PageDeployment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5349,15 +5830,19 @@ Future<PagesDeploymentStatus> reposGetPagesDeployment(ClientConfig config,
     required String repo,
     required ReposGetPagesDeploymentPagesDeploymentId pagesDeploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PagesDeploymentStatus>('GET',
+  return (await sdkRequest<PagesDeploymentStatus>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/deployments'
               '/${SdkUtils.pathSegment('pages_deployment_id', pagesDeploymentId)}',
           config: config,
           operationId: 'reposGetPagesDeployment',
-          fromJsonRaw: (value) => PagesDeploymentStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PagesDeploymentStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5373,7 +5858,8 @@ Future<void> reposCancelPagesDeployment(ClientConfig config,
     required String repo,
     required ReposGetPagesDeploymentPagesDeploymentId pagesDeploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/deployments'
               '/${SdkUtils.pathSegment('pages_deployment_id', pagesDeploymentId)}'
@@ -5382,7 +5868,9 @@ Future<void> reposCancelPagesDeployment(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposCancelPagesDeployment',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5400,14 +5888,18 @@ Future<PagesHealthCheck> reposGetPagesHealthCheck(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PagesHealthCheck>('GET',
+  return (await sdkRequest<PagesHealthCheck>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pages/health',
           config: config,
           operationId: 'reposGetPagesHealthCheck',
-          fromJsonRaw: (value) => PagesHealthCheck.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PagesHealthCheck.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5423,15 +5915,20 @@ Future<ReposCheckPrivateVulnerabilityReportingResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReposCheckPrivateVulnerabilityReportingResponse>('GET',
+  return (await sdkRequest<ReposCheckPrivateVulnerabilityReportingResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}'
               '/private-vulnerability-reporting',
           config: config,
           operationId: 'reposCheckPrivateVulnerabilityReporting',
-          fromJsonRaw: (value) => ReposCheckPrivateVulnerabilityReportingResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReposCheckPrivateVulnerabilityReportingResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5446,7 +5943,8 @@ Future<void> reposEnablePrivateVulnerabilityReporting(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}'
               '/private-vulnerability-reporting',
@@ -5454,7 +5952,9 @@ Future<void> reposEnablePrivateVulnerabilityReporting(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposEnablePrivateVulnerabilityReporting',
           options: requestOptions,
-          errors: {'422': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5469,7 +5969,8 @@ Future<void> reposDisablePrivateVulnerabilityReporting(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}'
               '/private-vulnerability-reporting',
@@ -5477,7 +5978,9 @@ Future<void> reposDisablePrivateVulnerabilityReporting(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDisablePrivateVulnerabilityReporting',
           options: requestOptions,
-          errors: {'422': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5492,19 +5995,21 @@ Future<List<CustomPropertyValue>>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CustomPropertyValue>>('GET',
+  return (await sdkRequest<List<CustomPropertyValue>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/properties/values',
           config: config,
           operationId: 'reposCustomPropertiesForReposGetRepositoryValues',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CustomPropertyValue.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CustomPropertyValue.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -5517,24 +6022,29 @@ Future<List<CustomPropertyValue>>
 ///   not case sensitive.
 /// [properties] A list of custom property names and associated values to apply
 ///   to the repositories.
-Future<void>
-    reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required List<CustomPropertyValue> properties,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+Future<void> reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required List<CustomPropertyValue> properties,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/properties/values',
           config: config,
           body: {'properties': properties},
           decoder: SdkResponseDecoder.empty,
-          operationId: 'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues',
+          operationId:
+              'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5556,17 +6066,21 @@ Future<ContentFile> reposGetReadme(ClientConfig config,
     required String repo,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContentFile>('GET',
+  return (await sdkRequest<ContentFile>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/readme',
           config: config,
           query: {'ref': ref},
           operationId: 'reposGetReadme',
-          fromJsonRaw: (value) => ContentFile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentFile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5590,18 +6104,22 @@ Future<ContentFile> reposGetReadmeInDirectory(ClientConfig config,
     required String dir,
     String? ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContentFile>('GET',
+  return (await sdkRequest<ContentFile>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/readme'
               '/${SdkUtils.pathSegment('dir', dir)}',
           config: config,
           query: {'ref': ref},
           operationId: 'reposGetReadmeInDirectory',
-          fromJsonRaw: (value) => ContentFile.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentFile.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5626,17 +6144,20 @@ Future<List<Release>> reposListReleases(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Release>>('GET',
+  return (await sdkRequest<List<Release>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListReleases',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Release.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Release.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -5697,7 +6218,8 @@ Future<Release> reposCreateRelease(ClientConfig config,
     bool? generateReleaseNotes,
     ReposCreateReleaseRequestBodyMakeLatest? makeLatest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Release>('POST',
+  return (await sdkRequest<Release>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases',
           config: config,
@@ -5708,16 +6230,20 @@ Future<Release> reposCreateRelease(ClientConfig config,
             'body': SdkUtils.optional(body),
             'draft': SdkUtils.optional(draft),
             'prerelease': SdkUtils.optional(prerelease),
-            'discussion_category_name': SdkUtils.optional(discussionCategoryName),
+            'discussion_category_name':
+                SdkUtils.optional(discussionCategoryName),
             'generate_release_notes': SdkUtils.optional(generateReleaseNotes),
             'make_latest': SdkUtils.optional(makeLatest)
           },
           operationId: 'reposCreateRelease',
-          fromJsonRaw: (value) => Release.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Release.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -5737,15 +6263,19 @@ Future<ReleaseAsset> reposGetReleaseAsset(ClientConfig config,
     required String repo,
     required int assetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReleaseAsset>('GET',
+  return (await sdkRequest<ReleaseAsset>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/assets'
               '/${SdkUtils.pathSegment('asset_id', assetId)}',
           config: config,
           operationId: 'reposGetReleaseAsset',
-          fromJsonRaw: (value) => ReleaseAsset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReleaseAsset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5770,7 +6300,8 @@ Future<ReleaseAsset> reposUpdateReleaseAsset(ClientConfig config,
     String? label,
     String? state,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReleaseAsset>('PATCH',
+  return (await sdkRequest<ReleaseAsset>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/assets'
               '/${SdkUtils.pathSegment('asset_id', assetId)}',
@@ -5781,7 +6312,8 @@ Future<ReleaseAsset> reposUpdateReleaseAsset(ClientConfig config,
             'state': SdkUtils.optional(state)
           },
           operationId: 'reposUpdateReleaseAsset',
-          fromJsonRaw: (value) => ReleaseAsset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReleaseAsset.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5798,7 +6330,8 @@ Future<void> reposDeleteReleaseAsset(ClientConfig config,
     required String repo,
     required int assetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/assets'
               '/${SdkUtils.pathSegment('asset_id', assetId)}',
@@ -5806,7 +6339,9 @@ Future<void> reposDeleteReleaseAsset(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteReleaseAsset',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5839,7 +6374,8 @@ Future<ReleaseNotesContent> reposGenerateReleaseNotes(ClientConfig config,
     String? previousTagName,
     String? configurationFilePath,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReleaseNotesContent>('POST',
+  return (await sdkRequest<ReleaseNotesContent>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/generate-notes',
           config: config,
@@ -5850,9 +6386,12 @@ Future<ReleaseNotesContent> reposGenerateReleaseNotes(ClientConfig config,
             'configuration_file_path': SdkUtils.optional(configurationFilePath)
           },
           operationId: 'reposGenerateReleaseNotes',
-          fromJsonRaw: (value) => ReleaseNotesContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReleaseNotesContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -5867,14 +6406,18 @@ Future<Release> reposGetLatestRelease(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Release>('GET',
+  return (await sdkRequest<Release>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/latest',
           config: config,
           operationId: 'reposGetLatestRelease',
-          fromJsonRaw: (value) => Release.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Release.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5892,15 +6435,19 @@ Future<Release> reposGetReleaseByTag(ClientConfig config,
     required String repo,
     required String tag,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Release>('GET',
+  return (await sdkRequest<Release>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases/tags'
               '/${SdkUtils.pathSegment('tag', tag)}',
           config: config,
           operationId: 'reposGetReleaseByTag',
-          fromJsonRaw: (value) => Release.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Release.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -5918,13 +6465,15 @@ Future<Release> reposGetRelease(ClientConfig config,
     required String repo,
     required int releaseId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Release>('GET',
+  return (await sdkRequest<Release>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases'
               '/${SdkUtils.pathSegment('release_id', releaseId)}',
           config: config,
           operationId: 'reposGetRelease',
-          fromJsonRaw: (value) => Release.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Release.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -5976,7 +6525,8 @@ Future<Release> reposUpdateRelease(ClientConfig config,
     ReposUpdateReleaseRequestBodyMakeLatest? makeLatest,
     String? discussionCategoryName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Release>('PATCH',
+  return (await sdkRequest<Release>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases'
               '/${SdkUtils.pathSegment('release_id', releaseId)}',
@@ -5989,12 +6539,16 @@ Future<Release> reposUpdateRelease(ClientConfig config,
             'draft': SdkUtils.optional(draft),
             'prerelease': SdkUtils.optional(prerelease),
             'make_latest': SdkUtils.optional(makeLatest),
-            'discussion_category_name': SdkUtils.optional(discussionCategoryName)
+            'discussion_category_name':
+                SdkUtils.optional(discussionCategoryName)
           },
           operationId: 'reposUpdateRelease',
-          fromJsonRaw: (value) => Release.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Release.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -6009,7 +6563,8 @@ Future<void> reposDeleteRelease(ClientConfig config,
     required String repo,
     required int releaseId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases'
               '/${SdkUtils.pathSegment('release_id', releaseId)}',
@@ -6017,7 +6572,9 @@ Future<void> reposDeleteRelease(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reposDeleteRelease',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -6040,16 +6597,18 @@ Future<List<ReleaseAsset>> reposListReleaseAssets(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ReleaseAsset>>('GET',
+  return (await sdkRequest<List<ReleaseAsset>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases'
               '/${SdkUtils.pathSegment('release_id', releaseId)}/assets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListReleaseAssets',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ReleaseAsset.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => ReleaseAsset.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6091,7 +6650,8 @@ Future<ReleaseAsset> reposUploadReleaseAsset(ClientConfig config,
     String? label,
     List<int>? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReleaseAsset>('POST',
+  return (await sdkRequest<ReleaseAsset>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/releases'
               '/${SdkUtils.pathSegment('release_id', releaseId)}/assets',
@@ -6100,7 +6660,8 @@ Future<ReleaseAsset> reposUploadReleaseAsset(ClientConfig config,
           body: SdkUtils.optional(body),
           contentType: 'application/octet-stream',
           operationId: 'reposUploadReleaseAsset',
-          fromJsonRaw: (value) => ReleaseAsset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReleaseAsset.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -6129,14 +6690,17 @@ Future<List<RepositoryRuleDetailed>> reposGetBranchRules(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RepositoryRuleDetailed>>('GET',
+  return (await sdkRequest<List<RepositoryRuleDetailed>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rules/branches'
               '/${SdkUtils.pathSegment('branch', branch)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposGetBranchRules',
-          fromJsonRaw: (value) => (value as List).map((item) => RepositoryRuleDetailed.fromJson(item)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => RepositoryRuleDetailed.fromJson(item))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6168,7 +6732,8 @@ Future<List<RepositoryRuleset>> reposGetRepoRulesets(ClientConfig config,
     bool? includesParents,
     String? targets,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RepositoryRuleset>>('GET',
+  return (await sdkRequest<List<RepositoryRuleset>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets',
           config: config,
@@ -6179,13 +6744,16 @@ Future<List<RepositoryRuleset>> reposGetRepoRulesets(ClientConfig config,
             'targets': targets
           },
           operationId: 'reposGetRepoRulesets',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryRuleset.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryRuleset.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6217,7 +6785,8 @@ Future<RepositoryRuleset> reposCreateRepoRuleset(ClientConfig config,
     RepositoryRulesetConditions? conditions,
     List<RepositoryRule>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryRuleset>('POST',
+  return (await sdkRequest<RepositoryRuleset>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets',
           config: config,
@@ -6230,12 +6799,16 @@ Future<RepositoryRuleset> reposCreateRepoRuleset(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'reposCreateRepoRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6280,7 +6853,8 @@ Future<List<RuleSuitesItem>> reposGetRepoRuleSuites(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RuleSuitesItem>>('GET',
+  return (await sdkRequest<List<RuleSuitesItem>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets/rule-suites',
           config: config,
@@ -6294,13 +6868,16 @@ Future<List<RuleSuitesItem>> reposGetRepoRuleSuites(ClientConfig config,
             'page': page
           },
           operationId: 'reposGetRepoRuleSuites',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RuleSuitesItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RuleSuitesItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6327,18 +6904,22 @@ Future<RuleSuite> reposGetRepoRuleSuite(ClientConfig config,
     required int ruleSuiteId,
     bool? includeMetadata,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RuleSuite>('GET',
+  return (await sdkRequest<RuleSuite>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets/rule-suites'
               '/${SdkUtils.pathSegment('rule_suite_id', ruleSuiteId)}',
           config: config,
           query: {'include_metadata': includeMetadata},
           operationId: 'reposGetRepoRuleSuite',
-          fromJsonRaw: (value) => RuleSuite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RuleSuite.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6358,18 +6939,22 @@ Future<RepositoryRuleset> reposGetRepoRuleset(ClientConfig config,
     required int rulesetId,
     bool? includesParents,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryRuleset>('GET',
+  return (await sdkRequest<RepositoryRuleset>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
           config: config,
           query: {'includes_parents': includesParents},
           operationId: 'reposGetRepoRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6403,7 +6988,8 @@ Future<RepositoryRuleset> reposUpdateRepoRuleset(ClientConfig config,
     RepositoryRulesetConditions? conditions,
     List<RepositoryRule>? rules,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryRuleset>('PUT',
+  return (await sdkRequest<RepositoryRuleset>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
@@ -6417,12 +7003,16 @@ Future<RepositoryRuleset> reposUpdateRepoRuleset(ClientConfig config,
             'rules': SdkUtils.optional(rules)
           },
           operationId: 'reposUpdateRepoRuleset',
-          fromJsonRaw: (value) => RepositoryRuleset.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryRuleset.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6441,7 +7031,8 @@ Future<void> reposDeleteRepoRuleset(ClientConfig config,
     required String repo,
     required int rulesetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}',
@@ -6450,9 +7041,9 @@ Future<void> reposDeleteRepoRuleset(ClientConfig config,
           operationId: 'reposDeleteRepoRuleset',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -6478,20 +7069,24 @@ Future<List<RulesetVersion>> reposGetRepoRulesetHistory(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<RulesetVersion>>('GET',
+  return (await sdkRequest<List<RulesetVersion>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposGetRepoRulesetHistory',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RulesetVersion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RulesetVersion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6513,19 +7108,21 @@ Future<RulesetVersionWithState> reposGetRepoRulesetVersion(ClientConfig config,
     required int rulesetId,
     required int versionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RulesetVersionWithState>('GET',
+  return (await sdkRequest<RulesetVersionWithState>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/rulesets'
               '/${SdkUtils.pathSegment('ruleset_id', rulesetId)}/history'
               '/${SdkUtils.pathSegment('version_id', versionId)}',
           config: config,
           operationId: 'reposGetRepoRulesetVersion',
-          fromJsonRaw: (value) => RulesetVersionWithState.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RulesetVersionWithState.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -6540,14 +7137,16 @@ Future<List<List<int>>> reposGetCodeFrequencyStats(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<List<int>>>('GET',
+  return (await sdkRequest<List<List<int>>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stats/code_frequency',
           config: config,
           operationId: 'reposGetCodeFrequencyStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => (item as List).map((item) => (item as num).toInt()).toList()
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  (item as List).map((item) => (item as num).toInt()).toList())
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6562,14 +7161,16 @@ Future<List<CommitActivity>> reposGetCommitActivityStats(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CommitActivity>>('GET',
+  return (await sdkRequest<List<CommitActivity>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stats/commit_activity',
           config: config,
           operationId: 'reposGetCommitActivityStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CommitActivity.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CommitActivity.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6587,14 +7188,16 @@ Future<List<ContributorActivity>> reposGetContributorsStats(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ContributorActivity>>('GET',
+  return (await sdkRequest<List<ContributorActivity>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stats/contributors',
           config: config,
           operationId: 'reposGetContributorsStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ContributorActivity.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ContributorActivity.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6611,14 +7214,18 @@ Future<ParticipationStats> reposGetParticipationStats(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ParticipationStats>('GET',
+  return (await sdkRequest<ParticipationStats>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stats/participation',
           config: config,
           operationId: 'reposGetParticipationStats',
-          fromJsonRaw: (value) => ParticipationStats.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ParticipationStats.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -6633,14 +7240,16 @@ Future<List<List<int>>> reposGetPunchCardStats(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<List<int>>>('GET',
+  return (await sdkRequest<List<List<int>>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stats/punch_card',
           config: config,
           operationId: 'reposGetPunchCardStats',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => (item as List).map((item) => (item as num).toInt()).toList()
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  (item as List).map((item) => (item as num).toInt()).toList())
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6673,7 +7282,8 @@ Future<Status> reposCreateCommitStatus(ClientConfig config,
     String? description,
     String? context,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Status>('POST',
+  return (await sdkRequest<Status>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/statuses'
               '/${SdkUtils.pathSegment('sha', sha)}',
@@ -6685,7 +7295,8 @@ Future<Status> reposCreateCommitStatus(ClientConfig config,
             'context': SdkUtils.optional(context)
           },
           operationId: 'reposCreateCommitStatus',
-          fromJsonRaw: (value) => Status.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Status.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -6707,13 +7318,16 @@ Future<List<Tag>> reposListTags(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Tag>>('GET',
+  return (await sdkRequest<List<Tag>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/tags',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListTags',
-          fromJsonRaw: (value) => (value as List).map((item) => Tag.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Tag.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -6735,7 +7349,8 @@ Future<void> reposDownloadTarballArchive(ClientConfig config,
     required String repo,
     required String ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/tarball'
               '/${SdkUtils.pathSegment('ref', ref)}',
@@ -6766,15 +7381,20 @@ Future<List<Team>> reposListTeams(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Team>>('GET',
+  return (await sdkRequest<List<Team>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/teams',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListTeams',
-          fromJsonRaw: (value) => (value as List).map((item) => Team.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Team.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -6795,7 +7415,8 @@ Future<Topic> reposGetAllTopics(ClientConfig config,
     int? page,
     int? perPage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Topic>('GET',
+  return (await sdkRequest<Topic>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/topics',
           config: config,
@@ -6803,7 +7424,9 @@ Future<Topic> reposGetAllTopics(ClientConfig config,
           operationId: 'reposGetAllTopics',
           fromJsonRaw: (value) => Topic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -6822,7 +7445,8 @@ Future<Topic> reposReplaceAllTopics(ClientConfig config,
     required String repo,
     required List<String> names,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Topic>('PUT',
+  return (await sdkRequest<Topic>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/topics',
           config: config,
@@ -6831,8 +7455,10 @@ Future<Topic> reposReplaceAllTopics(ClientConfig config,
           fromJsonRaw: (value) => Topic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -6849,15 +7475,19 @@ Future<CloneTraffic> reposGetClones(ClientConfig config,
     required String repo,
     ReposGetClonesPer? per,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CloneTraffic>('GET',
+  return (await sdkRequest<CloneTraffic>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/traffic/clones',
           config: config,
           query: {'per': per},
           operationId: 'reposGetClones',
-          fromJsonRaw: (value) => CloneTraffic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CloneTraffic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -6870,16 +7500,20 @@ Future<List<ContentTraffic>> reposGetTopPaths(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ContentTraffic>>('GET',
+  return (await sdkRequest<List<ContentTraffic>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/traffic/popular/paths',
           config: config,
           operationId: 'reposGetTopPaths',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ContentTraffic.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ContentTraffic.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -6895,16 +7529,20 @@ Future<List<ReferrerTraffic>> reposGetTopReferrers(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<ReferrerTraffic>>('GET',
+  return (await sdkRequest<List<ReferrerTraffic>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/traffic/popular/referrers',
           config: config,
           operationId: 'reposGetTopReferrers',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => ReferrerTraffic.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  ReferrerTraffic.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -6920,15 +7558,19 @@ Future<ViewTraffic> reposGetViews(ClientConfig config,
     required String repo,
     ReposGetClonesPer? per,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ViewTraffic>('GET',
+  return (await sdkRequest<ViewTraffic>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/traffic/views',
           config: config,
           query: {'per': per},
           operationId: 'reposGetViews',
-          fromJsonRaw: (value) => ViewTraffic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ViewTraffic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -6952,7 +7594,8 @@ Future<MinimalRepository> reposTransfer(ClientConfig config,
     String? newName,
     List<int>? teamIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MinimalRepository>('POST',
+  return (await sdkRequest<MinimalRepository>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/transfer',
           config: config,
@@ -6962,7 +7605,8 @@ Future<MinimalRepository> reposTransfer(ClientConfig config,
             'team_ids': SdkUtils.optional(teamIds)
           },
           operationId: 'reposTransfer',
-          fromJsonRaw: (value) => MinimalRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MinimalRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -6978,7 +7622,8 @@ Future<void> reposCheckVulnerabilityAlerts(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/vulnerability-alerts',
           config: config,
@@ -6999,7 +7644,8 @@ Future<void> reposEnableVulnerabilityAlerts(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/vulnerability-alerts',
           config: config,
@@ -7020,7 +7666,8 @@ Future<void> reposDisableVulnerabilityAlerts(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/vulnerability-alerts',
           config: config,
@@ -7048,7 +7695,8 @@ Future<void> reposDownloadZipballArchive(ClientConfig config,
     required String repo,
     required String ref,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/zipball'
               '/${SdkUtils.pathSegment('ref', ref)}',
@@ -7090,7 +7738,8 @@ Future<FullRepository> reposCreateUsingTemplate(ClientConfig config,
     bool? includeAllBranches,
     bool? private,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FullRepository>('POST',
+  return (await sdkRequest<FullRepository>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('template_owner', templateOwner)}'
               '/${SdkUtils.pathSegment('template_repo', templateRepo)}/generate',
           config: config,
@@ -7102,7 +7751,8 @@ Future<FullRepository> reposCreateUsingTemplate(ClientConfig config,
             'private': SdkUtils.optional(private)
           },
           operationId: 'reposCreateUsingTemplate',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -7121,11 +7771,15 @@ Future<List<MinimalRepository>> reposListPublic(ClientConfig config,
           config: config,
           query: {'since': since},
           operationId: 'reposListPublic',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -7190,14 +7844,17 @@ Future<List<Repository>> reposListForAuthenticatedUser(ClientConfig config,
             'before': before
           },
           operationId: 'reposListForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Repository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Repository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -7263,10 +7920,14 @@ Future<FullRepository> reposCreateForAuthenticatedUser(ClientConfig config,
     bool? allowRebaseMerge,
     bool? allowAutoMerge,
     bool? deleteBranchOnMerge,
-    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle? squashMergeCommitTitle,
-    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage? squashMergeCommitMessage,
-    ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle? mergeCommitTitle,
-    ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage? mergeCommitMessage,
+    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle?
+        squashMergeCommitTitle,
+    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage?
+        squashMergeCommitMessage,
+    ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle?
+        mergeCommitTitle,
+    ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage?
+        mergeCommitMessage,
     bool? hasDownloads,
     bool? isTemplate,
     RequestOptions? requestOptions}) async {
@@ -7290,22 +7951,30 @@ Future<FullRepository> reposCreateForAuthenticatedUser(ClientConfig config,
             'allow_rebase_merge': SdkUtils.optional(allowRebaseMerge),
             'allow_auto_merge': SdkUtils.optional(allowAutoMerge),
             'delete_branch_on_merge': SdkUtils.optional(deleteBranchOnMerge),
-            'squash_merge_commit_title': SdkUtils.optional(squashMergeCommitTitle),
-            'squash_merge_commit_message': SdkUtils.optional(squashMergeCommitMessage),
+            'squash_merge_commit_title':
+                SdkUtils.optional(squashMergeCommitTitle),
+            'squash_merge_commit_message':
+                SdkUtils.optional(squashMergeCommitMessage),
             'merge_commit_title': SdkUtils.optional(mergeCommitTitle),
             'merge_commit_message': SdkUtils.optional(mergeCommitMessage),
             'has_downloads': SdkUtils.optional(hasDownloads),
             'is_template': SdkUtils.optional(isTemplate)
           },
           operationId: 'reposCreateForAuthenticatedUser',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -7318,21 +7987,28 @@ Future<FullRepository> reposCreateForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<RepositoryInvitation>> reposListInvitationsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<RepositoryInvitation>> reposListInvitationsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<RepositoryInvitation>>(
           'GET', '/user/repository_invitations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reposListInvitationsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryInvitation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryInvitation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -7343,7 +8019,8 @@ Future<List<RepositoryInvitation>> reposListInvitationsForAuthenticatedUser(Clie
 /// [invitationId] The unique identifier of the invitation.
 Future<void> reposAcceptInvitationForAuthenticatedUser(ClientConfig config,
     {required int invitationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/user/repository_invitations'
               '/${SdkUtils.pathSegment('invitation_id', invitationId)}',
           config: config,
@@ -7351,10 +8028,10 @@ Future<void> reposAcceptInvitationForAuthenticatedUser(ClientConfig config,
           operationId: 'reposAcceptInvitationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -7364,7 +8041,8 @@ Future<void> reposAcceptInvitationForAuthenticatedUser(ClientConfig config,
 /// [invitationId] The unique identifier of the invitation.
 Future<void> reposDeclineInvitationForAuthenticatedUser(ClientConfig config,
     {required int invitationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/repository_invitations'
               '/${SdkUtils.pathSegment('invitation_id', invitationId)}',
           config: config,
@@ -7372,10 +8050,10 @@ Future<void> reposDeclineInvitationForAuthenticatedUser(ClientConfig config,
           operationId: 'reposDeclineInvitationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -7414,9 +8092,10 @@ Future<List<MinimalRepository>> reposListForUser(ClientConfig config,
             'page': page
           },
           operationId: 'reposListForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

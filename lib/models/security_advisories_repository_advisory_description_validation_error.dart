@@ -3,18 +3,22 @@
 
 part of 'security_advisories.dart';
 
-class RepositoryAdvisoryDescriptionValidationErrorErrorsItem implements SdkJsonModel {
+class RepositoryAdvisoryDescriptionValidationErrorErrorsItem
+    implements SdkJsonModel {
   final String? resource;
   final String? field;
   final String? message;
+
   /// A machine-readable identifier for the problem. `missing_section`, `empty_section`, `unchecked_required_option`,
   /// and `sections_out_of_order` come from validating the description against the repository's report template; other
   /// codes are shared with other validation failures on this endpoint.
   final String code;
   final int? index;
   final RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue? value;
+
   /// The report template section the violation concerns.
   final String? section;
+
   /// The checkbox option left unticked. Only present when `code` is `unchecked_required_option`.
   final String? option;
 
@@ -49,45 +53,62 @@ class RepositoryAdvisoryDescriptionValidationErrorErrorsItem implements SdkJsonM
     Object? value = sdkOmittedValue,
     Object? section = sdkOmittedValue,
     Object? option = sdkOmittedValue,
-  }) => RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    field: identical(field, sdkOmittedValue) ? this.field : field as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue?,
-    section: identical(section, sdkOmittedValue) ? this.section : section as String?,
-    option: identical(option, sdkOmittedValue) ? this.option : option as String?,
-  );
+  }) =>
+      RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        field:
+            identical(field, sdkOmittedValue) ? this.field : field as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value
+                as RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue?,
+        section: identical(section, sdkOmittedValue)
+            ? this.section
+            : section as String?,
+        option: identical(option, sdkOmittedValue)
+            ? this.option
+            : option as String?,
+      );
 
-  factory RepositoryAdvisoryDescriptionValidationErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
-    resource: json['resource'] as String?,
-    field: json['field'] as String?,
-    message: json['message'] as String?,
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    index: (json['index'] as num?)?.toInt(),
-    value: json['value'] != null
-      ? RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue.fromJson(json['value'])
-      : null,
-    section: json['section'] as String?,
-    option: json['option'] as String?,
-  ), json);
+  factory RepositoryAdvisoryDescriptionValidationErrorErrorsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryAdvisoryDescriptionValidationErrorErrorsItem(
+            resource: json['resource'] as String?,
+            field: json['field'] as String?,
+            message: json['message'] as String?,
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            index: (json['index'] as num?)?.toInt(),
+            value: json['value'] != null
+                ? RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
+                    .fromJson(json['value'])
+                : null,
+            section: json['section'] as String?,
+            option: json['option'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resource case final value?) 'resource': value,
-    if (field case final value?) 'field': value,
-    if (message case final value?) 'message': value,
-    'code': code,
-    if (index case final value?) 'index': value,
-    if (value case final value?) 'value': value.toJson(),
-    if (section case final value?) 'section': value,
-    if (option case final value?) 'option': value,
-  };
+        if (resource case final value?) 'resource': value,
+        if (field case final value?) 'field': value,
+        if (message case final value?) 'message': value,
+        'code': code,
+        if (index case final value?) 'index': value,
+        if (value case final value?) 'value': value.toJson(),
+        if (section case final value?) 'section': value,
+        if (option case final value?) 'option': value,
+      };
 }
 
 /// The description does not answer the repository's report template.
@@ -112,28 +133,43 @@ class RepositoryAdvisoryDescriptionValidationError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => RepositoryAdvisoryDescriptionValidationError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-    errors: identical(
-      errors,
-      sdkOmittedValue,
-    ) ? this.errors : errors as List<RepositoryAdvisoryDescriptionValidationErrorErrorsItem>?,
-  );
+  }) =>
+      RepositoryAdvisoryDescriptionValidationError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+        errors: identical(
+          errors,
+          sdkOmittedValue,
+        )
+            ? this.errors
+            : errors as List<
+                RepositoryAdvisoryDescriptionValidationErrorErrorsItem>?,
+      );
 
-  factory RepositoryAdvisoryDescriptionValidationError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryAdvisoryDescriptionValidationError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => RepositoryAdvisoryDescriptionValidationErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RepositoryAdvisoryDescriptionValidationError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryAdvisoryDescriptionValidationError(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+            errors: (json['errors'] as List?)
+                ?.map((e) =>
+                    RepositoryAdvisoryDescriptionValidationErrorErrorsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'documentation_url': documentationUrl,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-  };
+        'message': message,
+        'documentation_url': documentationUrl,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+      };
 }

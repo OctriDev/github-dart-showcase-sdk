@@ -10,30 +10,42 @@ class DependabotSecret implements SdkJsonModel {
   final String createdAt;
   final String updatedAt;
 
-  const DependabotSecret({required this.name, required this.createdAt, required this.updatedAt});
+  const DependabotSecret(
+      {required this.name, required this.createdAt, required this.updatedAt});
 
-  DependabotSecret Function({String name, String createdAt, String updatedAt}) get copyWith => _copyWith;
+  DependabotSecret Function({String name, String createdAt, String updatedAt})
+      get copyWith => _copyWith;
 
   DependabotSecret _copyWith({
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => DependabotSecret(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      DependabotSecret(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory DependabotSecret.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DependabotSecret(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory DependabotSecret.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotSecret(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'name': name,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

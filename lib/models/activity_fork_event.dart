@@ -9,24 +9,35 @@ class ForkEvent implements SdkJsonModel {
 
   const ForkEvent({required this.action, required this.forkee});
 
-  ForkEvent Function({String action, ForkEventForkee forkee}) get copyWith => _copyWith;
+  ForkEvent Function({String action, ForkEventForkee forkee}) get copyWith =>
+      _copyWith;
 
-  ForkEvent _copyWith({Object? action = sdkOmittedValue, Object? forkee = sdkOmittedValue}) => ForkEvent(
-    action: identical(action, sdkOmittedValue) ? this.action : action as String,
-    forkee: identical(forkee, sdkOmittedValue) ? this.forkee : forkee as ForkEventForkee,
-  );
+  ForkEvent _copyWith(
+          {Object? action = sdkOmittedValue,
+          Object? forkee = sdkOmittedValue}) =>
+      ForkEvent(
+        action:
+            identical(action, sdkOmittedValue) ? this.action : action as String,
+        forkee: identical(forkee, sdkOmittedValue)
+            ? this.forkee
+            : forkee as ForkEventForkee,
+      );
 
-  factory ForkEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForkEvent(
-    action: sdkRequired<String>(json['action'] as String?, 'action'),
-    forkee: sdkRequired<ForkEventForkee>(
-      json['forkee'] != null ? ForkEventForkee.fromJson(json['forkee'] as Map<String, dynamic>) : null,
-      'forkee',
-    ),
-  ), json);
+  factory ForkEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ForkEvent(
+        action: sdkRequired<String>(json['action'] as String?, 'action'),
+        forkee: sdkRequired<ForkEventForkee>(
+          json['forkee'] != null
+              ? ForkEventForkee.fromJson(json['forkee'] as Map<String, dynamic>)
+              : null,
+          'forkee',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action,
-    'forkee': forkee.toJson(),
-  };
+        'action': action,
+        'forkee': forkee.toJson(),
+      };
 }

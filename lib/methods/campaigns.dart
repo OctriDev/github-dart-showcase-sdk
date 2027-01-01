@@ -40,13 +40,16 @@ Future<List<CampaignSummary>> campaignsListOrgCampaigns(ClientConfig config,
             'sort': sort
           },
           operationId: 'campaignsListOrgCampaigns',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CampaignSummary.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CampaignSummary.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -76,7 +79,8 @@ Future<CampaignSummary> campaignsCreateCampaign(ClientConfig config,
     List<String>? managers,
     List<String>? teamManagers,
     String? contactLink,
-    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>? codeScanningAlerts,
+    List<CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem>?
+        codeScanningAlerts,
     bool? generateIssues,
     RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 50);
@@ -109,13 +113,18 @@ Future<CampaignSummary> campaignsCreateCampaign(ClientConfig config,
             'generate_issues': SdkUtils.optional(generateIssues)
           },
           operationId: 'campaignsCreateCampaign',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -130,18 +139,21 @@ Future<CampaignSummary> campaignsGetCampaignSummary(ClientConfig config,
     {required String org,
     required int campaignNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CampaignSummary>('GET',
+  return (await sdkRequest<CampaignSummary>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
               '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
           operationId: 'campaignsGetCampaignSummary',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -190,7 +202,8 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
     sdkValidateUri('contact_link', contactLink);
   }
 
-  return (await sdkRequest<CampaignSummary>('PATCH',
+  return (await sdkRequest<CampaignSummary>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
               '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
@@ -204,13 +217,18 @@ Future<CampaignSummary> campaignsUpdateCampaign(ClientConfig config,
             'state': SdkUtils.optional(state)
           },
           operationId: 'campaignsUpdateCampaign',
-          fromJsonRaw: (value) => CampaignSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CampaignSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -225,7 +243,8 @@ Future<void> campaignsDeleteCampaign(ClientConfig config,
     {required String org,
     required int campaignNumber,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/campaigns'
               '/${SdkUtils.pathSegment('campaign_number', campaignNumber)}',
           config: config,
@@ -233,8 +252,9 @@ Future<void> campaignsDeleteCampaign(ClientConfig config,
           operationId: 'campaignsDeleteCampaign',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -3,8 +3,10 @@
 
 part of 'webhook_registry_package_updated.dart';
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease implements SdkJsonModel {
-  final WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor author;
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease
+    implements SdkJsonModel {
+  final WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+      author;
   final String createdAt;
   final bool draft;
   final String htmlUrl;
@@ -31,7 +33,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease implemen
   });
 
   WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease Function({
-    WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor author,
+    WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+        author,
     String createdAt,
     bool draft,
     String htmlUrl,
@@ -56,86 +59,120 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease implemen
     Object? tagName = sdkOmittedValue,
     Object? targetCommitish = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author
+                as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
-    author: sdkRequired<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor>(
-      json['author'] != null
-        ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor.fromJson(json['author'] as Map<String, dynamic>)
-        : null,
-      'author',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    prerelease: sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
-    publishedAt: sdkRequired<String>(json['published_at'] as String?, 'published_at'),
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease(
+            author: sdkRequired<
+                WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor>(
+              json['author'] != null
+                  ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor
+                      .fromJson(json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            prerelease:
+                sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
+            publishedAt: sdkRequired<String>(
+                json['published_at'] as String?, 'published_at'),
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'created_at': createdAt,
-    'draft': draft,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'prerelease': prerelease,
-    'published_at': publishedAt,
-    'tag_name': tagName,
-    'target_commitish': targetCommitish,
-    'url': url,
-  };
+        'author': author.toJson(),
+        'created_at': createdAt,
+        'draft': draft,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'prerelease': prerelease,
+        'published_at': publishedAt,
+        'tag_name': tagName,
+        'target_commitish': targetCommitish,
+        'url': url,
+      };
 }
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem
+    implements SdkJsonModel {
   final List<String>? tags;
 
-  const WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem({this.tags});
+  const WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
+      {this.tags});
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem Function(
-    {List<String>? tags}
-  ) get copyWith => _copyWith;
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem
+      Function({List<String>? tags}) get copyWith => _copyWith;
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem _copyWith(
-    {Object? tags = sdkOmittedValue}
-  ) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem
+      _copyWith({Object? tags = sdkOmittedValue}) =>
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
+            tags: identical(tags, sdkOmittedValue)
+                ? this.tags
+                : tags as List<String>?,
+          );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem(
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tags case final value?) 'tags': value,
-  };
+        if (tags case final value?) 'tags': value,
+      };
 }
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
+    implements SdkJsonModel {
   final String? contentType;
   final String? createdAt;
   final String? downloadUrl;
@@ -162,7 +199,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
     this.updatedAt,
   });
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem Function({
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
+      Function({
     String? contentType,
     String? createdAt,
     String? downloadUrl,
@@ -176,7 +214,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
     String? updatedAt,
   }) get copyWith => _copyWith;
 
-  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem _copyWith({
+  WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
+      _copyWith({
     Object? contentType = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? downloadUrl = sdkOmittedValue,
@@ -188,58 +227,79 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
     Object? size = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem(
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    md5: identical(md5, sdkOmittedValue) ? this.md5 : md5 as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    sha1: identical(sha1, sdkOmittedValue) ? this.sha1 : sha1 as String?,
-    sha256: identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem(
+            contentType: identical(contentType, sdkOmittedValue)
+                ? this.contentType
+                : contentType as String?,
+            createdAt: identical(createdAt, sdkOmittedValue)
+                ? this.createdAt
+                : createdAt as String?,
+            downloadUrl: identical(downloadUrl, sdkOmittedValue)
+                ? this.downloadUrl
+                : downloadUrl as String?,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+            md5: identical(md5, sdkOmittedValue) ? this.md5 : md5 as String?,
+            name:
+                identical(name, sdkOmittedValue) ? this.name : name as String?,
+            sha1:
+                identical(sha1, sdkOmittedValue) ? this.sha1 : sha1 as String?,
+            sha256: identical(sha256, sdkOmittedValue)
+                ? this.sha256
+                : sha256 as String?,
+            size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+            state: identical(state, sdkOmittedValue)
+                ? this.state
+                : state as String?,
+            updatedAt: identical(updatedAt, sdkOmittedValue)
+                ? this.updatedAt
+                : updatedAt as String?,
+          );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem(
-    contentType: json['content_type'] as String?,
-    createdAt: json['created_at'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    md5: json['md5'] as String?,
-    name: json['name'] as String?,
-    sha1: json['sha1'] as String?,
-    sha256: json['sha256'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-    state: json['state'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem(
+            contentType: json['content_type'] as String?,
+            createdAt: json['created_at'] as String?,
+            downloadUrl: json['download_url'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            md5: json['md5'] as String?,
+            name: json['name'] as String?,
+            sha1: json['sha1'] as String?,
+            sha256: json['sha256'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+            state: json['state'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (contentType case final value?) 'content_type': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (downloadUrl case final value?) 'download_url': value,
-    if (id case final value?) 'id': value,
-    if (md5 case final value?) 'md5': value,
-    if (name case final value?) 'name': value,
-    if (sha1 case final value?) 'sha1': value,
-    if (sha256 case final value?) 'sha256': value,
-    if (size case final value?) 'size': value,
-    if (state case final value?) 'state': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (contentType case final value?) 'content_type': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (downloadUrl case final value?) 'download_url': value,
+        if (id case final value?) 'id': value,
+        if (md5 case final value?) 'md5': value,
+        if (name case final value?) 'name': value,
+        if (sha1 case final value?) 'sha1': value,
+        if (sha256 case final value?) 'sha256': value,
+        if (size case final value?) 'size': value,
+        if (state case final value?) 'state': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
-class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion implements SdkJsonModel {
+class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion
+    implements SdkJsonModel {
   final WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor author;
   final String body;
   final String bodyHtml;
   final String createdAt;
   final String description;
-  final List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>? dockerMetadata;
+  final List<
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>?
+      dockerMetadata;
   final bool? draft;
   final String htmlUrl;
   final int id;
@@ -247,10 +307,13 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion implements SdkJ
   final String? manifest;
   final List<Map<String, Object?>> metadata;
   final String name;
-  final List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem> packageFiles;
+  final List<
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>
+      packageFiles;
   final String packageUrl;
   final bool? prerelease;
-  final WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease? release;
+  final WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease?
+      release;
   final List<WebhookRubygemsMetadata>? rubygemsMetadata;
   final String summary;
   final String? tagName;
@@ -292,7 +355,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion implements SdkJ
     String bodyHtml,
     String createdAt,
     String description,
-    List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>? dockerMetadata,
+    List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>?
+        dockerMetadata,
     bool? draft,
     String htmlUrl,
     int id,
@@ -300,7 +364,8 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion implements SdkJ
     String? manifest,
     List<Map<String, Object?>> metadata,
     String name,
-    List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem> packageFiles,
+    List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>
+        packageFiles,
     String packageUrl,
     bool? prerelease,
     WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease? release,
@@ -338,121 +403,193 @@ class WebhookRegistryPackageUpdatedRegistryPackagePackageVersion implements SdkJ
     Object? targetOid = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    dockerMetadata: identical(
-      dockerMetadata,
-      sdkOmittedValue,
-    )
-      ? this.dockerMetadata
-      : dockerMetadata as List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    installationCommand: identical(
-      installationCommand,
-      sdkOmittedValue,
-    ) ? this.installationCommand : installationCommand as String,
-    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as List<Map<String, Object?>>,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    packageFiles: identical(packageFiles, sdkOmittedValue) ? this.packageFiles : packageFiles as List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>,
-    packageUrl: identical(packageUrl, sdkOmittedValue) ? this.packageUrl : packageUrl as String,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool?,
-    release: identical(
-      release,
-      sdkOmittedValue,
-    ) ? this.release : release as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease?,
-    rubygemsMetadata: identical(
-      rubygemsMetadata,
-      sdkOmittedValue,
-    ) ? this.rubygemsMetadata : rubygemsMetadata as List<WebhookRubygemsMetadata>?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String?,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    targetOid: identical(targetOid, sdkOmittedValue) ? this.targetOid : targetOid as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-  );
+  }) =>
+      WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author
+                as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        dockerMetadata: identical(
+          dockerMetadata,
+          sdkOmittedValue,
+        )
+            ? this.dockerMetadata
+            : dockerMetadata as List<
+                WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?>?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        installationCommand: identical(
+          installationCommand,
+          sdkOmittedValue,
+        )
+            ? this.installationCommand
+            : installationCommand as String,
+        manifest: identical(manifest, sdkOmittedValue)
+            ? this.manifest
+            : manifest as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as List<Map<String, Object?>>,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        packageFiles: identical(packageFiles, sdkOmittedValue)
+            ? this.packageFiles
+            : packageFiles as List<
+                WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>,
+        packageUrl: identical(packageUrl, sdkOmittedValue)
+            ? this.packageUrl
+            : packageUrl as String,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool?,
+        release: identical(
+          release,
+          sdkOmittedValue,
+        )
+            ? this.release
+            : release
+                as WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease?,
+        rubygemsMetadata: identical(
+          rubygemsMetadata,
+          sdkOmittedValue,
+        )
+            ? this.rubygemsMetadata
+            : rubygemsMetadata as List<WebhookRubygemsMetadata>?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String?,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        targetOid: identical(targetOid, sdkOmittedValue)
+            ? this.targetOid
+            : targetOid as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+      );
 
-  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
-    author: sdkRequired<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor>(
-      json['author'] != null
-        ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor.fromJson(json['author'] as Map<String, dynamic>)
-        : null,
-      'author',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    bodyHtml: sdkRequired<String>(json['body_html'] as String?, 'body_html'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    dockerMetadata: (json['docker_metadata'] as List?)?.map(
-      (e) => e == null
-        ? null
-        : WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    draft: json['draft'] as bool?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    installationCommand: sdkRequired<String>(json['installation_command'] as String?, 'installation_command'),
-    manifest: json['manifest'] as String?,
-    metadata: sdkRequired<List<Map<String, Object?>>>(
-      (json['metadata'] as List?)?.map(
-        (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-      ).toList(),
-      'metadata',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    packageFiles: sdkRequired<List<WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>>((json['package_files'] as List?)?.map((e) => WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem.fromJson(e as Map<String, dynamic>)).toList(), 'package_files'),
-    packageUrl: sdkRequired<String>(json['package_url'] as String?, 'package_url'),
-    prerelease: json['prerelease'] as bool?,
-    release: json['release'] != null
-      ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease.fromJson(json['release'] as Map<String, dynamic>)
-      : null,
-    rubygemsMetadata: (json['rubygems_metadata'] as List?)?.map(
-      (e) => WebhookRubygemsMetadata.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
-    tagName: json['tag_name'] as String?,
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    targetOid: sdkRequired<String>(json['target_oid'] as String?, 'target_oid'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-  ), json);
+  factory WebhookRegistryPackageUpdatedRegistryPackagePackageVersion.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
+            author: sdkRequired<
+                WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor>(
+              json['author'] != null
+                  ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor
+                      .fromJson(json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            bodyHtml:
+                sdkRequired<String>(json['body_html'] as String?, 'body_html'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            dockerMetadata: (json['docker_metadata'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            draft: json['draft'] as bool?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            installationCommand: sdkRequired<String>(
+                json['installation_command'] as String?,
+                'installation_command'),
+            manifest: json['manifest'] as String?,
+            metadata: sdkRequired<List<Map<String, Object?>>>(
+              (json['metadata'] as List?)
+                  ?.map((e) => Map<String, dynamic>.from(e as Map)
+                      .map((key, value) => MapEntry(key, value)))
+                  .toList(),
+              'metadata',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            packageFiles: sdkRequired<
+                    List<
+                        WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem>>(
+                (json['package_files'] as List?)
+                    ?.map((e) =>
+                        WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem
+                            .fromJson(e as Map<String, dynamic>))
+                    .toList(),
+                'package_files'),
+            packageUrl: sdkRequired<String>(
+                json['package_url'] as String?, 'package_url'),
+            prerelease: json['prerelease'] as bool?,
+            release: json['release'] != null
+                ? WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease
+                    .fromJson(json['release'] as Map<String, dynamic>)
+                : null,
+            rubygemsMetadata: (json['rubygems_metadata'] as List?)
+                ?.map((e) =>
+                    WebhookRubygemsMetadata.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            summary: sdkRequired<String>(json['summary'] as String?, 'summary'),
+            tagName: json['tag_name'] as String?,
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            targetOid: sdkRequired<String>(
+                json['target_oid'] as String?, 'target_oid'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'body': body,
-    'body_html': bodyHtml,
-    'created_at': createdAt,
-    'description': description,
-    if (dockerMetadata case final value?) 'docker_metadata': value.map((item) => item?.toJson()).toList(),
-    if (draft case final value?) 'draft': value,
-    'html_url': htmlUrl,
-    'id': id,
-    'installation_command': installationCommand,
-    if (manifest case final value?) 'manifest': value,
-    'metadata': metadata,
-    'name': name,
-    'package_files': packageFiles.map((item) => item.toJson()).toList(),
-    'package_url': packageUrl,
-    if (prerelease case final value?) 'prerelease': value,
-    if (release case final value?) 'release': value.toJson(),
-    if (rubygemsMetadata case final value?) 'rubygems_metadata': value.map((item) => item.toJson()).toList(),
-    'summary': summary,
-    if (tagName case final value?) 'tag_name': value,
-    'target_commitish': targetCommitish,
-    'target_oid': targetOid,
-    'updated_at': updatedAt,
-    'version': version,
-  };
+        'author': author.toJson(),
+        'body': body,
+        'body_html': bodyHtml,
+        'created_at': createdAt,
+        'description': description,
+        if (dockerMetadata case final value?)
+          'docker_metadata': value.map((item) => item?.toJson()).toList(),
+        if (draft case final value?) 'draft': value,
+        'html_url': htmlUrl,
+        'id': id,
+        'installation_command': installationCommand,
+        if (manifest case final value?) 'manifest': value,
+        'metadata': metadata,
+        'name': name,
+        'package_files': packageFiles.map((item) => item.toJson()).toList(),
+        'package_url': packageUrl,
+        if (prerelease case final value?) 'prerelease': value,
+        if (release case final value?) 'release': value.toJson(),
+        if (rubygemsMetadata case final value?)
+          'rubygems_metadata': value.map((item) => item.toJson()).toList(),
+        'summary': summary,
+        if (tagName case final value?) 'tag_name': value,
+        'target_commitish': targetCommitish,
+        'target_oid': targetOid,
+        'updated_at': updatedAt,
+        'version': version,
+      };
 }

@@ -7,8 +7,10 @@ class WebhooksProjectColumn implements SdkJsonModel {
   final int? afterId;
   final String cardsUrl;
   final String createdAt;
+
   /// The unique identifier of the project column
   final int id;
+
   /// Name of the project column
   final String name;
   final String nodeId;
@@ -50,40 +52,59 @@ class WebhooksProjectColumn implements SdkJsonModel {
     Object? projectUrl = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksProjectColumn(
-    afterId: identical(afterId, sdkOmittedValue) ? this.afterId : afterId as int?,
-    cardsUrl: identical(cardsUrl, sdkOmittedValue) ? this.cardsUrl : cardsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksProjectColumn(
+        afterId: identical(afterId, sdkOmittedValue)
+            ? this.afterId
+            : afterId as int?,
+        cardsUrl: identical(cardsUrl, sdkOmittedValue)
+            ? this.cardsUrl
+            : cardsUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksProjectColumn.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksProjectColumn(
-    afterId: (json['after_id'] as num?)?.toInt(),
-    cardsUrl: sdkRequired<String>(json['cards_url'] as String?, 'cards_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    projectUrl: sdkRequired<String>(json['project_url'] as String?, 'project_url'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksProjectColumn.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksProjectColumn(
+            afterId: (json['after_id'] as num?)?.toInt(),
+            cardsUrl:
+                sdkRequired<String>(json['cards_url'] as String?, 'cards_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            projectUrl: sdkRequired<String>(
+                json['project_url'] as String?, 'project_url'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (afterId case final value?) 'after_id': value,
-    'cards_url': cardsUrl,
-    'created_at': createdAt,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'project_url': projectUrl,
-    'updated_at': updatedAt,
-    'url': url,
-  };
+        if (afterId case final value?) 'after_id': value,
+        'cards_url': cardsUrl,
+        'created_at': createdAt,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'project_url': projectUrl,
+        'updated_at': updatedAt,
+        'url': url,
+      };
 }

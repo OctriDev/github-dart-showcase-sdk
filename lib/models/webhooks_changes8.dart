@@ -50,51 +50,75 @@ class WebhooksChanges8TierFrom implements SdkJsonModel {
     Object? monthlyPriceInDollars = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => WebhooksChanges8TierFrom(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    isCustomAmmount: identical(isCustomAmmount, sdkOmittedValue) ? this.isCustomAmmount : isCustomAmmount as bool?,
-    isCustomAmount: identical(isCustomAmount, sdkOmittedValue) ? this.isCustomAmount : isCustomAmount as bool?,
-    isOneTime: identical(isOneTime, sdkOmittedValue) ? this.isOneTime : isOneTime as bool,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int,
-    monthlyPriceInDollars: identical(
-      monthlyPriceInDollars,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInDollars : monthlyPriceInDollars as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      WebhooksChanges8TierFrom(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        isCustomAmmount: identical(isCustomAmmount, sdkOmittedValue)
+            ? this.isCustomAmmount
+            : isCustomAmmount as bool?,
+        isCustomAmount: identical(isCustomAmount, sdkOmittedValue)
+            ? this.isCustomAmount
+            : isCustomAmount as bool?,
+        isOneTime: identical(isOneTime, sdkOmittedValue)
+            ? this.isOneTime
+            : isOneTime as bool,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int,
+        monthlyPriceInDollars: identical(
+          monthlyPriceInDollars,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInDollars
+            : monthlyPriceInDollars as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory WebhooksChanges8TierFrom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksChanges8TierFrom(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    isCustomAmmount: json['is_custom_ammount'] as bool?,
-    isCustomAmount: json['is_custom_amount'] as bool?,
-    isOneTime: sdkRequired<bool>(json['is_one_time'] as bool?, 'is_one_time'),
-    monthlyPriceInCents: sdkRequired<int>((json['monthly_price_in_cents'] as num?)?.toInt(), 'monthly_price_in_cents'),
-    monthlyPriceInDollars: sdkRequired<int>(
-      (json['monthly_price_in_dollars'] as num?)?.toInt(),
-      'monthly_price_in_dollars',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory WebhooksChanges8TierFrom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksChanges8TierFrom(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            isCustomAmmount: json['is_custom_ammount'] as bool?,
+            isCustomAmount: json['is_custom_amount'] as bool?,
+            isOneTime:
+                sdkRequired<bool>(json['is_one_time'] as bool?, 'is_one_time'),
+            monthlyPriceInCents: sdkRequired<int>(
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+                'monthly_price_in_cents'),
+            monthlyPriceInDollars: sdkRequired<int>(
+              (json['monthly_price_in_dollars'] as num?)?.toInt(),
+              'monthly_price_in_dollars',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    if (isCustomAmmount case final value?) 'is_custom_ammount': value,
-    if (isCustomAmount case final value?) 'is_custom_amount': value,
-    'is_one_time': isOneTime,
-    'monthly_price_in_cents': monthlyPriceInCents,
-    'monthly_price_in_dollars': monthlyPriceInDollars,
-    'name': name,
-    'node_id': nodeId,
-  };
+        'created_at': createdAt,
+        'description': description,
+        if (isCustomAmmount case final value?) 'is_custom_ammount': value,
+        if (isCustomAmount case final value?) 'is_custom_amount': value,
+        'is_one_time': isOneTime,
+        'monthly_price_in_cents': monthlyPriceInCents,
+        'monthly_price_in_dollars': monthlyPriceInDollars,
+        'name': name,
+        'node_id': nodeId,
+      };
 }
 
 class WebhooksChanges8Tier implements SdkJsonModel {
@@ -104,23 +128,33 @@ class WebhooksChanges8Tier implements SdkJsonModel {
 
   const WebhooksChanges8Tier({required this.from});
 
-  WebhooksChanges8Tier Function({WebhooksChanges8TierFrom from}) get copyWith => _copyWith;
+  WebhooksChanges8Tier Function({WebhooksChanges8TierFrom from}) get copyWith =>
+      _copyWith;
 
-  WebhooksChanges8Tier _copyWith({Object? from = sdkOmittedValue}) => WebhooksChanges8Tier(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhooksChanges8TierFrom,
-  );
+  WebhooksChanges8Tier _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhooksChanges8Tier(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhooksChanges8TierFrom,
+      );
 
-  factory WebhooksChanges8Tier.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksChanges8Tier(
-    from: sdkRequired<WebhooksChanges8TierFrom>(
-      json['from'] != null ? WebhooksChanges8TierFrom.fromJson(json['from'] as Map<String, dynamic>) : null,
-      'from',
-    ),
-  ), json);
+  factory WebhooksChanges8Tier.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksChanges8Tier(
+            from: sdkRequired<WebhooksChanges8TierFrom>(
+              json['from'] != null
+                  ? WebhooksChanges8TierFrom.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }
 
 class WebhooksChanges8 implements SdkJsonModel {
@@ -128,21 +162,31 @@ class WebhooksChanges8 implements SdkJsonModel {
 
   const WebhooksChanges8({required this.tier});
 
-  WebhooksChanges8 Function({WebhooksChanges8Tier tier}) get copyWith => _copyWith;
+  WebhooksChanges8 Function({WebhooksChanges8Tier tier}) get copyWith =>
+      _copyWith;
 
-  WebhooksChanges8 _copyWith({Object? tier = sdkOmittedValue}) => WebhooksChanges8(
-    tier: identical(tier, sdkOmittedValue) ? this.tier : tier as WebhooksChanges8Tier,
-  );
+  WebhooksChanges8 _copyWith({Object? tier = sdkOmittedValue}) =>
+      WebhooksChanges8(
+        tier: identical(tier, sdkOmittedValue)
+            ? this.tier
+            : tier as WebhooksChanges8Tier,
+      );
 
-  factory WebhooksChanges8.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksChanges8(
-    tier: sdkRequired<WebhooksChanges8Tier>(
-      json['tier'] != null ? WebhooksChanges8Tier.fromJson(json['tier'] as Map<String, dynamic>) : null,
-      'tier',
-    ),
-  ), json);
+  factory WebhooksChanges8.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksChanges8(
+            tier: sdkRequired<WebhooksChanges8Tier>(
+              json['tier'] != null
+                  ? WebhooksChanges8Tier.fromJson(
+                      json['tier'] as Map<String, dynamic>)
+                  : null,
+              'tier',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tier': tier.toJson(),
-  };
+        'tier': tier.toJson(),
+      };
 }

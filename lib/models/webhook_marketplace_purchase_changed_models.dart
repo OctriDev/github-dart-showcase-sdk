@@ -3,7 +3,8 @@
 
 part of 'webhook_marketplace_purchase_changed.dart';
 
-class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount implements SdkJsonModel {
+class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount
+    implements SdkJsonModel {
   final int id;
   final String login;
   final String nodeId;
@@ -26,50 +27,64 @@ class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount implem
     String type,
   }) get copyWith => _copyWith;
 
-  WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount _copyWith({
+  WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount
+      _copyWith({
     Object? id = sdkOmittedValue,
     Object? login = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? organizationBillingEmail = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationBillingEmail: identical(
-      organizationBillingEmail,
-      sdkOmittedValue,
-    ) ? this.organizationBillingEmail : organizationBillingEmail as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+          WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount(
+            id: identical(id, sdkOmittedValue) ? this.id : id as int,
+            login: identical(login, sdkOmittedValue)
+                ? this.login
+                : login as String,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            organizationBillingEmail: identical(
+              organizationBillingEmail,
+              sdkOmittedValue,
+            )
+                ? this.organizationBillingEmail
+                : organizationBillingEmail as String?,
+            type: identical(type, sdkOmittedValue) ? this.type : type as String,
+          );
 
-  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationBillingEmail: json['organization_billing_email'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationBillingEmail:
+                json['organization_billing_email'] as String?,
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'login': login,
-    'node_id': nodeId,
-    'organization_billing_email': organizationBillingEmail,
-    'type': type,
-  };
+        'id': id,
+        'login': login,
+        'node_id': nodeId,
+        'organization_billing_email': organizationBillingEmail,
+        'type': type,
+      };
 }
 
-class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan implements SdkJsonModel {
+class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan
+    implements SdkJsonModel {
   final List<String> bullets;
   final String description;
   final bool hasFreeTrial;
   final int id;
   final int monthlyPriceInCents;
   final String name;
-  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel priceModel;
+  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+      priceModel;
   final String? unitName;
   final int yearlyPriceInCents;
 
@@ -92,7 +107,8 @@ class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan implement
     int id,
     int monthlyPriceInCents,
     String name,
-    WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel priceModel,
+    WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+        priceModel,
     String? unitName,
     int yearlyPriceInCents,
   }) get copyWith => _copyWith;
@@ -107,61 +123,92 @@ class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan implement
     Object? priceModel = sdkOmittedValue,
     Object? unitName = sdkOmittedValue,
     Object? yearlyPriceInCents = sdkOmittedValue,
-  }) => WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan(
-    bullets: identical(bullets, sdkOmittedValue) ? this.bullets : bullets as List<String>,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue) ? this.hasFreeTrial : hasFreeTrial as bool,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    priceModel: identical(
-      priceModel,
-      sdkOmittedValue,
-    ) ? this.priceModel : priceModel as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel,
-    unitName: identical(unitName, sdkOmittedValue) ? this.unitName : unitName as String?,
-    yearlyPriceInCents: identical(
-      yearlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.yearlyPriceInCents : yearlyPriceInCents as int,
-  );
+  }) =>
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan(
+        bullets: identical(bullets, sdkOmittedValue)
+            ? this.bullets
+            : bullets as List<String>,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        hasFreeTrial: identical(hasFreeTrial, sdkOmittedValue)
+            ? this.hasFreeTrial
+            : hasFreeTrial as bool,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        priceModel: identical(
+          priceModel,
+          sdkOmittedValue,
+        )
+            ? this.priceModel
+            : priceModel
+                as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel,
+        unitName: identical(unitName, sdkOmittedValue)
+            ? this.unitName
+            : unitName as String?,
+        yearlyPriceInCents: identical(
+          yearlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.yearlyPriceInCents
+            : yearlyPriceInCents as int,
+      );
 
-  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan(
-    bullets: sdkRequired<List<String>>((json['bullets'] as List?)?.map((e) => e as String).toList(), 'bullets'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    hasFreeTrial: sdkRequired<bool>(json['has_free_trial'] as bool?, 'has_free_trial'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    monthlyPriceInCents: sdkRequired<int>((json['monthly_price_in_cents'] as num?)?.toInt(), 'monthly_price_in_cents'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    priceModel: sdkRequired<WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel>(
-      json['price_model'] != null
-        ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel.fromJson(json['price_model'] as String)
-        : null,
-      'price_model',
-    ),
-    unitName: json['unit_name'] as String?,
-    yearlyPriceInCents: sdkRequired<int>((json['yearly_price_in_cents'] as num?)?.toInt(), 'yearly_price_in_cents'),
-  ), json);
+  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan(
+            bullets: sdkRequired<List<String>>(
+                (json['bullets'] as List?)?.map((e) => e as String).toList(),
+                'bullets'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            hasFreeTrial: sdkRequired<bool>(
+                json['has_free_trial'] as bool?, 'has_free_trial'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            monthlyPriceInCents: sdkRequired<int>(
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+                'monthly_price_in_cents'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            priceModel: sdkRequired<
+                WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel>(
+              json['price_model'] != null
+                  ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlanPriceModel
+                      .fromJson(json['price_model'] as String)
+                  : null,
+              'price_model',
+            ),
+            unitName: json['unit_name'] as String?,
+            yearlyPriceInCents: sdkRequired<int>(
+                (json['yearly_price_in_cents'] as num?)?.toInt(),
+                'yearly_price_in_cents'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'bullets': bullets,
-    'description': description,
-    'has_free_trial': hasFreeTrial,
-    'id': id,
-    'monthly_price_in_cents': monthlyPriceInCents,
-    'name': name,
-    'price_model': priceModel.toJson(),
-    'unit_name': unitName,
-    'yearly_price_in_cents': yearlyPriceInCents,
-  };
+        'bullets': bullets,
+        'description': description,
+        'has_free_trial': hasFreeTrial,
+        'id': id,
+        'monthly_price_in_cents': monthlyPriceInCents,
+        'name': name,
+        'price_model': priceModel.toJson(),
+        'unit_name': unitName,
+        'yearly_price_in_cents': yearlyPriceInCents,
+      };
 }
 
-class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase implements SdkJsonModel {
-  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount account;
+class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase
+    implements SdkJsonModel {
+  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount
+      account;
   final String billingCycle;
   final String? freeTrialEndsOn;
   final String? nextBillingDate;
@@ -197,75 +244,107 @@ class WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase implements Sd
     Object? onFreeTrial = sdkOmittedValue,
     Object? plan = sdkOmittedValue,
     Object? unitCount = sdkOmittedValue,
-  }) => WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase(
-    account: identical(
-      account,
-      sdkOmittedValue,
-    ) ? this.account : account as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount,
-    billingCycle: identical(billingCycle, sdkOmittedValue) ? this.billingCycle : billingCycle as String,
-    freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue) ? this.freeTrialEndsOn : freeTrialEndsOn as String?,
-    nextBillingDate: identical(nextBillingDate, sdkOmittedValue) ? this.nextBillingDate : nextBillingDate as String?,
-    onFreeTrial: identical(onFreeTrial, sdkOmittedValue) ? this.onFreeTrial : onFreeTrial as bool?,
-    plan: identical(
-      plan,
-      sdkOmittedValue,
-    ) ? this.plan : plan as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan,
-    unitCount: identical(unitCount, sdkOmittedValue) ? this.unitCount : unitCount as int,
-  );
+  }) =>
+      WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase(
+        account: identical(
+          account,
+          sdkOmittedValue,
+        )
+            ? this.account
+            : account
+                as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount,
+        billingCycle: identical(billingCycle, sdkOmittedValue)
+            ? this.billingCycle
+            : billingCycle as String,
+        freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue)
+            ? this.freeTrialEndsOn
+            : freeTrialEndsOn as String?,
+        nextBillingDate: identical(nextBillingDate, sdkOmittedValue)
+            ? this.nextBillingDate
+            : nextBillingDate as String?,
+        onFreeTrial: identical(onFreeTrial, sdkOmittedValue)
+            ? this.onFreeTrial
+            : onFreeTrial as bool?,
+        plan: identical(
+          plan,
+          sdkOmittedValue,
+        )
+            ? this.plan
+            : plan
+                as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan,
+        unitCount: identical(unitCount, sdkOmittedValue)
+            ? this.unitCount
+            : unitCount as int,
+      );
 
-  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase(
-    account: sdkRequired<WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount>(
-      json['account'] != null
-        ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount.fromJson(json['account'] as Map<String, dynamic>)
-        : null,
-      'account',
-    ),
-    billingCycle: sdkRequired<String>(json['billing_cycle'] as String?, 'billing_cycle'),
-    freeTrialEndsOn: json['free_trial_ends_on'] as String?,
-    nextBillingDate: json['next_billing_date'] as String?,
-    onFreeTrial: json['on_free_trial'] as bool?,
-    plan: sdkRequired<WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan>(
-      json['plan'] != null
-        ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan.fromJson(json['plan'] as Map<String, dynamic>)
-        : null,
-      'plan',
-    ),
-    unitCount: sdkRequired<int>((json['unit_count'] as num?)?.toInt(), 'unit_count'),
-  ), json);
+  factory WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase(
+            account: sdkRequired<
+                WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount>(
+              json['account'] != null
+                  ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseAccount
+                      .fromJson(json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+            billingCycle: sdkRequired<String>(
+                json['billing_cycle'] as String?, 'billing_cycle'),
+            freeTrialEndsOn: json['free_trial_ends_on'] as String?,
+            nextBillingDate: json['next_billing_date'] as String?,
+            onFreeTrial: json['on_free_trial'] as bool?,
+            plan: sdkRequired<
+                WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan>(
+              json['plan'] != null
+                  ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchasePlan
+                      .fromJson(json['plan'] as Map<String, dynamic>)
+                  : null,
+              'plan',
+            ),
+            unitCount: sdkRequired<int>(
+                (json['unit_count'] as num?)?.toInt(), 'unit_count'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account': account.toJson(),
-    'billing_cycle': billingCycle,
-    'free_trial_ends_on': freeTrialEndsOn,
-    if (nextBillingDate case final value?) 'next_billing_date': value,
-    'on_free_trial': onFreeTrial,
-    'plan': plan.toJson(),
-    'unit_count': unitCount,
-  };
+        'account': account.toJson(),
+        'billing_cycle': billingCycle,
+        'free_trial_ends_on': freeTrialEndsOn,
+        if (nextBillingDate case final value?) 'next_billing_date': value,
+        'on_free_trial': onFreeTrial,
+        'plan': plan.toJson(),
+        'unit_count': unitCount,
+      };
 }
 
 class WebhookMarketplacePurchaseChanged implements SdkJsonModel {
   final WebhookMarketplacePurchaseChangedAction action;
   final String effectiveDate;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
   final WebhooksMarketplacePurchase marketplacePurchase;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
-  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase? previousMarketplacePurchase;
+  final WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase?
+      previousMarketplacePurchase;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -288,7 +367,8 @@ class WebhookMarketplacePurchaseChanged implements SdkJsonModel {
     SimpleInstallation? installation,
     WebhooksMarketplacePurchase marketplacePurchase,
     OrganizationSimpleWebhooks? organization,
-    WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase? previousMarketplacePurchase,
+    WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase?
+        previousMarketplacePurchase,
     RepositoryWebhooks? repository,
     SimpleUser sender,
   }) get copyWith => _copyWith;
@@ -303,74 +383,110 @@ class WebhookMarketplacePurchaseChanged implements SdkJsonModel {
     Object? previousMarketplacePurchase = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookMarketplacePurchaseChanged(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookMarketplacePurchaseChangedAction,
-    effectiveDate: identical(effectiveDate, sdkOmittedValue) ? this.effectiveDate : effectiveDate as String,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    marketplacePurchase: identical(
-      marketplacePurchase,
-      sdkOmittedValue,
-    ) ? this.marketplacePurchase : marketplacePurchase as WebhooksMarketplacePurchase,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    previousMarketplacePurchase: identical(
-      previousMarketplacePurchase,
-      sdkOmittedValue,
-    )
-      ? this.previousMarketplacePurchase
-      : previousMarketplacePurchase as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookMarketplacePurchaseChanged(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookMarketplacePurchaseChangedAction,
+        effectiveDate: identical(effectiveDate, sdkOmittedValue)
+            ? this.effectiveDate
+            : effectiveDate as String,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        marketplacePurchase: identical(
+          marketplacePurchase,
+          sdkOmittedValue,
+        )
+            ? this.marketplacePurchase
+            : marketplacePurchase as WebhooksMarketplacePurchase,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        previousMarketplacePurchase: identical(
+          previousMarketplacePurchase,
+          sdkOmittedValue,
+        )
+            ? this.previousMarketplacePurchase
+            : previousMarketplacePurchase
+                as WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookMarketplacePurchaseChanged.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMarketplacePurchaseChanged(
-    action: sdkRequired<WebhookMarketplacePurchaseChangedAction>(
-      json['action'] != null ? WebhookMarketplacePurchaseChangedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    effectiveDate: sdkRequired<String>(json['effective_date'] as String?, 'effective_date'),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    marketplacePurchase: sdkRequired<WebhooksMarketplacePurchase>(
-      json['marketplace_purchase'] != null ? WebhooksMarketplacePurchase.fromJson(
-        json['marketplace_purchase'] as Map<String, dynamic>
-      ) : null,
-      'marketplace_purchase',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    previousMarketplacePurchase: json['previous_marketplace_purchase'] != null
-      ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase.fromJson(
-      json['previous_marketplace_purchase'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookMarketplacePurchaseChanged.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMarketplacePurchaseChanged(
+            action: sdkRequired<WebhookMarketplacePurchaseChangedAction>(
+              json['action'] != null
+                  ? WebhookMarketplacePurchaseChangedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            effectiveDate: sdkRequired<String>(
+                json['effective_date'] as String?, 'effective_date'),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            marketplacePurchase: sdkRequired<WebhooksMarketplacePurchase>(
+              json['marketplace_purchase'] != null
+                  ? WebhooksMarketplacePurchase.fromJson(
+                      json['marketplace_purchase'] as Map<String, dynamic>)
+                  : null,
+              'marketplace_purchase',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            previousMarketplacePurchase: json[
+                        'previous_marketplace_purchase'] !=
+                    null
+                ? WebhookMarketplacePurchaseChangedPreviousMarketplacePurchase
+                    .fromJson(json['previous_marketplace_purchase']
+                        as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'effective_date': effectiveDate,
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'marketplace_purchase': marketplacePurchase.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (previousMarketplacePurchase case final value?) 'previous_marketplace_purchase': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'effective_date': effectiveDate,
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'marketplace_purchase': marketplacePurchase.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (previousMarketplacePurchase case final value?)
+          'previous_marketplace_purchase': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+      };
 }

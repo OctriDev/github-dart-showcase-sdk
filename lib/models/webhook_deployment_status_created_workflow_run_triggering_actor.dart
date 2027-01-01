@@ -3,7 +3,8 @@
 
 part of 'webhook_deployment_status_created.dart';
 
-class WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -100,99 +101,141 @@ class WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor implements SdkJso
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as WebhookDeploymentStatusCreatedWorkflowRunTriggeringActorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as WebhookDeploymentStatusCreatedWorkflowRunTriggeringActorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookDeploymentStatusCreatedWorkflowRunTriggeringActorType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunTriggeringActor(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookDeploymentStatusCreatedWorkflowRunTriggeringActorType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo
+    implements SdkJsonModel {
   final int id;
   final String name;
   final String url;
@@ -213,28 +256,33 @@ class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo implemen
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase
+    implements SdkJsonModel {
   final String ref;
   final WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo repo;
   final String sha;
@@ -255,36 +303,46 @@ class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase implements S
     Object? ref = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    repo: identical(
-      repo,
-      sdkOmittedValue,
-    ) ? this.repo : repo as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        repo: identical(
+          repo,
+          sdkOmittedValue,
+        )
+            ? this.repo
+            : repo
+                as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    repo: sdkRequired<WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo>(
-      json['repo'] != null
-        ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo.fromJson(json['repo'] as Map<String, dynamic>)
-        : null,
-      'repo',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            repo: sdkRequired<
+                WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo>(
+              json['repo'] != null
+                  ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBaseRepo
+                      .fromJson(json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'repo': repo.toJson(),
-    'sha': sha,
-  };
+        'ref': ref,
+        'repo': repo.toJson(),
+        'sha': sha,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo
+    implements SdkJsonModel {
   final int id;
   final String name;
   final String url;
@@ -305,28 +363,33 @@ class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo implemen
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead
+    implements SdkJsonModel {
   final String ref;
   final WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo repo;
   final String sha;
@@ -347,36 +410,46 @@ class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead implements S
     Object? ref = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    repo: identical(
-      repo,
-      sdkOmittedValue,
-    ) ? this.repo : repo as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        repo: identical(
+          repo,
+          sdkOmittedValue,
+        )
+            ? this.repo
+            : repo
+                as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    repo: sdkRequired<WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo>(
-      json['repo'] != null
-        ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo.fromJson(json['repo'] as Map<String, dynamic>)
-        : null,
-      'repo',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            repo: sdkRequired<
+                WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo>(
+              json['repo'] != null
+                  ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHeadRepo
+                      .fromJson(json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'repo': repo.toJson(),
-    'sha': sha,
-  };
+        'ref': ref,
+        'repo': repo.toJson(),
+        'sha': sha,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem
+    implements SdkJsonModel {
   final WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase base;
   final WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead head;
   final int id;
@@ -405,50 +478,67 @@ class WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem implements SdkJs
     Object? id = sdkOmittedValue,
     Object? number = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem(
-    base: identical(
-      base,
-      sdkOmittedValue,
-    ) ? this.base : base as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase,
-    head: identical(
-      head,
-      sdkOmittedValue,
-    ) ? this.head : head as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem(
+        base: identical(
+          base,
+          sdkOmittedValue,
+        )
+            ? this.base
+            : base
+                as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase,
+        head: identical(
+          head,
+          sdkOmittedValue,
+        )
+            ? this.head
+            : head
+                as WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem(
-    base: sdkRequired<WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase>(
-      json['base'] != null
-        ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase.fromJson(json['base'] as Map<String, dynamic>)
-        : null,
-      'base',
-    ),
-    head: sdkRequired<WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead>(
-      json['head'] != null
-        ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead.fromJson(json['head'] as Map<String, dynamic>)
-        : null,
-      'head',
-    ),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItem(
+            base: sdkRequired<
+                WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase>(
+              json['base'] != null
+                  ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemBase
+                      .fromJson(json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            head: sdkRequired<
+                WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead>(
+              json['head'] != null
+                  ? WebhookDeploymentStatusCreatedWorkflowRunPullRequestsItemHead
+                      .fromJson(json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'base': base.toJson(),
-    'head': head.toJson(),
-    'id': id,
-    'number': number,
-    'url': url,
-  };
+        'base': base.toJson(),
+        'head': head.toJson(),
+        'id': id,
+        'number': number,
+        'url': url,
+      };
 }
 
-class WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem
+    implements SdkJsonModel {
   final String path;
   final String? ref;
   final String sha;
@@ -469,23 +559,27 @@ class WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem implement
     Object? path = sdkOmittedValue,
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    ref: json['ref'] as String?,
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunReferencedWorkflowsItem(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            ref: json['ref'] as String?,
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    if (ref case final value?) 'ref': value,
-    'sha': sha,
-  };
+        'path': path,
+        if (ref case final value?) 'ref': value,
+        'sha': sha,
+      };
 }

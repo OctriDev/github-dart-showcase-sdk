@@ -4,24 +4,29 @@
 part of 'activity.dart';
 
 final class ActivityListReposStarredByAuthenticatedUserSort {
-
   final String value;
 
   const ActivityListReposStarredByAuthenticatedUserSort._(this.value);
 
-  factory ActivityListReposStarredByAuthenticatedUserSort.fromJson(String value) =>
-    ActivityListReposStarredByAuthenticatedUserSort._(value);
+  factory ActivityListReposStarredByAuthenticatedUserSort.fromJson(
+          String value) =>
+      ActivityListReposStarredByAuthenticatedUserSort._(value);
 
-  static const created = ActivityListReposStarredByAuthenticatedUserSort._('created');
-  static const updated = ActivityListReposStarredByAuthenticatedUserSort._('updated');
+  static const created =
+      ActivityListReposStarredByAuthenticatedUserSort._('created');
+  static const updated =
+      ActivityListReposStarredByAuthenticatedUserSort._('updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActivityListReposStarredByAuthenticatedUserSort && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActivityListReposStarredByAuthenticatedUserSort &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

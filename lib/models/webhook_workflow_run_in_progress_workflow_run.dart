@@ -25,8 +25,10 @@ class WebhookWorkflowRunInProgressWorkflowRun implements SdkJsonModel {
   final String nodeId;
   final String path;
   final String? previousAttemptUrl;
-  final List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?> pullRequests;
-  final List<WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>? referencedWorkflows;
+  final List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?>
+      pullRequests;
+  final List<WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>?
+      referencedWorkflows;
   final WebhookWorkflowRunInProgressWorkflowRunRepository repository;
   final String rerunUrl;
   final int runAttempt;
@@ -99,7 +101,8 @@ class WebhookWorkflowRunInProgressWorkflowRun implements SdkJsonModel {
     String path,
     String? previousAttemptUrl,
     List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?> pullRequests,
-    List<WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>? referencedWorkflows,
+    List<WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>?
+        referencedWorkflows,
     WebhookWorkflowRunInProgressWorkflowRunRepository repository,
     String rerunUrl,
     int runAttempt,
@@ -148,196 +151,298 @@ class WebhookWorkflowRunInProgressWorkflowRun implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? workflowId = sdkOmittedValue,
     Object? workflowUrl = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgressWorkflowRun(
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as WebhookWorkflowRunInProgressWorkflowRunActor?,
-    artifactsUrl: identical(artifactsUrl, sdkOmittedValue) ? this.artifactsUrl : artifactsUrl as String,
-    cancelUrl: identical(cancelUrl, sdkOmittedValue) ? this.cancelUrl : cancelUrl as String,
-    checkSuiteId: identical(checkSuiteId, sdkOmittedValue) ? this.checkSuiteId : checkSuiteId as int,
-    checkSuiteNodeId: identical(checkSuiteNodeId, sdkOmittedValue) ? this.checkSuiteNodeId : checkSuiteNodeId as String,
-    checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue) ? this.checkSuiteUrl : checkSuiteUrl as String,
-    conclusion: identical(
-      conclusion,
-      sdkOmittedValue,
-    ) ? this.conclusion : conclusion as WebhookWorkflowRunInProgressWorkflowRunConclusion?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-    headCommit: identical(
-      headCommit,
-      sdkOmittedValue,
-    ) ? this.headCommit : headCommit as WebhookWorkflowRunInProgressWorkflowRunHeadCommit,
-    headRepository: identical(
-      headRepository,
-      sdkOmittedValue,
-    ) ? this.headRepository : headRepository as WebhookWorkflowRunInProgressWorkflowRunHeadRepository,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    jobsUrl: identical(jobsUrl, sdkOmittedValue) ? this.jobsUrl : jobsUrl as String,
-    logsUrl: identical(logsUrl, sdkOmittedValue) ? this.logsUrl : logsUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    previousAttemptUrl: identical(
-      previousAttemptUrl,
-      sdkOmittedValue,
-    ) ? this.previousAttemptUrl : previousAttemptUrl as String?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?>,
-    referencedWorkflows: identical(
-      referencedWorkflows,
-      sdkOmittedValue,
-    )
-      ? this.referencedWorkflows
-      : referencedWorkflows as List<WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>?,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as WebhookWorkflowRunInProgressWorkflowRunRepository,
-    rerunUrl: identical(rerunUrl, sdkOmittedValue) ? this.rerunUrl : rerunUrl as String,
-    runAttempt: identical(runAttempt, sdkOmittedValue) ? this.runAttempt : runAttempt as int,
-    runNumber: identical(runNumber, sdkOmittedValue) ? this.runNumber : runNumber as int,
-    runStartedAt: identical(runStartedAt, sdkOmittedValue) ? this.runStartedAt : runStartedAt as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WebhookWorkflowRunInProgressWorkflowRunStatus,
-    triggeringActor: identical(
-      triggeringActor,
-      sdkOmittedValue,
-    ) ? this.triggeringActor : triggeringActor as WebhookWorkflowRunInProgressWorkflowRunTriggeringActor?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    workflowId: identical(workflowId, sdkOmittedValue) ? this.workflowId : workflowId as int,
-    workflowUrl: identical(workflowUrl, sdkOmittedValue) ? this.workflowUrl : workflowUrl as String,
-  );
+  }) =>
+      WebhookWorkflowRunInProgressWorkflowRun(
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as WebhookWorkflowRunInProgressWorkflowRunActor?,
+        artifactsUrl: identical(artifactsUrl, sdkOmittedValue)
+            ? this.artifactsUrl
+            : artifactsUrl as String,
+        cancelUrl: identical(cancelUrl, sdkOmittedValue)
+            ? this.cancelUrl
+            : cancelUrl as String,
+        checkSuiteId: identical(checkSuiteId, sdkOmittedValue)
+            ? this.checkSuiteId
+            : checkSuiteId as int,
+        checkSuiteNodeId: identical(checkSuiteNodeId, sdkOmittedValue)
+            ? this.checkSuiteNodeId
+            : checkSuiteNodeId as String,
+        checkSuiteUrl: identical(checkSuiteUrl, sdkOmittedValue)
+            ? this.checkSuiteUrl
+            : checkSuiteUrl as String,
+        conclusion: identical(
+          conclusion,
+          sdkOmittedValue,
+        )
+            ? this.conclusion
+            : conclusion as WebhookWorkflowRunInProgressWorkflowRunConclusion?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+        headCommit: identical(
+          headCommit,
+          sdkOmittedValue,
+        )
+            ? this.headCommit
+            : headCommit as WebhookWorkflowRunInProgressWorkflowRunHeadCommit,
+        headRepository: identical(
+          headRepository,
+          sdkOmittedValue,
+        )
+            ? this.headRepository
+            : headRepository
+                as WebhookWorkflowRunInProgressWorkflowRunHeadRepository,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        jobsUrl: identical(jobsUrl, sdkOmittedValue)
+            ? this.jobsUrl
+            : jobsUrl as String,
+        logsUrl: identical(logsUrl, sdkOmittedValue)
+            ? this.logsUrl
+            : logsUrl as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        previousAttemptUrl: identical(
+          previousAttemptUrl,
+          sdkOmittedValue,
+        )
+            ? this.previousAttemptUrl
+            : previousAttemptUrl as String?,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<
+                WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?>,
+        referencedWorkflows: identical(
+          referencedWorkflows,
+          sdkOmittedValue,
+        )
+            ? this.referencedWorkflows
+            : referencedWorkflows as List<
+                WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem>?,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository as WebhookWorkflowRunInProgressWorkflowRunRepository,
+        rerunUrl: identical(rerunUrl, sdkOmittedValue)
+            ? this.rerunUrl
+            : rerunUrl as String,
+        runAttempt: identical(runAttempt, sdkOmittedValue)
+            ? this.runAttempt
+            : runAttempt as int,
+        runNumber: identical(runNumber, sdkOmittedValue)
+            ? this.runNumber
+            : runNumber as int,
+        runStartedAt: identical(runStartedAt, sdkOmittedValue)
+            ? this.runStartedAt
+            : runStartedAt as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WebhookWorkflowRunInProgressWorkflowRunStatus,
+        triggeringActor: identical(
+          triggeringActor,
+          sdkOmittedValue,
+        )
+            ? this.triggeringActor
+            : triggeringActor
+                as WebhookWorkflowRunInProgressWorkflowRunTriggeringActor?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        workflowId: identical(workflowId, sdkOmittedValue)
+            ? this.workflowId
+            : workflowId as int,
+        workflowUrl: identical(workflowUrl, sdkOmittedValue)
+            ? this.workflowUrl
+            : workflowUrl as String,
+      );
 
-  factory WebhookWorkflowRunInProgressWorkflowRun.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgressWorkflowRun(
-    actor: json['actor'] != null
-      ? WebhookWorkflowRunInProgressWorkflowRunActor.fromJson(json['actor'] as Map<String, dynamic>)
-      : null,
-    artifactsUrl: sdkRequired<String>(json['artifacts_url'] as String?, 'artifacts_url'),
-    cancelUrl: sdkRequired<String>(json['cancel_url'] as String?, 'cancel_url'),
-    checkSuiteId: sdkRequired<int>((json['check_suite_id'] as num?)?.toInt(), 'check_suite_id'),
-    checkSuiteNodeId: sdkRequired<String>(json['check_suite_node_id'] as String?, 'check_suite_node_id'),
-    checkSuiteUrl: sdkRequired<String>(json['check_suite_url'] as String?, 'check_suite_url'),
-    conclusion: json['conclusion'] != null
-      ? WebhookWorkflowRunInProgressWorkflowRunConclusion.fromJson(json['conclusion'] as String)
-      : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    headBranch: json['head_branch'] as String?,
-    headCommit: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunHeadCommit>(
-      json['head_commit'] != null ? WebhookWorkflowRunInProgressWorkflowRunHeadCommit.fromJson(
-        json['head_commit'] as Map<String, dynamic>
-      ) : null,
-      'head_commit',
-    ),
-    headRepository: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunHeadRepository>(
-      json['head_repository'] != null ? WebhookWorkflowRunInProgressWorkflowRunHeadRepository.fromJson(
-        json['head_repository'] as Map<String, dynamic>
-      ) : null,
-      'head_repository',
-    ),
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    jobsUrl: sdkRequired<String>(json['jobs_url'] as String?, 'jobs_url'),
-    logsUrl: sdkRequired<String>(json['logs_url'] as String?, 'logs_url'),
-    name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    previousAttemptUrl: json['previous_attempt_url'] as String?,
-    pullRequests: sdkRequired<List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => e == null
-          ? null
-          : WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-    referencedWorkflows: (json['referenced_workflows'] as List?)?.map(
-      (e) => WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    repository: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunRepository>(
-      json['repository'] != null ? WebhookWorkflowRunInProgressWorkflowRunRepository.fromJson(
-        json['repository'] as Map<String, dynamic>
-      ) : null,
-      'repository',
-    ),
-    rerunUrl: sdkRequired<String>(json['rerun_url'] as String?, 'rerun_url'),
-    runAttempt: sdkRequired<int>((json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
-    runNumber: sdkRequired<int>((json['run_number'] as num?)?.toInt(), 'run_number'),
-    runStartedAt: sdkRequired<String>(json['run_started_at'] as String?, 'run_started_at'),
-    status: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunStatus>(
-      json['status'] != null ? WebhookWorkflowRunInProgressWorkflowRunStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    triggeringActor: json['triggering_actor'] != null ? WebhookWorkflowRunInProgressWorkflowRunTriggeringActor.fromJson(
-      json['triggering_actor'] as Map<String, dynamic>
-    ) : null,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    workflowId: sdkRequired<int>((json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
-    workflowUrl: sdkRequired<String>(json['workflow_url'] as String?, 'workflow_url'),
-  ), json);
+  factory WebhookWorkflowRunInProgressWorkflowRun.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgressWorkflowRun(
+            actor: json['actor'] != null
+                ? WebhookWorkflowRunInProgressWorkflowRunActor.fromJson(
+                    json['actor'] as Map<String, dynamic>)
+                : null,
+            artifactsUrl: sdkRequired<String>(
+                json['artifacts_url'] as String?, 'artifacts_url'),
+            cancelUrl: sdkRequired<String>(
+                json['cancel_url'] as String?, 'cancel_url'),
+            checkSuiteId: sdkRequired<int>(
+                (json['check_suite_id'] as num?)?.toInt(), 'check_suite_id'),
+            checkSuiteNodeId: sdkRequired<String>(
+                json['check_suite_node_id'] as String?, 'check_suite_node_id'),
+            checkSuiteUrl: sdkRequired<String>(
+                json['check_suite_url'] as String?, 'check_suite_url'),
+            conclusion: json['conclusion'] != null
+                ? WebhookWorkflowRunInProgressWorkflowRunConclusion.fromJson(
+                    json['conclusion'] as String)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            headBranch: json['head_branch'] as String?,
+            headCommit:
+                sdkRequired<WebhookWorkflowRunInProgressWorkflowRunHeadCommit>(
+              json['head_commit'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunHeadCommit.fromJson(
+                      json['head_commit'] as Map<String, dynamic>)
+                  : null,
+              'head_commit',
+            ),
+            headRepository: sdkRequired<
+                WebhookWorkflowRunInProgressWorkflowRunHeadRepository>(
+              json['head_repository'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunHeadRepository
+                      .fromJson(json['head_repository'] as Map<String, dynamic>)
+                  : null,
+              'head_repository',
+            ),
+            headSha:
+                sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            jobsUrl:
+                sdkRequired<String>(json['jobs_url'] as String?, 'jobs_url'),
+            logsUrl:
+                sdkRequired<String>(json['logs_url'] as String?, 'logs_url'),
+            name: json['name'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            previousAttemptUrl: json['previous_attempt_url'] as String?,
+            pullRequests: sdkRequired<
+                List<WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+            referencedWorkflows: (json['referenced_workflows'] as List?)
+                ?.map((e) =>
+                    WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            repository:
+                sdkRequired<WebhookWorkflowRunInProgressWorkflowRunRepository>(
+              json['repository'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            rerunUrl:
+                sdkRequired<String>(json['rerun_url'] as String?, 'rerun_url'),
+            runAttempt: sdkRequired<int>(
+                (json['run_attempt'] as num?)?.toInt(), 'run_attempt'),
+            runNumber: sdkRequired<int>(
+                (json['run_number'] as num?)?.toInt(), 'run_number'),
+            runStartedAt: sdkRequired<String>(
+                json['run_started_at'] as String?, 'run_started_at'),
+            status: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunStatus>(
+              json['status'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            triggeringActor: json['triggering_actor'] != null
+                ? WebhookWorkflowRunInProgressWorkflowRunTriggeringActor
+                    .fromJson(json['triggering_actor'] as Map<String, dynamic>)
+                : null,
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            workflowId: sdkRequired<int>(
+                (json['workflow_id'] as num?)?.toInt(), 'workflow_id'),
+            workflowUrl: sdkRequired<String>(
+                json['workflow_url'] as String?, 'workflow_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'actor': actor?.toJson(),
-    'artifacts_url': artifactsUrl,
-    'cancel_url': cancelUrl,
-    'check_suite_id': checkSuiteId,
-    'check_suite_node_id': checkSuiteNodeId,
-    'check_suite_url': checkSuiteUrl,
-    'conclusion': conclusion?.toJson(),
-    'created_at': createdAt,
-    'event': event,
-    'head_branch': headBranch,
-    'head_commit': headCommit.toJson(),
-    'head_repository': headRepository.toJson(),
-    'head_sha': headSha,
-    'html_url': htmlUrl,
-    'id': id,
-    'jobs_url': jobsUrl,
-    'logs_url': logsUrl,
-    'name': name,
-    'node_id': nodeId,
-    'path': path,
-    'previous_attempt_url': previousAttemptUrl,
-    'pull_requests': pullRequests.map((item) => item?.toJson()).toList(),
-    if (referencedWorkflows case final value?) 'referenced_workflows': value.map((item) => item.toJson()).toList(),
-    'repository': repository.toJson(),
-    'rerun_url': rerunUrl,
-    'run_attempt': runAttempt,
-    'run_number': runNumber,
-    'run_started_at': runStartedAt,
-    'status': status.toJson(),
-    'triggering_actor': triggeringActor?.toJson(),
-    'updated_at': updatedAt,
-    'url': url,
-    'workflow_id': workflowId,
-    'workflow_url': workflowUrl,
-  };
+        'actor': actor?.toJson(),
+        'artifacts_url': artifactsUrl,
+        'cancel_url': cancelUrl,
+        'check_suite_id': checkSuiteId,
+        'check_suite_node_id': checkSuiteNodeId,
+        'check_suite_url': checkSuiteUrl,
+        'conclusion': conclusion?.toJson(),
+        'created_at': createdAt,
+        'event': event,
+        'head_branch': headBranch,
+        'head_commit': headCommit.toJson(),
+        'head_repository': headRepository.toJson(),
+        'head_sha': headSha,
+        'html_url': htmlUrl,
+        'id': id,
+        'jobs_url': jobsUrl,
+        'logs_url': logsUrl,
+        'name': name,
+        'node_id': nodeId,
+        'path': path,
+        'previous_attempt_url': previousAttemptUrl,
+        'pull_requests': pullRequests.map((item) => item?.toJson()).toList(),
+        if (referencedWorkflows case final value?)
+          'referenced_workflows': value.map((item) => item.toJson()).toList(),
+        'repository': repository.toJson(),
+        'rerun_url': rerunUrl,
+        'run_attempt': runAttempt,
+        'run_number': runNumber,
+        'run_started_at': runStartedAt,
+        'status': status.toJson(),
+        'triggering_actor': triggeringActor?.toJson(),
+        'updated_at': updatedAt,
+        'url': url,
+        'workflow_id': workflowId,
+        'workflow_url': workflowUrl,
+      };
 }
 
 class WebhookWorkflowRunInProgress implements SdkJsonModel {
   final WebhookWorkflowRunInProgressAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
   final WebhooksWorkflow? workflow;
@@ -374,64 +479,98 @@ class WebhookWorkflowRunInProgress implements SdkJsonModel {
     Object? sender = sdkOmittedValue,
     Object? workflow = sdkOmittedValue,
     Object? workflowRun = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgress(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookWorkflowRunInProgressAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    workflow: identical(workflow, sdkOmittedValue) ? this.workflow : workflow as WebhooksWorkflow?,
-    workflowRun: identical(
-      workflowRun,
-      sdkOmittedValue,
-    ) ? this.workflowRun : workflowRun as WebhookWorkflowRunInProgressWorkflowRun,
-  );
+  }) =>
+      WebhookWorkflowRunInProgress(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookWorkflowRunInProgressAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        workflow: identical(workflow, sdkOmittedValue)
+            ? this.workflow
+            : workflow as WebhooksWorkflow?,
+        workflowRun: identical(
+          workflowRun,
+          sdkOmittedValue,
+        )
+            ? this.workflowRun
+            : workflowRun as WebhookWorkflowRunInProgressWorkflowRun,
+      );
 
   factory WebhookWorkflowRunInProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgress(
-    action: sdkRequired<WebhookWorkflowRunInProgressAction>(
-      json['action'] != null ? WebhookWorkflowRunInProgressAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    workflow: json['workflow'] != null ? WebhooksWorkflow.fromJson(json['workflow'] as Map<String, dynamic>) : null,
-    workflowRun: sdkRequired<WebhookWorkflowRunInProgressWorkflowRun>(
-      json['workflow_run'] != null ? WebhookWorkflowRunInProgressWorkflowRun.fromJson(
-        json['workflow_run'] as Map<String, dynamic>
-      ) : null,
-      'workflow_run',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgress(
+            action: sdkRequired<WebhookWorkflowRunInProgressAction>(
+              json['action'] != null
+                  ? WebhookWorkflowRunInProgressAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            workflow: json['workflow'] != null
+                ? WebhooksWorkflow.fromJson(
+                    json['workflow'] as Map<String, dynamic>)
+                : null,
+            workflowRun: sdkRequired<WebhookWorkflowRunInProgressWorkflowRun>(
+              json['workflow_run'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRun.fromJson(
+                      json['workflow_run'] as Map<String, dynamic>)
+                  : null,
+              'workflow_run',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-    'workflow': workflow?.toJson(),
-    'workflow_run': workflowRun.toJson(),
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+        'workflow': workflow?.toJson(),
+        'workflow_run': workflowRun.toJson(),
+      };
 }

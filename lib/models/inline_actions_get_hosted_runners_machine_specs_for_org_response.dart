@@ -4,11 +4,13 @@
 part of 'inline.dart';
 
 // Inline operation models
-class ActionsGetHostedRunnersMachineSpecsForOrgResponse implements SdkJsonModel {
+class ActionsGetHostedRunnersMachineSpecsForOrgResponse
+    implements SdkJsonModel {
   final int totalCount;
   final List<ActionsHostedRunnerMachineSpec> machineSpecs;
 
-  const ActionsGetHostedRunnersMachineSpecsForOrgResponse({required this.totalCount, required this.machineSpecs});
+  const ActionsGetHostedRunnersMachineSpecsForOrgResponse(
+      {required this.totalCount, required this.machineSpecs});
 
   ActionsGetHostedRunnersMachineSpecsForOrgResponse Function({
     int totalCount,
@@ -18,37 +20,48 @@ class ActionsGetHostedRunnersMachineSpecsForOrgResponse implements SdkJsonModel 
   ActionsGetHostedRunnersMachineSpecsForOrgResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? machineSpecs = sdkOmittedValue,
-  }) => ActionsGetHostedRunnersMachineSpecsForOrgResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    machineSpecs: identical(
-      machineSpecs,
-      sdkOmittedValue,
-    ) ? this.machineSpecs : machineSpecs as List<ActionsHostedRunnerMachineSpec>,
-  );
+  }) =>
+      ActionsGetHostedRunnersMachineSpecsForOrgResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        machineSpecs: identical(
+          machineSpecs,
+          sdkOmittedValue,
+        )
+            ? this.machineSpecs
+            : machineSpecs as List<ActionsHostedRunnerMachineSpec>,
+      );
 
-  factory ActionsGetHostedRunnersMachineSpecsForOrgResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsGetHostedRunnersMachineSpecsForOrgResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    machineSpecs: sdkRequired<List<ActionsHostedRunnerMachineSpec>>(
-      (json['machine_specs'] as List?)?.map(
-        (e) => ActionsHostedRunnerMachineSpec.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'machine_specs',
-    ),
-  ), json);
+  factory ActionsGetHostedRunnersMachineSpecsForOrgResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsGetHostedRunnersMachineSpecsForOrgResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            machineSpecs: sdkRequired<List<ActionsHostedRunnerMachineSpec>>(
+              (json['machine_specs'] as List?)
+                  ?.map((e) => ActionsHostedRunnerMachineSpec.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'machine_specs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'machine_specs': machineSpecs.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'machine_specs': machineSpecs.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsGetHostedRunnersPlatformsForOrgResponse implements SdkJsonModel {
   final int totalCount;
   final List<String> platforms;
 
-  const ActionsGetHostedRunnersPlatformsForOrgResponse({required this.totalCount, required this.platforms});
+  const ActionsGetHostedRunnersPlatformsForOrgResponse(
+      {required this.totalCount, required this.platforms});
 
   ActionsGetHostedRunnersPlatformsForOrgResponse Function({
     int totalCount,
@@ -58,50 +71,70 @@ class ActionsGetHostedRunnersPlatformsForOrgResponse implements SdkJsonModel {
   ActionsGetHostedRunnersPlatformsForOrgResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? platforms = sdkOmittedValue,
-  }) => ActionsGetHostedRunnersPlatformsForOrgResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    platforms: identical(platforms, sdkOmittedValue) ? this.platforms : platforms as List<String>,
-  );
+  }) =>
+      ActionsGetHostedRunnersPlatformsForOrgResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        platforms: identical(platforms, sdkOmittedValue)
+            ? this.platforms
+            : platforms as List<String>,
+      );
 
-  factory ActionsGetHostedRunnersPlatformsForOrgResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsGetHostedRunnersPlatformsForOrgResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    platforms: sdkRequired<List<String>>((json['platforms'] as List?)?.map((e) => e as String).toList(), 'platforms'),
-  ), json);
+  factory ActionsGetHostedRunnersPlatformsForOrgResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsGetHostedRunnersPlatformsForOrgResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            platforms: sdkRequired<List<String>>(
+                (json['platforms'] as List?)?.map((e) => e as String).toList(),
+                'platforms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'platforms': platforms,
-  };
+        'total_count': totalCount,
+        'platforms': platforms,
+      };
 }
 
 class ActionsUpdateHostedRunnerForOrgRequestBody implements SdkJsonModel {
   /// Name of the runner. Must be between 1 and 64 characters and may only contain upper and lowercase letters a-z,
   /// numbers 0-9, '.', '-', and '_'.
   final String? name;
+
   /// The existing runner group to add this runner to.
   final int? runnerGroupId;
+
   /// The maximum amount of runners to scale up to. Runners will not auto-scale above this number. Use this setting to
   /// limit your cost.
   final int? maximumRunners;
+
   /// Whether this runner should be updated with a static public IP. Note limit on account. To list limits on account,
   /// use `GET actions/hosted-runners/limits`
   final bool? enableStaticIp;
+
   /// The machine size of the runner. To list available sizes, use `GET actions/hosted-runners/machine-sizes`
   final String? size;
+
   /// The source type of the runner image to use. Must match the source of the image specified by `image_id`. Can be one
   /// of `github`, `partner`, or `custom`.
   final ActionsUpdateHostedRunnerForOrgRequestBodyImageSource? imageSource;
+
   /// The unique identifier of the runner image. To list available images, use `GET
   /// /actions/hosted-runners/images/github-owned`, `GET /actions/hosted-runners/images/partner`, or `GET
   /// /actions/hosted-runners/images/custom`.
   final String? imageId;
+
   /// The version of the runner image to deploy. This is relevant only for runners using custom images.
   final String? imageVersion;
+
   /// Whether to enable image generation for this runner pool. When enabled, the runner pool is used to build and
   /// publish custom runner images.
   final bool? imageGen;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -140,57 +173,80 @@ class ActionsUpdateHostedRunnerForOrgRequestBody implements SdkJsonModel {
     Object? imageId = sdkOmittedValue,
     Object? imageVersion = sdkOmittedValue,
     Object? imageGen = sdkOmittedValue,
-  }) => ActionsUpdateHostedRunnerForOrgRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    runnerGroupId: identical(runnerGroupId, sdkOmittedValue) ? this.runnerGroupId : runnerGroupId as int?,
-    maximumRunners: identical(maximumRunners, sdkOmittedValue) ? this.maximumRunners : maximumRunners as int?,
-    enableStaticIp: identical(enableStaticIp, sdkOmittedValue) ? this.enableStaticIp : enableStaticIp as bool?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    imageSource: identical(
-      imageSource,
-      sdkOmittedValue,
-    ) ? this.imageSource : imageSource as ActionsUpdateHostedRunnerForOrgRequestBodyImageSource?,
-    imageId: identical(imageId, sdkOmittedValue) ? this.imageId : imageId as String?,
-    imageVersion: identical(imageVersion, sdkOmittedValue) ? this.imageVersion : imageVersion as String?,
-    imageGen: identical(imageGen, sdkOmittedValue) ? this.imageGen : imageGen as bool?,
-    clear: clear,
-  );
+  }) =>
+      ActionsUpdateHostedRunnerForOrgRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        runnerGroupId: identical(runnerGroupId, sdkOmittedValue)
+            ? this.runnerGroupId
+            : runnerGroupId as int?,
+        maximumRunners: identical(maximumRunners, sdkOmittedValue)
+            ? this.maximumRunners
+            : maximumRunners as int?,
+        enableStaticIp: identical(enableStaticIp, sdkOmittedValue)
+            ? this.enableStaticIp
+            : enableStaticIp as bool?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        imageSource: identical(
+          imageSource,
+          sdkOmittedValue,
+        )
+            ? this.imageSource
+            : imageSource
+                as ActionsUpdateHostedRunnerForOrgRequestBodyImageSource?,
+        imageId: identical(imageId, sdkOmittedValue)
+            ? this.imageId
+            : imageId as String?,
+        imageVersion: identical(imageVersion, sdkOmittedValue)
+            ? this.imageVersion
+            : imageVersion as String?,
+        imageGen: identical(imageGen, sdkOmittedValue)
+            ? this.imageGen
+            : imageGen as bool?,
+        clear: clear,
+      );
 
-  factory ActionsUpdateHostedRunnerForOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsUpdateHostedRunnerForOrgRequestBody(
-    name: json['name'] as String?,
-    runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
-    maximumRunners: (json['maximum_runners'] as num?)?.toInt(),
-    enableStaticIp: json['enable_static_ip'] as bool?,
-    size: json['size'] as String?,
-    imageSource: json['image_source'] != null
-      ? ActionsUpdateHostedRunnerForOrgRequestBodyImageSource.fromJson(json['image_source'] as String)
-      : null,
-    imageId: json['image_id'] as String?,
-    imageVersion: json['image_version'] as String?,
-    imageGen: json['image_gen'] as bool?,
-  ), json);
+  factory ActionsUpdateHostedRunnerForOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsUpdateHostedRunnerForOrgRequestBody(
+            name: json['name'] as String?,
+            runnerGroupId: (json['runner_group_id'] as num?)?.toInt(),
+            maximumRunners: (json['maximum_runners'] as num?)?.toInt(),
+            enableStaticIp: json['enable_static_ip'] as bool?,
+            size: json['size'] as String?,
+            imageSource: json['image_source'] != null
+                ? ActionsUpdateHostedRunnerForOrgRequestBodyImageSource
+                    .fromJson(json['image_source'] as String)
+                : null,
+            imageId: json['image_id'] as String?,
+            imageVersion: json['image_version'] as String?,
+            imageGen: json['image_gen'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'image_version'}),
-    if (name case final value?) 'name': value,
-    if (runnerGroupId case final value?) 'runner_group_id': value,
-    if (maximumRunners case final value?) 'maximum_runners': value,
-    if (enableStaticIp case final value?) 'enable_static_ip': value,
-    if (size case final value?) 'size': value,
-    if (imageSource case final value?) 'image_source': value.toJson(),
-    if (imageId case final value?) 'image_id': value,
-    if (imageVersion case final value?) 'image_version': value,
-    if (imageGen case final value?) 'image_gen': value,
-  };
+        ...sdkClearedFields(clear, const {'image_version'}),
+        if (name case final value?) 'name': value,
+        if (runnerGroupId case final value?) 'runner_group_id': value,
+        if (maximumRunners case final value?) 'maximum_runners': value,
+        if (enableStaticIp case final value?) 'enable_static_ip': value,
+        if (size case final value?) 'size': value,
+        if (imageSource case final value?) 'image_source': value.toJson(),
+        if (imageId case final value?) 'image_id': value,
+        if (imageVersion case final value?) 'image_version': value,
+        if (imageGen case final value?) 'image_gen': value,
+      };
 }
 
-class ActionsSetGithubActionsPermissionsOrganizationRequestBody implements SdkJsonModel {
+class ActionsSetGithubActionsPermissionsOrganizationRequestBody
+    implements SdkJsonModel {
   /// The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
   final EnabledRepositories enabledRepositories;
+
   /// The permissions policy that controls the actions and reusable workflows that are allowed to run.
   final AllowedActions? allowedActions;
+
   /// Whether actions must be pinned to a full-length commit SHA.
   final bool? shaPinningRequired;
 
@@ -210,42 +266,56 @@ class ActionsSetGithubActionsPermissionsOrganizationRequestBody implements SdkJs
     Object? enabledRepositories = sdkOmittedValue,
     Object? allowedActions = sdkOmittedValue,
     Object? shaPinningRequired = sdkOmittedValue,
-  }) => ActionsSetGithubActionsPermissionsOrganizationRequestBody(
-    enabledRepositories: identical(
-      enabledRepositories,
-      sdkOmittedValue,
-    ) ? this.enabledRepositories : enabledRepositories as EnabledRepositories,
-    allowedActions: identical(
-      allowedActions,
-      sdkOmittedValue,
-    ) ? this.allowedActions : allowedActions as AllowedActions?,
-    shaPinningRequired: identical(
-      shaPinningRequired,
-      sdkOmittedValue,
-    ) ? this.shaPinningRequired : shaPinningRequired as bool?,
-  );
+  }) =>
+      ActionsSetGithubActionsPermissionsOrganizationRequestBody(
+        enabledRepositories: identical(
+          enabledRepositories,
+          sdkOmittedValue,
+        )
+            ? this.enabledRepositories
+            : enabledRepositories as EnabledRepositories,
+        allowedActions: identical(
+          allowedActions,
+          sdkOmittedValue,
+        )
+            ? this.allowedActions
+            : allowedActions as AllowedActions?,
+        shaPinningRequired: identical(
+          shaPinningRequired,
+          sdkOmittedValue,
+        )
+            ? this.shaPinningRequired
+            : shaPinningRequired as bool?,
+      );
 
-  factory ActionsSetGithubActionsPermissionsOrganizationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetGithubActionsPermissionsOrganizationRequestBody(
-    enabledRepositories: sdkRequired<EnabledRepositories>(
-      json['enabled_repositories'] != null
-        ? EnabledRepositories.fromJson(json['enabled_repositories'] as String)
-        : null,
-      'enabled_repositories',
-    ),
-    allowedActions: json['allowed_actions'] != null ? AllowedActions.fromJson(json['allowed_actions'] as String) : null,
-    shaPinningRequired: json['sha_pinning_required'] as bool?,
-  ), json);
+  factory ActionsSetGithubActionsPermissionsOrganizationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetGithubActionsPermissionsOrganizationRequestBody(
+            enabledRepositories: sdkRequired<EnabledRepositories>(
+              json['enabled_repositories'] != null
+                  ? EnabledRepositories.fromJson(
+                      json['enabled_repositories'] as String)
+                  : null,
+              'enabled_repositories',
+            ),
+            allowedActions: json['allowed_actions'] != null
+                ? AllowedActions.fromJson(json['allowed_actions'] as String)
+                : null,
+            shaPinningRequired: json['sha_pinning_required'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled_repositories': enabledRepositories.toJson(),
-    if (allowedActions case final value?) 'allowed_actions': value.toJson(),
-    if (shaPinningRequired case final value?) 'sha_pinning_required': value,
-  };
+        'enabled_repositories': enabledRepositories.toJson(),
+        if (allowedActions case final value?) 'allowed_actions': value.toJson(),
+        if (shaPinningRequired case final value?) 'sha_pinning_required': value,
+      };
 }
 
-class ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse implements SdkJsonModel {
+class ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+    implements SdkJsonModel {
   final double totalCount;
   final List<Repository> repositories;
 
@@ -254,179 +324,232 @@ class ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse im
     required this.repositories,
   });
 
-  ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse Function({
+  ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+      Function({
     double totalCount,
     List<Repository> repositories,
   }) get copyWith => _copyWith;
 
-  ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse _copyWith({
+  ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+      _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as double,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>,
-  );
+  }) =>
+          ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse(
+            totalCount: identical(totalCount, sdkOmittedValue)
+                ? this.totalCount
+                : totalCount as double,
+            repositories: identical(repositories, sdkOmittedValue)
+                ? this.repositories
+                : repositories as List<Repository>,
+          );
 
-  factory ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse(
-    totalCount: sdkRequired<double>((json['total_count'] as num?)?.toDouble(), 'total_count'),
-    repositories: sdkRequired<List<Repository>>(
-      (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse(
+            totalCount: sdkRequired<double>(
+                (json['total_count'] as num?)?.toDouble(), 'total_count'),
+            repositories: sdkRequired<List<Repository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }
 
-class ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody implements SdkJsonModel {
+class ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody
+    implements SdkJsonModel {
   /// List of repository IDs to enable for GitHub Actions.
   final List<int> selectedRepositoryIds;
 
   const ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
-    {required this.selectedRepositoryIds}
-  );
+      {required this.selectedRepositoryIds});
 
-  ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody Function(
-    {List<int> selectedRepositoryIds}
-  ) get copyWith => _copyWith;
+  ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody
+      Function({List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody
+      _copyWith({Object? selectedRepositoryIds = sdkOmittedValue}) =>
+          ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
+            selectedRepositoryIds: identical(
+              selectedRepositoryIds,
+              sdkOmittedValue,
+            )
+                ? this.selectedRepositoryIds
+                : selectedRepositoryIds as List<int>,
+          );
 
-  factory ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
-class ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody implements SdkJsonModel {
+class ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody
+    implements SdkJsonModel {
   /// The policy that controls whether self-hosted runners can be used in the organization
-  final ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories;
+  final ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+      enabledRepositories;
 
-  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody({required this.enabledRepositories});
+  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody(
+      {required this.enabledRepositories});
 
-  ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody Function({
-    ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories
-  }) get copyWith => _copyWith;
+  ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody Function(
+      {ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          enabledRepositories}) get copyWith => _copyWith;
 
-  ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody _copyWith({
-    Object? enabledRepositories = sdkOmittedValue
-  }) => ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody(
-    enabledRepositories: identical(
-      enabledRepositories,
-      sdkOmittedValue,
-    )
-      ? this.enabledRepositories
-      : enabledRepositories as ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories,
-  );
+  ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody _copyWith(
+          {Object? enabledRepositories = sdkOmittedValue}) =>
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody(
+        enabledRepositories: identical(
+          enabledRepositories,
+          sdkOmittedValue,
+        )
+            ? this.enabledRepositories
+            : enabledRepositories
+                as ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories,
+      );
 
-  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody(
-    enabledRepositories: sdkRequired<ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories>(
-      json['enabled_repositories'] != null
-        ? ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson(json['enabled_repositories'] as String)
-        : null,
-      'enabled_repositories',
-    ),
-  ), json);
+  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody(
+            enabledRepositories: sdkRequired<
+                ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories>(
+              json['enabled_repositories'] != null
+                  ? ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+                      .fromJson(json['enabled_repositories'] as String)
+                  : null,
+              'enabled_repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled_repositories': enabledRepositories.toJson(),
-  };
+        'enabled_repositories': enabledRepositories.toJson(),
+      };
 }
 
-class ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse implements SdkJsonModel {
+class ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+    implements SdkJsonModel {
   final int? totalCount;
   final List<Repository>? repositories;
 
-  const ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse({this.totalCount, this.repositories});
+  const ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse(
+      {this.totalCount, this.repositories});
 
-  ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse Function({
+  ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+      Function({
     int? totalCount,
     List<Repository>? repositories,
   }) get copyWith => _copyWith;
 
-  ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse _copyWith({
+  ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse
+      _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>?,
-  );
+  }) =>
+          ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse(
+            totalCount: identical(totalCount, sdkOmittedValue)
+                ? this.totalCount
+                : totalCount as int?,
+            repositories: identical(repositories, sdkOmittedValue)
+                ? this.repositories
+                : repositories as List<Repository>?,
+          );
 
-  factory ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    repositories: (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (repositories case final value?) 'repositories': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (repositories case final value?)
+          'repositories': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody implements SdkJsonModel {
+class ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody
+    implements SdkJsonModel {
   /// IDs of repositories that can use repository-level self-hosted runners
   final List<int> selectedRepositoryIds;
 
-  const ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody({required this.selectedRepositoryIds});
+  const ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody(
+      {required this.selectedRepositoryIds});
 
-  ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody Function(
-    {List<int> selectedRepositoryIds}
-  ) get copyWith => _copyWith;
+  ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody
+      Function({List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody
+      _copyWith({Object? selectedRepositoryIds = sdkOmittedValue}) =>
+          ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody(
+            selectedRepositoryIds: identical(
+              selectedRepositoryIds,
+              sdkOmittedValue,
+            )
+                ? this.selectedRepositoryIds
+                : selectedRepositoryIds as List<int>,
+          );
 
-  factory ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetSelectedRepositoriesSelfHostedRunnersOrganizationRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 class ActionsGetOrgActionsPoliciesResponse implements SdkJsonModel {
   /// The total number of Actions policies.
   final int totalCount;
+
   /// An array of Actions policies.
   final List<ActionsPolicy> policies;
 
-  const ActionsGetOrgActionsPoliciesResponse({required this.totalCount, required this.policies});
+  const ActionsGetOrgActionsPoliciesResponse(
+      {required this.totalCount, required this.policies});
 
   ActionsGetOrgActionsPoliciesResponse Function({
     int totalCount,
@@ -436,23 +559,35 @@ class ActionsGetOrgActionsPoliciesResponse implements SdkJsonModel {
   ActionsGetOrgActionsPoliciesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? policies = sdkOmittedValue,
-  }) => ActionsGetOrgActionsPoliciesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<ActionsPolicy>,
-  );
+  }) =>
+      ActionsGetOrgActionsPoliciesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<ActionsPolicy>,
+      );
 
-  factory ActionsGetOrgActionsPoliciesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsGetOrgActionsPoliciesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    policies: sdkRequired<List<ActionsPolicy>>(
-      (json['policies'] as List?)?.map((e) => ActionsPolicy.fromJson(e as Map<String, dynamic>)).toList(),
-      'policies',
-    ),
-  ), json);
+  factory ActionsGetOrgActionsPoliciesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsGetOrgActionsPoliciesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            policies: sdkRequired<List<ActionsPolicy>>(
+              (json['policies'] as List?)
+                  ?.map(
+                      (e) => ActionsPolicy.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'policies',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'policies': policies.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'policies': policies.map((item) => item.toJson()).toList(),
+      };
 }

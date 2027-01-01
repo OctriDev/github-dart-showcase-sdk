@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ChecksNamespace {
   final ClientConfig _config;
   ChecksNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new check run for a specific commit in a repository. To create a check run, you must use a GitHub App.
   /// OAuth apps and authenticated users are not able to create a check suite. In a check suite, GitHub limits the
   /// number of check runs with the same name to 1000. Once these check runs exceed 1000, GitHub will start to
@@ -153,7 +154,8 @@ class ChecksNamespace {
   Future<CheckSuitePreference> setSuitesPreferences(
       {required String owner,
       required String repo,
-      List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>? autoTriggerChecks,
+      List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?
+          autoTriggerChecks,
       RequestOptions? requestOptions}) async {
     return checks_methods.checksSetSuitesPreferences(
       _config,
@@ -294,5 +296,4 @@ class ChecksNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

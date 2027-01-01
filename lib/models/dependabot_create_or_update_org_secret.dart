@@ -3,25 +3,38 @@
 
 part of 'dependabot.dart';
 
-sealed class DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem extends SdkUnion {
+sealed class DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
+    extends SdkUnion {
   const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem();
-  factory DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.fromJson(Object? json) {
-    if (json is String) { return DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemString(json); }
-    if (json is num) { return DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemInt(json.toInt()); }
-    throw FormatException("No variant matched for DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem");
+  factory DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.fromJson(
+      Object? json) {
+    if (json is String) {
+      return DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemString(
+          json);
+    }
+    if (json is num) {
+      return DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem");
   }
 }
 
 final class DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemInt
-  extends DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem {
+    extends DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem {
   final int value;
-  const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemInt(this.value);
-  @override Object? toJson() => value;
+  const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemString
-  extends DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem {
+    extends DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem {
   final String value;
-  const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemString(this.value);
-  @override Object? toJson() => value;
+  const DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItemString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

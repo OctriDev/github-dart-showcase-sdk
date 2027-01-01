@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class MetaNamespace {
   final ClientConfig _config;
   MetaNamespace(ClientConfig config) : _config = config;
+
   /// Get Hypermedia links to resources accessible in GitHub's REST API
   Future<Root> root({RequestOptions? requestOptions}) async {
     return meta_methods.metaRoot(_config, requestOptions: requestOptions);
@@ -25,18 +26,18 @@ class MetaNamespace {
   /// Returns Octocat as ASCII art. Supply the optional `s` query parameter to set the words in Octocat's speech bubble.
   ///
   /// Get the octocat as ASCII art
-  Future<String> getOctocat(
-      {String? s, RequestOptions? requestOptions}) async {
-    return meta_methods.metaGetOctocat(_config, s: s, requestOptions: requestOptions);
+  Future<String> getOctocat({String? s, RequestOptions? requestOptions}) async {
+    return meta_methods.metaGetOctocat(_config,
+        s: s, requestOptions: requestOptions);
   }
 
   /// Lists the API versions supported by the service. Use this endpoint to discover the version strings available for
   /// API requests; each value is formatted as a date.
   ///
   /// Get all supported GitHub API versions.
-  Future<List<String>> getAllVersions(
-      {RequestOptions? requestOptions}) async {
-    return meta_methods.metaGetAllVersions(_config, requestOptions: requestOptions);
+  Future<List<String>> getAllVersions({RequestOptions? requestOptions}) async {
+    return meta_methods.metaGetAllVersions(_config,
+        requestOptions: requestOptions);
   }
 
   /// Returns a random sentence from the Zen of GitHub. Use it when you want a brief, randomly selected phrase; the
@@ -46,5 +47,4 @@ class MetaNamespace {
   Future<String> getZen({RequestOptions? requestOptions}) async {
     return meta_methods.metaGetZen(_config, requestOptions: requestOptions);
   }
-
 }

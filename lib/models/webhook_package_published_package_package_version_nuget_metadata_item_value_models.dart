@@ -3,7 +3,8 @@
 
 part of 'webhook_package_published_package_package_version_nuget_metadata_item_value.dart';
 
-class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject implements SdkJsonModel {
+class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject
+    implements SdkJsonModel {
   final String? url;
   final String? branch;
   final String? commit;
@@ -16,81 +17,113 @@ class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject i
     this.type,
   });
 
-  WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject Function({
+  WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject
+      Function({
     String? url,
     String? branch,
     String? commit,
     String? type,
   }) get copyWith => _copyWith;
 
-  WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject _copyWith({
+  WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject
+      _copyWith({
     Object? url = sdkOmittedValue,
     Object? branch = sdkOmittedValue,
     Object? commit = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String?,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+          WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(
+            url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+            branch: identical(branch, sdkOmittedValue)
+                ? this.branch
+                : branch as String?,
+            commit: identical(commit, sdkOmittedValue)
+                ? this.commit
+                : commit as String?,
+            type:
+                identical(type, sdkOmittedValue) ? this.type : type as String?,
+          );
 
-  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(
-    url: json['url'] as String?,
-    branch: json['branch'] as String?,
-    commit: json['commit'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(
+            url: json['url'] as String?,
+            branch: json['branch'] as String?,
+            commit: json['commit'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (branch case final value?) 'branch': value,
-    if (commit case final value?) 'commit': value,
-    if (type case final value?) 'type': value,
-  };
+        if (url case final value?) 'url': value,
+        if (branch case final value?) 'branch': value,
+        if (commit case final value?) 'commit': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
-sealed class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue extends SdkUnion {
+sealed class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
+    extends SdkUnion {
   const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue();
-  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue.fromJson(Object? json) {
-    if (json is String) { return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueString(json); }
-    if (json is num) { return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueInt(json.toInt()); }
-    if (json is bool) { return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueBool(json); }
+  factory WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueInt(
+          json.toInt());
+    }
+    if (json is bool) {
+      return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueBool(
+          json);
+    }
     try {
       return WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObjectModel(
-        WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject.fromJson(json as Map<String, dynamic>)
-      );
+          WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject
+              .fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue");
+    throw FormatException(
+        "No variant matched for WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue");
   }
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueBool
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
   final bool value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueBool(this.value);
-  @override Object? toJson() => value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueBool(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueString
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
   final String value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueInt
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
   final int value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObjectModel
-  extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
-  final WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject value;
-  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+    extends WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
+  final WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject
+      value;
+  const WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObjectModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

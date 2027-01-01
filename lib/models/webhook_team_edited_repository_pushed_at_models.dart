@@ -6,20 +6,29 @@ part of 'webhook_team_edited_repository_pushed_at.dart';
 sealed class WebhookTeamEditedRepositoryPushedAt extends SdkUnion {
   const WebhookTeamEditedRepositoryPushedAt();
   factory WebhookTeamEditedRepositoryPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookTeamEditedRepositoryPushedAtString(json); }
-    if (json is num) { return WebhookTeamEditedRepositoryPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookTeamEditedRepositoryPushedAt");
+    if (json is String) {
+      return WebhookTeamEditedRepositoryPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhookTeamEditedRepositoryPushedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookTeamEditedRepositoryPushedAt");
   }
 }
 
-final class WebhookTeamEditedRepositoryPushedAtInt extends WebhookTeamEditedRepositoryPushedAt {
+final class WebhookTeamEditedRepositoryPushedAtInt
+    extends WebhookTeamEditedRepositoryPushedAt {
   final int value;
   const WebhookTeamEditedRepositoryPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookTeamEditedRepositoryPushedAtString extends WebhookTeamEditedRepositoryPushedAt {
+final class WebhookTeamEditedRepositoryPushedAtString
+    extends WebhookTeamEditedRepositoryPushedAt {
   final String value;
   const WebhookTeamEditedRepositoryPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

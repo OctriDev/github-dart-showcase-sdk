@@ -11,18 +11,22 @@ class WebhooksChangesBody implements SdkJsonModel {
 
   WebhooksChangesBody Function({String from}) get copyWith => _copyWith;
 
-  WebhooksChangesBody _copyWith({Object? from = sdkOmittedValue}) => WebhooksChangesBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhooksChangesBody _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhooksChangesBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhooksChangesBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksChangesBody(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhooksChangesBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksChangesBody(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 /// The changes to the comment.
@@ -31,18 +35,26 @@ class WebhooksChanges implements SdkJsonModel {
 
   const WebhooksChanges({this.body});
 
-  WebhooksChanges Function({WebhooksChangesBody? body}) get copyWith => _copyWith;
+  WebhooksChanges Function({WebhooksChangesBody? body}) get copyWith =>
+      _copyWith;
 
-  WebhooksChanges _copyWith({Object? body = sdkOmittedValue}) => WebhooksChanges(
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhooksChangesBody?,
-  );
+  WebhooksChanges _copyWith({Object? body = sdkOmittedValue}) =>
+      WebhooksChanges(
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhooksChangesBody?,
+      );
 
-  factory WebhooksChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksChanges(
-    body: json['body'] != null ? WebhooksChangesBody.fromJson(json['body'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhooksChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksChanges(
+        body: json['body'] != null
+            ? WebhooksChangesBody.fromJson(json['body'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'body': value.toJson(),
-  };
+        if (body case final value?) 'body': value.toJson(),
+      };
 }

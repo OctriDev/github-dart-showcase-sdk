@@ -7,33 +7,40 @@ class RepositoryRuleRequiredDeploymentsParameters implements SdkJsonModel {
   /// The environments that must be successfully deployed to before branches can be merged.
   final List<String> requiredDeploymentEnvironments;
 
-  const RepositoryRuleRequiredDeploymentsParameters({required this.requiredDeploymentEnvironments});
+  const RepositoryRuleRequiredDeploymentsParameters(
+      {required this.requiredDeploymentEnvironments});
 
-  RepositoryRuleRequiredDeploymentsParameters Function({
-    List<String> requiredDeploymentEnvironments
-  }) get copyWith => _copyWith;
+  RepositoryRuleRequiredDeploymentsParameters Function(
+      {List<String> requiredDeploymentEnvironments}) get copyWith => _copyWith;
 
-  RepositoryRuleRequiredDeploymentsParameters _copyWith({
-    Object? requiredDeploymentEnvironments = sdkOmittedValue
-  }) => RepositoryRuleRequiredDeploymentsParameters(
-    requiredDeploymentEnvironments: identical(
-      requiredDeploymentEnvironments,
-      sdkOmittedValue,
-    ) ? this.requiredDeploymentEnvironments : requiredDeploymentEnvironments as List<String>,
-  );
+  RepositoryRuleRequiredDeploymentsParameters _copyWith(
+          {Object? requiredDeploymentEnvironments = sdkOmittedValue}) =>
+      RepositoryRuleRequiredDeploymentsParameters(
+        requiredDeploymentEnvironments: identical(
+          requiredDeploymentEnvironments,
+          sdkOmittedValue,
+        )
+            ? this.requiredDeploymentEnvironments
+            : requiredDeploymentEnvironments as List<String>,
+      );
 
-  factory RepositoryRuleRequiredDeploymentsParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredDeploymentsParameters(
-    requiredDeploymentEnvironments: sdkRequired<List<String>>(
-      (json['required_deployment_environments'] as List?)?.map((e) => e as String).toList(),
-      'required_deployment_environments',
-    ),
-  ), json);
+  factory RepositoryRuleRequiredDeploymentsParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredDeploymentsParameters(
+            requiredDeploymentEnvironments: sdkRequired<List<String>>(
+              (json['required_deployment_environments'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'required_deployment_environments',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'required_deployment_environments': requiredDeploymentEnvironments,
-  };
+        'required_deployment_environments': requiredDeploymentEnvironments,
+      };
 }
 
 /// Choose which environments must be successfully deployed to before refs can be pushed into a ref that matches this
@@ -42,7 +49,8 @@ class RepositoryRuleRequiredDeployments implements SdkJsonModel {
   final RepositoryRuleRequiredDeploymentsType type;
   final RepositoryRuleRequiredDeploymentsParameters? parameters;
 
-  const RepositoryRuleRequiredDeployments({required this.type, this.parameters});
+  const RepositoryRuleRequiredDeployments(
+      {required this.type, this.parameters});
 
   RepositoryRuleRequiredDeployments Function({
     RepositoryRuleRequiredDeploymentsType type,
@@ -52,28 +60,40 @@ class RepositoryRuleRequiredDeployments implements SdkJsonModel {
   RepositoryRuleRequiredDeployments _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleRequiredDeployments(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleRequiredDeploymentsType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleRequiredDeploymentsParameters?,
-  );
+  }) =>
+      RepositoryRuleRequiredDeployments(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleRequiredDeploymentsType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleRequiredDeploymentsParameters?,
+      );
 
-  factory RepositoryRuleRequiredDeployments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleRequiredDeployments(
-    type: sdkRequired<RepositoryRuleRequiredDeploymentsType>(
-      json['type'] != null ? RepositoryRuleRequiredDeploymentsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleRequiredDeploymentsParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleRequiredDeployments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleRequiredDeployments(
+            type: sdkRequired<RepositoryRuleRequiredDeploymentsType>(
+              json['type'] != null
+                  ? RepositoryRuleRequiredDeploymentsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleRequiredDeploymentsParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

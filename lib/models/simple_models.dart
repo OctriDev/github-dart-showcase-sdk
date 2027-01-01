@@ -6,6 +6,7 @@ part of 'simple.dart';
 /// A suite of checks performed on the code of a given code change
 class SimpleCheckSuite implements SdkJsonModel {
   final String? after;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -14,11 +15,13 @@ class SimpleCheckSuite implements SdkJsonModel {
   final SimpleCheckSuiteConclusion? conclusion;
   final String? createdAt;
   final String? headBranch;
+
   /// The SHA of the head commit that is being checked.
   final String? headSha;
   final int? id;
   final String? nodeId;
   final List<PullRequestMinimal>? pullRequests;
+
   /// Minimal Repository
   final MinimalRepository? repository;
   final SimpleCheckSuiteStatus? status;
@@ -74,64 +77,99 @@ class SimpleCheckSuite implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => SimpleCheckSuite(
-    after: identical(after, sdkOmittedValue) ? this.after : after as String?,
-    app: identical(app, sdkOmittedValue) ? this.app : app as Integration?,
-    before: identical(before, sdkOmittedValue) ? this.before : before as String?,
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as SimpleCheckSuiteConclusion?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    headBranch: identical(headBranch, sdkOmittedValue) ? this.headBranch : headBranch as String?,
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestMinimal>?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as SimpleCheckSuiteStatus?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      SimpleCheckSuite(
+        after:
+            identical(after, sdkOmittedValue) ? this.after : after as String?,
+        app: identical(app, sdkOmittedValue) ? this.app : app as Integration?,
+        before: identical(before, sdkOmittedValue)
+            ? this.before
+            : before as String?,
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as SimpleCheckSuiteConclusion?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        headBranch: identical(headBranch, sdkOmittedValue)
+            ? this.headBranch
+            : headBranch as String?,
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestMinimal>?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SimpleCheckSuiteStatus?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory SimpleCheckSuite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SimpleCheckSuite(
-    after: json['after'] as String?,
-    app: json['app'] != null ? Integration.fromJson(json['app'] as Map<String, dynamic>) : null,
-    before: json['before'] as String?,
-    conclusion: json['conclusion'] != null ? SimpleCheckSuiteConclusion.fromJson(json['conclusion'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    headBranch: json['head_branch'] as String?,
-    headSha: json['head_sha'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    pullRequests: (json['pull_requests'] as List?)?.map(
-      (e) => PullRequestMinimal.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    repository: json['repository'] != null ? MinimalRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    status: json['status'] != null ? SimpleCheckSuiteStatus.fromJson(json['status'] as String) : null,
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory SimpleCheckSuite.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SimpleCheckSuite(
+            after: json['after'] as String?,
+            app: json['app'] != null
+                ? Integration.fromJson(json['app'] as Map<String, dynamic>)
+                : null,
+            before: json['before'] as String?,
+            conclusion: json['conclusion'] != null
+                ? SimpleCheckSuiteConclusion.fromJson(
+                    json['conclusion'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+            headBranch: json['head_branch'] as String?,
+            headSha: json['head_sha'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            pullRequests: (json['pull_requests'] as List?)
+                ?.map((e) =>
+                    PullRequestMinimal.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            repository: json['repository'] != null
+                ? MinimalRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            status: json['status'] != null
+                ? SimpleCheckSuiteStatus.fromJson(json['status'] as String)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (after case final value?) 'after': value,
-    if (app case final value?) 'app': value.toJson(),
-    if (before case final value?) 'before': value,
-    if (conclusion case final value?) 'conclusion': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (headBranch case final value?) 'head_branch': value,
-    if (headSha case final value?) 'head_sha': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (pullRequests case final value?) 'pull_requests': value.map((item) => item.toJson()).toList(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-  };
+        if (after case final value?) 'after': value,
+        if (app case final value?) 'app': value.toJson(),
+        if (before case final value?) 'before': value,
+        if (conclusion case final value?) 'conclusion': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (headBranch case final value?) 'head_branch': value,
+        if (headSha case final value?) 'head_sha': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (pullRequests case final value?)
+          'pull_requests': value.map((item) => item.toJson()).toList(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
@@ -141,26 +179,34 @@ class SimpleCheckSuite implements SdkJsonModel {
 class SimpleInstallation implements SdkJsonModel {
   /// The ID of the installation.
   final int id;
+
   /// The global node ID of the installation.
   final String nodeId;
 
   const SimpleInstallation({required this.id, required this.nodeId});
 
-  SimpleInstallation Function({int id, String nodeId}) get copyWith => _copyWith;
+  SimpleInstallation Function({int id, String nodeId}) get copyWith =>
+      _copyWith;
 
-  SimpleInstallation _copyWith({Object? id = sdkOmittedValue, Object? nodeId = sdkOmittedValue}) => SimpleInstallation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  SimpleInstallation _copyWith(
+          {Object? id = sdkOmittedValue, Object? nodeId = sdkOmittedValue}) =>
+      SimpleInstallation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory SimpleInstallation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SimpleInstallation(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory SimpleInstallation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SimpleInstallation(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-  };
+        'id': id,
+        'node_id': nodeId,
+      };
 }

@@ -3,196 +3,242 @@
 
 part of 'webhook_pull_request_synchronize.dart';
 
-class WebhookPullRequestSynchronizePullRequestLinksComments implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksComments
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksComments({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksComments(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksComments Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksComments Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksCommits implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksCommits
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksCommits({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksCommits(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksCommits Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksCommits Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksCommits _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksCommits(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksCommits(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksCommits.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksCommits(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksCommits.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksCommits(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksHtml implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksHtml
+    implements SdkJsonModel {
   final String href;
 
   const WebhookPullRequestSynchronizePullRequestLinksHtml({required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksHtml Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksHtml Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksHtml _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksHtml.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksIssue implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksIssue
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksIssue({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksIssue(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksIssue Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksIssue Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksIssue _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksIssue(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksIssue(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksIssue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksIssue(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksIssue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksIssue(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksReviewComment implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksReviewComment
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksReviewComment({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksReviewComment(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksReviewComment Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksReviewComment Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksReviewComment _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksReviewComment(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksReviewComment(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksReviewComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksReviewComment(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksReviewComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksReviewComment(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksReviewComments implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksReviewComments
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksReviewComments({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksReviewComments(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksReviewComments Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksReviewComments Function(
+      {String href}) get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksReviewComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksReviewComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksReviewComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksReviewComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksReviewComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksReviewComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksReviewComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksSelf implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksSelf
+    implements SdkJsonModel {
   final String href;
 
   const WebhookPullRequestSynchronizePullRequestLinksSelf({required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksSelf Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksSelf Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksSelf _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksSelf.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class WebhookPullRequestSynchronizePullRequestLinksStatuses implements SdkJsonModel {
+class WebhookPullRequestSynchronizePullRequestLinksStatuses
+    implements SdkJsonModel {
   final String href;
 
-  const WebhookPullRequestSynchronizePullRequestLinksStatuses({required this.href});
+  const WebhookPullRequestSynchronizePullRequestLinksStatuses(
+      {required this.href});
 
-  WebhookPullRequestSynchronizePullRequestLinksStatuses Function({String href}) get copyWith => _copyWith;
+  WebhookPullRequestSynchronizePullRequestLinksStatuses Function({String href})
+      get copyWith => _copyWith;
 
   WebhookPullRequestSynchronizePullRequestLinksStatuses _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhookPullRequestSynchronizePullRequestLinksStatuses(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhookPullRequestSynchronizePullRequestLinksStatuses(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinksStatuses.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinksStatuses(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinksStatuses.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinksStatuses(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhookPullRequestSynchronizePullRequestLinks implements SdkJsonModel {
@@ -200,8 +246,10 @@ class WebhookPullRequestSynchronizePullRequestLinks implements SdkJsonModel {
   final WebhookPullRequestSynchronizePullRequestLinksCommits commits;
   final WebhookPullRequestSynchronizePullRequestLinksHtml html;
   final WebhookPullRequestSynchronizePullRequestLinksIssue issue;
-  final WebhookPullRequestSynchronizePullRequestLinksReviewComment reviewComment;
-  final WebhookPullRequestSynchronizePullRequestLinksReviewComments reviewComments;
+  final WebhookPullRequestSynchronizePullRequestLinksReviewComment
+      reviewComment;
+  final WebhookPullRequestSynchronizePullRequestLinksReviewComments
+      reviewComments;
   final WebhookPullRequestSynchronizePullRequestLinksSelf self;
   final WebhookPullRequestSynchronizePullRequestLinksStatuses statuses;
 
@@ -236,93 +284,131 @@ class WebhookPullRequestSynchronizePullRequestLinks implements SdkJsonModel {
     Object? reviewComments = sdkOmittedValue,
     Object? self = sdkOmittedValue,
     Object? statuses = sdkOmittedValue,
-  }) => WebhookPullRequestSynchronizePullRequestLinks(
-    comments: identical(
-      comments,
-      sdkOmittedValue,
-    ) ? this.comments : comments as WebhookPullRequestSynchronizePullRequestLinksComments,
-    commits: identical(
-      commits,
-      sdkOmittedValue,
-    ) ? this.commits : commits as WebhookPullRequestSynchronizePullRequestLinksCommits,
-    html: identical(html, sdkOmittedValue) ? this.html : html as WebhookPullRequestSynchronizePullRequestLinksHtml,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as WebhookPullRequestSynchronizePullRequestLinksIssue,
-    reviewComment: identical(
-      reviewComment,
-      sdkOmittedValue,
-    ) ? this.reviewComment : reviewComment as WebhookPullRequestSynchronizePullRequestLinksReviewComment,
-    reviewComments: identical(
-      reviewComments,
-      sdkOmittedValue,
-    ) ? this.reviewComments : reviewComments as WebhookPullRequestSynchronizePullRequestLinksReviewComments,
-    self: identical(self, sdkOmittedValue) ? this.self : self as WebhookPullRequestSynchronizePullRequestLinksSelf,
-    statuses: identical(
-      statuses,
-      sdkOmittedValue,
-    ) ? this.statuses : statuses as WebhookPullRequestSynchronizePullRequestLinksStatuses,
-  );
+  }) =>
+      WebhookPullRequestSynchronizePullRequestLinks(
+        comments: identical(
+          comments,
+          sdkOmittedValue,
+        )
+            ? this.comments
+            : comments as WebhookPullRequestSynchronizePullRequestLinksComments,
+        commits: identical(
+          commits,
+          sdkOmittedValue,
+        )
+            ? this.commits
+            : commits as WebhookPullRequestSynchronizePullRequestLinksCommits,
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as WebhookPullRequestSynchronizePullRequestLinksHtml,
+        issue: identical(issue, sdkOmittedValue)
+            ? this.issue
+            : issue as WebhookPullRequestSynchronizePullRequestLinksIssue,
+        reviewComment: identical(
+          reviewComment,
+          sdkOmittedValue,
+        )
+            ? this.reviewComment
+            : reviewComment
+                as WebhookPullRequestSynchronizePullRequestLinksReviewComment,
+        reviewComments: identical(
+          reviewComments,
+          sdkOmittedValue,
+        )
+            ? this.reviewComments
+            : reviewComments
+                as WebhookPullRequestSynchronizePullRequestLinksReviewComments,
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as WebhookPullRequestSynchronizePullRequestLinksSelf,
+        statuses: identical(
+          statuses,
+          sdkOmittedValue,
+        )
+            ? this.statuses
+            : statuses as WebhookPullRequestSynchronizePullRequestLinksStatuses,
+      );
 
-  factory WebhookPullRequestSynchronizePullRequestLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestSynchronizePullRequestLinks(
-    comments: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksComments>(
-      json['comments'] != null ? WebhookPullRequestSynchronizePullRequestLinksComments.fromJson(
-        json['comments'] as Map<String, dynamic>
-      ) : null,
-      'comments',
-    ),
-    commits: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksCommits>(
-      json['commits'] != null
-        ? WebhookPullRequestSynchronizePullRequestLinksCommits.fromJson(json['commits'] as Map<String, dynamic>)
-        : null,
-      'commits',
-    ),
-    html: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksHtml>(
-      json['html'] != null
-        ? WebhookPullRequestSynchronizePullRequestLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    issue: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksIssue>(
-      json['issue'] != null
-        ? WebhookPullRequestSynchronizePullRequestLinksIssue.fromJson(json['issue'] as Map<String, dynamic>)
-        : null,
-      'issue',
-    ),
-    reviewComment: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksReviewComment>(
-      json['review_comment'] != null ? WebhookPullRequestSynchronizePullRequestLinksReviewComment.fromJson(
-        json['review_comment'] as Map<String, dynamic>
-      ) : null,
-      'review_comment',
-    ),
-    reviewComments: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksReviewComments>(
-      json['review_comments'] != null ? WebhookPullRequestSynchronizePullRequestLinksReviewComments.fromJson(
-        json['review_comments'] as Map<String, dynamic>
-      ) : null,
-      'review_comments',
-    ),
-    self: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksSelf>(
-      json['self'] != null
-        ? WebhookPullRequestSynchronizePullRequestLinksSelf.fromJson(json['self'] as Map<String, dynamic>)
-        : null,
-      'self',
-    ),
-    statuses: sdkRequired<WebhookPullRequestSynchronizePullRequestLinksStatuses>(
-      json['statuses'] != null ? WebhookPullRequestSynchronizePullRequestLinksStatuses.fromJson(
-        json['statuses'] as Map<String, dynamic>
-      ) : null,
-      'statuses',
-    ),
-  ), json);
+  factory WebhookPullRequestSynchronizePullRequestLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestSynchronizePullRequestLinks(
+            comments: sdkRequired<
+                WebhookPullRequestSynchronizePullRequestLinksComments>(
+              json['comments'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksComments
+                      .fromJson(json['comments'] as Map<String, dynamic>)
+                  : null,
+              'comments',
+            ),
+            commits: sdkRequired<
+                WebhookPullRequestSynchronizePullRequestLinksCommits>(
+              json['commits'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksCommits
+                      .fromJson(json['commits'] as Map<String, dynamic>)
+                  : null,
+              'commits',
+            ),
+            html:
+                sdkRequired<WebhookPullRequestSynchronizePullRequestLinksHtml>(
+              json['html'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            issue:
+                sdkRequired<WebhookPullRequestSynchronizePullRequestLinksIssue>(
+              json['issue'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksIssue.fromJson(
+                      json['issue'] as Map<String, dynamic>)
+                  : null,
+              'issue',
+            ),
+            reviewComment: sdkRequired<
+                WebhookPullRequestSynchronizePullRequestLinksReviewComment>(
+              json['review_comment'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksReviewComment
+                      .fromJson(json['review_comment'] as Map<String, dynamic>)
+                  : null,
+              'review_comment',
+            ),
+            reviewComments: sdkRequired<
+                WebhookPullRequestSynchronizePullRequestLinksReviewComments>(
+              json['review_comments'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksReviewComments
+                      .fromJson(json['review_comments'] as Map<String, dynamic>)
+                  : null,
+              'review_comments',
+            ),
+            self:
+                sdkRequired<WebhookPullRequestSynchronizePullRequestLinksSelf>(
+              json['self'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksSelf.fromJson(
+                      json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+            statuses: sdkRequired<
+                WebhookPullRequestSynchronizePullRequestLinksStatuses>(
+              json['statuses'] != null
+                  ? WebhookPullRequestSynchronizePullRequestLinksStatuses
+                      .fromJson(json['statuses'] as Map<String, dynamic>)
+                  : null,
+              'statuses',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.toJson(),
-    'commits': commits.toJson(),
-    'html': html.toJson(),
-    'issue': issue.toJson(),
-    'review_comment': reviewComment.toJson(),
-    'review_comments': reviewComments.toJson(),
-    'self': self.toJson(),
-    'statuses': statuses.toJson(),
-  };
+        'comments': comments.toJson(),
+        'commits': commits.toJson(),
+        'html': html.toJson(),
+        'issue': issue.toJson(),
+        'review_comment': reviewComment.toJson(),
+        'review_comments': reviewComments.toJson(),
+        'self': self.toJson(),
+        'statuses': statuses.toJson(),
+      };
 }

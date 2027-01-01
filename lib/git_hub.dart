@@ -217,5 +217,4 @@ class GitHub {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

@@ -5,314 +5,429 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsChecks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContentReferences &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsContents &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDeployments &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsDiscussions &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEmails &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsEnvironments &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsIssues &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsKeys &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMembers &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(
+          value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(
+          'read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsMetadata &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration {
-
   final String value;
 
-  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration._(this.value);
+  const WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration._(
+      this.value);
 
-  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration.fromJson(String value) =>
-    WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration._(value);
+  factory WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration.fromJson(
+          String value) =>
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration
+          ._(value);
 
-  static const read = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration._('read');
-  static const write = WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration._('write');
+  static const read =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration
+          ._('read');
+  static const write =
+      WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration
-      && other.value == value;
+      other
+          is WebhookIssuesMilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

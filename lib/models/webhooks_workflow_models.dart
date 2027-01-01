@@ -52,45 +52,62 @@ class WebhooksWorkflow implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksWorkflow(
-    badgeUrl: identical(badgeUrl, sdkOmittedValue) ? this.badgeUrl : badgeUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksWorkflow(
+        badgeUrl: identical(badgeUrl, sdkOmittedValue)
+            ? this.badgeUrl
+            : badgeUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksWorkflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksWorkflow(
-    badgeUrl: sdkRequired<String>(json['badge_url'] as String?, 'badge_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksWorkflow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksWorkflow(
+            badgeUrl:
+                sdkRequired<String>(json['badge_url'] as String?, 'badge_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'badge_url': badgeUrl,
-    'created_at': createdAt,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'path': path,
-    'state': state,
-    'updated_at': updatedAt,
-    'url': url,
-  };
+        'badge_url': badgeUrl,
+        'created_at': createdAt,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'path': path,
+        'state': state,
+        'updated_at': updatedAt,
+        'url': url,
+      };
 }
 
 class WebhooksWorkflowJobRun implements SdkJsonModel {
@@ -134,37 +151,56 @@ class WebhooksWorkflowJobRun implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhooksWorkflowJobRun(
-    conclusion: identical(conclusion, sdkOmittedValue) ? this.conclusion : conclusion as dynamic,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as dynamic,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhooksWorkflowJobRun(
+        conclusion: identical(conclusion, sdkOmittedValue)
+            ? this.conclusion
+            : conclusion as dynamic,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as dynamic,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory WebhooksWorkflowJobRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksWorkflowJobRun(
-    conclusion: json['conclusion'],
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: json['name'],
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory WebhooksWorkflowJobRun.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksWorkflowJobRun(
+            conclusion: json['conclusion'],
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: json['name'],
+            status: sdkRequired<String>(json['status'] as String?, 'status'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'conclusion': conclusion,
-    'created_at': createdAt,
-    'environment': environment,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'status': status,
-    'updated_at': updatedAt,
-  };
+        'conclusion': conclusion,
+        'created_at': createdAt,
+        'environment': environment,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'status': status,
+        'updated_at': updatedAt,
+      };
 }

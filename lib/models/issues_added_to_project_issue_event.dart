@@ -36,37 +36,52 @@ class AddedToProjectIssueEventProjectCard implements SdkJsonModel {
     Object? projectUrl = sdkOmittedValue,
     Object? columnName = sdkOmittedValue,
     Object? previousColumnName = sdkOmittedValue,
-  }) => AddedToProjectIssueEventProjectCard(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as int,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String,
-    columnName: identical(columnName, sdkOmittedValue) ? this.columnName : columnName as String,
-    previousColumnName: identical(
-      previousColumnName,
-      sdkOmittedValue,
-    ) ? this.previousColumnName : previousColumnName as String?,
-  );
+  }) =>
+      AddedToProjectIssueEventProjectCard(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as int,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String,
+        columnName: identical(columnName, sdkOmittedValue)
+            ? this.columnName
+            : columnName as String,
+        previousColumnName: identical(
+          previousColumnName,
+          sdkOmittedValue,
+        )
+            ? this.previousColumnName
+            : previousColumnName as String?,
+      );
 
-  factory AddedToProjectIssueEventProjectCard.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AddedToProjectIssueEventProjectCard(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    projectId: sdkRequired<int>((json['project_id'] as num?)?.toInt(), 'project_id'),
-    projectUrl: sdkRequired<String>(json['project_url'] as String?, 'project_url'),
-    columnName: sdkRequired<String>(json['column_name'] as String?, 'column_name'),
-    previousColumnName: json['previous_column_name'] as String?,
-  ), json);
+  factory AddedToProjectIssueEventProjectCard.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddedToProjectIssueEventProjectCard(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            projectId: sdkRequired<int>(
+                (json['project_id'] as num?)?.toInt(), 'project_id'),
+            projectUrl: sdkRequired<String>(
+                json['project_url'] as String?, 'project_url'),
+            columnName: sdkRequired<String>(
+                json['column_name'] as String?, 'column_name'),
+            previousColumnName: json['previous_column_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'url': url,
-    'project_id': projectId,
-    'project_url': projectUrl,
-    'column_name': columnName,
-    if (previousColumnName case final value?) 'previous_column_name': value,
-  };
+        'id': id,
+        'url': url,
+        'project_id': projectId,
+        'project_url': projectUrl,
+        'column_name': columnName,
+        if (previousColumnName case final value?) 'previous_column_name': value,
+      };
 }
 
 /// Added to Project Issue Event
@@ -74,12 +89,14 @@ class AddedToProjectIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -123,56 +140,78 @@ class AddedToProjectIssueEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? projectCard = sdkOmittedValue,
-  }) => AddedToProjectIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    projectCard: identical(
-      projectCard,
-      sdkOmittedValue,
-    ) ? this.projectCard : projectCard as AddedToProjectIssueEventProjectCard?,
-  );
+  }) =>
+      AddedToProjectIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        projectCard: identical(
+          projectCard,
+          sdkOmittedValue,
+        )
+            ? this.projectCard
+            : projectCard as AddedToProjectIssueEventProjectCard?,
+      );
 
-  factory AddedToProjectIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddedToProjectIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    projectCard: json['project_card'] != null ? AddedToProjectIssueEventProjectCard.fromJson(
-      json['project_card'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AddedToProjectIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddedToProjectIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            projectCard: json['project_card'] != null
+                ? AddedToProjectIssueEventProjectCard.fromJson(
+                    json['project_card'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    if (projectCard case final value?) 'project_card': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        if (projectCard case final value?) 'project_card': value.toJson(),
+      };
 }

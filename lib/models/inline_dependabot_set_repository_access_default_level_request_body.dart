@@ -4,46 +4,58 @@
 part of 'inline.dart';
 
 // Inline operation models
-class DependabotSetRepositoryAccessDefaultLevelRequestBody implements SdkJsonModel {
+class DependabotSetRepositoryAccessDefaultLevelRequestBody
+    implements SdkJsonModel {
   /// The default repository access level for Dependabot updates.
-  final DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel defaultLevel;
+  final DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+      defaultLevel;
 
-  const DependabotSetRepositoryAccessDefaultLevelRequestBody({required this.defaultLevel});
+  const DependabotSetRepositoryAccessDefaultLevelRequestBody(
+      {required this.defaultLevel});
 
-  DependabotSetRepositoryAccessDefaultLevelRequestBody Function({
-    DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel defaultLevel
-  }) get copyWith => _copyWith;
+  DependabotSetRepositoryAccessDefaultLevelRequestBody Function(
+      {DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+          defaultLevel}) get copyWith => _copyWith;
 
   DependabotSetRepositoryAccessDefaultLevelRequestBody _copyWith(
-    {Object? defaultLevel = sdkOmittedValue}
-  ) => DependabotSetRepositoryAccessDefaultLevelRequestBody(
-    defaultLevel: identical(
-      defaultLevel,
-      sdkOmittedValue,
-    ) ? this.defaultLevel : defaultLevel as DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel,
-  );
+          {Object? defaultLevel = sdkOmittedValue}) =>
+      DependabotSetRepositoryAccessDefaultLevelRequestBody(
+        defaultLevel: identical(
+          defaultLevel,
+          sdkOmittedValue,
+        )
+            ? this.defaultLevel
+            : defaultLevel
+                as DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel,
+      );
 
-  factory DependabotSetRepositoryAccessDefaultLevelRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotSetRepositoryAccessDefaultLevelRequestBody(
-    defaultLevel: sdkRequired<DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel>(
-      json['default_level'] != null
-        ? DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel.fromJson(json['default_level'] as String)
-        : null,
-      'default_level',
-    ),
-  ), json);
+  factory DependabotSetRepositoryAccessDefaultLevelRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotSetRepositoryAccessDefaultLevelRequestBody(
+            defaultLevel: sdkRequired<
+                DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel>(
+              json['default_level'] != null
+                  ? DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel
+                      .fromJson(json['default_level'] as String)
+                  : null,
+              'default_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'default_level': defaultLevel.toJson(),
-  };
+        'default_level': defaultLevel.toJson(),
+      };
 }
 
 class DependabotListOrgSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<OrganizationDependabotSecret> secrets;
 
-  const DependabotListOrgSecretsResponse({required this.totalCount, required this.secrets});
+  const DependabotListOrgSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   DependabotListOrgSecretsResponse Function({
     int totalCount,
@@ -53,25 +65,37 @@ class DependabotListOrgSecretsResponse implements SdkJsonModel {
   DependabotListOrgSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => DependabotListOrgSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<OrganizationDependabotSecret>,
-  );
+  }) =>
+      DependabotListOrgSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<OrganizationDependabotSecret>,
+      );
 
-  factory DependabotListOrgSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotListOrgSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<OrganizationDependabotSecret>>(
-      (json['secrets'] as List?)?.map((e) => OrganizationDependabotSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory DependabotListOrgSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotListOrgSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<OrganizationDependabotSecret>>(
+              (json['secrets'] as List?)
+                  ?.map((e) => OrganizationDependabotSecret.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DependabotCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
@@ -79,11 +103,14 @@ class DependabotCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get an organization public
   /// key](https://docs.github.com/rest/dependabot/secrets#get-an-organization-public-key) endpoint.
   final String? encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String? keyId;
+
   /// Which type of organization repositories have access to the organization secret. `selected` means only the
   /// repositories specified by `selected_repository_ids` can access the secret.
   final DependabotCreateOrUpdateOrgSecretRequestBodyVisibility visibility;
+
   /// An array of repository ids that can access the organization secret. You can only provide a list of repository ids
   /// when the `visibility` is set to `selected`. You can manage the list of selected repositories using the [List
   /// selected repositories for an organization
@@ -93,7 +120,8 @@ class DependabotCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
   /// [Remove selected repository from an organization
   /// secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-repository-from-an-organization-secret)
   /// endpoints.
-  final List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? selectedRepositoryIds;
+  final List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?
+      selectedRepositoryIds;
 
   const DependabotCreateOrUpdateOrgSecretRequestBody({
     this.encryptedValue,
@@ -106,7 +134,8 @@ class DependabotCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
     String? encryptedValue,
     String? keyId,
     DependabotCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
-    List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
+    List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?
+        selectedRepositoryIds,
   }) get copyWith => _copyWith;
 
   DependabotCreateOrUpdateOrgSecretRequestBody _copyWith({
@@ -114,50 +143,68 @@ class DependabotCreateOrUpdateOrgSecretRequestBody implements SdkJsonModel {
     Object? keyId = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => DependabotCreateOrUpdateOrgSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as DependabotCreateOrUpdateOrgSecretRequestBodyVisibility,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    )
-      ? this.selectedRepositoryIds
-      : selectedRepositoryIds as List<DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?,
-  );
+  }) =>
+      DependabotCreateOrUpdateOrgSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String?,
+        keyId:
+            identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility
+                as DependabotCreateOrUpdateOrgSecretRequestBodyVisibility,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<
+                DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem>?,
+      );
 
-  factory DependabotCreateOrUpdateOrgSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotCreateOrUpdateOrgSecretRequestBody(
-    encryptedValue: json['encrypted_value'] as String?,
-    keyId: json['key_id'] as String?,
-    visibility: sdkRequired<DependabotCreateOrUpdateOrgSecretRequestBodyVisibility>(
-      json['visibility'] != null
-        ? DependabotCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(json['visibility'] as String)
-        : null,
-      'visibility',
-    ),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map(
-      (e) => DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem.fromJson(e)
-    ).toList(),
-  ), json);
+  factory DependabotCreateOrUpdateOrgSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotCreateOrUpdateOrgSecretRequestBody(
+            encryptedValue: json['encrypted_value'] as String?,
+            keyId: json['key_id'] as String?,
+            visibility: sdkRequired<
+                DependabotCreateOrUpdateOrgSecretRequestBodyVisibility>(
+              json['visibility'] != null
+                  ? DependabotCreateOrUpdateOrgSecretRequestBodyVisibility
+                      .fromJson(json['visibility'] as String)
+                  : null,
+              'visibility',
+            ),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) =>
+                    DependabotCreateOrUpdateOrgSecretBodySelectedRepositoryIdsItem
+                        .fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (encryptedValue case final value?) 'encrypted_value': value,
-    if (keyId case final value?) 'key_id': value,
-    'visibility': visibility.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value.map((item) => item.toJson()).toList(),
-  };
+        if (encryptedValue case final value?) 'encrypted_value': value,
+        if (keyId case final value?) 'key_id': value,
+        'visibility': visibility.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DependabotListSelectedReposForOrgSecretResponse implements SdkJsonModel {
   final int totalCount;
   final List<MinimalRepository> repositories;
 
-  const DependabotListSelectedReposForOrgSecretResponse({required this.totalCount, required this.repositories});
+  const DependabotListSelectedReposForOrgSecretResponse(
+      {required this.totalCount, required this.repositories});
 
   DependabotListSelectedReposForOrgSecretResponse Function({
     int totalCount,
@@ -167,31 +214,44 @@ class DependabotListSelectedReposForOrgSecretResponse implements SdkJsonModel {
   DependabotListSelectedReposForOrgSecretResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => DependabotListSelectedReposForOrgSecretResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<MinimalRepository>,
-  );
+  }) =>
+      DependabotListSelectedReposForOrgSecretResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<MinimalRepository>,
+      );
 
-  factory DependabotListSelectedReposForOrgSecretResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotListSelectedReposForOrgSecretResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<MinimalRepository>>(
-      (json['repositories'] as List?)?.map((e) => MinimalRepository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory DependabotListSelectedReposForOrgSecretResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotListSelectedReposForOrgSecretResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<List<MinimalRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      MinimalRepository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }
 
-class DependabotSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel {
+class DependabotSetSelectedReposForOrgSecretRequestBody
+    implements SdkJsonModel {
   /// An array of repository ids that can access the organization secret. You can only provide a list of repository ids
   /// when the `visibility` is set to `selected`. You can add and remove individual repositories using the [Set selected
   /// repositories for an organization
@@ -201,33 +261,40 @@ class DependabotSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel 
   /// endpoints.
   final List<int> selectedRepositoryIds;
 
-  const DependabotSetSelectedReposForOrgSecretRequestBody({required this.selectedRepositoryIds});
+  const DependabotSetSelectedReposForOrgSecretRequestBody(
+      {required this.selectedRepositoryIds});
 
   DependabotSetSelectedReposForOrgSecretRequestBody Function(
-    {List<int> selectedRepositoryIds}
-  ) get copyWith => _copyWith;
+      {List<int> selectedRepositoryIds}) get copyWith => _copyWith;
 
-  DependabotSetSelectedReposForOrgSecretRequestBody _copyWith({
-    Object? selectedRepositoryIds = sdkOmittedValue
-  }) => DependabotSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>,
-  );
+  DependabotSetSelectedReposForOrgSecretRequestBody _copyWith(
+          {Object? selectedRepositoryIds = sdkOmittedValue}) =>
+      DependabotSetSelectedReposForOrgSecretRequestBody(
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>,
+      );
 
-  factory DependabotSetSelectedReposForOrgSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotSetSelectedReposForOrgSecretRequestBody(
-    selectedRepositoryIds: sdkRequired<List<int>>(
-      (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'selected_repository_ids',
-    ),
-  ), json);
+  factory DependabotSetSelectedReposForOrgSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotSetSelectedReposForOrgSecretRequestBody(
+            selectedRepositoryIds: sdkRequired<List<int>>(
+              (json['selected_repository_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'selected_repository_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'selected_repository_ids': selectedRepositoryIds,
-  };
+        'selected_repository_ids': selectedRepositoryIds,
+      };
 }
 
 /// Parameters for AI agent assignment. Only used when an agent bot login is
@@ -235,12 +302,15 @@ class DependabotSetSelectedReposForOrgSecretRequestBody implements SdkJsonModel 
 class DependabotUpdateAlertRequestBodyAgentAssignment implements SdkJsonModel {
   /// Custom instructions for the agent.
   final String? customInstructions;
+
   /// A custom agent identifier.
   final String? customAgent;
+
   /// The model to use for the agent.
   final String? model;
 
-  const DependabotUpdateAlertRequestBodyAgentAssignment({this.customInstructions, this.customAgent, this.model});
+  const DependabotUpdateAlertRequestBodyAgentAssignment(
+      {this.customInstructions, this.customAgent, this.model});
 
   DependabotUpdateAlertRequestBodyAgentAssignment Function({
     String? customInstructions,
@@ -252,43 +322,56 @@ class DependabotUpdateAlertRequestBodyAgentAssignment implements SdkJsonModel {
     Object? customInstructions = sdkOmittedValue,
     Object? customAgent = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => DependabotUpdateAlertRequestBodyAgentAssignment(
-    customInstructions: identical(
-      customInstructions,
-      sdkOmittedValue,
-    ) ? this.customInstructions : customInstructions as String?,
-    customAgent: identical(customAgent, sdkOmittedValue) ? this.customAgent : customAgent as String?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      DependabotUpdateAlertRequestBodyAgentAssignment(
+        customInstructions: identical(
+          customInstructions,
+          sdkOmittedValue,
+        )
+            ? this.customInstructions
+            : customInstructions as String?,
+        customAgent: identical(customAgent, sdkOmittedValue)
+            ? this.customAgent
+            : customAgent as String?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory DependabotUpdateAlertRequestBodyAgentAssignment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotUpdateAlertRequestBodyAgentAssignment(
-    customInstructions: json['custom_instructions'] as String?,
-    customAgent: json['custom_agent'] as String?,
-    model: json['model'] as String?,
-  ), json);
+  factory DependabotUpdateAlertRequestBodyAgentAssignment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotUpdateAlertRequestBodyAgentAssignment(
+            customInstructions: json['custom_instructions'] as String?,
+            customAgent: json['custom_agent'] as String?,
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (customInstructions case final value?) 'custom_instructions': value,
-    if (customAgent case final value?) 'custom_agent': value,
-    if (model case final value?) 'model': value,
-  };
+        if (customInstructions case final value?) 'custom_instructions': value,
+        if (customAgent case final value?) 'custom_agent': value,
+        if (model case final value?) 'model': value,
+      };
 }
 
 class DependabotUpdateAlertRequestBody implements SdkJsonModel {
   /// The state of the Dependabot alert.
   /// A `dismissed_reason` must be provided when setting the state to `dismissed`.
   final DependabotUpdateAlertRequestBodyState? state;
+
   /// **Required when `state` is `dismissed`.** A reason for dismissing the alert.
   final DependabotUpdateAlertRequestBodyDismissedReason? dismissedReason;
+
   /// An optional comment associated with dismissing the alert.
   final String? dismissedComment;
+
   /// Usernames to assign to this Dependabot Alert.
   /// Pass one or more user logins to _replace_ the set of assignees on this alert.
   /// Send an empty array (`[]`) to clear all assignees from the alert.
   /// To assign an AI agent, include the bot login (for example, `copilot-swe-agent[bot]`).
   final List<String>? assignees;
+
   /// Parameters for AI agent assignment. Only used when an agent bot login is
   /// included in `assignees`. Ignored when no agent is being assigned.
   final DependabotUpdateAlertRequestBodyAgentAssignment? agentAssignment;
@@ -315,51 +398,76 @@ class DependabotUpdateAlertRequestBody implements SdkJsonModel {
     Object? dismissedComment = sdkOmittedValue,
     Object? assignees = sdkOmittedValue,
     Object? agentAssignment = sdkOmittedValue,
-  }) => DependabotUpdateAlertRequestBody(
-    state: identical(state, sdkOmittedValue) ? this.state : state as DependabotUpdateAlertRequestBodyState?,
-    dismissedReason: identical(
-      dismissedReason,
-      sdkOmittedValue,
-    ) ? this.dismissedReason : dismissedReason as DependabotUpdateAlertRequestBodyDismissedReason?,
-    dismissedComment: identical(
-      dismissedComment,
-      sdkOmittedValue,
-    ) ? this.dismissedComment : dismissedComment as String?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<String>?,
-    agentAssignment: identical(
-      agentAssignment,
-      sdkOmittedValue,
-    ) ? this.agentAssignment : agentAssignment as DependabotUpdateAlertRequestBodyAgentAssignment?,
-  );
+  }) =>
+      DependabotUpdateAlertRequestBody(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as DependabotUpdateAlertRequestBodyState?,
+        dismissedReason: identical(
+          dismissedReason,
+          sdkOmittedValue,
+        )
+            ? this.dismissedReason
+            : dismissedReason
+                as DependabotUpdateAlertRequestBodyDismissedReason?,
+        dismissedComment: identical(
+          dismissedComment,
+          sdkOmittedValue,
+        )
+            ? this.dismissedComment
+            : dismissedComment as String?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<String>?,
+        agentAssignment: identical(
+          agentAssignment,
+          sdkOmittedValue,
+        )
+            ? this.agentAssignment
+            : agentAssignment
+                as DependabotUpdateAlertRequestBodyAgentAssignment?,
+      );
 
-  factory DependabotUpdateAlertRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotUpdateAlertRequestBody(
-    state: json['state'] != null ? DependabotUpdateAlertRequestBodyState.fromJson(json['state'] as String) : null,
-    dismissedReason: json['dismissed_reason'] != null
-      ? DependabotUpdateAlertRequestBodyDismissedReason.fromJson(json['dismissed_reason'] as String)
-      : null,
-    dismissedComment: json['dismissed_comment'] as String?,
-    assignees: (json['assignees'] as List?)?.map((e) => e as String).toList(),
-    agentAssignment: json['agent_assignment'] != null ? DependabotUpdateAlertRequestBodyAgentAssignment.fromJson(
-      json['agent_assignment'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DependabotUpdateAlertRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotUpdateAlertRequestBody(
+            state: json['state'] != null
+                ? DependabotUpdateAlertRequestBodyState.fromJson(
+                    json['state'] as String)
+                : null,
+            dismissedReason: json['dismissed_reason'] != null
+                ? DependabotUpdateAlertRequestBodyDismissedReason.fromJson(
+                    json['dismissed_reason'] as String)
+                : null,
+            dismissedComment: json['dismissed_comment'] as String?,
+            assignees:
+                (json['assignees'] as List?)?.map((e) => e as String).toList(),
+            agentAssignment: json['agent_assignment'] != null
+                ? DependabotUpdateAlertRequestBodyAgentAssignment.fromJson(
+                    json['agent_assignment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value.toJson(),
-    if (dismissedReason case final value?) 'dismissed_reason': value.toJson(),
-    if (dismissedComment case final value?) 'dismissed_comment': value,
-    if (assignees case final value?) 'assignees': value,
-    if (agentAssignment case final value?) 'agent_assignment': value.toJson(),
-  };
+        if (state case final value?) 'state': value.toJson(),
+        if (dismissedReason case final value?)
+          'dismissed_reason': value.toJson(),
+        if (dismissedComment case final value?) 'dismissed_comment': value,
+        if (assignees case final value?) 'assignees': value,
+        if (agentAssignment case final value?)
+          'agent_assignment': value.toJson(),
+      };
 }
 
 class DependabotListRepoSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<DependabotSecret> secrets;
 
-  const DependabotListRepoSecretsResponse({required this.totalCount, required this.secrets});
+  const DependabotListRepoSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   DependabotListRepoSecretsResponse Function({
     int totalCount,
@@ -369,25 +477,37 @@ class DependabotListRepoSecretsResponse implements SdkJsonModel {
   DependabotListRepoSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => DependabotListRepoSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<DependabotSecret>,
-  );
+  }) =>
+      DependabotListRepoSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<DependabotSecret>,
+      );
 
-  factory DependabotListRepoSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotListRepoSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<DependabotSecret>>(
-      (json['secrets'] as List?)?.map((e) => DependabotSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory DependabotListRepoSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotListRepoSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<DependabotSecret>>(
+              (json['secrets'] as List?)
+                  ?.map((e) =>
+                      DependabotSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DependabotCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
@@ -395,10 +515,12 @@ class DependabotCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get a repository public
   /// key](https://docs.github.com/rest/dependabot/secrets#get-a-repository-public-key) endpoint.
   final String? encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String? keyId;
 
-  const DependabotCreateOrUpdateRepoSecretRequestBody({this.encryptedValue, this.keyId});
+  const DependabotCreateOrUpdateRepoSecretRequestBody(
+      {this.encryptedValue, this.keyId});
 
   DependabotCreateOrUpdateRepoSecretRequestBody Function({
     String? encryptedValue,
@@ -408,22 +530,29 @@ class DependabotCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   DependabotCreateOrUpdateRepoSecretRequestBody _copyWith({
     Object? encryptedValue = sdkOmittedValue,
     Object? keyId = sdkOmittedValue,
-  }) => DependabotCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
-  );
+  }) =>
+      DependabotCreateOrUpdateRepoSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String?,
+        keyId:
+            identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
+      );
 
-  factory DependabotCreateOrUpdateRepoSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependabotCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: json['encrypted_value'] as String?,
-    keyId: json['key_id'] as String?,
-  ), json);
+  factory DependabotCreateOrUpdateRepoSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotCreateOrUpdateRepoSecretRequestBody(
+            encryptedValue: json['encrypted_value'] as String?,
+            keyId: json['key_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (encryptedValue case final value?) 'encrypted_value': value,
-    if (keyId case final value?) 'key_id': value,
-  };
+        if (encryptedValue case final value?) 'encrypted_value': value,
+        if (keyId case final value?) 'key_id': value,
+      };
 }
 
 class ActivityMarkNotificationsAsReadRequestBody implements SdkJsonModel {
@@ -431,30 +560,39 @@ class ActivityMarkNotificationsAsReadRequestBody implements SdkJsonModel {
   /// read. If you omit this parameter, all notifications are marked as read. This is a timestamp in [ISO
   /// 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
   final String? lastReadAt;
+
   /// Whether the notification has been read.
   final bool? read;
 
-  const ActivityMarkNotificationsAsReadRequestBody({this.lastReadAt, this.read});
+  const ActivityMarkNotificationsAsReadRequestBody(
+      {this.lastReadAt, this.read});
 
-  ActivityMarkNotificationsAsReadRequestBody Function({String? lastReadAt, bool? read}) get copyWith => _copyWith;
+  ActivityMarkNotificationsAsReadRequestBody Function(
+      {String? lastReadAt, bool? read}) get copyWith => _copyWith;
 
   ActivityMarkNotificationsAsReadRequestBody _copyWith({
     Object? lastReadAt = sdkOmittedValue,
     Object? read = sdkOmittedValue,
-  }) => ActivityMarkNotificationsAsReadRequestBody(
-    lastReadAt: identical(lastReadAt, sdkOmittedValue) ? this.lastReadAt : lastReadAt as String?,
-    read: identical(read, sdkOmittedValue) ? this.read : read as bool?,
-  );
+  }) =>
+      ActivityMarkNotificationsAsReadRequestBody(
+        lastReadAt: identical(lastReadAt, sdkOmittedValue)
+            ? this.lastReadAt
+            : lastReadAt as String?,
+        read: identical(read, sdkOmittedValue) ? this.read : read as bool?,
+      );
 
-  factory ActivityMarkNotificationsAsReadRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActivityMarkNotificationsAsReadRequestBody(
-    lastReadAt: json['last_read_at'] as String?,
-    read: json['read'] as bool?,
-  ), json);
+  factory ActivityMarkNotificationsAsReadRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityMarkNotificationsAsReadRequestBody(
+            lastReadAt: json['last_read_at'] as String?,
+            read: json['read'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lastReadAt case final value?) 'last_read_at': value,
-    if (read case final value?) 'read': value,
-  };
+        if (lastReadAt case final value?) 'last_read_at': value,
+        if (read case final value?) 'read': value,
+      };
 }

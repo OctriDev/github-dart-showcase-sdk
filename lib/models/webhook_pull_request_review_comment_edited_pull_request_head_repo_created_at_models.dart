@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_review_comment_edited_pull_request_head_repo_created_at.dart';
 
-sealed class WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt {
   final int value;
-  const WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -6,44 +6,59 @@ part of 'repos_org.dart';
 /// Conditions to target repositories by name and refs by name
 class OrgRulesetConditionsRepositoryNameAndRefName implements SdkJsonModel {
   final RepositoryRulesetConditionsRefName? refName;
-  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName;
+  final RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+      repositoryName;
 
-  const OrgRulesetConditionsRepositoryNameAndRefName({this.refName, required this.repositoryName});
+  const OrgRulesetConditionsRepositoryNameAndRefName(
+      {this.refName, required this.repositoryName});
 
   OrgRulesetConditionsRepositoryNameAndRefName Function({
     RepositoryRulesetConditionsRefName? refName,
-    RepositoryRulesetConditionsRepositoryNameTargetRepositoryName repositoryName,
+    RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+        repositoryName,
   }) get copyWith => _copyWith;
 
   OrgRulesetConditionsRepositoryNameAndRefName _copyWith({
     Object? refName = sdkOmittedValue,
     Object? repositoryName = sdkOmittedValue,
-  }) => OrgRulesetConditionsRepositoryNameAndRefName(
-    refName: identical(refName, sdkOmittedValue) ? this.refName : refName as RepositoryRulesetConditionsRefName?,
-    repositoryName: identical(
-      repositoryName,
-      sdkOmittedValue,
-    ) ? this.repositoryName : repositoryName as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
-  );
+  }) =>
+      OrgRulesetConditionsRepositoryNameAndRefName(
+        refName: identical(refName, sdkOmittedValue)
+            ? this.refName
+            : refName as RepositoryRulesetConditionsRefName?,
+        repositoryName: identical(
+          repositoryName,
+          sdkOmittedValue,
+        )
+            ? this.repositoryName
+            : repositoryName
+                as RepositoryRulesetConditionsRepositoryNameTargetRepositoryName,
+      );
 
-  factory OrgRulesetConditionsRepositoryNameAndRefName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgRulesetConditionsRepositoryNameAndRefName(
-    refName: json['ref_name'] != null ? RepositoryRulesetConditionsRefName.fromJson(
-      json['ref_name'] as Map<String, dynamic>
-    ) : null,
-    repositoryName: sdkRequired<RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
-      json['repository_name'] != null ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName.fromJson(
-        json['repository_name'] as Map<String, dynamic>
-      ) : null,
-      'repository_name',
-    ),
-  ), json);
+  factory OrgRulesetConditionsRepositoryNameAndRefName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgRulesetConditionsRepositoryNameAndRefName(
+            refName: json['ref_name'] != null
+                ? RepositoryRulesetConditionsRefName.fromJson(
+                    json['ref_name'] as Map<String, dynamic>)
+                : null,
+            repositoryName: sdkRequired<
+                RepositoryRulesetConditionsRepositoryNameTargetRepositoryName>(
+              json['repository_name'] != null
+                  ? RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
+                      .fromJson(json['repository_name'] as Map<String, dynamic>)
+                  : null,
+              'repository_name',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (refName case final value?) 'ref_name': value.toJson(),
-    'repository_name': repositoryName.toJson(),
-  };
+        if (refName case final value?) 'ref_name': value.toJson(),
+        'repository_name': repositoryName.toJson(),
+      };
 }
 
 /// Conditions to target repositories by id and refs by name
@@ -51,7 +66,8 @@ class OrgRulesetConditionsRepositoryIdAndRefName implements SdkJsonModel {
   final RepositoryRulesetConditionsRefName? refName;
   final RepositoryRulesetConditionsRepositoryIdTargetRepositoryId repositoryId;
 
-  const OrgRulesetConditionsRepositoryIdAndRefName({this.refName, required this.repositoryId});
+  const OrgRulesetConditionsRepositoryIdAndRefName(
+      {this.refName, required this.repositoryId});
 
   OrgRulesetConditionsRepositoryIdAndRefName Function({
     RepositoryRulesetConditionsRefName? refName,
@@ -61,78 +77,103 @@ class OrgRulesetConditionsRepositoryIdAndRefName implements SdkJsonModel {
   OrgRulesetConditionsRepositoryIdAndRefName _copyWith({
     Object? refName = sdkOmittedValue,
     Object? repositoryId = sdkOmittedValue,
-  }) => OrgRulesetConditionsRepositoryIdAndRefName(
-    refName: identical(refName, sdkOmittedValue) ? this.refName : refName as RepositoryRulesetConditionsRefName?,
-    repositoryId: identical(
-      repositoryId,
-      sdkOmittedValue,
-    ) ? this.repositoryId : repositoryId as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
-  );
+  }) =>
+      OrgRulesetConditionsRepositoryIdAndRefName(
+        refName: identical(refName, sdkOmittedValue)
+            ? this.refName
+            : refName as RepositoryRulesetConditionsRefName?,
+        repositoryId: identical(
+          repositoryId,
+          sdkOmittedValue,
+        )
+            ? this.repositoryId
+            : repositoryId
+                as RepositoryRulesetConditionsRepositoryIdTargetRepositoryId,
+      );
 
-  factory OrgRulesetConditionsRepositoryIdAndRefName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgRulesetConditionsRepositoryIdAndRefName(
-    refName: json['ref_name'] != null ? RepositoryRulesetConditionsRefName.fromJson(
-      json['ref_name'] as Map<String, dynamic>
-    ) : null,
-    repositoryId: sdkRequired<RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
-      json['repository_id'] != null ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId.fromJson(
-        json['repository_id'] as Map<String, dynamic>
-      ) : null,
-      'repository_id',
-    ),
-  ), json);
+  factory OrgRulesetConditionsRepositoryIdAndRefName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgRulesetConditionsRepositoryIdAndRefName(
+            refName: json['ref_name'] != null
+                ? RepositoryRulesetConditionsRefName.fromJson(
+                    json['ref_name'] as Map<String, dynamic>)
+                : null,
+            repositoryId: sdkRequired<
+                RepositoryRulesetConditionsRepositoryIdTargetRepositoryId>(
+              json['repository_id'] != null
+                  ? RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
+                      .fromJson(json['repository_id'] as Map<String, dynamic>)
+                  : null,
+              'repository_id',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (refName case final value?) 'ref_name': value.toJson(),
-    'repository_id': repositoryId.toJson(),
-  };
+        if (refName case final value?) 'ref_name': value.toJson(),
+        'repository_id': repositoryId.toJson(),
+      };
 }
 
 /// Conditions to target repositories by property and refs by name
 class OrgRulesetConditionsRepositoryPropertyAndRefName implements SdkJsonModel {
   final RepositoryRulesetConditionsRefName? refName;
-  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty;
+  final RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+      repositoryProperty;
 
-  const OrgRulesetConditionsRepositoryPropertyAndRefName({this.refName, required this.repositoryProperty});
+  const OrgRulesetConditionsRepositoryPropertyAndRefName(
+      {this.refName, required this.repositoryProperty});
 
   OrgRulesetConditionsRepositoryPropertyAndRefName Function({
     RepositoryRulesetConditionsRefName? refName,
-    RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty repositoryProperty,
+    RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+        repositoryProperty,
   }) get copyWith => _copyWith;
 
   OrgRulesetConditionsRepositoryPropertyAndRefName _copyWith({
     Object? refName = sdkOmittedValue,
     Object? repositoryProperty = sdkOmittedValue,
-  }) => OrgRulesetConditionsRepositoryPropertyAndRefName(
-    refName: identical(refName, sdkOmittedValue) ? this.refName : refName as RepositoryRulesetConditionsRefName?,
-    repositoryProperty: identical(
-      repositoryProperty,
-      sdkOmittedValue,
-    )
-      ? this.repositoryProperty
-      : repositoryProperty as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
-  );
+  }) =>
+      OrgRulesetConditionsRepositoryPropertyAndRefName(
+        refName: identical(refName, sdkOmittedValue)
+            ? this.refName
+            : refName as RepositoryRulesetConditionsRefName?,
+        repositoryProperty: identical(
+          repositoryProperty,
+          sdkOmittedValue,
+        )
+            ? this.repositoryProperty
+            : repositoryProperty
+                as RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty,
+      );
 
-  factory OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgRulesetConditionsRepositoryPropertyAndRefName(
-    refName: json['ref_name'] != null ? RepositoryRulesetConditionsRefName.fromJson(
-      json['ref_name'] as Map<String, dynamic>
-    ) : null,
-    repositoryProperty: sdkRequired<RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
-      json['repository_property'] != null
-        ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty.fromJson(
-        json['repository_property'] as Map<String, dynamic>
-      ) : null,
-      'repository_property',
-    ),
-  ), json);
+  factory OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgRulesetConditionsRepositoryPropertyAndRefName(
+            refName: json['ref_name'] != null
+                ? RepositoryRulesetConditionsRefName.fromJson(
+                    json['ref_name'] as Map<String, dynamic>)
+                : null,
+            repositoryProperty: sdkRequired<
+                RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty>(
+              json['repository_property'] != null
+                  ? RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
+                      .fromJson(
+                          json['repository_property'] as Map<String, dynamic>)
+                  : null,
+              'repository_property',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (refName case final value?) 'ref_name': value.toJson(),
-    'repository_property': repositoryProperty.toJson(),
-  };
+        if (refName case final value?) 'ref_name': value.toJson(),
+        'repository_property': repositoryProperty.toJson(),
+      };
 }
 
 sealed class OrgRulesetConditions extends SdkUnion {
@@ -141,35 +182,40 @@ sealed class OrgRulesetConditions extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<OrgRulesetConditions>(json, [
         () => OrgRulesetConditionsRepositoryNameAndRefNameModel(
-          OrgRulesetConditionsRepositoryNameAndRefName.fromJson(json)
-        ),
+            OrgRulesetConditionsRepositoryNameAndRefName.fromJson(json)),
         () => OrgRulesetConditionsRepositoryIdAndRefNameModel(
-          OrgRulesetConditionsRepositoryIdAndRefName.fromJson(json)
-        ),
+            OrgRulesetConditionsRepositoryIdAndRefName.fromJson(json)),
         () => OrgRulesetConditionsRepositoryPropertyAndRefNameModel(
-          OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(json)
-        ),
+            OrgRulesetConditionsRepositoryPropertyAndRefName.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for OrgRulesetConditions");
   }
 }
 
-final class OrgRulesetConditionsRepositoryNameAndRefNameModel extends OrgRulesetConditions {
+final class OrgRulesetConditionsRepositoryNameAndRefNameModel
+    extends OrgRulesetConditions {
   final OrgRulesetConditionsRepositoryNameAndRefName value;
   const OrgRulesetConditionsRepositoryNameAndRefNameModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class OrgRulesetConditionsRepositoryIdAndRefNameModel extends OrgRulesetConditions {
+final class OrgRulesetConditionsRepositoryIdAndRefNameModel
+    extends OrgRulesetConditions {
   final OrgRulesetConditionsRepositoryIdAndRefName value;
   const OrgRulesetConditionsRepositoryIdAndRefNameModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class OrgRulesetConditionsRepositoryPropertyAndRefNameModel extends OrgRulesetConditions {
+final class OrgRulesetConditionsRepositoryPropertyAndRefNameModel
+    extends OrgRulesetConditions {
   final OrgRulesetConditionsRepositoryPropertyAndRefName value;
   const OrgRulesetConditionsRepositoryPropertyAndRefNameModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,38 +8,48 @@ class AuthorizationApp implements SdkJsonModel {
   final String name;
   final String url;
 
-  const AuthorizationApp({required this.clientId, required this.name, required this.url});
+  const AuthorizationApp(
+      {required this.clientId, required this.name, required this.url});
 
-  AuthorizationApp Function({String clientId, String name, String url}) get copyWith => _copyWith;
+  AuthorizationApp Function({String clientId, String name, String url})
+      get copyWith => _copyWith;
 
   AuthorizationApp _copyWith({
     Object? clientId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => AuthorizationApp(
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      AuthorizationApp(
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory AuthorizationApp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AuthorizationApp(
-    clientId: sdkRequired<String>(json['client_id'] as String?, 'client_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory AuthorizationApp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AuthorizationApp(
+            clientId:
+                sdkRequired<String>(json['client_id'] as String?, 'client_id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'client_id': clientId,
-    'name': name,
-    'url': url,
-  };
+        'client_id': clientId,
+        'name': name,
+        'url': url,
+      };
 }
 
 /// The authorization for an OAuth app, GitHub App, or a Personal Access Token.
 class Authorization implements SdkJsonModel {
   final int id;
   final String url;
+
   /// A list of scopes that this authorization is in.
   final List<String>? scopes;
   final String token;
@@ -51,6 +61,7 @@ class Authorization implements SdkJsonModel {
   final String updatedAt;
   final String createdAt;
   final String? fingerprint;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final NullableScopedInstallation? installation;
@@ -108,66 +119,98 @@ class Authorization implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? installation = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => Authorization(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    tokenLastEight: identical(tokenLastEight, sdkOmittedValue) ? this.tokenLastEight : tokenLastEight as String?,
-    hashedToken: identical(hashedToken, sdkOmittedValue) ? this.hashedToken : hashedToken as String?,
-    app: identical(app, sdkOmittedValue) ? this.app : app as AuthorizationApp,
-    note: identical(note, sdkOmittedValue) ? this.note : note as String?,
-    noteUrl: identical(noteUrl, sdkOmittedValue) ? this.noteUrl : noteUrl as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    fingerprint: identical(fingerprint, sdkOmittedValue) ? this.fingerprint : fingerprint as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    installation: identical(
-      installation,
-      sdkOmittedValue,
-    ) ? this.installation : installation as NullableScopedInstallation?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      Authorization(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        tokenLastEight: identical(tokenLastEight, sdkOmittedValue)
+            ? this.tokenLastEight
+            : tokenLastEight as String?,
+        hashedToken: identical(hashedToken, sdkOmittedValue)
+            ? this.hashedToken
+            : hashedToken as String?,
+        app: identical(app, sdkOmittedValue)
+            ? this.app
+            : app as AuthorizationApp,
+        note: identical(note, sdkOmittedValue) ? this.note : note as String?,
+        noteUrl: identical(noteUrl, sdkOmittedValue)
+            ? this.noteUrl
+            : noteUrl as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        fingerprint: identical(fingerprint, sdkOmittedValue)
+            ? this.fingerprint
+            : fingerprint as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        installation: identical(
+          installation,
+          sdkOmittedValue,
+        )
+            ? this.installation
+            : installation as NullableScopedInstallation?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory Authorization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Authorization(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    tokenLastEight: json['token_last_eight'] as String?,
-    hashedToken: json['hashed_token'] as String?,
-    app: sdkRequired<AuthorizationApp>(
-      json['app'] != null ? AuthorizationApp.fromJson(json['app'] as Map<String, dynamic>) : null,
-      'app',
-    ),
-    note: json['note'] as String?,
-    noteUrl: json['note_url'] as String?,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    fingerprint: json['fingerprint'] as String?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    installation: json['installation'] != null ? NullableScopedInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory Authorization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Authorization(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+        token: sdkRequired<String>(json['token'] as String?, 'token'),
+        tokenLastEight: json['token_last_eight'] as String?,
+        hashedToken: json['hashed_token'] as String?,
+        app: sdkRequired<AuthorizationApp>(
+          json['app'] != null
+              ? AuthorizationApp.fromJson(json['app'] as Map<String, dynamic>)
+              : null,
+          'app',
+        ),
+        note: json['note'] as String?,
+        noteUrl: json['note_url'] as String?,
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        fingerprint: json['fingerprint'] as String?,
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        installation: json['installation'] != null
+            ? NullableScopedInstallation.fromJson(
+                json['installation'] as Map<String, dynamic>)
+            : null,
+        expiresAt: json['expires_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'url': url,
-    'scopes': scopes,
-    'token': token,
-    'token_last_eight': tokenLastEight,
-    'hashed_token': hashedToken,
-    'app': app.toJson(),
-    'note': note,
-    'note_url': noteUrl,
-    'updated_at': updatedAt,
-    'created_at': createdAt,
-    'fingerprint': fingerprint,
-    if (user case final value?) 'user': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'expires_at': expiresAt,
-  };
+        'id': id,
+        'url': url,
+        'scopes': scopes,
+        'token': token,
+        'token_last_eight': tokenLastEight,
+        'hashed_token': hashedToken,
+        'app': app.toJson(),
+        'note': note,
+        'note_url': noteUrl,
+        'updated_at': updatedAt,
+        'created_at': createdAt,
+        'fingerprint': fingerprint,
+        if (user case final value?) 'user': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'expires_at': expiresAt,
+      };
 }

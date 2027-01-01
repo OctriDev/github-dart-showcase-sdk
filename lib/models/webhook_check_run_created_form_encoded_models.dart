@@ -10,19 +10,27 @@ class WebhookCheckRunCreatedFormEncoded implements SdkJsonModel {
 
   const WebhookCheckRunCreatedFormEncoded({required this.payload});
 
-  WebhookCheckRunCreatedFormEncoded Function({String payload}) get copyWith => _copyWith;
+  WebhookCheckRunCreatedFormEncoded Function({String payload}) get copyWith =>
+      _copyWith;
 
-  WebhookCheckRunCreatedFormEncoded _copyWith({Object? payload = sdkOmittedValue}) => WebhookCheckRunCreatedFormEncoded(
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String,
-  );
+  WebhookCheckRunCreatedFormEncoded _copyWith(
+          {Object? payload = sdkOmittedValue}) =>
+      WebhookCheckRunCreatedFormEncoded(
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String,
+      );
 
-  factory WebhookCheckRunCreatedFormEncoded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckRunCreatedFormEncoded(
-    payload: sdkRequired<String>(json['payload'] as String?, 'payload'),
-  ), json);
+  factory WebhookCheckRunCreatedFormEncoded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckRunCreatedFormEncoded(
+            payload: sdkRequired<String>(json['payload'] as String?, 'payload'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'payload': payload,
-  };
+        'payload': payload,
+      };
 }

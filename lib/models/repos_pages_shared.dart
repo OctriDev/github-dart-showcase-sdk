@@ -6,11 +6,16 @@ part of 'repos_pages.dart';
 class PagesHttpsCertificate implements SdkJsonModel {
   final PagesHttpsCertificateState state;
   final String description;
+
   /// Array of the domain set and its alternate name (if it is configured)
   final List<String> domains;
   final String? expiresAt;
 
-  const PagesHttpsCertificate({required this.state, required this.description, required this.domains, this.expiresAt});
+  const PagesHttpsCertificate(
+      {required this.state,
+      required this.description,
+      required this.domains,
+      this.expiresAt});
 
   PagesHttpsCertificate Function({
     PagesHttpsCertificateState state,
@@ -24,30 +29,47 @@ class PagesHttpsCertificate implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? domains = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => PagesHttpsCertificate(
-    state: identical(state, sdkOmittedValue) ? this.state : state as PagesHttpsCertificateState,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    domains: identical(domains, sdkOmittedValue) ? this.domains : domains as List<String>,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      PagesHttpsCertificate(
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as PagesHttpsCertificateState,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        domains: identical(domains, sdkOmittedValue)
+            ? this.domains
+            : domains as List<String>,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory PagesHttpsCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesHttpsCertificate(
-    state: sdkRequired<PagesHttpsCertificateState>(
-      json['state'] != null ? PagesHttpsCertificateState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    domains: sdkRequired<List<String>>((json['domains'] as List?)?.map((e) => e as String).toList(), 'domains'),
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory PagesHttpsCertificate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PagesHttpsCertificate(
+            state: sdkRequired<PagesHttpsCertificateState>(
+              json['state'] != null
+                  ? PagesHttpsCertificateState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            domains: sdkRequired<List<String>>(
+                (json['domains'] as List?)?.map((e) => e as String).toList(),
+                'domains'),
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state.toJson(),
-    'description': description,
-    'domains': domains,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        'state': state.toJson(),
+        'description': description,
+        'domains': domains,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 class PagesSourceHash implements SdkJsonModel {
@@ -56,21 +78,27 @@ class PagesSourceHash implements SdkJsonModel {
 
   const PagesSourceHash({required this.branch, required this.path});
 
-  PagesSourceHash Function({String branch, String path}) get copyWith => _copyWith;
+  PagesSourceHash Function({String branch, String path}) get copyWith =>
+      _copyWith;
 
-  PagesSourceHash _copyWith({Object? branch = sdkOmittedValue, Object? path = sdkOmittedValue}) => PagesSourceHash(
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-  );
+  PagesSourceHash _copyWith(
+          {Object? branch = sdkOmittedValue, Object? path = sdkOmittedValue}) =>
+      PagesSourceHash(
+        branch:
+            identical(branch, sdkOmittedValue) ? this.branch : branch as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+      );
 
-  factory PagesSourceHash.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesSourceHash(
-    branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-  ), json);
+  factory PagesSourceHash.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PagesSourceHash(
+        branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'branch': branch,
-    'path': path,
-  };
+        'branch': branch,
+        'path': path,
+      };
 }

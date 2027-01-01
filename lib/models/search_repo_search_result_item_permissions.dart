@@ -32,29 +32,35 @@ class RepoSearchResultItemPermissions implements SdkJsonModel {
     Object? push = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
-  }) => RepoSearchResultItemPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-  );
+  }) =>
+      RepoSearchResultItemPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+      );
 
   factory RepoSearchResultItemPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepoSearchResultItemPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    maintain: json['maintain'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    triage: json['triage'] as bool?,
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-  ), json);
+      sdkKeepRawJson(
+          RepoSearchResultItemPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            maintain: json['maintain'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            triage: json['triage'] as bool?,
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    if (maintain case final value?) 'maintain': value,
-    'push': push,
-    if (triage case final value?) 'triage': value,
-    'pull': pull,
-  };
+        'admin': admin,
+        if (maintain case final value?) 'maintain': value,
+        'push': push,
+        if (triage case final value?) 'triage': value,
+        'pull': pull,
+      };
 }

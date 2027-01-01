@@ -7,6 +7,7 @@ class CommunityProfileFiles implements SdkJsonModel {
   /// Code of Conduct Simple
   final NullableCodeOfConductSimple? codeOfConduct;
   final NullableCommunityHealthFile? codeOfConductFile;
+
   /// License Simple
   final NullableLicenseSimple? license;
   final NullableCommunityHealthFile? contributing;
@@ -42,63 +43,90 @@ class CommunityProfileFiles implements SdkJsonModel {
     Object? readme = sdkOmittedValue,
     Object? issueTemplate = sdkOmittedValue,
     Object? pullRequestTemplate = sdkOmittedValue,
-  }) => CommunityProfileFiles(
-    codeOfConduct: identical(
-      codeOfConduct,
-      sdkOmittedValue,
-    ) ? this.codeOfConduct : codeOfConduct as NullableCodeOfConductSimple?,
-    codeOfConductFile: identical(
-      codeOfConductFile,
-      sdkOmittedValue,
-    ) ? this.codeOfConductFile : codeOfConductFile as NullableCommunityHealthFile?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as NullableLicenseSimple?,
-    contributing: identical(
-      contributing,
-      sdkOmittedValue,
-    ) ? this.contributing : contributing as NullableCommunityHealthFile?,
-    readme: identical(readme, sdkOmittedValue) ? this.readme : readme as NullableCommunityHealthFile?,
-    issueTemplate: identical(
-      issueTemplate,
-      sdkOmittedValue,
-    ) ? this.issueTemplate : issueTemplate as NullableCommunityHealthFile?,
-    pullRequestTemplate: identical(
-      pullRequestTemplate,
-      sdkOmittedValue,
-    ) ? this.pullRequestTemplate : pullRequestTemplate as NullableCommunityHealthFile?,
-  );
+  }) =>
+      CommunityProfileFiles(
+        codeOfConduct: identical(
+          codeOfConduct,
+          sdkOmittedValue,
+        )
+            ? this.codeOfConduct
+            : codeOfConduct as NullableCodeOfConductSimple?,
+        codeOfConductFile: identical(
+          codeOfConductFile,
+          sdkOmittedValue,
+        )
+            ? this.codeOfConductFile
+            : codeOfConductFile as NullableCommunityHealthFile?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as NullableLicenseSimple?,
+        contributing: identical(
+          contributing,
+          sdkOmittedValue,
+        )
+            ? this.contributing
+            : contributing as NullableCommunityHealthFile?,
+        readme: identical(readme, sdkOmittedValue)
+            ? this.readme
+            : readme as NullableCommunityHealthFile?,
+        issueTemplate: identical(
+          issueTemplate,
+          sdkOmittedValue,
+        )
+            ? this.issueTemplate
+            : issueTemplate as NullableCommunityHealthFile?,
+        pullRequestTemplate: identical(
+          pullRequestTemplate,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestTemplate
+            : pullRequestTemplate as NullableCommunityHealthFile?,
+      );
 
-  factory CommunityProfileFiles.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommunityProfileFiles(
-    codeOfConduct: json['code_of_conduct'] != null ? NullableCodeOfConductSimple.fromJson(
-      json['code_of_conduct'] as Map<String, dynamic>
-    ) : null,
-    codeOfConductFile: json['code_of_conduct_file'] != null ? NullableCommunityHealthFile.fromJson(
-      json['code_of_conduct_file'] as Map<String, dynamic>
-    ) : null,
-    license: json['license'] != null ? NullableLicenseSimple.fromJson(json['license'] as Map<String, dynamic>) : null,
-    contributing: json['contributing'] != null ? NullableCommunityHealthFile.fromJson(
-      json['contributing'] as Map<String, dynamic>
-    ) : null,
-    readme: json['readme'] != null
-      ? NullableCommunityHealthFile.fromJson(json['readme'] as Map<String, dynamic>)
-      : null,
-    issueTemplate: json['issue_template'] != null ? NullableCommunityHealthFile.fromJson(
-      json['issue_template'] as Map<String, dynamic>
-    ) : null,
-    pullRequestTemplate: json['pull_request_template'] != null ? NullableCommunityHealthFile.fromJson(
-      json['pull_request_template'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CommunityProfileFiles.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommunityProfileFiles(
+            codeOfConduct: json['code_of_conduct'] != null
+                ? NullableCodeOfConductSimple.fromJson(
+                    json['code_of_conduct'] as Map<String, dynamic>)
+                : null,
+            codeOfConductFile: json['code_of_conduct_file'] != null
+                ? NullableCommunityHealthFile.fromJson(
+                    json['code_of_conduct_file'] as Map<String, dynamic>)
+                : null,
+            license: json['license'] != null
+                ? NullableLicenseSimple.fromJson(
+                    json['license'] as Map<String, dynamic>)
+                : null,
+            contributing: json['contributing'] != null
+                ? NullableCommunityHealthFile.fromJson(
+                    json['contributing'] as Map<String, dynamic>)
+                : null,
+            readme: json['readme'] != null
+                ? NullableCommunityHealthFile.fromJson(
+                    json['readme'] as Map<String, dynamic>)
+                : null,
+            issueTemplate: json['issue_template'] != null
+                ? NullableCommunityHealthFile.fromJson(
+                    json['issue_template'] as Map<String, dynamic>)
+                : null,
+            pullRequestTemplate: json['pull_request_template'] != null
+                ? NullableCommunityHealthFile.fromJson(
+                    json['pull_request_template'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code_of_conduct': codeOfConduct?.toJson(),
-    'code_of_conduct_file': codeOfConductFile?.toJson(),
-    'license': license?.toJson(),
-    'contributing': contributing?.toJson(),
-    'readme': readme?.toJson(),
-    'issue_template': issueTemplate?.toJson(),
-    'pull_request_template': pullRequestTemplate?.toJson(),
-  };
+        'code_of_conduct': codeOfConduct?.toJson(),
+        'code_of_conduct_file': codeOfConductFile?.toJson(),
+        'license': license?.toJson(),
+        'contributing': contributing?.toJson(),
+        'readme': readme?.toJson(),
+        'issue_template': issueTemplate?.toJson(),
+        'pull_request_template': pullRequestTemplate?.toJson(),
+      };
 }
 
 /// Community Profile
@@ -135,37 +163,59 @@ class CommunityProfile implements SdkJsonModel {
     Object? files = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? contentReportsEnabled = sdkOmittedValue,
-  }) => CommunityProfile(
-    healthPercentage: identical(healthPercentage, sdkOmittedValue) ? this.healthPercentage : healthPercentage as int,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    documentation: identical(documentation, sdkOmittedValue) ? this.documentation : documentation as String?,
-    files: identical(files, sdkOmittedValue) ? this.files : files as CommunityProfileFiles,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    contentReportsEnabled: identical(
-      contentReportsEnabled,
-      sdkOmittedValue,
-    ) ? this.contentReportsEnabled : contentReportsEnabled as bool?,
-  );
+  }) =>
+      CommunityProfile(
+        healthPercentage: identical(healthPercentage, sdkOmittedValue)
+            ? this.healthPercentage
+            : healthPercentage as int,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        documentation: identical(documentation, sdkOmittedValue)
+            ? this.documentation
+            : documentation as String?,
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as CommunityProfileFiles,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        contentReportsEnabled: identical(
+          contentReportsEnabled,
+          sdkOmittedValue,
+        )
+            ? this.contentReportsEnabled
+            : contentReportsEnabled as bool?,
+      );
 
-  factory CommunityProfile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CommunityProfile(
-    healthPercentage: sdkRequired<int>((json['health_percentage'] as num?)?.toInt(), 'health_percentage'),
-    description: json['description'] as String?,
-    documentation: json['documentation'] as String?,
-    files: sdkRequired<CommunityProfileFiles>(
-      json['files'] != null ? CommunityProfileFiles.fromJson(json['files'] as Map<String, dynamic>) : null,
-      'files',
-    ),
-    updatedAt: json['updated_at'] as String?,
-    contentReportsEnabled: json['content_reports_enabled'] as bool?,
-  ), json);
+  factory CommunityProfile.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CommunityProfile(
+            healthPercentage: sdkRequired<int>(
+                (json['health_percentage'] as num?)?.toInt(),
+                'health_percentage'),
+            description: json['description'] as String?,
+            documentation: json['documentation'] as String?,
+            files: sdkRequired<CommunityProfileFiles>(
+              json['files'] != null
+                  ? CommunityProfileFiles.fromJson(
+                      json['files'] as Map<String, dynamic>)
+                  : null,
+              'files',
+            ),
+            updatedAt: json['updated_at'] as String?,
+            contentReportsEnabled: json['content_reports_enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'health_percentage': healthPercentage,
-    'description': description,
-    'documentation': documentation,
-    'files': files.toJson(),
-    'updated_at': updatedAt,
-    if (contentReportsEnabled case final value?) 'content_reports_enabled': value,
-  };
+        'health_percentage': healthPercentage,
+        'description': description,
+        'documentation': documentation,
+        'files': files.toJson(),
+        'updated_at': updatedAt,
+        if (contentReportsEnabled case final value?)
+          'content_reports_enabled': value,
+      };
 }

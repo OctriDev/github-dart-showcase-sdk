@@ -11,18 +11,22 @@ class ActionsPolicyLinksSelf implements SdkJsonModel {
 
   ActionsPolicyLinksSelf Function({String? href}) get copyWith => _copyWith;
 
-  ActionsPolicyLinksSelf _copyWith({Object? href = sdkOmittedValue}) => ActionsPolicyLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String?,
-  );
+  ActionsPolicyLinksSelf _copyWith({Object? href = sdkOmittedValue}) =>
+      ActionsPolicyLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String?,
+      );
 
-  factory ActionsPolicyLinksSelf.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsPolicyLinksSelf(
-    href: json['href'] as String?,
-  ), json);
+  factory ActionsPolicyLinksSelf.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyLinksSelf(
+            href: json['href'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (href case final value?) 'href': value,
-  };
+        if (href case final value?) 'href': value,
+      };
 }
 
 class ActionsPolicyLinksHtml implements SdkJsonModel {
@@ -33,18 +37,22 @@ class ActionsPolicyLinksHtml implements SdkJsonModel {
 
   ActionsPolicyLinksHtml Function({String? href}) get copyWith => _copyWith;
 
-  ActionsPolicyLinksHtml _copyWith({Object? href = sdkOmittedValue}) => ActionsPolicyLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String?,
-  );
+  ActionsPolicyLinksHtml _copyWith({Object? href = sdkOmittedValue}) =>
+      ActionsPolicyLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String?,
+      );
 
-  factory ActionsPolicyLinksHtml.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsPolicyLinksHtml(
-    href: json['href'] as String?,
-  ), json);
+  factory ActionsPolicyLinksHtml.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyLinksHtml(
+            href: json['href'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (href case final value?) 'href': value,
-  };
+        if (href case final value?) 'href': value,
+      };
 }
 
 class ActionsPolicyLinks implements SdkJsonModel {
@@ -53,44 +61,68 @@ class ActionsPolicyLinks implements SdkJsonModel {
 
   const ActionsPolicyLinks({this.self, this.html});
 
-  ActionsPolicyLinks Function({ActionsPolicyLinksSelf? self, ActionsPolicyLinksHtml? html}) get copyWith => _copyWith;
+  ActionsPolicyLinks Function(
+      {ActionsPolicyLinksSelf? self,
+      ActionsPolicyLinksHtml? html}) get copyWith => _copyWith;
 
-  ActionsPolicyLinks _copyWith({Object? self = sdkOmittedValue, Object? html = sdkOmittedValue}) => ActionsPolicyLinks(
-    self: identical(self, sdkOmittedValue) ? this.self : self as ActionsPolicyLinksSelf?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as ActionsPolicyLinksHtml?,
-  );
+  ActionsPolicyLinks _copyWith(
+          {Object? self = sdkOmittedValue, Object? html = sdkOmittedValue}) =>
+      ActionsPolicyLinks(
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as ActionsPolicyLinksSelf?,
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as ActionsPolicyLinksHtml?,
+      );
 
-  factory ActionsPolicyLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsPolicyLinks(
-    self: json['self'] != null ? ActionsPolicyLinksSelf.fromJson(json['self'] as Map<String, dynamic>) : null,
-    html: json['html'] != null ? ActionsPolicyLinksHtml.fromJson(json['html'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ActionsPolicyLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsPolicyLinks(
+            self: json['self'] != null
+                ? ActionsPolicyLinksSelf.fromJson(
+                    json['self'] as Map<String, dynamic>)
+                : null,
+            html: json['html'] != null
+                ? ActionsPolicyLinksHtml.fromJson(
+                    json['html'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (self case final value?) 'self': value.toJson(),
-    if (html case final value?) 'html': value.toJson(),
-  };
+        if (self case final value?) 'self': value.toJson(),
+        if (html case final value?) 'html': value.toJson(),
+      };
 }
 
 /// An Actions policy defines rules for workflow execution protection.
 class ActionsPolicy implements SdkJsonModel {
   /// The ID of the policy
   final int id;
+
   /// The name of the policy
   final String name;
+
   /// The target of the policy
   final ActionsPolicyTarget target;
+
   /// The type of the source of the policy
   final ActionsPolicySourceType sourceType;
+
   /// The name of the source
   final String source;
+
   /// The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
   /// view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
   final RepositoryRuleEnforcement enforcement;
+
   /// When workflow path targeting is available, detailed responses represent an omitted stored
   /// workflow condition as `workflow_path` with `include` set to `["~ALL"]` and `exclude` set to `[]`.
   /// When workflow path targeting is unavailable, an omitted stored condition remains omitted.
   final ActionsPolicyConditions? conditions;
+
   /// An array of rules within the policy
   final List<ActionsRule>? rules;
   final String? nodeId;
@@ -141,58 +173,95 @@ class ActionsPolicy implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ActionsPolicy(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    target: identical(target, sdkOmittedValue) ? this.target : target as ActionsPolicyTarget,
-    sourceType: identical(sourceType, sdkOmittedValue) ? this.sourceType : sourceType as ActionsPolicySourceType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as RepositoryRuleEnforcement,
-    conditions: identical(conditions, sdkOmittedValue) ? this.conditions : conditions as ActionsPolicyConditions?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<ActionsRule>?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ActionsPolicyLinks?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      ActionsPolicy(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as ActionsPolicyTarget,
+        sourceType: identical(sourceType, sdkOmittedValue)
+            ? this.sourceType
+            : sourceType as ActionsPolicySourceType,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as RepositoryRuleEnforcement,
+        conditions: identical(conditions, sdkOmittedValue)
+            ? this.conditions
+            : conditions as ActionsPolicyConditions?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<ActionsRule>?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ActionsPolicyLinks?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory ActionsPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsPolicy(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    target: sdkRequired<ActionsPolicyTarget>(
-      json['target'] != null ? ActionsPolicyTarget.fromJson(json['target'] as String) : null,
-      'target',
-    ),
-    sourceType: sdkRequired<ActionsPolicySourceType>(
-      json['source_type'] != null ? ActionsPolicySourceType.fromJson(json['source_type'] as String) : null,
-      'source_type',
-    ),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    enforcement: sdkRequired<RepositoryRuleEnforcement>(
-      json['enforcement'] != null ? RepositoryRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-      'enforcement',
-    ),
-    conditions: json['conditions'] != null ? ActionsPolicyConditions.fromJson(json['conditions']) : null,
-    rules: (json['rules'] as List?)?.map((e) => ActionsRule.fromJson(e)).toList(),
-    nodeId: json['node_id'] as String?,
-    links: json['_links'] != null ? ActionsPolicyLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory ActionsPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ActionsPolicy(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        target: sdkRequired<ActionsPolicyTarget>(
+          json['target'] != null
+              ? ActionsPolicyTarget.fromJson(json['target'] as String)
+              : null,
+          'target',
+        ),
+        sourceType: sdkRequired<ActionsPolicySourceType>(
+          json['source_type'] != null
+              ? ActionsPolicySourceType.fromJson(json['source_type'] as String)
+              : null,
+          'source_type',
+        ),
+        source: sdkRequired<String>(json['source'] as String?, 'source'),
+        enforcement: sdkRequired<RepositoryRuleEnforcement>(
+          json['enforcement'] != null
+              ? RepositoryRuleEnforcement.fromJson(
+                  json['enforcement'] as String)
+              : null,
+          'enforcement',
+        ),
+        conditions: json['conditions'] != null
+            ? ActionsPolicyConditions.fromJson(json['conditions'])
+            : null,
+        rules: (json['rules'] as List?)
+            ?.map((e) => ActionsRule.fromJson(e))
+            .toList(),
+        nodeId: json['node_id'] as String?,
+        links: json['_links'] != null
+            ? ActionsPolicyLinks.fromJson(
+                json['_links'] as Map<String, dynamic>)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'target': target.toJson(),
-    'source_type': sourceType.toJson(),
-    'source': source,
-    'enforcement': enforcement.toJson(),
-    if (conditions case final value?) 'conditions': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-    if (nodeId case final value?) 'node_id': value,
-    if (links case final value?) '_links': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'name': name,
+        'target': target.toJson(),
+        'source_type': sourceType.toJson(),
+        'source': source,
+        'enforcement': enforcement.toJson(),
+        if (conditions case final value?) 'conditions': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+        if (nodeId case final value?) 'node_id': value,
+        if (links case final value?) '_links': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

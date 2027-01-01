@@ -8,10 +8,13 @@ class OrgsReviewPatGrantRequestsInBulkRequestBody implements SdkJsonModel {
   /// Unique identifiers of the requests for access via fine-grained personal access token. Must be formed of between 1
   /// and 100 `pat_request_id` values.
   final List<int>? patRequestIds;
+
   /// Action to apply to the requests.
   final OrgsReviewPatGrantRequestsInBulkRequestBodyAction action;
+
   /// Reason for approving or denying the requests. Max 1024 characters.
   final String? reason;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -32,46 +35,63 @@ class OrgsReviewPatGrantRequestsInBulkRequestBody implements SdkJsonModel {
     Object? patRequestIds = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => OrgsReviewPatGrantRequestsInBulkRequestBody(
-    patRequestIds: identical(patRequestIds, sdkOmittedValue) ? this.patRequestIds : patRequestIds as List<int>?,
-    action: identical(
-      action,
-      sdkOmittedValue,
-    ) ? this.action : action as OrgsReviewPatGrantRequestsInBulkRequestBodyAction,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    clear: clear,
-  );
+  }) =>
+      OrgsReviewPatGrantRequestsInBulkRequestBody(
+        patRequestIds: identical(patRequestIds, sdkOmittedValue)
+            ? this.patRequestIds
+            : patRequestIds as List<int>?,
+        action: identical(
+          action,
+          sdkOmittedValue,
+        )
+            ? this.action
+            : action as OrgsReviewPatGrantRequestsInBulkRequestBodyAction,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        clear: clear,
+      );
 
-  factory OrgsReviewPatGrantRequestsInBulkRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsReviewPatGrantRequestsInBulkRequestBody(
-    patRequestIds: (json['pat_request_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    action: sdkRequired<OrgsReviewPatGrantRequestsInBulkRequestBodyAction>(
-      json['action'] != null
-        ? OrgsReviewPatGrantRequestsInBulkRequestBodyAction.fromJson(json['action'] as String)
-        : null,
-      'action',
-    ),
-    reason: json['reason'] as String?,
-  ), json);
+  factory OrgsReviewPatGrantRequestsInBulkRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsReviewPatGrantRequestsInBulkRequestBody(
+            patRequestIds: (json['pat_request_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            action:
+                sdkRequired<OrgsReviewPatGrantRequestsInBulkRequestBodyAction>(
+              json['action'] != null
+                  ? OrgsReviewPatGrantRequestsInBulkRequestBodyAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reason'}),
-    if (patRequestIds case final value?) 'pat_request_ids': value,
-    'action': action.toJson(),
-    if (reason case final value?) 'reason': value,
-  };
+        ...sdkClearedFields(clear, const {'reason'}),
+        if (patRequestIds case final value?) 'pat_request_ids': value,
+        'action': action.toJson(),
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 class OrgsReviewPatGrantRequestRequestBody implements SdkJsonModel {
   /// Action to apply to the request.
   final OrgsReviewPatGrantRequestRequestBodyAction action;
+
   /// Reason for approving or denying the request. Max 1024 characters.
   final String? reason;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const OrgsReviewPatGrantRequestRequestBody({required this.action, this.reason, this.clear = const {}});
+  const OrgsReviewPatGrantRequestRequestBody(
+      {required this.action, this.reason, this.clear = const {}});
 
   OrgsReviewPatGrantRequestRequestBody Function({
     OrgsReviewPatGrantRequestRequestBodyAction action,
@@ -81,36 +101,49 @@ class OrgsReviewPatGrantRequestRequestBody implements SdkJsonModel {
   OrgsReviewPatGrantRequestRequestBody _copyWith({
     Object? action = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => OrgsReviewPatGrantRequestRequestBody(
-    action: identical(action, sdkOmittedValue) ? this.action : action as OrgsReviewPatGrantRequestRequestBodyAction,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    clear: clear,
-  );
+  }) =>
+      OrgsReviewPatGrantRequestRequestBody(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as OrgsReviewPatGrantRequestRequestBodyAction,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        clear: clear,
+      );
 
-  factory OrgsReviewPatGrantRequestRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsReviewPatGrantRequestRequestBody(
-    action: sdkRequired<OrgsReviewPatGrantRequestRequestBodyAction>(
-      json['action'] != null ? OrgsReviewPatGrantRequestRequestBodyAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    reason: json['reason'] as String?,
-  ), json);
+  factory OrgsReviewPatGrantRequestRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsReviewPatGrantRequestRequestBody(
+            action: sdkRequired<OrgsReviewPatGrantRequestRequestBodyAction>(
+              json['action'] != null
+                  ? OrgsReviewPatGrantRequestRequestBodyAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'reason'}),
-    'action': action.toJson(),
-    if (reason case final value?) 'reason': value,
-  };
+        ...sdkClearedFields(clear, const {'reason'}),
+        'action': action.toJson(),
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 class OrgsUpdatePatAccessesRequestBody implements SdkJsonModel {
   /// Action to apply to the fine-grained personal access token.
   final OrgsUpdatePatAccessesRequestBodyAction action;
+
   /// The IDs of the fine-grained personal access tokens.
   final List<int> patIds;
 
-  const OrgsUpdatePatAccessesRequestBody({required this.action, required this.patIds});
+  const OrgsUpdatePatAccessesRequestBody(
+      {required this.action, required this.patIds});
 
   OrgsUpdatePatAccessesRequestBody Function({
     OrgsUpdatePatAccessesRequestBodyAction action,
@@ -120,25 +153,40 @@ class OrgsUpdatePatAccessesRequestBody implements SdkJsonModel {
   OrgsUpdatePatAccessesRequestBody _copyWith({
     Object? action = sdkOmittedValue,
     Object? patIds = sdkOmittedValue,
-  }) => OrgsUpdatePatAccessesRequestBody(
-    action: identical(action, sdkOmittedValue) ? this.action : action as OrgsUpdatePatAccessesRequestBodyAction,
-    patIds: identical(patIds, sdkOmittedValue) ? this.patIds : patIds as List<int>,
-  );
+  }) =>
+      OrgsUpdatePatAccessesRequestBody(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as OrgsUpdatePatAccessesRequestBodyAction,
+        patIds: identical(patIds, sdkOmittedValue)
+            ? this.patIds
+            : patIds as List<int>,
+      );
 
-  factory OrgsUpdatePatAccessesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsUpdatePatAccessesRequestBody(
-    action: sdkRequired<OrgsUpdatePatAccessesRequestBodyAction>(
-      json['action'] != null ? OrgsUpdatePatAccessesRequestBodyAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    patIds: sdkRequired<List<int>>((json['pat_ids'] as List?)?.map((e) => (e as num).toInt()).toList(), 'pat_ids'),
-  ), json);
+  factory OrgsUpdatePatAccessesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsUpdatePatAccessesRequestBody(
+            action: sdkRequired<OrgsUpdatePatAccessesRequestBodyAction>(
+              json['action'] != null
+                  ? OrgsUpdatePatAccessesRequestBodyAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            patIds: sdkRequired<List<int>>(
+                (json['pat_ids'] as List?)
+                    ?.map((e) => (e as num).toInt())
+                    .toList(),
+                'pat_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'pat_ids': patIds,
-  };
+        'action': action.toJson(),
+        'pat_ids': patIds,
+      };
 }
 
 class OrgsUpdatePatAccessRequestBody implements SdkJsonModel {
@@ -147,31 +195,43 @@ class OrgsUpdatePatAccessRequestBody implements SdkJsonModel {
 
   const OrgsUpdatePatAccessRequestBody({required this.action});
 
-  OrgsUpdatePatAccessRequestBody Function({OrgsUpdatePatAccessRequestBodyAction action}) get copyWith => _copyWith;
+  OrgsUpdatePatAccessRequestBody Function(
+      {OrgsUpdatePatAccessRequestBodyAction action}) get copyWith => _copyWith;
 
-  OrgsUpdatePatAccessRequestBody _copyWith({Object? action = sdkOmittedValue}) => OrgsUpdatePatAccessRequestBody(
-    action: identical(action, sdkOmittedValue) ? this.action : action as OrgsUpdatePatAccessRequestBodyAction,
-  );
+  OrgsUpdatePatAccessRequestBody _copyWith(
+          {Object? action = sdkOmittedValue}) =>
+      OrgsUpdatePatAccessRequestBody(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as OrgsUpdatePatAccessRequestBodyAction,
+      );
 
   factory OrgsUpdatePatAccessRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsUpdatePatAccessRequestBody(
-    action: sdkRequired<OrgsUpdatePatAccessRequestBodyAction>(
-      json['action'] != null ? OrgsUpdatePatAccessRequestBodyAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          OrgsUpdatePatAccessRequestBody(
+            action: sdkRequired<OrgsUpdatePatAccessRequestBodyAction>(
+              json['action'] != null
+                  ? OrgsUpdatePatAccessRequestBodyAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-  };
+        'action': action.toJson(),
+      };
 }
 
-class OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody implements SdkJsonModel {
+class OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody
+    implements SdkJsonModel {
   /// The unique identifier of the GitHub App installation to register for managing external custom properties. When
   /// authenticating as a GitHub App installation, this defaults to the authenticated installation and can be omitted.
   /// It is required for all other callers (users and fine-grained personal access tokens).
   final int? installationId;
+
   /// The display name for this app installation's external custom properties in the organization. Must be 1 to 15
   /// characters and contain only letters and numbers. Capitalization is preserved as entered. This can't be changed
   /// after the app installation is registered.
@@ -182,35 +242,48 @@ class OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBo
     required this.displayName,
   });
 
-  OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody Function({
+  OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody
+      Function({
     int? installationId,
     String displayName,
   }) get copyWith => _copyWith;
 
-  OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody _copyWith({
+  OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody
+      _copyWith({
     Object? installationId = sdkOmittedValue,
     Object? displayName = sdkOmittedValue,
-  }) => OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody(
-    installationId: identical(installationId, sdkOmittedValue) ? this.installationId : installationId as int?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-  );
+  }) =>
+          OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody(
+            installationId: identical(installationId, sdkOmittedValue)
+                ? this.installationId
+                : installationId as int?,
+            displayName: identical(displayName, sdkOmittedValue)
+                ? this.displayName
+                : displayName as String,
+          );
 
-  factory OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody(
-    installationId: (json['installation_id'] as num?)?.toInt(),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-  ), json);
+  factory OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestBody(
+            installationId: (json['installation_id'] as num?)?.toInt(),
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (installationId case final value?) 'installation_id': value,
-    'display_name': displayName,
-  };
+        if (installationId case final value?) 'installation_id': value,
+        'display_name': displayName,
+      };
 }
 
-class OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody implements SdkJsonModel {
+class OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+    implements SdkJsonModel {
   /// The names of repositories that the external custom property values will be applied to.
   final List<String> repositoryNames;
+
   /// List of external custom property names and associated values to apply to the repositories.
   final List<CustomPropertyValue> properties;
 
@@ -219,111 +292,145 @@ class OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody 
     required this.properties,
   });
 
-  OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody Function({
+  OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+      Function({
     List<String> repositoryNames,
     List<CustomPropertyValue> properties,
   }) get copyWith => _copyWith;
 
-  OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody _copyWith({
+  OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+      _copyWith({
     Object? repositoryNames = sdkOmittedValue,
     Object? properties = sdkOmittedValue,
-  }) => OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
-    repositoryNames: identical(
-      repositoryNames,
-      sdkOmittedValue,
-    ) ? this.repositoryNames : repositoryNames as List<String>,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as List<CustomPropertyValue>,
-  );
+  }) =>
+          OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
+            repositoryNames: identical(
+              repositoryNames,
+              sdkOmittedValue,
+            )
+                ? this.repositoryNames
+                : repositoryNames as List<String>,
+            properties: identical(properties, sdkOmittedValue)
+                ? this.properties
+                : properties as List<CustomPropertyValue>,
+          );
 
-  factory OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
-    repositoryNames: sdkRequired<List<String>>(
-      (json['repository_names'] as List?)?.map((e) => e as String).toList(),
-      'repository_names',
-    ),
-    properties: sdkRequired<List<CustomPropertyValue>>(
-      (json['properties'] as List?)?.map((e) => CustomPropertyValue.fromJson(e as Map<String, dynamic>)).toList(),
-      'properties',
-    ),
-  ), json);
+  factory OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
+            repositoryNames: sdkRequired<List<String>>(
+              (json['repository_names'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'repository_names',
+            ),
+            properties: sdkRequired<List<CustomPropertyValue>>(
+              (json['properties'] as List?)
+                  ?.map((e) =>
+                      CustomPropertyValue.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'properties',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_names': repositoryNames,
-    'properties': properties.map((item) => item.toJson()).toList(),
-  };
+        'repository_names': repositoryNames,
+        'properties': properties.map((item) => item.toJson()).toList(),
+      };
 }
 
-class OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody implements SdkJsonModel {
+class OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody
+    implements SdkJsonModel {
   /// The names of repositories and the values that the named external custom property will be set to.
   final List<RepositoryExternalPropertyPayload> repositoryValues;
 
   const OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
-    {required this.repositoryValues}
-  );
+      {required this.repositoryValues});
 
-  OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody Function({
-    List<RepositoryExternalPropertyPayload> repositoryValues
-  }) get copyWith => _copyWith;
+  OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody
+          Function({List<RepositoryExternalPropertyPayload> repositoryValues})
+      get copyWith => _copyWith;
 
-  OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody _copyWith({
-    Object? repositoryValues = sdkOmittedValue
-  }) => OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
-    repositoryValues: identical(
-      repositoryValues,
-      sdkOmittedValue,
-    ) ? this.repositoryValues : repositoryValues as List<RepositoryExternalPropertyPayload>,
-  );
+  OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody
+      _copyWith({Object? repositoryValues = sdkOmittedValue}) =>
+          OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
+            repositoryValues: identical(
+              repositoryValues,
+              sdkOmittedValue,
+            )
+                ? this.repositoryValues
+                : repositoryValues as List<RepositoryExternalPropertyPayload>,
+          );
 
-  factory OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
-    repositoryValues: sdkRequired<List<RepositoryExternalPropertyPayload>>(
-      (json['repository_values'] as List?)?.map(
-        (e) => RepositoryExternalPropertyPayload.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'repository_values',
-    ),
-  ), json);
+  factory OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
+            repositoryValues:
+                sdkRequired<List<RepositoryExternalPropertyPayload>>(
+              (json['repository_values'] as List?)
+                  ?.map((e) => RepositoryExternalPropertyPayload.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'repository_values',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_values': repositoryValues.map((item) => item.toJson()).toList(),
-  };
+        'repository_values':
+            repositoryValues.map((item) => item.toJson()).toList(),
+      };
 }
 
-class OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody implements SdkJsonModel {
+class OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody
+    implements SdkJsonModel {
   /// The array of custom properties to create or update.
   final List<CustomProperty> properties;
 
-  const OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody({required this.properties});
+  const OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(
+      {required this.properties});
 
-  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody Function(
-    {List<CustomProperty> properties}
-  ) get copyWith => _copyWith;
+  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody
+      Function({List<CustomProperty> properties}) get copyWith => _copyWith;
 
-  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody _copyWith(
-    {Object? properties = sdkOmittedValue}
-  ) => OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as List<CustomProperty>,
-  );
+  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody
+      _copyWith({Object? properties = sdkOmittedValue}) =>
+          OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(
+            properties: identical(properties, sdkOmittedValue)
+                ? this.properties
+                : properties as List<CustomProperty>,
+          );
 
-  factory OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(
-    properties: sdkRequired<List<CustomProperty>>(
-      (json['properties'] as List?)?.map((e) => CustomProperty.fromJson(e as Map<String, dynamic>)).toList(),
-      'properties',
-    ),
-  ), json);
+  factory OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(
+            properties: sdkRequired<List<CustomProperty>>(
+              (json['properties'] as List?)
+                  ?.map(
+                      (e) => CustomProperty.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'properties',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'properties': properties.map((item) => item.toJson()).toList(),
-  };
+        'properties': properties.map((item) => item.toJson()).toList(),
+      };
 }
 
-class OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody implements SdkJsonModel {
+class OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+    implements SdkJsonModel {
   /// The names of repositories that the custom property values will be applied to.
   final List<String> repositoryNames;
+
   /// List of custom property names and associated values to apply to the repositories.
   final List<CustomPropertyValue> properties;
 
@@ -332,44 +439,61 @@ class OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody im
     required this.properties,
   });
 
-  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody Function({
+  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+      Function({
     List<String> repositoryNames,
     List<CustomPropertyValue> properties,
   }) get copyWith => _copyWith;
 
-  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody _copyWith({
+  OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
+      _copyWith({
     Object? repositoryNames = sdkOmittedValue,
     Object? properties = sdkOmittedValue,
-  }) => OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
-    repositoryNames: identical(
-      repositoryNames,
-      sdkOmittedValue,
-    ) ? this.repositoryNames : repositoryNames as List<String>,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as List<CustomPropertyValue>,
-  );
+  }) =>
+          OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
+            repositoryNames: identical(
+              repositoryNames,
+              sdkOmittedValue,
+            )
+                ? this.repositoryNames
+                : repositoryNames as List<String>,
+            properties: identical(properties, sdkOmittedValue)
+                ? this.properties
+                : properties as List<CustomPropertyValue>,
+          );
 
-  factory OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
-    repositoryNames: sdkRequired<List<String>>(
-      (json['repository_names'] as List?)?.map((e) => e as String).toList(),
-      'repository_names',
-    ),
-    properties: sdkRequired<List<CustomPropertyValue>>(
-      (json['properties'] as List?)?.map((e) => CustomPropertyValue.fromJson(e as Map<String, dynamic>)).toList(),
-      'properties',
-    ),
-  ), json);
+  factory OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody(
+            repositoryNames: sdkRequired<List<String>>(
+              (json['repository_names'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'repository_names',
+            ),
+            properties: sdkRequired<List<CustomPropertyValue>>(
+              (json['properties'] as List?)
+                  ?.map((e) =>
+                      CustomPropertyValue.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'properties',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_names': repositoryNames,
-    'properties': properties.map((item) => item.toJson()).toList(),
-  };
+        'repository_names': repositoryNames,
+        'properties': properties.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OrgsSetImmutableReleasesSettingsRequestBody implements SdkJsonModel {
   /// The policy that controls how immutable releases are enforced in the organization.
-  final OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories enforcedRepositories;
+  final OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories
+      enforcedRepositories;
+
   /// An array of repository ids for which immutable releases enforcement should be applied. You can only provide a list
   /// of repository ids when the `enforced_repositories` is set to `selected`. You can add and remove individual
   /// repositories using the [Enable a selected repository for immutable releases in an
@@ -379,43 +503,57 @@ class OrgsSetImmutableReleasesSettingsRequestBody implements SdkJsonModel {
   /// endpoints.
   final List<int>? selectedRepositoryIds;
 
-  const OrgsSetImmutableReleasesSettingsRequestBody({required this.enforcedRepositories, this.selectedRepositoryIds});
+  const OrgsSetImmutableReleasesSettingsRequestBody(
+      {required this.enforcedRepositories, this.selectedRepositoryIds});
 
   OrgsSetImmutableReleasesSettingsRequestBody Function({
-    OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories enforcedRepositories,
+    OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories
+        enforcedRepositories,
     List<int>? selectedRepositoryIds,
   }) get copyWith => _copyWith;
 
   OrgsSetImmutableReleasesSettingsRequestBody _copyWith({
     Object? enforcedRepositories = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => OrgsSetImmutableReleasesSettingsRequestBody(
-    enforcedRepositories: identical(
-      enforcedRepositories,
-      sdkOmittedValue,
-    )
-      ? this.enforcedRepositories
-      : enforcedRepositories as OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoryIds : selectedRepositoryIds as List<int>?,
-  );
+  }) =>
+      OrgsSetImmutableReleasesSettingsRequestBody(
+        enforcedRepositories: identical(
+          enforcedRepositories,
+          sdkOmittedValue,
+        )
+            ? this.enforcedRepositories
+            : enforcedRepositories
+                as OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<int>?,
+      );
 
-  factory OrgsSetImmutableReleasesSettingsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsSetImmutableReleasesSettingsRequestBody(
-    enforcedRepositories: sdkRequired<OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories>(
-      json['enforced_repositories'] != null
-        ? OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories.fromJson(json['enforced_repositories'] as String)
-        : null,
-      'enforced_repositories',
-    ),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory OrgsSetImmutableReleasesSettingsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsSetImmutableReleasesSettingsRequestBody(
+            enforcedRepositories: sdkRequired<
+                OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories>(
+              json['enforced_repositories'] != null
+                  ? OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories
+                      .fromJson(json['enforced_repositories'] as String)
+                  : null,
+              'enforced_repositories',
+            ),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enforced_repositories': enforcedRepositories.toJson(),
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value,
-  };
+        'enforced_repositories': enforcedRepositories.toJson(),
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids': value,
+      };
 }

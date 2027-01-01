@@ -3,7 +3,8 @@
 
 part of 'webhook_package_updated.dart';
 
-class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor implements SdkJsonModel {
+class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor
+    implements SdkJsonModel {
   final String? avatarUrl;
   final bool? deleted;
   final String? email;
@@ -100,99 +101,141 @@ class WebhookPackageUpdatedPackagePackageVersionReleaseAuthor implements SdkJson
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackagePackageVersionReleaseAuthor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookPackageUpdatedPackagePackageVersionReleaseAuthor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookPackageUpdatedPackagePackageVersionReleaseAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackagePackageVersionReleaseAuthor(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookPackageUpdatedPackagePackageVersionReleaseAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackagePackageVersionReleaseAuthor(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType
+                    .fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
-class WebhookPackageUpdatedPackagePackageVersionRelease implements SdkJsonModel {
+class WebhookPackageUpdatedPackagePackageVersionRelease
+    implements SdkJsonModel {
   final WebhookPackageUpdatedPackagePackageVersionReleaseAuthor? author;
   final String createdAt;
   final bool draft;
@@ -245,81 +288,116 @@ class WebhookPackageUpdatedPackagePackageVersionRelease implements SdkJsonModel 
     Object? tagName = sdkOmittedValue,
     Object? targetCommitish = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackagePackageVersionRelease(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookPackageUpdatedPackagePackageVersionReleaseAuthor?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookPackageUpdatedPackagePackageVersionRelease(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author
+                as WebhookPackageUpdatedPackagePackageVersionReleaseAuthor?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookPackageUpdatedPackagePackageVersionRelease.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackagePackageVersionRelease(
-    author: json['author'] != null
-      ? WebhookPackageUpdatedPackagePackageVersionReleaseAuthor.fromJson(json['author'] as Map<String, dynamic>)
-      : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    prerelease: sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
-    publishedAt: sdkRequired<String>(json['published_at'] as String?, 'published_at'),
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookPackageUpdatedPackagePackageVersionRelease.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackagePackageVersionRelease(
+            author: json['author'] != null
+                ? WebhookPackageUpdatedPackagePackageVersionReleaseAuthor
+                    .fromJson(json['author'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            prerelease:
+                sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
+            publishedAt: sdkRequired<String>(
+                json['published_at'] as String?, 'published_at'),
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author?.toJson(),
-    'created_at': createdAt,
-    'draft': draft,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'prerelease': prerelease,
-    'published_at': publishedAt,
-    'tag_name': tagName,
-    'target_commitish': targetCommitish,
-    'url': url,
-  };
+        'author': author?.toJson(),
+        'created_at': createdAt,
+        'draft': draft,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'prerelease': prerelease,
+        'published_at': publishedAt,
+        'tag_name': tagName,
+        'target_commitish': targetCommitish,
+        'url': url,
+      };
 }
 
-class WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem implements SdkJsonModel {
+class WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem
+    implements SdkJsonModel {
   final List<String>? tags;
 
-  const WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem({this.tags});
+  const WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
+      {this.tags});
 
-  WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem Function({List<String>? tags}) get copyWith => _copyWith;
+  WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem Function(
+      {List<String>? tags}) get copyWith => _copyWith;
 
   WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem _copyWith(
-    {Object? tags = sdkOmittedValue}
-  ) => WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+          {Object? tags = sdkOmittedValue}) =>
+      WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem(
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tags case final value?) 'tags': value,
-  };
+        if (tags case final value?) 'tags': value,
+      };
 }
 
-class WebhookPackageUpdatedPackagePackageVersionPackageFilesItem implements SdkJsonModel {
+class WebhookPackageUpdatedPackagePackageVersionPackageFilesItem
+    implements SdkJsonModel {
   final String contentType;
   final String createdAt;
   final String downloadUrl;
@@ -372,47 +450,64 @@ class WebhookPackageUpdatedPackagePackageVersionPackageFilesItem implements SdkJ
     Object? size = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookPackageUpdatedPackagePackageVersionPackageFilesItem(
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    md5: identical(md5, sdkOmittedValue) ? this.md5 : md5 as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sha1: identical(sha1, sdkOmittedValue) ? this.sha1 : sha1 as String?,
-    sha256: identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      WebhookPackageUpdatedPackagePackageVersionPackageFilesItem(
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        md5: identical(md5, sdkOmittedValue) ? this.md5 : md5 as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sha1: identical(sha1, sdkOmittedValue) ? this.sha1 : sha1 as String?,
+        sha256:
+            identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory WebhookPackageUpdatedPackagePackageVersionPackageFilesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPackageUpdatedPackagePackageVersionPackageFilesItem(
-    contentType: sdkRequired<String>(json['content_type'] as String?, 'content_type'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    downloadUrl: sdkRequired<String>(json['download_url'] as String?, 'download_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    md5: json['md5'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sha1: json['sha1'] as String?,
-    sha256: sdkRequired<String>(json['sha256'] as String?, 'sha256'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory WebhookPackageUpdatedPackagePackageVersionPackageFilesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPackageUpdatedPackagePackageVersionPackageFilesItem(
+            contentType: sdkRequired<String>(
+                json['content_type'] as String?, 'content_type'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            downloadUrl: sdkRequired<String>(
+                json['download_url'] as String?, 'download_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            md5: json['md5'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            sha1: json['sha1'] as String?,
+            sha256: sdkRequired<String>(json['sha256'] as String?, 'sha256'),
+            size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content_type': contentType,
-    'created_at': createdAt,
-    'download_url': downloadUrl,
-    'id': id,
-    'md5': md5,
-    'name': name,
-    'sha1': sha1,
-    'sha256': sha256,
-    'size': size,
-    'state': state,
-    'updated_at': updatedAt,
-  };
+        'content_type': contentType,
+        'created_at': createdAt,
+        'download_url': downloadUrl,
+        'id': id,
+        'md5': md5,
+        'name': name,
+        'sha1': sha1,
+        'sha256': sha256,
+        'size': size,
+        'state': state,
+        'updated_at': updatedAt,
+      };
 }

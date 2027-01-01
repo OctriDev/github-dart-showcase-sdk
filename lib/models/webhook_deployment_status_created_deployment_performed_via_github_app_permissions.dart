@@ -4,41 +4,76 @@
 part of 'webhook_deployment_status_created.dart';
 
 /// The set of permissions for the GitHub app
-class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions implements SdkJsonModel {
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions? actions;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration? administration;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks? checks;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences? contentReferences;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents? contents;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments? deployments;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions? discussions;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails? emails;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments? environments;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues? issues;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys? keys;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers? members;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata? metadata;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration? organizationAdministration;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks? organizationHooks;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages? organizationPackages;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan? organizationPlan;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects? organizationProjects;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets? organizationSecrets;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking? organizationUserBlocking;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages? packages;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages? pages;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests? pullRequests;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks? repositoryHooks;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects? repositoryProjects;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts? secretScanningAlerts;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets? secrets;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents? securityEvents;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert? securityScanningAlert;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile? singleFile;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses? statuses;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows? workflows;
+class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions
+    implements SdkJsonModel {
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions?
+      actions;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration?
+      administration;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks?
+      checks;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences?
+      contentReferences;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents?
+      contents;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments?
+      deployments;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions?
+      discussions;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails?
+      emails;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments?
+      environments;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues?
+      issues;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys?
+      keys;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers?
+      members;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata?
+      metadata;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration?
+      organizationAdministration;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks?
+      organizationHooks;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages?
+      organizationPackages;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan?
+      organizationPlan;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects?
+      organizationProjects;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets?
+      organizationSecrets;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
+      organizationSelfHostedRunners;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking?
+      organizationUserBlocking;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages?
+      packages;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages?
+      pages;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests?
+      pullRequests;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks?
+      repositoryHooks;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects?
+      repositoryProjects;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts?
+      secretScanningAlerts;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets?
+      secrets;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents?
+      securityEvents;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert?
+      securityScanningAlert;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile?
+      singleFile;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses?
+      statuses;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts?
+      vulnerabilityAlerts;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows?
+      workflows;
 
   const WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions({
     this.actions,
@@ -77,44 +112,80 @@ class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions i
     this.workflows,
   });
 
-  WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions Function({
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions? actions,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration? administration,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks? checks,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences? contentReferences,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents? contents,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments? deployments,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions? discussions,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails? emails,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments? environments,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues? issues,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys? keys,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers? members,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata? metadata,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration? organizationAdministration,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks? organizationHooks,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages? organizationPackages,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan? organizationPlan,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects? organizationProjects,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets? organizationSecrets,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? organizationSelfHostedRunners,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking? organizationUserBlocking,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages? packages,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages? pages,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests? pullRequests,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks? repositoryHooks,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects? repositoryProjects,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts? secretScanningAlerts,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets? secrets,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents? securityEvents,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert? securityScanningAlert,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile? singleFile,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses? statuses,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts? vulnerabilityAlerts,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows? workflows,
+  WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions
+      Function({
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions?
+        actions,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration?
+        administration,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks?
+        checks,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences?
+        contentReferences,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents?
+        contents,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments?
+        deployments,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions?
+        discussions,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails?
+        emails,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments?
+        environments,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues?
+        issues,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys?
+        keys,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers?
+        members,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata?
+        metadata,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration?
+        organizationAdministration,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks?
+        organizationHooks,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages?
+        organizationPackages,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan?
+        organizationPlan,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects?
+        organizationProjects,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets?
+        organizationSecrets,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
+        organizationSelfHostedRunners,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking?
+        organizationUserBlocking,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages?
+        packages,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages?
+        pages,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests?
+        pullRequests,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks?
+        repositoryHooks,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects?
+        repositoryProjects,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts?
+        secretScanningAlerts,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets?
+        secrets,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents?
+        securityEvents,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert?
+        securityScanningAlert,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile?
+        singleFile,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses?
+        statuses,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts?
+        vulnerabilityAlerts,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows?
+        workflows,
   }) get copyWith => _copyWith;
 
-  WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions _copyWith({
+  WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions
+      _copyWith({
     Object? actions = sdkOmittedValue,
     Object? administration = sdkOmittedValue,
     Object? checks = sdkOmittedValue,
@@ -149,352 +220,473 @@ class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions i
     Object? statuses = sdkOmittedValue,
     Object? vulnerabilityAlerts = sdkOmittedValue,
     Object? workflows = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions(
-    actions: identical(
-      actions,
-      sdkOmittedValue,
-    ) ? this.actions : actions as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions?,
-    administration: identical(
-      administration,
-      sdkOmittedValue,
-    )
-      ? this.administration
-      : administration as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration?,
-    checks: identical(
-      checks,
-      sdkOmittedValue,
-    ) ? this.checks : checks as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks?,
-    contentReferences: identical(
-      contentReferences,
-      sdkOmittedValue,
-    )
-      ? this.contentReferences
-      : contentReferences as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences?,
-    contents: identical(
-      contents,
-      sdkOmittedValue,
-    ) ? this.contents : contents as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents?,
-    deployments: identical(
-      deployments,
-      sdkOmittedValue,
-    )
-      ? this.deployments
-      : deployments as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments?,
-    discussions: identical(
-      discussions,
-      sdkOmittedValue,
-    )
-      ? this.discussions
-      : discussions as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions?,
-    emails: identical(
-      emails,
-      sdkOmittedValue,
-    ) ? this.emails : emails as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails?,
-    environments: identical(
-      environments,
-      sdkOmittedValue,
-    )
-      ? this.environments
-      : environments as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments?,
-    issues: identical(
-      issues,
-      sdkOmittedValue,
-    ) ? this.issues : issues as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues?,
-    keys: identical(
-      keys,
-      sdkOmittedValue,
-    ) ? this.keys : keys as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys?,
-    members: identical(
-      members,
-      sdkOmittedValue,
-    ) ? this.members : members as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers?,
-    metadata: identical(
-      metadata,
-      sdkOmittedValue,
-    ) ? this.metadata : metadata as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata?,
-    organizationAdministration: identical(
-      organizationAdministration,
-      sdkOmittedValue,
-    )
-      ? this.organizationAdministration
-      : organizationAdministration as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration?,
-    organizationHooks: identical(
-      organizationHooks,
-      sdkOmittedValue,
-    )
-      ? this.organizationHooks
-      : organizationHooks as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks?,
-    organizationPackages: identical(
-      organizationPackages,
-      sdkOmittedValue,
-    )
-      ? this.organizationPackages
-      : organizationPackages as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages?,
-    organizationPlan: identical(
-      organizationPlan,
-      sdkOmittedValue,
-    )
-      ? this.organizationPlan
-      : organizationPlan as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan?,
-    organizationProjects: identical(
-      organizationProjects,
-      sdkOmittedValue,
-    )
-      ? this.organizationProjects
-      : organizationProjects as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects?,
-    organizationSecrets: identical(
-      organizationSecrets,
-      sdkOmittedValue,
-    )
-      ? this.organizationSecrets
-      : organizationSecrets as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets?,
-    organizationSelfHostedRunners: identical(
-      organizationSelfHostedRunners,
-      sdkOmittedValue,
-    )
-      ? this.organizationSelfHostedRunners
-      : organizationSelfHostedRunners as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?,
-    organizationUserBlocking: identical(
-      organizationUserBlocking,
-      sdkOmittedValue,
-    )
-      ? this.organizationUserBlocking
-      : organizationUserBlocking as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking?,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages?,
-    pages: identical(
-      pages,
-      sdkOmittedValue,
-    ) ? this.pages : pages as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages?,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    )
-      ? this.pullRequests
-      : pullRequests as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests?,
-    repositoryHooks: identical(
-      repositoryHooks,
-      sdkOmittedValue,
-    )
-      ? this.repositoryHooks
-      : repositoryHooks as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks?,
-    repositoryProjects: identical(
-      repositoryProjects,
-      sdkOmittedValue,
-    )
-      ? this.repositoryProjects
-      : repositoryProjects as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects?,
-    secretScanningAlerts: identical(
-      secretScanningAlerts,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningAlerts
-      : secretScanningAlerts as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts?,
-    secrets: identical(
-      secrets,
-      sdkOmittedValue,
-    ) ? this.secrets : secrets as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets?,
-    securityEvents: identical(
-      securityEvents,
-      sdkOmittedValue,
-    )
-      ? this.securityEvents
-      : securityEvents as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents?,
-    securityScanningAlert: identical(
-      securityScanningAlert,
-      sdkOmittedValue,
-    )
-      ? this.securityScanningAlert
-      : securityScanningAlert as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert?,
-    singleFile: identical(
-      singleFile,
-      sdkOmittedValue,
-    )
-      ? this.singleFile
-      : singleFile as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile?,
-    statuses: identical(
-      statuses,
-      sdkOmittedValue,
-    ) ? this.statuses : statuses as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses?,
-    vulnerabilityAlerts: identical(
-      vulnerabilityAlerts,
-      sdkOmittedValue,
-    )
-      ? this.vulnerabilityAlerts
-      : vulnerabilityAlerts as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts?,
-    workflows: identical(
-      workflows,
-      sdkOmittedValue,
-    )
-      ? this.workflows
-      : workflows as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows?,
-  );
+  }) =>
+          WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions(
+            actions: identical(
+              actions,
+              sdkOmittedValue,
+            )
+                ? this.actions
+                : actions
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions?,
+            administration: identical(
+              administration,
+              sdkOmittedValue,
+            )
+                ? this.administration
+                : administration
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration?,
+            checks: identical(
+              checks,
+              sdkOmittedValue,
+            )
+                ? this.checks
+                : checks
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks?,
+            contentReferences: identical(
+              contentReferences,
+              sdkOmittedValue,
+            )
+                ? this.contentReferences
+                : contentReferences
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences?,
+            contents: identical(
+              contents,
+              sdkOmittedValue,
+            )
+                ? this.contents
+                : contents
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents?,
+            deployments: identical(
+              deployments,
+              sdkOmittedValue,
+            )
+                ? this.deployments
+                : deployments
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments?,
+            discussions: identical(
+              discussions,
+              sdkOmittedValue,
+            )
+                ? this.discussions
+                : discussions
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions?,
+            emails: identical(
+              emails,
+              sdkOmittedValue,
+            )
+                ? this.emails
+                : emails
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails?,
+            environments: identical(
+              environments,
+              sdkOmittedValue,
+            )
+                ? this.environments
+                : environments
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments?,
+            issues: identical(
+              issues,
+              sdkOmittedValue,
+            )
+                ? this.issues
+                : issues
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues?,
+            keys: identical(
+              keys,
+              sdkOmittedValue,
+            )
+                ? this.keys
+                : keys
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys?,
+            members: identical(
+              members,
+              sdkOmittedValue,
+            )
+                ? this.members
+                : members
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers?,
+            metadata: identical(
+              metadata,
+              sdkOmittedValue,
+            )
+                ? this.metadata
+                : metadata
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata?,
+            organizationAdministration: identical(
+              organizationAdministration,
+              sdkOmittedValue,
+            )
+                ? this.organizationAdministration
+                : organizationAdministration
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration?,
+            organizationHooks: identical(
+              organizationHooks,
+              sdkOmittedValue,
+            )
+                ? this.organizationHooks
+                : organizationHooks
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks?,
+            organizationPackages: identical(
+              organizationPackages,
+              sdkOmittedValue,
+            )
+                ? this.organizationPackages
+                : organizationPackages
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages?,
+            organizationPlan: identical(
+              organizationPlan,
+              sdkOmittedValue,
+            )
+                ? this.organizationPlan
+                : organizationPlan
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan?,
+            organizationProjects: identical(
+              organizationProjects,
+              sdkOmittedValue,
+            )
+                ? this.organizationProjects
+                : organizationProjects
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects?,
+            organizationSecrets: identical(
+              organizationSecrets,
+              sdkOmittedValue,
+            )
+                ? this.organizationSecrets
+                : organizationSecrets
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets?,
+            organizationSelfHostedRunners: identical(
+              organizationSelfHostedRunners,
+              sdkOmittedValue,
+            )
+                ? this.organizationSelfHostedRunners
+                : organizationSelfHostedRunners
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?,
+            organizationUserBlocking: identical(
+              organizationUserBlocking,
+              sdkOmittedValue,
+            )
+                ? this.organizationUserBlocking
+                : organizationUserBlocking
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking?,
+            packages: identical(packages, sdkOmittedValue)
+                ? this.packages
+                : packages
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages?,
+            pages: identical(
+              pages,
+              sdkOmittedValue,
+            )
+                ? this.pages
+                : pages
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages?,
+            pullRequests: identical(
+              pullRequests,
+              sdkOmittedValue,
+            )
+                ? this.pullRequests
+                : pullRequests
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests?,
+            repositoryHooks: identical(
+              repositoryHooks,
+              sdkOmittedValue,
+            )
+                ? this.repositoryHooks
+                : repositoryHooks
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks?,
+            repositoryProjects: identical(
+              repositoryProjects,
+              sdkOmittedValue,
+            )
+                ? this.repositoryProjects
+                : repositoryProjects
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects?,
+            secretScanningAlerts: identical(
+              secretScanningAlerts,
+              sdkOmittedValue,
+            )
+                ? this.secretScanningAlerts
+                : secretScanningAlerts
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts?,
+            secrets: identical(
+              secrets,
+              sdkOmittedValue,
+            )
+                ? this.secrets
+                : secrets
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets?,
+            securityEvents: identical(
+              securityEvents,
+              sdkOmittedValue,
+            )
+                ? this.securityEvents
+                : securityEvents
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents?,
+            securityScanningAlert: identical(
+              securityScanningAlert,
+              sdkOmittedValue,
+            )
+                ? this.securityScanningAlert
+                : securityScanningAlert
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert?,
+            singleFile: identical(
+              singleFile,
+              sdkOmittedValue,
+            )
+                ? this.singleFile
+                : singleFile
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile?,
+            statuses: identical(
+              statuses,
+              sdkOmittedValue,
+            )
+                ? this.statuses
+                : statuses
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses?,
+            vulnerabilityAlerts: identical(
+              vulnerabilityAlerts,
+              sdkOmittedValue,
+            )
+                ? this.vulnerabilityAlerts
+                : vulnerabilityAlerts
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts?,
+            workflows: identical(
+              workflows,
+              sdkOmittedValue,
+            )
+                ? this.workflows
+                : workflows
+                    as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows?,
+          );
 
-  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions(
-    actions: json['actions'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions.fromJson(json['actions'] as String)
-      : null,
-    administration: json['administration'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration.fromJson(json['administration'] as String)
-      : null,
-    checks: json['checks'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks.fromJson(json['checks'] as String)
-      : null,
-    contentReferences: json['content_references'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences.fromJson(json['content_references'] as String)
-      : null,
-    contents: json['contents'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents.fromJson(json['contents'] as String)
-      : null,
-    deployments: json['deployments'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments.fromJson(json['deployments'] as String)
-      : null,
-    discussions: json['discussions'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions.fromJson(json['discussions'] as String)
-      : null,
-    emails: json['emails'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails.fromJson(json['emails'] as String)
-      : null,
-    environments: json['environments'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments.fromJson(json['environments'] as String)
-      : null,
-    issues: json['issues'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues.fromJson(json['issues'] as String)
-      : null,
-    keys: json['keys'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys.fromJson(json['keys'] as String)
-      : null,
-    members: json['members'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers.fromJson(json['members'] as String)
-      : null,
-    metadata: json['metadata'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata.fromJson(json['metadata'] as String)
-      : null,
-    organizationAdministration: json['organization_administration'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration.fromJson(
-      json['organization_administration'] as String
-    ) : null,
-    organizationHooks: json['organization_hooks'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks.fromJson(json['organization_hooks'] as String)
-      : null,
-    organizationPackages: json['organization_packages'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages.fromJson(json['organization_packages'] as String)
-      : null,
-    organizationPlan: json['organization_plan'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan.fromJson(json['organization_plan'] as String)
-      : null,
-    organizationProjects: json['organization_projects'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects.fromJson(json['organization_projects'] as String)
-      : null,
-    organizationSecrets: json['organization_secrets'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets.fromJson(json['organization_secrets'] as String)
-      : null,
-    organizationSelfHostedRunners: json['organization_self_hosted_runners'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners.fromJson(
-      json['organization_self_hosted_runners'] as String
-    ) : null,
-    organizationUserBlocking: json['organization_user_blocking'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking.fromJson(
-      json['organization_user_blocking'] as String
-    ) : null,
-    packages: json['packages'] != null ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages.fromJson(json['packages'] as String) : null,
-    pages: json['pages'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages.fromJson(json['pages'] as String)
-      : null,
-    pullRequests: json['pull_requests'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests.fromJson(json['pull_requests'] as String)
-      : null,
-    repositoryHooks: json['repository_hooks'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks.fromJson(json['repository_hooks'] as String)
-      : null,
-    repositoryProjects: json['repository_projects'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects.fromJson(json['repository_projects'] as String)
-      : null,
-    secretScanningAlerts: json['secret_scanning_alerts'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts.fromJson(
-      json['secret_scanning_alerts'] as String
-    ) : null,
-    secrets: json['secrets'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets.fromJson(json['secrets'] as String)
-      : null,
-    securityEvents: json['security_events'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents.fromJson(json['security_events'] as String)
-      : null,
-    securityScanningAlert: json['security_scanning_alert'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert.fromJson(
-      json['security_scanning_alert'] as String
-    ) : null,
-    singleFile: json['single_file'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile.fromJson(json['single_file'] as String)
-      : null,
-    statuses: json['statuses'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses.fromJson(json['statuses'] as String)
-      : null,
-    vulnerabilityAlerts: json['vulnerability_alerts'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts.fromJson(json['vulnerability_alerts'] as String)
-      : null,
-    workflows: json['workflows'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows.fromJson(json['workflows'] as String)
-      : null,
-  ), json);
+  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions(
+            actions: json['actions'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsActions
+                    .fromJson(json['actions'] as String)
+                : null,
+            administration: json['administration'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsAdministration
+                    .fromJson(json['administration'] as String)
+                : null,
+            checks: json['checks'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsChecks
+                    .fromJson(json['checks'] as String)
+                : null,
+            contentReferences: json['content_references'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContentReferences
+                    .fromJson(json['content_references'] as String)
+                : null,
+            contents: json['contents'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsContents
+                    .fromJson(json['contents'] as String)
+                : null,
+            deployments: json['deployments'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDeployments
+                    .fromJson(json['deployments'] as String)
+                : null,
+            discussions: json['discussions'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsDiscussions
+                    .fromJson(json['discussions'] as String)
+                : null,
+            emails: json['emails'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEmails
+                    .fromJson(json['emails'] as String)
+                : null,
+            environments: json['environments'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsEnvironments
+                    .fromJson(json['environments'] as String)
+                : null,
+            issues: json['issues'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsIssues
+                    .fromJson(json['issues'] as String)
+                : null,
+            keys: json['keys'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsKeys
+                    .fromJson(json['keys'] as String)
+                : null,
+            members: json['members'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMembers
+                    .fromJson(json['members'] as String)
+                : null,
+            metadata: json['metadata'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsMetadata
+                    .fromJson(json['metadata'] as String)
+                : null,
+            organizationAdministration: json['organization_administration'] !=
+                    null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationAdministration
+                    .fromJson(json['organization_administration'] as String)
+                : null,
+            organizationHooks: json['organization_hooks'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationHooks
+                    .fromJson(json['organization_hooks'] as String)
+                : null,
+            organizationPackages: json['organization_packages'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPackages
+                    .fromJson(json['organization_packages'] as String)
+                : null,
+            organizationPlan: json['organization_plan'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationPlan
+                    .fromJson(json['organization_plan'] as String)
+                : null,
+            organizationProjects: json['organization_projects'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationProjects
+                    .fromJson(json['organization_projects'] as String)
+                : null,
+            organizationSecrets: json['organization_secrets'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets
+                    .fromJson(json['organization_secrets'] as String)
+                : null,
+            organizationSelfHostedRunners: json[
+                        'organization_self_hosted_runners'] !=
+                    null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners
+                    .fromJson(
+                        json['organization_self_hosted_runners'] as String)
+                : null,
+            organizationUserBlocking: json['organization_user_blocking'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking
+                    .fromJson(json['organization_user_blocking'] as String)
+                : null,
+            packages: json['packages'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPackages
+                    .fromJson(json['packages'] as String)
+                : null,
+            pages: json['pages'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPages
+                    .fromJson(json['pages'] as String)
+                : null,
+            pullRequests: json['pull_requests'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests
+                    .fromJson(json['pull_requests'] as String)
+                : null,
+            repositoryHooks: json['repository_hooks'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks
+                    .fromJson(json['repository_hooks'] as String)
+                : null,
+            repositoryProjects: json['repository_projects'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects
+                    .fromJson(json['repository_projects'] as String)
+                : null,
+            secretScanningAlerts: json['secret_scanning_alerts'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts
+                    .fromJson(json['secret_scanning_alerts'] as String)
+                : null,
+            secrets: json['secrets'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecrets
+                    .fromJson(json['secrets'] as String)
+                : null,
+            securityEvents: json['security_events'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents
+                    .fromJson(json['security_events'] as String)
+                : null,
+            securityScanningAlert: json['security_scanning_alert'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert
+                    .fromJson(json['security_scanning_alert'] as String)
+                : null,
+            singleFile: json['single_file'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile
+                    .fromJson(json['single_file'] as String)
+                : null,
+            statuses: json['statuses'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsStatuses
+                    .fromJson(json['statuses'] as String)
+                : null,
+            vulnerabilityAlerts: json['vulnerability_alerts'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts
+                    .fromJson(json['vulnerability_alerts'] as String)
+                : null,
+            workflows: json['workflows'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows
+                    .fromJson(json['workflows'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.toJson(),
-    if (administration case final value?) 'administration': value.toJson(),
-    if (checks case final value?) 'checks': value.toJson(),
-    if (contentReferences case final value?) 'content_references': value.toJson(),
-    if (contents case final value?) 'contents': value.toJson(),
-    if (deployments case final value?) 'deployments': value.toJson(),
-    if (discussions case final value?) 'discussions': value.toJson(),
-    if (emails case final value?) 'emails': value.toJson(),
-    if (environments case final value?) 'environments': value.toJson(),
-    if (issues case final value?) 'issues': value.toJson(),
-    if (keys case final value?) 'keys': value.toJson(),
-    if (members case final value?) 'members': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (organizationAdministration case final value?) 'organization_administration': value.toJson(),
-    if (organizationHooks case final value?) 'organization_hooks': value.toJson(),
-    if (organizationPackages case final value?) 'organization_packages': value.toJson(),
-    if (organizationPlan case final value?) 'organization_plan': value.toJson(),
-    if (organizationProjects case final value?) 'organization_projects': value.toJson(),
-    if (organizationSecrets case final value?) 'organization_secrets': value.toJson(),
-    if (organizationSelfHostedRunners case final value?) 'organization_self_hosted_runners': value.toJson(),
-    if (organizationUserBlocking case final value?) 'organization_user_blocking': value.toJson(),
-    if (packages case final value?) 'packages': value.toJson(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (pullRequests case final value?) 'pull_requests': value.toJson(),
-    if (repositoryHooks case final value?) 'repository_hooks': value.toJson(),
-    if (repositoryProjects case final value?) 'repository_projects': value.toJson(),
-    if (secretScanningAlerts case final value?) 'secret_scanning_alerts': value.toJson(),
-    if (secrets case final value?) 'secrets': value.toJson(),
-    if (securityEvents case final value?) 'security_events': value.toJson(),
-    if (securityScanningAlert case final value?) 'security_scanning_alert': value.toJson(),
-    if (singleFile case final value?) 'single_file': value.toJson(),
-    if (statuses case final value?) 'statuses': value.toJson(),
-    if (vulnerabilityAlerts case final value?) 'vulnerability_alerts': value.toJson(),
-    if (workflows case final value?) 'workflows': value.toJson(),
-  };
+        if (actions case final value?) 'actions': value.toJson(),
+        if (administration case final value?) 'administration': value.toJson(),
+        if (checks case final value?) 'checks': value.toJson(),
+        if (contentReferences case final value?)
+          'content_references': value.toJson(),
+        if (contents case final value?) 'contents': value.toJson(),
+        if (deployments case final value?) 'deployments': value.toJson(),
+        if (discussions case final value?) 'discussions': value.toJson(),
+        if (emails case final value?) 'emails': value.toJson(),
+        if (environments case final value?) 'environments': value.toJson(),
+        if (issues case final value?) 'issues': value.toJson(),
+        if (keys case final value?) 'keys': value.toJson(),
+        if (members case final value?) 'members': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (organizationAdministration case final value?)
+          'organization_administration': value.toJson(),
+        if (organizationHooks case final value?)
+          'organization_hooks': value.toJson(),
+        if (organizationPackages case final value?)
+          'organization_packages': value.toJson(),
+        if (organizationPlan case final value?)
+          'organization_plan': value.toJson(),
+        if (organizationProjects case final value?)
+          'organization_projects': value.toJson(),
+        if (organizationSecrets case final value?)
+          'organization_secrets': value.toJson(),
+        if (organizationSelfHostedRunners case final value?)
+          'organization_self_hosted_runners': value.toJson(),
+        if (organizationUserBlocking case final value?)
+          'organization_user_blocking': value.toJson(),
+        if (packages case final value?) 'packages': value.toJson(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (pullRequests case final value?) 'pull_requests': value.toJson(),
+        if (repositoryHooks case final value?)
+          'repository_hooks': value.toJson(),
+        if (repositoryProjects case final value?)
+          'repository_projects': value.toJson(),
+        if (secretScanningAlerts case final value?)
+          'secret_scanning_alerts': value.toJson(),
+        if (secrets case final value?) 'secrets': value.toJson(),
+        if (securityEvents case final value?) 'security_events': value.toJson(),
+        if (securityScanningAlert case final value?)
+          'security_scanning_alert': value.toJson(),
+        if (singleFile case final value?) 'single_file': value.toJson(),
+        if (statuses case final value?) 'statuses': value.toJson(),
+        if (vulnerabilityAlerts case final value?)
+          'vulnerability_alerts': value.toJson(),
+        if (workflows case final value?) 'workflows': value.toJson(),
+      };
 }
 
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
 /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
 /// first class actors within GitHub.
-class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp
+    implements SdkJsonModel {
   final String? createdAt;
   final String? description;
+
   /// The list of events for the GitHub app
-  final List<WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>? events;
+  final List<
+          WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>?
+      events;
   final String? externalUrl;
   final String htmlUrl;
+
   /// Unique identifier of the GitHub app
   final int? id;
+
   /// The name of the GitHub app
   final String name;
   final String nodeId;
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner? owner;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner?
+      owner;
+
   /// The set of permissions for the GitHub app
-  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions? permissions;
+  final WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions?
+      permissions;
+
   /// The slug name of the GitHub app
   final String? slug;
   final String? updatedAt;
@@ -517,14 +709,16 @@ class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp implements S
   WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp Function({
     String? createdAt,
     String? description,
-    List<WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>? events,
+    List<WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>?
+        events,
     String? externalUrl,
     String htmlUrl,
     int? id,
     String name,
     String nodeId,
     WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner? owner,
-    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions? permissions,
+    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions?
+        permissions,
     String? slug,
     String? updatedAt,
   }) get copyWith => _copyWith;
@@ -542,66 +736,95 @@ class WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp implements S
     Object? permissions = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    events: identical(
-      events,
-      sdkOmittedValue,
-    ) ? this.events : events as List<WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    owner: identical(
-      owner,
-      sdkOmittedValue,
-    ) ? this.owner : owner as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        events: identical(
+          events,
+          sdkOmittedValue,
+        )
+            ? this.events
+            : events as List<
+                WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem>?,
+        externalUrl: identical(externalUrl, sdkOmittedValue)
+            ? this.externalUrl
+            : externalUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        owner: identical(
+          owner,
+          sdkOmittedValue,
+        )
+            ? this.owner
+            : owner
+                as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner?,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions
+                as WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp(
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    events: (json['events'] as List?)?.map(
-      (e) => WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem.fromJson(e as String)
-    ).toList(),
-    externalUrl: json['external_url'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: (json['id'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    owner: json['owner'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    permissions: json['permissions'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    slug: json['slug'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubApp(
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            events: (json['events'] as List?)
+                ?.map((e) =>
+                    WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppEventsItem
+                        .fromJson(e as String))
+                .toList(),
+            externalUrl: json['external_url'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: (json['id'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            owner: json['owner'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppOwner
+                    .fromJson(json['owner'] as Map<String, dynamic>)
+                : null,
+            permissions: json['permissions'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentPerformedViaGithubAppPermissions
+                    .fromJson(json['permissions'] as Map<String, dynamic>)
+                : null,
+            slug: json['slug'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-    'external_url': externalUrl,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'owner': owner?.toJson(),
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (slug case final value?) 'slug': value,
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+        'external_url': externalUrl,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'owner': owner?.toJson(),
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (slug case final value?) 'slug': value,
+        'updated_at': updatedAt,
+      };
 }

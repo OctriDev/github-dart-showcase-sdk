@@ -6,21 +6,29 @@ part of 'activity.dart';
 class FeedLinks implements SdkJsonModel {
   /// Hypermedia Link with Type
   final LinkWithType timeline;
+
   /// Hypermedia Link with Type
   final LinkWithType user;
+
   /// Hypermedia Link with Type
   final LinkWithType? securityAdvisories;
+
   /// Hypermedia Link with Type
   final LinkWithType? currentUser;
+
   /// Hypermedia Link with Type
   final LinkWithType? currentUserPublic;
+
   /// Hypermedia Link with Type
   final LinkWithType? currentUserActor;
+
   /// Hypermedia Link with Type
   final LinkWithType? currentUserOrganization;
   final List<LinkWithType>? currentUserOrganizations;
+
   /// Hypermedia Link with Type
   final LinkWithType? repositoryDiscussions;
+
   /// Hypermedia Link with Type
   final LinkWithType? repositoryDiscussionsCategory;
 
@@ -61,90 +69,130 @@ class FeedLinks implements SdkJsonModel {
     Object? currentUserOrganizations = sdkOmittedValue,
     Object? repositoryDiscussions = sdkOmittedValue,
     Object? repositoryDiscussionsCategory = sdkOmittedValue,
-  }) => FeedLinks(
-    timeline: identical(timeline, sdkOmittedValue) ? this.timeline : timeline as LinkWithType,
-    user: identical(user, sdkOmittedValue) ? this.user : user as LinkWithType,
-    securityAdvisories: identical(
-      securityAdvisories,
-      sdkOmittedValue,
-    ) ? this.securityAdvisories : securityAdvisories as LinkWithType?,
-    currentUser: identical(currentUser, sdkOmittedValue) ? this.currentUser : currentUser as LinkWithType?,
-    currentUserPublic: identical(
-      currentUserPublic,
-      sdkOmittedValue,
-    ) ? this.currentUserPublic : currentUserPublic as LinkWithType?,
-    currentUserActor: identical(
-      currentUserActor,
-      sdkOmittedValue,
-    ) ? this.currentUserActor : currentUserActor as LinkWithType?,
-    currentUserOrganization: identical(
-      currentUserOrganization,
-      sdkOmittedValue,
-    ) ? this.currentUserOrganization : currentUserOrganization as LinkWithType?,
-    currentUserOrganizations: identical(
-      currentUserOrganizations,
-      sdkOmittedValue,
-    ) ? this.currentUserOrganizations : currentUserOrganizations as List<LinkWithType>?,
-    repositoryDiscussions: identical(
-      repositoryDiscussions,
-      sdkOmittedValue,
-    ) ? this.repositoryDiscussions : repositoryDiscussions as LinkWithType?,
-    repositoryDiscussionsCategory: identical(
-      repositoryDiscussionsCategory,
-      sdkOmittedValue,
-    ) ? this.repositoryDiscussionsCategory : repositoryDiscussionsCategory as LinkWithType?,
-  );
+  }) =>
+      FeedLinks(
+        timeline: identical(timeline, sdkOmittedValue)
+            ? this.timeline
+            : timeline as LinkWithType,
+        user:
+            identical(user, sdkOmittedValue) ? this.user : user as LinkWithType,
+        securityAdvisories: identical(
+          securityAdvisories,
+          sdkOmittedValue,
+        )
+            ? this.securityAdvisories
+            : securityAdvisories as LinkWithType?,
+        currentUser: identical(currentUser, sdkOmittedValue)
+            ? this.currentUser
+            : currentUser as LinkWithType?,
+        currentUserPublic: identical(
+          currentUserPublic,
+          sdkOmittedValue,
+        )
+            ? this.currentUserPublic
+            : currentUserPublic as LinkWithType?,
+        currentUserActor: identical(
+          currentUserActor,
+          sdkOmittedValue,
+        )
+            ? this.currentUserActor
+            : currentUserActor as LinkWithType?,
+        currentUserOrganization: identical(
+          currentUserOrganization,
+          sdkOmittedValue,
+        )
+            ? this.currentUserOrganization
+            : currentUserOrganization as LinkWithType?,
+        currentUserOrganizations: identical(
+          currentUserOrganizations,
+          sdkOmittedValue,
+        )
+            ? this.currentUserOrganizations
+            : currentUserOrganizations as List<LinkWithType>?,
+        repositoryDiscussions: identical(
+          repositoryDiscussions,
+          sdkOmittedValue,
+        )
+            ? this.repositoryDiscussions
+            : repositoryDiscussions as LinkWithType?,
+        repositoryDiscussionsCategory: identical(
+          repositoryDiscussionsCategory,
+          sdkOmittedValue,
+        )
+            ? this.repositoryDiscussionsCategory
+            : repositoryDiscussionsCategory as LinkWithType?,
+      );
 
-  factory FeedLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FeedLinks(
-    timeline: sdkRequired<LinkWithType>(
-      json['timeline'] != null ? LinkWithType.fromJson(json['timeline'] as Map<String, dynamic>) : null,
-      'timeline',
-    ),
-    user: sdkRequired<LinkWithType>(
-      json['user'] != null ? LinkWithType.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    securityAdvisories: json['security_advisories'] != null ? LinkWithType.fromJson(
-      json['security_advisories'] as Map<String, dynamic>
-    ) : null,
-    currentUser: json['current_user'] != null ? LinkWithType.fromJson(
-      json['current_user'] as Map<String, dynamic>
-    ) : null,
-    currentUserPublic: json['current_user_public'] != null ? LinkWithType.fromJson(
-      json['current_user_public'] as Map<String, dynamic>
-    ) : null,
-    currentUserActor: json['current_user_actor'] != null ? LinkWithType.fromJson(
-      json['current_user_actor'] as Map<String, dynamic>
-    ) : null,
-    currentUserOrganization: json['current_user_organization'] != null ? LinkWithType.fromJson(
-      json['current_user_organization'] as Map<String, dynamic>
-    ) : null,
-    currentUserOrganizations: (json['current_user_organizations'] as List?)?.map(
-      (e) => LinkWithType.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    repositoryDiscussions: json['repository_discussions'] != null ? LinkWithType.fromJson(
-      json['repository_discussions'] as Map<String, dynamic>
-    ) : null,
-    repositoryDiscussionsCategory: json['repository_discussions_category'] != null ? LinkWithType.fromJson(
-      json['repository_discussions_category'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FeedLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FeedLinks(
+        timeline: sdkRequired<LinkWithType>(
+          json['timeline'] != null
+              ? LinkWithType.fromJson(json['timeline'] as Map<String, dynamic>)
+              : null,
+          'timeline',
+        ),
+        user: sdkRequired<LinkWithType>(
+          json['user'] != null
+              ? LinkWithType.fromJson(json['user'] as Map<String, dynamic>)
+              : null,
+          'user',
+        ),
+        securityAdvisories: json['security_advisories'] != null
+            ? LinkWithType.fromJson(
+                json['security_advisories'] as Map<String, dynamic>)
+            : null,
+        currentUser: json['current_user'] != null
+            ? LinkWithType.fromJson(
+                json['current_user'] as Map<String, dynamic>)
+            : null,
+        currentUserPublic: json['current_user_public'] != null
+            ? LinkWithType.fromJson(
+                json['current_user_public'] as Map<String, dynamic>)
+            : null,
+        currentUserActor: json['current_user_actor'] != null
+            ? LinkWithType.fromJson(
+                json['current_user_actor'] as Map<String, dynamic>)
+            : null,
+        currentUserOrganization: json['current_user_organization'] != null
+            ? LinkWithType.fromJson(
+                json['current_user_organization'] as Map<String, dynamic>)
+            : null,
+        currentUserOrganizations: (json['current_user_organizations'] as List?)
+            ?.map((e) => LinkWithType.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        repositoryDiscussions: json['repository_discussions'] != null
+            ? LinkWithType.fromJson(
+                json['repository_discussions'] as Map<String, dynamic>)
+            : null,
+        repositoryDiscussionsCategory:
+            json['repository_discussions_category'] != null
+                ? LinkWithType.fromJson(json['repository_discussions_category']
+                    as Map<String, dynamic>)
+                : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timeline': timeline.toJson(),
-    'user': user.toJson(),
-    if (securityAdvisories case final value?) 'security_advisories': value.toJson(),
-    if (currentUser case final value?) 'current_user': value.toJson(),
-    if (currentUserPublic case final value?) 'current_user_public': value.toJson(),
-    if (currentUserActor case final value?) 'current_user_actor': value.toJson(),
-    if (currentUserOrganization case final value?) 'current_user_organization': value.toJson(),
-    if (
-      currentUserOrganizations case final value?
-    ) 'current_user_organizations': value.map((item) => item.toJson()).toList(),
-    if (repositoryDiscussions case final value?) 'repository_discussions': value.toJson(),
-    if (repositoryDiscussionsCategory case final value?) 'repository_discussions_category': value.toJson(),
-  };
+        'timeline': timeline.toJson(),
+        'user': user.toJson(),
+        if (securityAdvisories case final value?)
+          'security_advisories': value.toJson(),
+        if (currentUser case final value?) 'current_user': value.toJson(),
+        if (currentUserPublic case final value?)
+          'current_user_public': value.toJson(),
+        if (currentUserActor case final value?)
+          'current_user_actor': value.toJson(),
+        if (currentUserOrganization case final value?)
+          'current_user_organization': value.toJson(),
+        if (currentUserOrganizations case final value?)
+          'current_user_organizations':
+              value.map((item) => item.toJson()).toList(),
+        if (repositoryDiscussions case final value?)
+          'repository_discussions': value.toJson(),
+        if (repositoryDiscussionsCategory case final value?)
+          'repository_discussions_category': value.toJson(),
+      };
 }
 
 /// Feed
@@ -157,8 +205,10 @@ class Feed implements SdkJsonModel {
   final String? currentUserOrganizationUrl;
   final List<String>? currentUserOrganizationUrls;
   final String? securityAdvisoriesUrl;
+
   /// A feed of discussions for a given repository.
   final String? repositoryDiscussionsUrl;
+
   /// A feed of discussions for a given repository and category.
   final String? repositoryDiscussionsCategoryUrl;
   final FeedLinks links;
@@ -203,72 +253,111 @@ class Feed implements SdkJsonModel {
     Object? repositoryDiscussionsUrl = sdkOmittedValue,
     Object? repositoryDiscussionsCategoryUrl = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => Feed(
-    timelineUrl: identical(timelineUrl, sdkOmittedValue) ? this.timelineUrl : timelineUrl as String,
-    userUrl: identical(userUrl, sdkOmittedValue) ? this.userUrl : userUrl as String,
-    currentUserPublicUrl: identical(
-      currentUserPublicUrl,
-      sdkOmittedValue,
-    ) ? this.currentUserPublicUrl : currentUserPublicUrl as String?,
-    currentUserUrl: identical(currentUserUrl, sdkOmittedValue) ? this.currentUserUrl : currentUserUrl as String?,
-    currentUserActorUrl: identical(
-      currentUserActorUrl,
-      sdkOmittedValue,
-    ) ? this.currentUserActorUrl : currentUserActorUrl as String?,
-    currentUserOrganizationUrl: identical(
-      currentUserOrganizationUrl,
-      sdkOmittedValue,
-    ) ? this.currentUserOrganizationUrl : currentUserOrganizationUrl as String?,
-    currentUserOrganizationUrls: identical(
-      currentUserOrganizationUrls,
-      sdkOmittedValue,
-    ) ? this.currentUserOrganizationUrls : currentUserOrganizationUrls as List<String>?,
-    securityAdvisoriesUrl: identical(
-      securityAdvisoriesUrl,
-      sdkOmittedValue,
-    ) ? this.securityAdvisoriesUrl : securityAdvisoriesUrl as String?,
-    repositoryDiscussionsUrl: identical(
-      repositoryDiscussionsUrl,
-      sdkOmittedValue,
-    ) ? this.repositoryDiscussionsUrl : repositoryDiscussionsUrl as String?,
-    repositoryDiscussionsCategoryUrl: identical(
-      repositoryDiscussionsCategoryUrl,
-      sdkOmittedValue,
-    ) ? this.repositoryDiscussionsCategoryUrl : repositoryDiscussionsCategoryUrl as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as FeedLinks,
-  );
+  }) =>
+      Feed(
+        timelineUrl: identical(timelineUrl, sdkOmittedValue)
+            ? this.timelineUrl
+            : timelineUrl as String,
+        userUrl: identical(userUrl, sdkOmittedValue)
+            ? this.userUrl
+            : userUrl as String,
+        currentUserPublicUrl: identical(
+          currentUserPublicUrl,
+          sdkOmittedValue,
+        )
+            ? this.currentUserPublicUrl
+            : currentUserPublicUrl as String?,
+        currentUserUrl: identical(currentUserUrl, sdkOmittedValue)
+            ? this.currentUserUrl
+            : currentUserUrl as String?,
+        currentUserActorUrl: identical(
+          currentUserActorUrl,
+          sdkOmittedValue,
+        )
+            ? this.currentUserActorUrl
+            : currentUserActorUrl as String?,
+        currentUserOrganizationUrl: identical(
+          currentUserOrganizationUrl,
+          sdkOmittedValue,
+        )
+            ? this.currentUserOrganizationUrl
+            : currentUserOrganizationUrl as String?,
+        currentUserOrganizationUrls: identical(
+          currentUserOrganizationUrls,
+          sdkOmittedValue,
+        )
+            ? this.currentUserOrganizationUrls
+            : currentUserOrganizationUrls as List<String>?,
+        securityAdvisoriesUrl: identical(
+          securityAdvisoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.securityAdvisoriesUrl
+            : securityAdvisoriesUrl as String?,
+        repositoryDiscussionsUrl: identical(
+          repositoryDiscussionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.repositoryDiscussionsUrl
+            : repositoryDiscussionsUrl as String?,
+        repositoryDiscussionsCategoryUrl: identical(
+          repositoryDiscussionsCategoryUrl,
+          sdkOmittedValue,
+        )
+            ? this.repositoryDiscussionsCategoryUrl
+            : repositoryDiscussionsCategoryUrl as String?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as FeedLinks,
+      );
 
-  factory Feed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Feed(
-    timelineUrl: sdkRequired<String>(json['timeline_url'] as String?, 'timeline_url'),
-    userUrl: sdkRequired<String>(json['user_url'] as String?, 'user_url'),
-    currentUserPublicUrl: json['current_user_public_url'] as String?,
-    currentUserUrl: json['current_user_url'] as String?,
-    currentUserActorUrl: json['current_user_actor_url'] as String?,
-    currentUserOrganizationUrl: json['current_user_organization_url'] as String?,
-    currentUserOrganizationUrls: (json['current_user_organization_urls'] as List?)?.map((e) => e as String).toList(),
-    securityAdvisoriesUrl: json['security_advisories_url'] as String?,
-    repositoryDiscussionsUrl: json['repository_discussions_url'] as String?,
-    repositoryDiscussionsCategoryUrl: json['repository_discussions_category_url'] as String?,
-    links: sdkRequired<FeedLinks>(
-      json['_links'] != null ? FeedLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-  ), json);
+  factory Feed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Feed(
+        timelineUrl: sdkRequired<String>(
+            json['timeline_url'] as String?, 'timeline_url'),
+        userUrl: sdkRequired<String>(json['user_url'] as String?, 'user_url'),
+        currentUserPublicUrl: json['current_user_public_url'] as String?,
+        currentUserUrl: json['current_user_url'] as String?,
+        currentUserActorUrl: json['current_user_actor_url'] as String?,
+        currentUserOrganizationUrl:
+            json['current_user_organization_url'] as String?,
+        currentUserOrganizationUrls:
+            (json['current_user_organization_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+        securityAdvisoriesUrl: json['security_advisories_url'] as String?,
+        repositoryDiscussionsUrl: json['repository_discussions_url'] as String?,
+        repositoryDiscussionsCategoryUrl:
+            json['repository_discussions_category_url'] as String?,
+        links: sdkRequired<FeedLinks>(
+          json['_links'] != null
+              ? FeedLinks.fromJson(json['_links'] as Map<String, dynamic>)
+              : null,
+          '_links',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timeline_url': timelineUrl,
-    'user_url': userUrl,
-    if (currentUserPublicUrl case final value?) 'current_user_public_url': value,
-    if (currentUserUrl case final value?) 'current_user_url': value,
-    if (currentUserActorUrl case final value?) 'current_user_actor_url': value,
-    if (currentUserOrganizationUrl case final value?) 'current_user_organization_url': value,
-    if (currentUserOrganizationUrls case final value?) 'current_user_organization_urls': value,
-    if (securityAdvisoriesUrl case final value?) 'security_advisories_url': value,
-    if (repositoryDiscussionsUrl case final value?) 'repository_discussions_url': value,
-    if (repositoryDiscussionsCategoryUrl case final value?) 'repository_discussions_category_url': value,
-    '_links': links.toJson(),
-  };
+        'timeline_url': timelineUrl,
+        'user_url': userUrl,
+        if (currentUserPublicUrl case final value?)
+          'current_user_public_url': value,
+        if (currentUserUrl case final value?) 'current_user_url': value,
+        if (currentUserActorUrl case final value?)
+          'current_user_actor_url': value,
+        if (currentUserOrganizationUrl case final value?)
+          'current_user_organization_url': value,
+        if (currentUserOrganizationUrls case final value?)
+          'current_user_organization_urls': value,
+        if (securityAdvisoriesUrl case final value?)
+          'security_advisories_url': value,
+        if (repositoryDiscussionsUrl case final value?)
+          'repository_discussions_url': value,
+        if (repositoryDiscussionsCategoryUrl case final value?)
+          'repository_discussions_category_url': value,
+        '_links': links.toJson(),
+      };
 }
 
 /// Hypermedia Link with Type
@@ -280,19 +369,23 @@ class LinkWithType implements SdkJsonModel {
 
   LinkWithType Function({String href, String type}) get copyWith => _copyWith;
 
-  LinkWithType _copyWith({Object? href = sdkOmittedValue, Object? type = sdkOmittedValue}) => LinkWithType(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  LinkWithType _copyWith(
+          {Object? href = sdkOmittedValue, Object? type = sdkOmittedValue}) =>
+      LinkWithType(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory LinkWithType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LinkWithType(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory LinkWithType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LinkWithType(
+        href: sdkRequired<String>(json['href'] as String?, 'href'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-    'type': type,
-  };
+        'href': href,
+        'type': type,
+      };
 }

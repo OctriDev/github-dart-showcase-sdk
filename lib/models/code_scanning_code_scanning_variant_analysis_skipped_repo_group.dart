@@ -6,11 +6,13 @@ part of 'code_scanning_code_scanning_variant.dart';
 class CodeScanningVariantAnalysisSkippedRepoGroup implements SdkJsonModel {
   /// The total number of repositories that were skipped for this reason.
   final int repositoryCount;
+
   /// A list of repositories that were skipped. This list may not include all repositories that were skipped. This is
   /// only available when the repository was found and the user has access to it.
   final List<CodeScanningVariantAnalysisRepository> repositories;
 
-  const CodeScanningVariantAnalysisSkippedRepoGroup({required this.repositoryCount, required this.repositories});
+  const CodeScanningVariantAnalysisSkippedRepoGroup(
+      {required this.repositoryCount, required this.repositories});
 
   CodeScanningVariantAnalysisSkippedRepoGroup Function({
     int repositoryCount,
@@ -20,28 +22,40 @@ class CodeScanningVariantAnalysisSkippedRepoGroup implements SdkJsonModel {
   CodeScanningVariantAnalysisSkippedRepoGroup _copyWith({
     Object? repositoryCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => CodeScanningVariantAnalysisSkippedRepoGroup(
-    repositoryCount: identical(repositoryCount, sdkOmittedValue) ? this.repositoryCount : repositoryCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<CodeScanningVariantAnalysisRepository>,
-  );
+  }) =>
+      CodeScanningVariantAnalysisSkippedRepoGroup(
+        repositoryCount: identical(repositoryCount, sdkOmittedValue)
+            ? this.repositoryCount
+            : repositoryCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<CodeScanningVariantAnalysisRepository>,
+      );
 
-  factory CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeScanningVariantAnalysisSkippedRepoGroup(
-    repositoryCount: sdkRequired<int>((json['repository_count'] as num?)?.toInt(), 'repository_count'),
-    repositories: sdkRequired<List<CodeScanningVariantAnalysisRepository>>(
-      (json['repositories'] as List?)?.map(
-        (e) => CodeScanningVariantAnalysisRepository.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory CodeScanningVariantAnalysisSkippedRepoGroup.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningVariantAnalysisSkippedRepoGroup(
+            repositoryCount: sdkRequired<int>(
+                (json['repository_count'] as num?)?.toInt(),
+                'repository_count'),
+            repositories:
+                sdkRequired<List<CodeScanningVariantAnalysisRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) => CodeScanningVariantAnalysisRepository.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'repository_count': repositoryCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'repository_count': repositoryCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }

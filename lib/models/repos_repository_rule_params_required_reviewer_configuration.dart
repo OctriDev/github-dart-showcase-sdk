@@ -4,13 +4,16 @@
 part of 'repos_repository_rule.dart';
 
 /// A reviewing team, and file patterns describing which files they must approve changes to.
-class RepositoryRuleParamsRequiredReviewerConfiguration implements SdkJsonModel {
+class RepositoryRuleParamsRequiredReviewerConfiguration
+    implements SdkJsonModel {
   /// Array of file patterns. Pull requests which change matching files must be approved by the specified team. File
   /// patterns use fnmatch syntax.
   final List<String> filePatterns;
+
   /// Minimum number of approvals required from the specified team. If set to zero, the team will be added to the pull
   /// request but approval is optional.
   final int minimumApprovals;
+
   /// A required reviewing team
   final RepositoryRuleParamsReviewer reviewer;
 
@@ -30,29 +33,46 @@ class RepositoryRuleParamsRequiredReviewerConfiguration implements SdkJsonModel 
     Object? filePatterns = sdkOmittedValue,
     Object? minimumApprovals = sdkOmittedValue,
     Object? reviewer = sdkOmittedValue,
-  }) => RepositoryRuleParamsRequiredReviewerConfiguration(
-    filePatterns: identical(filePatterns, sdkOmittedValue) ? this.filePatterns : filePatterns as List<String>,
-    minimumApprovals: identical(minimumApprovals, sdkOmittedValue) ? this.minimumApprovals : minimumApprovals as int,
-    reviewer: identical(reviewer, sdkOmittedValue) ? this.reviewer : reviewer as RepositoryRuleParamsReviewer,
-  );
+  }) =>
+      RepositoryRuleParamsRequiredReviewerConfiguration(
+        filePatterns: identical(filePatterns, sdkOmittedValue)
+            ? this.filePatterns
+            : filePatterns as List<String>,
+        minimumApprovals: identical(minimumApprovals, sdkOmittedValue)
+            ? this.minimumApprovals
+            : minimumApprovals as int,
+        reviewer: identical(reviewer, sdkOmittedValue)
+            ? this.reviewer
+            : reviewer as RepositoryRuleParamsReviewer,
+      );
 
-  factory RepositoryRuleParamsRequiredReviewerConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleParamsRequiredReviewerConfiguration(
-    filePatterns: sdkRequired<List<String>>(
-      (json['file_patterns'] as List?)?.map((e) => e as String).toList(),
-      'file_patterns',
-    ),
-    minimumApprovals: sdkRequired<int>((json['minimum_approvals'] as num?)?.toInt(), 'minimum_approvals'),
-    reviewer: sdkRequired<RepositoryRuleParamsReviewer>(
-      json['reviewer'] != null ? RepositoryRuleParamsReviewer.fromJson(json['reviewer'] as Map<String, dynamic>) : null,
-      'reviewer',
-    ),
-  ), json);
+  factory RepositoryRuleParamsRequiredReviewerConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleParamsRequiredReviewerConfiguration(
+            filePatterns: sdkRequired<List<String>>(
+              (json['file_patterns'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'file_patterns',
+            ),
+            minimumApprovals: sdkRequired<int>(
+                (json['minimum_approvals'] as num?)?.toInt(),
+                'minimum_approvals'),
+            reviewer: sdkRequired<RepositoryRuleParamsReviewer>(
+              json['reviewer'] != null
+                  ? RepositoryRuleParamsReviewer.fromJson(
+                      json['reviewer'] as Map<String, dynamic>)
+                  : null,
+              'reviewer',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_patterns': filePatterns,
-    'minimum_approvals': minimumApprovals,
-    'reviewer': reviewer.toJson(),
-  };
+        'file_patterns': filePatterns,
+        'minimum_approvals': minimumApprovals,
+        'reviewer': reviewer.toJson(),
+      };
 }

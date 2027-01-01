@@ -6,23 +6,33 @@ part of 'webhook_code_scanning_alert_updated_assignment.dart';
 /// The code scanning alert involved in the event.
 class WebhookCodeScanningAlertUpdatedAssignmentAlert implements SdkJsonModel {
   final List<SimpleUser>? assignees;
+
   /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
   final String createdAt;
+
   /// The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? dismissedAt;
   final WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy? dismissedBy;
+
   /// The dismissal comment associated with the dismissal of the alert.
   final String? dismissedComment;
+
   /// The reason for dismissing or closing the alert.
-  final WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason? dismissedReason;
+  final WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason?
+      dismissedReason;
+
   /// The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final dynamic fixedAt;
+
   /// The GitHub URL of the alert resource.
   final String htmlUrl;
-  final WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance? mostRecentInstance;
+  final WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance?
+      mostRecentInstance;
+
   /// The code scanning alert number.
   final int number;
   final WebhookCodeScanningAlertUpdatedAssignmentAlertRule rule;
+
   /// State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value
   /// until they are dismissed or fixed.
   final WebhookCodeScanningAlertUpdatedAssignmentAlertState? state;
@@ -52,10 +62,12 @@ class WebhookCodeScanningAlertUpdatedAssignmentAlert implements SdkJsonModel {
     String? dismissedAt,
     WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy? dismissedBy,
     String? dismissedComment,
-    WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason? dismissedReason,
+    WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason?
+        dismissedReason,
     dynamic fixedAt,
     String htmlUrl,
-    WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance? mostRecentInstance,
+    WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance?
+        mostRecentInstance,
     int number,
     WebhookCodeScanningAlertUpdatedAssignmentAlertRule rule,
     WebhookCodeScanningAlertUpdatedAssignmentAlertState? state,
@@ -78,115 +90,166 @@ class WebhookCodeScanningAlertUpdatedAssignmentAlert implements SdkJsonModel {
     Object? state = sdkOmittedValue,
     Object? tool = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookCodeScanningAlertUpdatedAssignmentAlert(
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    dismissedAt: identical(dismissedAt, sdkOmittedValue) ? this.dismissedAt : dismissedAt as String?,
-    dismissedBy: identical(
-      dismissedBy,
-      sdkOmittedValue,
-    ) ? this.dismissedBy : dismissedBy as WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy?,
-    dismissedComment: identical(
-      dismissedComment,
-      sdkOmittedValue,
-    ) ? this.dismissedComment : dismissedComment as String?,
-    dismissedReason: identical(
-      dismissedReason,
-      sdkOmittedValue,
-    ) ? this.dismissedReason : dismissedReason as WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason?,
-    fixedAt: identical(fixedAt, sdkOmittedValue) ? this.fixedAt : fixedAt as dynamic,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    mostRecentInstance: identical(
-      mostRecentInstance,
-      sdkOmittedValue,
-    )
-      ? this.mostRecentInstance
-      : mostRecentInstance as WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance?,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as WebhookCodeScanningAlertUpdatedAssignmentAlertRule,
-    state: identical(
-      state,
-      sdkOmittedValue,
-    ) ? this.state : state as WebhookCodeScanningAlertUpdatedAssignmentAlertState?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as WebhookCodeScanningAlertUpdatedAssignmentAlertTool,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookCodeScanningAlertUpdatedAssignmentAlert(
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        dismissedAt: identical(dismissedAt, sdkOmittedValue)
+            ? this.dismissedAt
+            : dismissedAt as String?,
+        dismissedBy: identical(
+          dismissedBy,
+          sdkOmittedValue,
+        )
+            ? this.dismissedBy
+            : dismissedBy
+                as WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy?,
+        dismissedComment: identical(
+          dismissedComment,
+          sdkOmittedValue,
+        )
+            ? this.dismissedComment
+            : dismissedComment as String?,
+        dismissedReason: identical(
+          dismissedReason,
+          sdkOmittedValue,
+        )
+            ? this.dismissedReason
+            : dismissedReason
+                as WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason?,
+        fixedAt: identical(fixedAt, sdkOmittedValue)
+            ? this.fixedAt
+            : fixedAt as dynamic,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        mostRecentInstance: identical(
+          mostRecentInstance,
+          sdkOmittedValue,
+        )
+            ? this.mostRecentInstance
+            : mostRecentInstance
+                as WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance?,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        rule: identical(rule, sdkOmittedValue)
+            ? this.rule
+            : rule as WebhookCodeScanningAlertUpdatedAssignmentAlertRule,
+        state: identical(
+          state,
+          sdkOmittedValue,
+        )
+            ? this.state
+            : state as WebhookCodeScanningAlertUpdatedAssignmentAlertState?,
+        tool: identical(tool, sdkOmittedValue)
+            ? this.tool
+            : tool as WebhookCodeScanningAlertUpdatedAssignmentAlertTool,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookCodeScanningAlertUpdatedAssignmentAlert.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertUpdatedAssignmentAlert(
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    dismissedAt: json['dismissed_at'] as String?,
-    dismissedBy: json['dismissed_by'] != null ? WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy.fromJson(
-      json['dismissed_by'] as Map<String, dynamic>
-    ) : null,
-    dismissedComment: json['dismissed_comment'] as String?,
-    dismissedReason: json['dismissed_reason'] != null
-      ? WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason.fromJson(json['dismissed_reason'] as String)
-      : null,
-    fixedAt: json['fixed_at'],
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    mostRecentInstance: json['most_recent_instance'] != null
-      ? WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance.fromJson(
-      json['most_recent_instance'] as Map<String, dynamic>
-    ) : null,
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    rule: sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlertRule>(
-      json['rule'] != null
-        ? WebhookCodeScanningAlertUpdatedAssignmentAlertRule.fromJson(json['rule'] as Map<String, dynamic>)
-        : null,
-      'rule',
-    ),
-    state: json['state'] != null
-      ? WebhookCodeScanningAlertUpdatedAssignmentAlertState.fromJson(json['state'] as String)
-      : null,
-    tool: sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlertTool>(
-      json['tool'] != null
-        ? WebhookCodeScanningAlertUpdatedAssignmentAlertTool.fromJson(json['tool'] as Map<String, dynamic>)
-        : null,
-      'tool',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookCodeScanningAlertUpdatedAssignmentAlert.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertUpdatedAssignmentAlert(
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            dismissedAt: json['dismissed_at'] as String?,
+            dismissedBy: json['dismissed_by'] != null
+                ? WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedBy
+                    .fromJson(json['dismissed_by'] as Map<String, dynamic>)
+                : null,
+            dismissedComment: json['dismissed_comment'] as String?,
+            dismissedReason: json['dismissed_reason'] != null
+                ? WebhookCodeScanningAlertUpdatedAssignmentAlertDismissedReason
+                    .fromJson(json['dismissed_reason'] as String)
+                : null,
+            fixedAt: json['fixed_at'],
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            mostRecentInstance: json['most_recent_instance'] != null
+                ? WebhookCodeScanningAlertUpdatedAssignmentAlertMostRecentInstance
+                    .fromJson(
+                        json['most_recent_instance'] as Map<String, dynamic>)
+                : null,
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            rule:
+                sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlertRule>(
+              json['rule'] != null
+                  ? WebhookCodeScanningAlertUpdatedAssignmentAlertRule.fromJson(
+                      json['rule'] as Map<String, dynamic>)
+                  : null,
+              'rule',
+            ),
+            state: json['state'] != null
+                ? WebhookCodeScanningAlertUpdatedAssignmentAlertState.fromJson(
+                    json['state'] as String)
+                : null,
+            tool:
+                sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlertTool>(
+              json['tool'] != null
+                  ? WebhookCodeScanningAlertUpdatedAssignmentAlertTool.fromJson(
+                      json['tool'] as Map<String, dynamic>)
+                  : null,
+              'tool',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'dismissed_at': dismissedAt,
-    'dismissed_by': dismissedBy?.toJson(),
-    if (dismissedComment case final value?) 'dismissed_comment': value,
-    'dismissed_reason': dismissedReason?.toJson(),
-    if (fixedAt case final value?) 'fixed_at': value,
-    'html_url': htmlUrl,
-    if (mostRecentInstance case final value?) 'most_recent_instance': value.toJson(),
-    'number': number,
-    'rule': rule.toJson(),
-    'state': state?.toJson(),
-    'tool': tool.toJson(),
-    'url': url,
-  };
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'dismissed_at': dismissedAt,
+        'dismissed_by': dismissedBy?.toJson(),
+        if (dismissedComment case final value?) 'dismissed_comment': value,
+        'dismissed_reason': dismissedReason?.toJson(),
+        if (fixedAt case final value?) 'fixed_at': value,
+        'html_url': htmlUrl,
+        if (mostRecentInstance case final value?)
+          'most_recent_instance': value.toJson(),
+        'number': number,
+        'rule': rule.toJson(),
+        'state': state?.toJson(),
+        'tool': tool.toJson(),
+        'url': url,
+      };
 }
 
 class WebhookCodeScanningAlertUpdatedAssignment implements SdkJsonModel {
   final WebhookCodeScanningAlertUpdatedAssignmentAction action;
+
   /// The code scanning alert involved in the event.
   final WebhookCodeScanningAlertUpdatedAssignmentAlert alert;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -218,63 +281,92 @@ class WebhookCodeScanningAlertUpdatedAssignment implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookCodeScanningAlertUpdatedAssignment(
-    action: identical(
-      action,
-      sdkOmittedValue,
-    ) ? this.action : action as WebhookCodeScanningAlertUpdatedAssignmentAction,
-    alert: identical(alert, sdkOmittedValue) ? this.alert : alert as WebhookCodeScanningAlertUpdatedAssignmentAlert,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookCodeScanningAlertUpdatedAssignment(
+        action: identical(
+          action,
+          sdkOmittedValue,
+        )
+            ? this.action
+            : action as WebhookCodeScanningAlertUpdatedAssignmentAction,
+        alert: identical(alert, sdkOmittedValue)
+            ? this.alert
+            : alert as WebhookCodeScanningAlertUpdatedAssignmentAlert,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookCodeScanningAlertUpdatedAssignment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCodeScanningAlertUpdatedAssignment(
-    action: sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAction>(
-      json['action'] != null
-        ? WebhookCodeScanningAlertUpdatedAssignmentAction.fromJson(json['action'] as String)
-        : null,
-      'action',
-    ),
-    alert: sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlert>(
-      json['alert'] != null
-        ? WebhookCodeScanningAlertUpdatedAssignmentAlert.fromJson(json['alert'] as Map<String, dynamic>)
-        : null,
-      'alert',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookCodeScanningAlertUpdatedAssignment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCodeScanningAlertUpdatedAssignment(
+            action:
+                sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAction>(
+              json['action'] != null
+                  ? WebhookCodeScanningAlertUpdatedAssignmentAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            alert: sdkRequired<WebhookCodeScanningAlertUpdatedAssignmentAlert>(
+              json['alert'] != null
+                  ? WebhookCodeScanningAlertUpdatedAssignmentAlert.fromJson(
+                      json['alert'] as Map<String, dynamic>)
+                  : null,
+              'alert',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'alert': alert.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'alert': alert.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

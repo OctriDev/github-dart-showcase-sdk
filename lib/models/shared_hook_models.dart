@@ -6,6 +6,7 @@ part of 'shared_hook.dart';
 class HookDeliveryRequest implements SdkJsonModel {
   /// The request headers sent with the webhook delivery.
   final Map<String, Object?>? headers;
+
   /// The webhook payload.
   final Map<String, Object?>? payload;
 
@@ -19,85 +20,119 @@ class HookDeliveryRequest implements SdkJsonModel {
   HookDeliveryRequest _copyWith({
     Object? headers = sdkOmittedValue,
     Object? payload = sdkOmittedValue,
-  }) => HookDeliveryRequest(
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, Object?>?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as Map<String, Object?>?,
-  );
+  }) =>
+      HookDeliveryRequest(
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, Object?>?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as Map<String, Object?>?,
+      );
 
-  factory HookDeliveryRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HookDeliveryRequest(
-    headers: json['headers'] == null
-      ? null
-      : Map<String, dynamic>.from(json['headers'] as Map).map((key, value) => MapEntry(key, value)),
-    payload: json['payload'] == null
-      ? null
-      : Map<String, dynamic>.from(json['payload'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory HookDeliveryRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HookDeliveryRequest(
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            payload: json['payload'] == null
+                ? null
+                : Map<String, dynamic>.from(json['payload'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'headers': headers,
-    'payload': payload,
-  };
+        'headers': headers,
+        'payload': payload,
+      };
 }
 
 class HookDeliveryResponse implements SdkJsonModel {
   /// The response headers received when the delivery was made.
   final Map<String, Object?>? headers;
+
   /// The response payload received.
   final String? payload;
 
   const HookDeliveryResponse({required this.headers, required this.payload});
 
-  HookDeliveryResponse Function({Map<String, Object?>? headers, String? payload}) get copyWith => _copyWith;
+  HookDeliveryResponse Function(
+      {Map<String, Object?>? headers,
+      String? payload}) get copyWith => _copyWith;
 
   HookDeliveryResponse _copyWith({
     Object? headers = sdkOmittedValue,
     Object? payload = sdkOmittedValue,
-  }) => HookDeliveryResponse(
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, Object?>?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-  );
+  }) =>
+      HookDeliveryResponse(
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, Object?>?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+      );
 
-  factory HookDeliveryResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HookDeliveryResponse(
-    headers: json['headers'] == null
-      ? null
-      : Map<String, dynamic>.from(json['headers'] as Map).map((key, value) => MapEntry(key, value)),
-    payload: json['payload'] as String?,
-  ), json);
+  factory HookDeliveryResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HookDeliveryResponse(
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            payload: json['payload'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'headers': headers,
-    'payload': payload,
-  };
+        'headers': headers,
+        'payload': payload,
+      };
 }
 
 /// Delivery made by a webhook.
 class HookDelivery implements SdkJsonModel {
   /// Unique identifier of the delivery.
   final int id;
+
   /// Unique identifier for the event (shared with all deliveries for all webhooks that subscribe to this event).
   final String guid;
+
   /// Time when the delivery was delivered.
   final String deliveredAt;
+
   /// Whether the delivery is a redelivery.
   final bool redelivery;
+
   /// Time spent delivering.
   final double duration;
+
   /// Description of the status of the attempted delivery
   final String status;
+
   /// Status code received when delivery was made.
   final int statusCode;
+
   /// The event that triggered the delivery.
   final String event;
+
   /// The type of activity for the event that triggered the delivery.
   final String? action;
+
   /// The id of the GitHub App installation associated with this event.
   final int? installationId;
+
   /// The id of the repository associated with this event.
   final int? repositoryId;
+
   /// Time when the webhook delivery was throttled.
   final String? throttledAt;
+
   /// The URL target of the delivery.
   final String? url;
   final HookDeliveryRequest request;
@@ -155,92 +190,137 @@ class HookDelivery implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? request = sdkOmittedValue,
     Object? response = sdkOmittedValue,
-  }) => HookDelivery(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
-    deliveredAt: identical(deliveredAt, sdkOmittedValue) ? this.deliveredAt : deliveredAt as String,
-    redelivery: identical(redelivery, sdkOmittedValue) ? this.redelivery : redelivery as bool,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    statusCode: identical(statusCode, sdkOmittedValue) ? this.statusCode : statusCode as int,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as String?,
-    installationId: identical(installationId, sdkOmittedValue) ? this.installationId : installationId as int?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    throttledAt: identical(throttledAt, sdkOmittedValue) ? this.throttledAt : throttledAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    request: identical(request, sdkOmittedValue) ? this.request : request as HookDeliveryRequest,
-    response: identical(response, sdkOmittedValue) ? this.response : response as HookDeliveryResponse,
-  );
+  }) =>
+      HookDelivery(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
+        deliveredAt: identical(deliveredAt, sdkOmittedValue)
+            ? this.deliveredAt
+            : deliveredAt as String,
+        redelivery: identical(redelivery, sdkOmittedValue)
+            ? this.redelivery
+            : redelivery as bool,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        statusCode: identical(statusCode, sdkOmittedValue)
+            ? this.statusCode
+            : statusCode as int,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as String?,
+        installationId: identical(installationId, sdkOmittedValue)
+            ? this.installationId
+            : installationId as int?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        throttledAt: identical(throttledAt, sdkOmittedValue)
+            ? this.throttledAt
+            : throttledAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        request: identical(request, sdkOmittedValue)
+            ? this.request
+            : request as HookDeliveryRequest,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as HookDeliveryResponse,
+      );
 
-  factory HookDelivery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HookDelivery(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
-    deliveredAt: sdkRequired<String>(json['delivered_at'] as String?, 'delivered_at'),
-    redelivery: sdkRequired<bool>(json['redelivery'] as bool?, 'redelivery'),
-    duration: sdkRequired<double>((json['duration'] as num?)?.toDouble(), 'duration'),
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    statusCode: sdkRequired<int>((json['status_code'] as num?)?.toInt(), 'status_code'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    action: json['action'] as String?,
-    installationId: (json['installation_id'] as num?)?.toInt(),
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    throttledAt: json['throttled_at'] as String?,
-    url: json['url'] as String?,
-    request: sdkRequired<HookDeliveryRequest>(
-      json['request'] != null ? HookDeliveryRequest.fromJson(json['request'] as Map<String, dynamic>) : null,
-      'request',
-    ),
-    response: sdkRequired<HookDeliveryResponse>(
-      json['response'] != null ? HookDeliveryResponse.fromJson(json['response'] as Map<String, dynamic>) : null,
-      'response',
-    ),
-  ), json);
+  factory HookDelivery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HookDelivery(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
+        deliveredAt: sdkRequired<String>(
+            json['delivered_at'] as String?, 'delivered_at'),
+        redelivery:
+            sdkRequired<bool>(json['redelivery'] as bool?, 'redelivery'),
+        duration: sdkRequired<double>(
+            (json['duration'] as num?)?.toDouble(), 'duration'),
+        status: sdkRequired<String>(json['status'] as String?, 'status'),
+        statusCode: sdkRequired<int>(
+            (json['status_code'] as num?)?.toInt(), 'status_code'),
+        event: sdkRequired<String>(json['event'] as String?, 'event'),
+        action: json['action'] as String?,
+        installationId: (json['installation_id'] as num?)?.toInt(),
+        repositoryId: (json['repository_id'] as num?)?.toInt(),
+        throttledAt: json['throttled_at'] as String?,
+        url: json['url'] as String?,
+        request: sdkRequired<HookDeliveryRequest>(
+          json['request'] != null
+              ? HookDeliveryRequest.fromJson(
+                  json['request'] as Map<String, dynamic>)
+              : null,
+          'request',
+        ),
+        response: sdkRequired<HookDeliveryResponse>(
+          json['response'] != null
+              ? HookDeliveryResponse.fromJson(
+                  json['response'] as Map<String, dynamic>)
+              : null,
+          'response',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'guid': guid,
-    'delivered_at': deliveredAt,
-    'redelivery': redelivery,
-    'duration': duration,
-    'status': status,
-    'status_code': statusCode,
-    'event': event,
-    'action': action,
-    'installation_id': installationId,
-    'repository_id': repositoryId,
-    if (throttledAt case final value?) 'throttled_at': value,
-    if (url case final value?) 'url': value,
-    'request': request.toJson(),
-    'response': response.toJson(),
-  };
+        'id': id,
+        'guid': guid,
+        'delivered_at': deliveredAt,
+        'redelivery': redelivery,
+        'duration': duration,
+        'status': status,
+        'status_code': statusCode,
+        'event': event,
+        'action': action,
+        'installation_id': installationId,
+        'repository_id': repositoryId,
+        if (throttledAt case final value?) 'throttled_at': value,
+        if (url case final value?) 'url': value,
+        'request': request.toJson(),
+        'response': response.toJson(),
+      };
 }
 
 /// Delivery made by a webhook, without request and response information.
 class HookDeliveryItem implements SdkJsonModel {
   /// Unique identifier of the webhook delivery.
   final int id;
+
   /// Unique identifier for the event (shared with all deliveries for all webhooks that subscribe to this event).
   final String guid;
+
   /// Time when the webhook delivery occurred.
   final String deliveredAt;
+
   /// Whether the webhook delivery is a redelivery.
   final bool redelivery;
+
   /// Time spent delivering.
   final double duration;
+
   /// Describes the response returned after attempting the delivery.
   final String status;
+
   /// Status code received when delivery was made.
   final int statusCode;
+
   /// The event that triggered the delivery.
   final String event;
+
   /// The type of activity for the event that triggered the delivery.
   final String? action;
+
   /// The id of the GitHub App installation associated with this event.
   final int? installationId;
+
   /// The id of the repository associated with this event.
   final int? repositoryId;
+
   /// Time when the webhook delivery was throttled.
   final String? throttledAt;
 
@@ -287,49 +367,74 @@ class HookDeliveryItem implements SdkJsonModel {
     Object? installationId = sdkOmittedValue,
     Object? repositoryId = sdkOmittedValue,
     Object? throttledAt = sdkOmittedValue,
-  }) => HookDeliveryItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
-    deliveredAt: identical(deliveredAt, sdkOmittedValue) ? this.deliveredAt : deliveredAt as String,
-    redelivery: identical(redelivery, sdkOmittedValue) ? this.redelivery : redelivery as bool,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as double,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    statusCode: identical(statusCode, sdkOmittedValue) ? this.statusCode : statusCode as int,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as String?,
-    installationId: identical(installationId, sdkOmittedValue) ? this.installationId : installationId as int?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    throttledAt: identical(throttledAt, sdkOmittedValue) ? this.throttledAt : throttledAt as String?,
-  );
+  }) =>
+      HookDeliveryItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
+        deliveredAt: identical(deliveredAt, sdkOmittedValue)
+            ? this.deliveredAt
+            : deliveredAt as String,
+        redelivery: identical(redelivery, sdkOmittedValue)
+            ? this.redelivery
+            : redelivery as bool,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as double,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        statusCode: identical(statusCode, sdkOmittedValue)
+            ? this.statusCode
+            : statusCode as int,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as String?,
+        installationId: identical(installationId, sdkOmittedValue)
+            ? this.installationId
+            : installationId as int?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        throttledAt: identical(throttledAt, sdkOmittedValue)
+            ? this.throttledAt
+            : throttledAt as String?,
+      );
 
-  factory HookDeliveryItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HookDeliveryItem(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
-    deliveredAt: sdkRequired<String>(json['delivered_at'] as String?, 'delivered_at'),
-    redelivery: sdkRequired<bool>(json['redelivery'] as bool?, 'redelivery'),
-    duration: sdkRequired<double>((json['duration'] as num?)?.toDouble(), 'duration'),
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    statusCode: sdkRequired<int>((json['status_code'] as num?)?.toInt(), 'status_code'),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    action: json['action'] as String?,
-    installationId: (json['installation_id'] as num?)?.toInt(),
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    throttledAt: json['throttled_at'] as String?,
-  ), json);
+  factory HookDeliveryItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HookDeliveryItem(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
+            deliveredAt: sdkRequired<String>(
+                json['delivered_at'] as String?, 'delivered_at'),
+            redelivery:
+                sdkRequired<bool>(json['redelivery'] as bool?, 'redelivery'),
+            duration: sdkRequired<double>(
+                (json['duration'] as num?)?.toDouble(), 'duration'),
+            status: sdkRequired<String>(json['status'] as String?, 'status'),
+            statusCode: sdkRequired<int>(
+                (json['status_code'] as num?)?.toInt(), 'status_code'),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            action: json['action'] as String?,
+            installationId: (json['installation_id'] as num?)?.toInt(),
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            throttledAt: json['throttled_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'guid': guid,
-    'delivered_at': deliveredAt,
-    'redelivery': redelivery,
-    'duration': duration,
-    'status': status,
-    'status_code': statusCode,
-    'event': event,
-    'action': action,
-    'installation_id': installationId,
-    'repository_id': repositoryId,
-    if (throttledAt case final value?) 'throttled_at': value,
-  };
+        'id': id,
+        'guid': guid,
+        'delivered_at': deliveredAt,
+        'redelivery': redelivery,
+        'duration': duration,
+        'status': status,
+        'status_code': statusCode,
+        'event': event,
+        'action': action,
+        'installation_id': installationId,
+        'repository_id': repositoryId,
+        if (throttledAt case final value?) 'throttled_at': value,
+      };
 }

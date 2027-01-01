@@ -2,16 +2,20 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/interactions.dart' as interactions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/interactions.dart'
+    as interactions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('interactions', (config) {
     test('interactionsGetPullRequestBypassListForRepo', () async {
-      final example = MethodExample('interactionsGetPullRequestBypassListForRepo');
-      final actual = await interactions_methods.interactionsGetPullRequestBypassListForRepo(
+      final example =
+          MethodExample('interactionsGetPullRequestBypassListForRepo');
+      final actual = await interactions_methods
+          .interactionsGetPullRequestBypassListForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -19,8 +23,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsGetPullRequestBypassListForRepo answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsGetPullRequestBypassListForRepo', '403');
+    test(
+        'interactionsGetPullRequestBypassListForRepo answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('interactionsGetPullRequestBypassListForRepo', '403');
       await example.expectError(
         403,
         () => interactions_methods.interactionsGetPullRequestBypassListForRepo(
@@ -32,22 +39,30 @@ void main() {
     });
 
     test('interactionsGetPullRequestCreationCapForOrg', () async {
-      final example = MethodExample('interactionsGetPullRequestCreationCapForOrg');
-      final actual = await interactions_methods.interactionsGetPullRequestCreationCapForOrg(config, org: 'org');
+      final example =
+          MethodExample('interactionsGetPullRequestCreationCapForOrg');
+      final actual = await interactions_methods
+          .interactionsGetPullRequestCreationCapForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('interactionsGetPullRequestCreationCapForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsGetPullRequestCreationCapForOrg', '403');
+    test(
+        'interactionsGetPullRequestCreationCapForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('interactionsGetPullRequestCreationCapForOrg', '403');
       await example.expectError(
         403,
-        () => interactions_methods.interactionsGetPullRequestCreationCapForOrg(config, org: 'org'),
+        () => interactions_methods
+            .interactionsGetPullRequestCreationCapForOrg(config, org: 'org'),
       );
     });
 
     test('interactionsGetPullRequestCreationCapForRepo', () async {
-      final example = MethodExample('interactionsGetPullRequestCreationCapForRepo');
-      final actual = await interactions_methods.interactionsGetPullRequestCreationCapForRepo(
+      final example =
+          MethodExample('interactionsGetPullRequestCreationCapForRepo');
+      final actual = await interactions_methods
+          .interactionsGetPullRequestCreationCapForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -55,8 +70,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsGetPullRequestCreationCapForRepo answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsGetPullRequestCreationCapForRepo', '403');
+    test(
+        'interactionsGetPullRequestCreationCapForRepo answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('interactionsGetPullRequestCreationCapForRepo', '403');
       await example.expectError(
         403,
         () => interactions_methods.interactionsGetPullRequestCreationCapForRepo(
@@ -68,20 +86,24 @@ void main() {
     });
 
     test('interactionsGetRestrictionsForAuthenticatedUser', () async {
-      final example = MethodExample('interactionsGetRestrictionsForAuthenticatedUser');
-      final actual = await interactions_methods.interactionsGetRestrictionsForAuthenticatedUser(config);
+      final example =
+          MethodExample('interactionsGetRestrictionsForAuthenticatedUser');
+      final actual = await interactions_methods
+          .interactionsGetRestrictionsForAuthenticatedUser(config);
       example.expectAnswer(actual);
     });
 
     test('interactionsGetRestrictionsForOrg', () async {
       final example = MethodExample('interactionsGetRestrictionsForOrg');
-      final actual = await interactions_methods.interactionsGetRestrictionsForOrg(config, org: 'org');
+      final actual = await interactions_methods
+          .interactionsGetRestrictionsForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('interactionsGetRestrictionsForRepo', () async {
       final example = MethodExample('interactionsGetRestrictionsForRepo');
-      final actual = await interactions_methods.interactionsGetRestrictionsForRepo(
+      final actual =
+          await interactions_methods.interactionsGetRestrictionsForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -98,11 +120,15 @@ void main() {
       );
     });
 
-    test('interactionsRemovePullRequestBypassListForRepo answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsRemovePullRequestBypassListForRepo', '403');
+    test(
+        'interactionsRemovePullRequestBypassListForRepo answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'interactionsRemovePullRequestBypassListForRepo', '403');
       await example.expectError(
         403,
-        () => interactions_methods.interactionsRemovePullRequestBypassListForRepo(
+        () =>
+            interactions_methods.interactionsRemovePullRequestBypassListForRepo(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
@@ -112,15 +138,18 @@ void main() {
     });
 
     test('interactionsRemoveRestrictionsForAuthenticatedUser', () async {
-      await interactions_methods.interactionsRemoveRestrictionsForAuthenticatedUser(config);
+      await interactions_methods
+          .interactionsRemoveRestrictionsForAuthenticatedUser(config);
     });
 
     test('interactionsRemoveRestrictionsForOrg', () async {
-      await interactions_methods.interactionsRemoveRestrictionsForOrg(config, org: 'org');
+      await interactions_methods.interactionsRemoveRestrictionsForOrg(config,
+          org: 'org');
     });
 
     test('interactionsRemoveRestrictionsForRepo', () async {
-      await interactions_methods.interactionsRemoveRestrictionsForRepo(config, owner: 'octocat', repo: 'Hello-World');
+      await interactions_methods.interactionsRemoveRestrictionsForRepo(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('interactionsSetPullRequestBypassListForRepo', () async {
@@ -132,8 +161,11 @@ void main() {
       );
     });
 
-    test('interactionsSetPullRequestBypassListForRepo answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsSetPullRequestBypassListForRepo', '403');
+    test(
+        'interactionsSetPullRequestBypassListForRepo answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('interactionsSetPullRequestBypassListForRepo', '403');
       await example.expectError(
         403,
         () => interactions_methods.interactionsSetPullRequestBypassListForRepo(
@@ -146,8 +178,10 @@ void main() {
     });
 
     test('interactionsSetRestrictionsForAuthenticatedUser', () async {
-      final example = MethodExample('interactionsSetRestrictionsForAuthenticatedUser');
-      final actual = await interactions_methods.interactionsSetRestrictionsForAuthenticatedUser(
+      final example =
+          MethodExample('interactionsSetRestrictionsForAuthenticatedUser');
+      final actual = await interactions_methods
+          .interactionsSetRestrictionsForAuthenticatedUser(
         config,
         limit: InteractionGroup.fromJson('collaborators_only'),
         expiry: InteractionExpiry.fromJson('one_month'),
@@ -155,11 +189,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsSetRestrictionsForAuthenticatedUser answers 422 with its declared error body', () async {
-      final example = MethodExample('interactionsSetRestrictionsForAuthenticatedUser', '422');
+    test(
+        'interactionsSetRestrictionsForAuthenticatedUser answers 422 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'interactionsSetRestrictionsForAuthenticatedUser', '422');
       await example.expectError(
         422,
-        () => interactions_methods.interactionsSetRestrictionsForAuthenticatedUser(
+        () => interactions_methods
+            .interactionsSetRestrictionsForAuthenticatedUser(
           config,
           limit: InteractionGroup.fromJson('collaborators_only'),
           expiry: InteractionExpiry.fromJson('one_month'),
@@ -169,7 +207,8 @@ void main() {
 
     test('interactionsSetRestrictionsForOrg', () async {
       final example = MethodExample('interactionsSetRestrictionsForOrg');
-      final actual = await interactions_methods.interactionsSetRestrictionsForOrg(
+      final actual =
+          await interactions_methods.interactionsSetRestrictionsForOrg(
         config,
         org: 'org',
         limit: InteractionGroup.fromJson('collaborators_only'),
@@ -178,7 +217,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsSetRestrictionsForOrg answers 422 with its declared error body', () async {
+    test(
+        'interactionsSetRestrictionsForOrg answers 422 with its declared error body',
+        () async {
       final example = MethodExample('interactionsSetRestrictionsForOrg', '422');
       await example.expectError(
         422,
@@ -193,7 +234,8 @@ void main() {
 
     test('interactionsSetRestrictionsForRepo', () async {
       final example = MethodExample('interactionsSetRestrictionsForRepo');
-      final actual = await interactions_methods.interactionsSetRestrictionsForRepo(
+      final actual =
+          await interactions_methods.interactionsSetRestrictionsForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -204,8 +246,10 @@ void main() {
     });
 
     test('interactionsUpdatePullRequestCreationCapForOrg', () async {
-      final example = MethodExample('interactionsUpdatePullRequestCreationCapForOrg');
-      final actual = await interactions_methods.interactionsUpdatePullRequestCreationCapForOrg(
+      final example =
+          MethodExample('interactionsUpdatePullRequestCreationCapForOrg');
+      final actual = await interactions_methods
+          .interactionsUpdatePullRequestCreationCapForOrg(
         config,
         org: 'org',
         enabled: true,
@@ -215,11 +259,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsUpdatePullRequestCreationCapForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsUpdatePullRequestCreationCapForOrg', '403');
+    test(
+        'interactionsUpdatePullRequestCreationCapForOrg answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'interactionsUpdatePullRequestCreationCapForOrg', '403');
       await example.expectError(
         403,
-        () => interactions_methods.interactionsUpdatePullRequestCreationCapForOrg(
+        () =>
+            interactions_methods.interactionsUpdatePullRequestCreationCapForOrg(
           config,
           org: 'org',
           enabled: true,
@@ -230,8 +278,10 @@ void main() {
     });
 
     test('interactionsUpdatePullRequestCreationCapForRepo', () async {
-      final example = MethodExample('interactionsUpdatePullRequestCreationCapForRepo');
-      final actual = await interactions_methods.interactionsUpdatePullRequestCreationCapForRepo(
+      final example =
+          MethodExample('interactionsUpdatePullRequestCreationCapForRepo');
+      final actual = await interactions_methods
+          .interactionsUpdatePullRequestCreationCapForRepo(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -242,11 +292,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('interactionsUpdatePullRequestCreationCapForRepo answers 403 with its declared error body', () async {
-      final example = MethodExample('interactionsUpdatePullRequestCreationCapForRepo', '403');
+    test(
+        'interactionsUpdatePullRequestCreationCapForRepo answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'interactionsUpdatePullRequestCreationCapForRepo', '403');
       await example.expectError(
         403,
-        () => interactions_methods.interactionsUpdatePullRequestCreationCapForRepo(
+        () => interactions_methods
+            .interactionsUpdatePullRequestCreationCapForRepo(
           config,
           owner: 'octocat',
           repo: 'Hello-World',

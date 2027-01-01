@@ -160,145 +160,215 @@ class WebhookInstallationTargetRenamedAccount implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? websiteUrl = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookInstallationTargetRenamedAccount(
-    archivedAt: identical(archivedAt, sdkOmittedValue) ? this.archivedAt : archivedAt as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as dynamic,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followers: identical(followers, sdkOmittedValue) ? this.followers : followers as int?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    following: identical(following, sdkOmittedValue) ? this.following : following as int?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    hasOrganizationProjects: identical(
-      hasOrganizationProjects,
-      sdkOmittedValue,
-    ) ? this.hasOrganizationProjects : hasOrganizationProjects as bool?,
-    hasRepositoryProjects: identical(
-      hasRepositoryProjects,
-      sdkOmittedValue,
-    ) ? this.hasRepositoryProjects : hasRepositoryProjects as bool?,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    isVerified: identical(isVerified, sdkOmittedValue) ? this.isVerified : isVerified as bool?,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    publicGists: identical(publicGists, sdkOmittedValue) ? this.publicGists : publicGists as int?,
-    publicMembersUrl: identical(
-      publicMembersUrl,
-      sdkOmittedValue,
-    ) ? this.publicMembersUrl : publicMembersUrl as String?,
-    publicRepos: identical(publicRepos, sdkOmittedValue) ? this.publicRepos : publicRepos as int?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    websiteUrl: identical(websiteUrl, sdkOmittedValue) ? this.websiteUrl : websiteUrl as dynamic,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookInstallationTargetRenamedAccount(
+        archivedAt: identical(archivedAt, sdkOmittedValue)
+            ? this.archivedAt
+            : archivedAt as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as dynamic,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followers: identical(followers, sdkOmittedValue)
+            ? this.followers
+            : followers as int?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        following: identical(following, sdkOmittedValue)
+            ? this.following
+            : following as int?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        hasOrganizationProjects: identical(
+          hasOrganizationProjects,
+          sdkOmittedValue,
+        )
+            ? this.hasOrganizationProjects
+            : hasOrganizationProjects as bool?,
+        hasRepositoryProjects: identical(
+          hasRepositoryProjects,
+          sdkOmittedValue,
+        )
+            ? this.hasRepositoryProjects
+            : hasRepositoryProjects as bool?,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        isVerified: identical(isVerified, sdkOmittedValue)
+            ? this.isVerified
+            : isVerified as bool?,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        publicGists: identical(publicGists, sdkOmittedValue)
+            ? this.publicGists
+            : publicGists as int?,
+        publicMembersUrl: identical(
+          publicMembersUrl,
+          sdkOmittedValue,
+        )
+            ? this.publicMembersUrl
+            : publicMembersUrl as String?,
+        publicRepos: identical(publicRepos, sdkOmittedValue)
+            ? this.publicRepos
+            : publicRepos as int?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        websiteUrl: identical(websiteUrl, sdkOmittedValue)
+            ? this.websiteUrl
+            : websiteUrl as dynamic,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookInstallationTargetRenamedAccount.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamedAccount(
-    archivedAt: json['archived_at'] as String?,
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    createdAt: json['created_at'] as String?,
-    description: json['description'],
-    eventsUrl: json['events_url'] as String?,
-    followers: (json['followers'] as num?)?.toInt(),
-    followersUrl: json['followers_url'] as String?,
-    following: (json['following'] as num?)?.toInt(),
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    hasOrganizationProjects: json['has_organization_projects'] as bool?,
-    hasRepositoryProjects: json['has_repository_projects'] as bool?,
-    hooksUrl: json['hooks_url'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    isVerified: json['is_verified'] as bool?,
-    issuesUrl: json['issues_url'] as String?,
-    login: json['login'] as String?,
-    membersUrl: json['members_url'] as String?,
-    name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    organizationsUrl: json['organizations_url'] as String?,
-    publicGists: (json['public_gists'] as num?)?.toInt(),
-    publicMembersUrl: json['public_members_url'] as String?,
-    publicRepos: (json['public_repos'] as num?)?.toInt(),
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    slug: json['slug'] as String?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-    websiteUrl: json['website_url'],
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookInstallationTargetRenamedAccount.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamedAccount(
+            archivedAt: json['archived_at'] as String?,
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            createdAt: json['created_at'] as String?,
+            description: json['description'],
+            eventsUrl: json['events_url'] as String?,
+            followers: (json['followers'] as num?)?.toInt(),
+            followersUrl: json['followers_url'] as String?,
+            following: (json['following'] as num?)?.toInt(),
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            hasOrganizationProjects: json['has_organization_projects'] as bool?,
+            hasRepositoryProjects: json['has_repository_projects'] as bool?,
+            hooksUrl: json['hooks_url'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            isVerified: json['is_verified'] as bool?,
+            issuesUrl: json['issues_url'] as String?,
+            login: json['login'] as String?,
+            membersUrl: json['members_url'] as String?,
+            name: json['name'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            organizationsUrl: json['organizations_url'] as String?,
+            publicGists: (json['public_gists'] as num?)?.toInt(),
+            publicMembersUrl: json['public_members_url'] as String?,
+            publicRepos: (json['public_repos'] as num?)?.toInt(),
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            slug: json['slug'] as String?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            url: json['url'] as String?,
+            websiteUrl: json['website_url'],
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (archivedAt case final value?) 'archived_at': value,
-    'avatar_url': avatarUrl,
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followers case final value?) 'followers': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (following case final value?) 'following': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (hasOrganizationProjects case final value?) 'has_organization_projects': value,
-    if (hasRepositoryProjects case final value?) 'has_repository_projects': value,
-    if (hooksUrl case final value?) 'hooks_url': value,
-    'html_url': htmlUrl,
-    'id': id,
-    if (isVerified case final value?) 'is_verified': value,
-    if (issuesUrl case final value?) 'issues_url': value,
-    if (login case final value?) 'login': value,
-    if (membersUrl case final value?) 'members_url': value,
-    if (name case final value?) 'name': value,
-    'node_id': nodeId,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (publicGists case final value?) 'public_gists': value,
-    if (publicMembersUrl case final value?) 'public_members_url': value,
-    if (publicRepos case final value?) 'public_repos': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (slug case final value?) 'slug': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (websiteUrl case final value?) 'website_url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (archivedAt case final value?) 'archived_at': value,
+        'avatar_url': avatarUrl,
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followers case final value?) 'followers': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (following case final value?) 'following': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (hasOrganizationProjects case final value?)
+          'has_organization_projects': value,
+        if (hasRepositoryProjects case final value?)
+          'has_repository_projects': value,
+        if (hooksUrl case final value?) 'hooks_url': value,
+        'html_url': htmlUrl,
+        'id': id,
+        if (isVerified case final value?) 'is_verified': value,
+        if (issuesUrl case final value?) 'issues_url': value,
+        if (login case final value?) 'login': value,
+        if (membersUrl case final value?) 'members_url': value,
+        if (name case final value?) 'name': value,
+        'node_id': nodeId,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (publicGists case final value?) 'public_gists': value,
+        if (publicMembersUrl case final value?) 'public_members_url': value,
+        if (publicRepos case final value?) 'public_repos': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (slug case final value?) 'slug': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (websiteUrl case final value?) 'website_url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class WebhookInstallationTargetRenamedChangesLogin implements SdkJsonModel {
@@ -306,23 +376,27 @@ class WebhookInstallationTargetRenamedChangesLogin implements SdkJsonModel {
 
   const WebhookInstallationTargetRenamedChangesLogin({required this.from});
 
-  WebhookInstallationTargetRenamedChangesLogin Function({String from}) get copyWith => _copyWith;
+  WebhookInstallationTargetRenamedChangesLogin Function({String from})
+      get copyWith => _copyWith;
 
   WebhookInstallationTargetRenamedChangesLogin _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookInstallationTargetRenamedChangesLogin(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookInstallationTargetRenamedChangesLogin(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookInstallationTargetRenamedChangesLogin.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamedChangesLogin(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookInstallationTargetRenamedChangesLogin.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamedChangesLogin(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookInstallationTargetRenamedChangesSlug implements SdkJsonModel {
@@ -330,23 +404,27 @@ class WebhookInstallationTargetRenamedChangesSlug implements SdkJsonModel {
 
   const WebhookInstallationTargetRenamedChangesSlug({required this.from});
 
-  WebhookInstallationTargetRenamedChangesSlug Function({String from}) get copyWith => _copyWith;
+  WebhookInstallationTargetRenamedChangesSlug Function({String from})
+      get copyWith => _copyWith;
 
   WebhookInstallationTargetRenamedChangesSlug _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookInstallationTargetRenamedChangesSlug(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookInstallationTargetRenamedChangesSlug(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookInstallationTargetRenamedChangesSlug.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamedChangesSlug(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookInstallationTargetRenamedChangesSlug.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamedChangesSlug(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookInstallationTargetRenamedChanges implements SdkJsonModel {
@@ -363,47 +441,62 @@ class WebhookInstallationTargetRenamedChanges implements SdkJsonModel {
   WebhookInstallationTargetRenamedChanges _copyWith({
     Object? login = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
-  }) => WebhookInstallationTargetRenamedChanges(
-    login: identical(login, sdkOmittedValue) ? this.login : login as WebhookInstallationTargetRenamedChangesLogin?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as WebhookInstallationTargetRenamedChangesSlug?,
-  );
+  }) =>
+      WebhookInstallationTargetRenamedChanges(
+        login: identical(login, sdkOmittedValue)
+            ? this.login
+            : login as WebhookInstallationTargetRenamedChangesLogin?,
+        slug: identical(slug, sdkOmittedValue)
+            ? this.slug
+            : slug as WebhookInstallationTargetRenamedChangesSlug?,
+      );
 
-  factory WebhookInstallationTargetRenamedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamedChanges(
-    login: json['login'] != null
-      ? WebhookInstallationTargetRenamedChangesLogin.fromJson(json['login'] as Map<String, dynamic>)
-      : null,
-    slug: json['slug'] != null
-      ? WebhookInstallationTargetRenamedChangesSlug.fromJson(json['slug'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookInstallationTargetRenamedChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamedChanges(
+            login: json['login'] != null
+                ? WebhookInstallationTargetRenamedChangesLogin.fromJson(
+                    json['login'] as Map<String, dynamic>)
+                : null,
+            slug: json['slug'] != null
+                ? WebhookInstallationTargetRenamedChangesSlug.fromJson(
+                    json['slug'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value.toJson(),
-    if (slug case final value?) 'slug': value.toJson(),
-  };
+        if (login case final value?) 'login': value.toJson(),
+        if (slug case final value?) 'slug': value.toJson(),
+      };
 }
 
 class WebhookInstallationTargetRenamed implements SdkJsonModel {
   final WebhookInstallationTargetRenamedAccount account;
   final WebhookInstallationTargetRenamedAction action;
   final WebhookInstallationTargetRenamedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
   final String targetType;
@@ -442,66 +535,102 @@ class WebhookInstallationTargetRenamed implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? targetType = sdkOmittedValue,
-  }) => WebhookInstallationTargetRenamed(
-    account: identical(account, sdkOmittedValue) ? this.account : account as WebhookInstallationTargetRenamedAccount,
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookInstallationTargetRenamedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookInstallationTargetRenamedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-    targetType: identical(targetType, sdkOmittedValue) ? this.targetType : targetType as String,
-  );
+  }) =>
+      WebhookInstallationTargetRenamed(
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as WebhookInstallationTargetRenamedAccount,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookInstallationTargetRenamedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookInstallationTargetRenamedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+        targetType: identical(targetType, sdkOmittedValue)
+            ? this.targetType
+            : targetType as String,
+      );
 
-  factory WebhookInstallationTargetRenamed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookInstallationTargetRenamed(
-    account: sdkRequired<WebhookInstallationTargetRenamedAccount>(
-      json['account'] != null
-        ? WebhookInstallationTargetRenamedAccount.fromJson(json['account'] as Map<String, dynamic>)
-        : null,
-      'account',
-    ),
-    action: sdkRequired<WebhookInstallationTargetRenamedAction>(
-      json['action'] != null ? WebhookInstallationTargetRenamedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookInstallationTargetRenamedChanges>(
-      json['changes'] != null
-        ? WebhookInstallationTargetRenamedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: sdkRequired<SimpleInstallation>(
-      json['installation'] != null ? SimpleInstallation.fromJson(json['installation'] as Map<String, dynamic>) : null,
-      'installation',
-    ),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-    targetType: sdkRequired<String>(json['target_type'] as String?, 'target_type'),
-  ), json);
+  factory WebhookInstallationTargetRenamed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookInstallationTargetRenamed(
+            account: sdkRequired<WebhookInstallationTargetRenamedAccount>(
+              json['account'] != null
+                  ? WebhookInstallationTargetRenamedAccount.fromJson(
+                      json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+            action: sdkRequired<WebhookInstallationTargetRenamedAction>(
+              json['action'] != null
+                  ? WebhookInstallationTargetRenamedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookInstallationTargetRenamedChanges>(
+              json['changes'] != null
+                  ? WebhookInstallationTargetRenamedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: sdkRequired<SimpleInstallation>(
+              json['installation'] != null
+                  ? SimpleInstallation.fromJson(
+                      json['installation'] as Map<String, dynamic>)
+                  : null,
+              'installation',
+            ),
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+            targetType: sdkRequired<String>(
+                json['target_type'] as String?, 'target_type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'account': account.toJson(),
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    'installation': installation.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-    'target_type': targetType,
-  };
+        'account': account.toJson(),
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        'installation': installation.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+        'target_type': targetType,
+      };
 }

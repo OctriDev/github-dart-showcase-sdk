@@ -10,23 +10,27 @@ class WebhookSponsorshipEditedChangesPrivacyLevel implements SdkJsonModel {
 
   const WebhookSponsorshipEditedChangesPrivacyLevel({required this.from});
 
-  WebhookSponsorshipEditedChangesPrivacyLevel Function({String from}) get copyWith => _copyWith;
+  WebhookSponsorshipEditedChangesPrivacyLevel Function({String from})
+      get copyWith => _copyWith;
 
   WebhookSponsorshipEditedChangesPrivacyLevel _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookSponsorshipEditedChangesPrivacyLevel(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookSponsorshipEditedChangesPrivacyLevel(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookSponsorshipEditedChangesPrivacyLevel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSponsorshipEditedChangesPrivacyLevel(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookSponsorshipEditedChangesPrivacyLevel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSponsorshipEditedChangesPrivacyLevel(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookSponsorshipEditedChanges implements SdkJsonModel {
@@ -34,50 +38,60 @@ class WebhookSponsorshipEditedChanges implements SdkJsonModel {
 
   const WebhookSponsorshipEditedChanges({this.privacyLevel});
 
-  WebhookSponsorshipEditedChanges Function({
-    WebhookSponsorshipEditedChangesPrivacyLevel? privacyLevel
-  }) get copyWith => _copyWith;
+  WebhookSponsorshipEditedChanges Function(
+          {WebhookSponsorshipEditedChangesPrivacyLevel? privacyLevel})
+      get copyWith => _copyWith;
 
   WebhookSponsorshipEditedChanges _copyWith(
-    {Object? privacyLevel = sdkOmittedValue}
-  ) => WebhookSponsorshipEditedChanges(
-    privacyLevel: identical(
-      privacyLevel,
-      sdkOmittedValue,
-    ) ? this.privacyLevel : privacyLevel as WebhookSponsorshipEditedChangesPrivacyLevel?,
-  );
+          {Object? privacyLevel = sdkOmittedValue}) =>
+      WebhookSponsorshipEditedChanges(
+        privacyLevel: identical(
+          privacyLevel,
+          sdkOmittedValue,
+        )
+            ? this.privacyLevel
+            : privacyLevel as WebhookSponsorshipEditedChangesPrivacyLevel?,
+      );
 
   factory WebhookSponsorshipEditedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSponsorshipEditedChanges(
-    privacyLevel: json['privacy_level'] != null ? WebhookSponsorshipEditedChangesPrivacyLevel.fromJson(
-      json['privacy_level'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          WebhookSponsorshipEditedChanges(
+            privacyLevel: json['privacy_level'] != null
+                ? WebhookSponsorshipEditedChangesPrivacyLevel.fromJson(
+                    json['privacy_level'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (privacyLevel case final value?) 'privacy_level': value.toJson(),
-  };
+        if (privacyLevel case final value?) 'privacy_level': value.toJson(),
+      };
 }
 
 class WebhookSponsorshipEdited implements SdkJsonModel {
   final WebhookSponsorshipEditedAction action;
   final WebhookSponsorshipEditedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
   final WebhooksSponsorship sponsorship;
@@ -113,62 +127,95 @@ class WebhookSponsorshipEdited implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? sponsorship = sdkOmittedValue,
-  }) => WebhookSponsorshipEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookSponsorshipEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookSponsorshipEditedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    sponsorship: identical(sponsorship, sdkOmittedValue) ? this.sponsorship : sponsorship as WebhooksSponsorship,
-  );
+  }) =>
+      WebhookSponsorshipEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookSponsorshipEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookSponsorshipEditedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        sponsorship: identical(sponsorship, sdkOmittedValue)
+            ? this.sponsorship
+            : sponsorship as WebhooksSponsorship,
+      );
 
-  factory WebhookSponsorshipEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookSponsorshipEdited(
-    action: sdkRequired<WebhookSponsorshipEditedAction>(
-      json['action'] != null ? WebhookSponsorshipEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookSponsorshipEditedChanges>(
-      json['changes'] != null
-        ? WebhookSponsorshipEditedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-        : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    sponsorship: sdkRequired<WebhooksSponsorship>(
-      json['sponsorship'] != null ? WebhooksSponsorship.fromJson(json['sponsorship'] as Map<String, dynamic>) : null,
-      'sponsorship',
-    ),
-  ), json);
+  factory WebhookSponsorshipEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookSponsorshipEdited(
+            action: sdkRequired<WebhookSponsorshipEditedAction>(
+              json['action'] != null
+                  ? WebhookSponsorshipEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookSponsorshipEditedChanges>(
+              json['changes'] != null
+                  ? WebhookSponsorshipEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? RepositoryWebhooks.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            sponsorship: sdkRequired<WebhooksSponsorship>(
+              json['sponsorship'] != null
+                  ? WebhooksSponsorship.fromJson(
+                      json['sponsorship'] as Map<String, dynamic>)
+                  : null,
+              'sponsorship',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-    'sponsorship': sponsorship.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+        'sponsorship': sponsorship.toJson(),
+      };
 }

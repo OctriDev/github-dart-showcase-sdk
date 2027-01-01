@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_auto_merge_disabled_pull_request_head_repo_created_at.dart';
 
-sealed class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt {
   final int value;
-  const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestAutoMergeDisabledPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -7,12 +7,15 @@ part of 'webhook_issues_field_added.dart';
 class WebhookIssuesFieldAddedIssueField implements SdkJsonModel {
   /// The unique identifier of the issue field.
   final int id;
+
   /// The name of the issue field.
   final String name;
+
   /// The data type of the issue field.
   final WebhookIssuesFieldAddedIssueFieldFieldType fieldType;
 
-  const WebhookIssuesFieldAddedIssueField({required this.id, required this.name, required this.fieldType});
+  const WebhookIssuesFieldAddedIssueField(
+      {required this.id, required this.name, required this.fieldType});
 
   WebhookIssuesFieldAddedIssueField Function({
     int id,
@@ -24,33 +27,40 @@ class WebhookIssuesFieldAddedIssueField implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? fieldType = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedIssueField(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    fieldType: identical(
-      fieldType,
-      sdkOmittedValue,
-    ) ? this.fieldType : fieldType as WebhookIssuesFieldAddedIssueFieldFieldType,
-  );
+  }) =>
+      WebhookIssuesFieldAddedIssueField(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        fieldType: identical(
+          fieldType,
+          sdkOmittedValue,
+        )
+            ? this.fieldType
+            : fieldType as WebhookIssuesFieldAddedIssueFieldFieldType,
+      );
 
-  factory WebhookIssuesFieldAddedIssueField.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedIssueField(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    fieldType: sdkRequired<WebhookIssuesFieldAddedIssueFieldFieldType>(
-      json['field_type'] != null
-        ? WebhookIssuesFieldAddedIssueFieldFieldType.fromJson(json['field_type'] as String)
-        : null,
-      'field_type',
-    ),
-  ), json);
+  factory WebhookIssuesFieldAddedIssueField.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedIssueField(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            fieldType: sdkRequired<WebhookIssuesFieldAddedIssueFieldFieldType>(
+              json['field_type'] != null
+                  ? WebhookIssuesFieldAddedIssueFieldFieldType.fromJson(
+                      json['field_type'] as String)
+                  : null,
+              'field_type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'field_type': fieldType.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'field_type': fieldType.toJson(),
+      };
 }
 
 /// The selected option details. Present for single_select field types.
@@ -60,7 +70,8 @@ class WebhookIssuesFieldAddedIssueFieldValueOption implements SdkJsonModel {
   final String? color;
   final String? description;
 
-  const WebhookIssuesFieldAddedIssueFieldValueOption({this.id, this.name, this.color, this.description});
+  const WebhookIssuesFieldAddedIssueFieldValueOption(
+      {this.id, this.name, this.color, this.description});
 
   WebhookIssuesFieldAddedIssueFieldValueOption Function({
     int? id,
@@ -74,37 +85,46 @@ class WebhookIssuesFieldAddedIssueFieldValueOption implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedIssueFieldValueOption(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedIssueFieldValueOption(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory WebhookIssuesFieldAddedIssueFieldValueOption.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedIssueFieldValueOption(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory WebhookIssuesFieldAddedIssueFieldValueOption.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedIssueFieldValueOption(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
-class WebhookIssuesFieldAddedIssueFieldValueOptionsItem implements SdkJsonModel {
+class WebhookIssuesFieldAddedIssueFieldValueOptionsItem
+    implements SdkJsonModel {
   final int? id;
   final String? name;
   final String? color;
   final String? description;
 
-  const WebhookIssuesFieldAddedIssueFieldValueOptionsItem({this.id, this.name, this.color, this.description});
+  const WebhookIssuesFieldAddedIssueFieldValueOptionsItem(
+      {this.id, this.name, this.color, this.description});
 
   WebhookIssuesFieldAddedIssueFieldValueOptionsItem Function({
     int? id,
@@ -118,28 +138,35 @@ class WebhookIssuesFieldAddedIssueFieldValueOptionsItem implements SdkJsonModel 
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedIssueFieldValueOptionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedIssueFieldValueOptionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory WebhookIssuesFieldAddedIssueFieldValueOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedIssueFieldValueOptionsItem(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory WebhookIssuesFieldAddedIssueFieldValueOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedIssueFieldValueOptionsItem(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// The value that was set or updated for the issue field. When updating an existing value, the previous value is
@@ -147,14 +174,19 @@ class WebhookIssuesFieldAddedIssueFieldValueOptionsItem implements SdkJsonModel 
 class WebhookIssuesFieldAddedIssueFieldValue implements SdkJsonModel {
   /// The unique identifier of the issue field value.
   final int id;
+
   /// The value of the field. Present for text, date, and number field types.
   final WebhookIssuesFieldAddedIssueFieldValueValue? value;
+
   /// The identifier of the selected option. Present for single_select field types.
   final int? valueId;
+
   /// The selected option details. Present for single_select field types.
   final WebhookIssuesFieldAddedIssueFieldValueOption? option;
+
   /// The identifiers of the selected options. Present for multi_select field types.
   final List<int>? valueIds;
+
   /// The selected option details. Present for multi_select field types.
   final List<WebhookIssuesFieldAddedIssueFieldValueOptionsItem>? options;
 
@@ -183,51 +215,77 @@ class WebhookIssuesFieldAddedIssueFieldValue implements SdkJsonModel {
     Object? option = sdkOmittedValue,
     Object? valueIds = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedIssueFieldValue(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    value: identical(value, sdkOmittedValue) ? this.value : value as WebhookIssuesFieldAddedIssueFieldValueValue?,
-    valueId: identical(valueId, sdkOmittedValue) ? this.valueId : valueId as int?,
-    option: identical(option, sdkOmittedValue) ? this.option : option as WebhookIssuesFieldAddedIssueFieldValueOption?,
-    valueIds: identical(valueIds, sdkOmittedValue) ? this.valueIds : valueIds as List<int>?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<WebhookIssuesFieldAddedIssueFieldValueOptionsItem>?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedIssueFieldValue(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as WebhookIssuesFieldAddedIssueFieldValueValue?,
+        valueId: identical(valueId, sdkOmittedValue)
+            ? this.valueId
+            : valueId as int?,
+        option: identical(option, sdkOmittedValue)
+            ? this.option
+            : option as WebhookIssuesFieldAddedIssueFieldValueOption?,
+        valueIds: identical(valueIds, sdkOmittedValue)
+            ? this.valueIds
+            : valueIds as List<int>?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options
+                as List<WebhookIssuesFieldAddedIssueFieldValueOptionsItem>?,
+      );
 
-  factory WebhookIssuesFieldAddedIssueFieldValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedIssueFieldValue(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    value: json['value'] != null ? WebhookIssuesFieldAddedIssueFieldValueValue.fromJson(json['value']) : null,
-    valueId: (json['value_id'] as num?)?.toInt(),
-    option: json['option'] != null
-      ? WebhookIssuesFieldAddedIssueFieldValueOption.fromJson(json['option'] as Map<String, dynamic>)
-      : null,
-    valueIds: (json['value_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    options: (json['options'] as List?)?.map(
-      (e) => WebhookIssuesFieldAddedIssueFieldValueOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory WebhookIssuesFieldAddedIssueFieldValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedIssueFieldValue(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            value: json['value'] != null
+                ? WebhookIssuesFieldAddedIssueFieldValueValue.fromJson(
+                    json['value'])
+                : null,
+            valueId: (json['value_id'] as num?)?.toInt(),
+            option: json['option'] != null
+                ? WebhookIssuesFieldAddedIssueFieldValueOption.fromJson(
+                    json['option'] as Map<String, dynamic>)
+                : null,
+            valueIds: (json['value_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            options: (json['options'] as List?)
+                ?.map((e) =>
+                    WebhookIssuesFieldAddedIssueFieldValueOptionsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (value case final value?) 'value': value.toJson(),
-    if (valueId case final value?) 'value_id': value,
-    if (option case final value?) 'option': value.toJson(),
-    if (valueIds case final value?) 'value_ids': value,
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        if (value case final value?) 'value': value.toJson(),
+        if (valueId case final value?) 'value_id': value,
+        if (option case final value?) 'option': value.toJson(),
+        if (valueIds case final value?) 'value_ids': value,
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// The previously selected option details. Present for single_select field types.
-class WebhookIssuesFieldAddedChangesIssueFieldValueFromOption implements SdkJsonModel {
+class WebhookIssuesFieldAddedChangesIssueFieldValueFromOption
+    implements SdkJsonModel {
   final int? id;
   final String? name;
   final String? color;
   final String? description;
 
-  const WebhookIssuesFieldAddedChangesIssueFieldValueFromOption({this.id, this.name, this.color, this.description});
+  const WebhookIssuesFieldAddedChangesIssueFieldValueFromOption(
+      {this.id, this.name, this.color, this.description});
 
   WebhookIssuesFieldAddedChangesIssueFieldValueFromOption Function({
     int? id,
@@ -241,31 +299,39 @@ class WebhookIssuesFieldAddedChangesIssueFieldValueFromOption implements SdkJson
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedChangesIssueFieldValueFromOption(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedChangesIssueFieldValueFromOption(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromOption.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedChangesIssueFieldValueFromOption(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromOption.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedChangesIssueFieldValueFromOption(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
-class WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem implements SdkJsonModel {
+class WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem
+    implements SdkJsonModel {
   final int? id;
   final String? name;
   final String? color;
@@ -290,44 +356,58 @@ class WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem implements Sd
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color:
+            identical(color, sdkOmittedValue) ? this.color : color as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    color: json['color'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            color: json['color'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (color case final value?) 'color': value,
-    if (description case final value?) 'description': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (color case final value?) 'color': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// The previous value of the issue field before the update.
-class WebhookIssuesFieldAddedChangesIssueFieldValueFrom implements SdkJsonModel {
+class WebhookIssuesFieldAddedChangesIssueFieldValueFrom
+    implements SdkJsonModel {
   /// The unique identifier of the issue field value.
   final int id;
+
   /// The previous value. Present for text, date, and number field types.
   final WebhookIssuesFieldAddedChangesIssueFieldValueFromValue? value;
+
   /// The identifier of the previously selected option. Present for single_select field types.
   final int? valueId;
+
   /// The previously selected option details. Present for single_select field types.
   final WebhookIssuesFieldAddedChangesIssueFieldValueFromOption? option;
+
   /// The identifiers of the previously selected options. Present for multi_select field types.
   final List<int>? valueIds;
+
   /// The previously selected option details. Present for multi_select field types.
-  final List<WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem>? options;
+  final List<WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem>?
+      options;
 
   const WebhookIssuesFieldAddedChangesIssueFieldValueFrom({
     required this.id,
@@ -354,49 +434,72 @@ class WebhookIssuesFieldAddedChangesIssueFieldValueFrom implements SdkJsonModel 
     Object? option = sdkOmittedValue,
     Object? valueIds = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => WebhookIssuesFieldAddedChangesIssueFieldValueFrom(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    value: identical(
-      value,
-      sdkOmittedValue,
-    ) ? this.value : value as WebhookIssuesFieldAddedChangesIssueFieldValueFromValue?,
-    valueId: identical(valueId, sdkOmittedValue) ? this.valueId : valueId as int?,
-    option: identical(
-      option,
-      sdkOmittedValue,
-    ) ? this.option : option as WebhookIssuesFieldAddedChangesIssueFieldValueFromOption?,
-    valueIds: identical(valueIds, sdkOmittedValue) ? this.valueIds : valueIds as List<int>?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem>?,
-  );
+  }) =>
+      WebhookIssuesFieldAddedChangesIssueFieldValueFrom(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        value: identical(
+          value,
+          sdkOmittedValue,
+        )
+            ? this.value
+            : value as WebhookIssuesFieldAddedChangesIssueFieldValueFromValue?,
+        valueId: identical(valueId, sdkOmittedValue)
+            ? this.valueId
+            : valueId as int?,
+        option: identical(
+          option,
+          sdkOmittedValue,
+        )
+            ? this.option
+            : option
+                as WebhookIssuesFieldAddedChangesIssueFieldValueFromOption?,
+        valueIds: identical(valueIds, sdkOmittedValue)
+            ? this.valueIds
+            : valueIds as List<int>?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options as List<
+                WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem>?,
+      );
 
-  factory WebhookIssuesFieldAddedChangesIssueFieldValueFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedChangesIssueFieldValueFrom(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    value: json['value'] != null
-      ? WebhookIssuesFieldAddedChangesIssueFieldValueFromValue.fromJson(json['value'])
-      : null,
-    valueId: (json['value_id'] as num?)?.toInt(),
-    option: json['option'] != null
-      ? WebhookIssuesFieldAddedChangesIssueFieldValueFromOption.fromJson(json['option'] as Map<String, dynamic>)
-      : null,
-    valueIds: (json['value_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    options: (json['options'] as List?)?.map(
-      (e) => WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory WebhookIssuesFieldAddedChangesIssueFieldValueFrom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedChangesIssueFieldValueFrom(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            value: json['value'] != null
+                ? WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
+                    .fromJson(json['value'])
+                : null,
+            valueId: (json['value_id'] as num?)?.toInt(),
+            option: json['option'] != null
+                ? WebhookIssuesFieldAddedChangesIssueFieldValueFromOption
+                    .fromJson(json['option'] as Map<String, dynamic>)
+                : null,
+            valueIds: (json['value_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            options: (json['options'] as List?)
+                ?.map((e) =>
+                    WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (value case final value?) 'value': value.toJson(),
-    if (valueId case final value?) 'value_id': value,
-    if (option case final value?) 'option': value.toJson(),
-    if (valueIds case final value?) 'value_ids': value,
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        if (value case final value?) 'value': value.toJson(),
+        if (valueId case final value?) 'value_id': value,
+        if (option case final value?) 'option': value.toJson(),
+        if (valueIds case final value?) 'value_ids': value,
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// The previous issue field value data.
@@ -406,28 +509,35 @@ class WebhookIssuesFieldAddedChangesIssueFieldValue implements SdkJsonModel {
 
   const WebhookIssuesFieldAddedChangesIssueFieldValue({required this.from});
 
-  WebhookIssuesFieldAddedChangesIssueFieldValue Function({
-    WebhookIssuesFieldAddedChangesIssueFieldValueFrom from
-  }) get copyWith => _copyWith;
+  WebhookIssuesFieldAddedChangesIssueFieldValue Function(
+          {WebhookIssuesFieldAddedChangesIssueFieldValueFrom from})
+      get copyWith => _copyWith;
 
   WebhookIssuesFieldAddedChangesIssueFieldValue _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookIssuesFieldAddedChangesIssueFieldValue(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookIssuesFieldAddedChangesIssueFieldValueFrom,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookIssuesFieldAddedChangesIssueFieldValue(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhookIssuesFieldAddedChangesIssueFieldValueFrom,
+      );
 
-  factory WebhookIssuesFieldAddedChangesIssueFieldValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssuesFieldAddedChangesIssueFieldValue(
-    from: sdkRequired<WebhookIssuesFieldAddedChangesIssueFieldValueFrom>(
-      json['from'] != null
-        ? WebhookIssuesFieldAddedChangesIssueFieldValueFrom.fromJson(json['from'] as Map<String, dynamic>)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookIssuesFieldAddedChangesIssueFieldValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssuesFieldAddedChangesIssueFieldValue(
+            from:
+                sdkRequired<WebhookIssuesFieldAddedChangesIssueFieldValueFrom>(
+              json['from'] != null
+                  ? WebhookIssuesFieldAddedChangesIssueFieldValueFrom.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }

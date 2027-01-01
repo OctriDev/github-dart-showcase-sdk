@@ -3,33 +3,48 @@
 
 part of 'webhook_issues_field_added_changes_issue_field_value_from_value.dart';
 
-sealed class WebhookIssuesFieldAddedChangesIssueFieldValueFromValue extends SdkUnion {
+sealed class WebhookIssuesFieldAddedChangesIssueFieldValueFromValue
+    extends SdkUnion {
   const WebhookIssuesFieldAddedChangesIssueFieldValueFromValue();
-  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromValue.fromJson(Object? json) {
-    if (json is String) { return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueString(json); }
-    if (json is int) { return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueInt(json); }
-    if (json is num) { return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for WebhookIssuesFieldAddedChangesIssueFieldValueFromValue");
+  factory WebhookIssuesFieldAddedChangesIssueFieldValueFromValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueString(json);
+    }
+    if (json is int) {
+      return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueInt(json);
+    }
+    if (json is num) {
+      return WebhookIssuesFieldAddedChangesIssueFieldValueFromValueDouble(
+          json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for WebhookIssuesFieldAddedChangesIssueFieldValueFromValue");
   }
 }
 
 final class WebhookIssuesFieldAddedChangesIssueFieldValueFromValueString
-  extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
+    extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
   final String value;
-  const WebhookIssuesFieldAddedChangesIssueFieldValueFromValueString(this.value);
-  @override Object? toJson() => value;
+  const WebhookIssuesFieldAddedChangesIssueFieldValueFromValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookIssuesFieldAddedChangesIssueFieldValueFromValueDouble
-  extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
+    extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
   final double value;
-  const WebhookIssuesFieldAddedChangesIssueFieldValueFromValueDouble(this.value);
-  @override Object? toJson() => value;
+  const WebhookIssuesFieldAddedChangesIssueFieldValueFromValueDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookIssuesFieldAddedChangesIssueFieldValueFromValueInt
-  extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
+    extends WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
   final int value;
   const WebhookIssuesFieldAddedChangesIssueFieldValueFromValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

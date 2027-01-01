@@ -6,10 +6,12 @@ part of 'actions.dart';
 class SelfHostedRunnersSettings implements SdkJsonModel {
   /// The policy that controls whether self-hosted runners can be used by repositories in the organization
   final SelfHostedRunnersSettingsEnabledRepositories enabledRepositories;
+
   /// The URL to the endpoint for managing selected repositories for self-hosted runners in the organization
   final String? selectedRepositoriesUrl;
 
-  const SelfHostedRunnersSettings({required this.enabledRepositories, this.selectedRepositoriesUrl});
+  const SelfHostedRunnersSettings(
+      {required this.enabledRepositories, this.selectedRepositoriesUrl});
 
   SelfHostedRunnersSettings Function({
     SelfHostedRunnersSettingsEnabledRepositories enabledRepositories,
@@ -19,30 +21,43 @@ class SelfHostedRunnersSettings implements SdkJsonModel {
   SelfHostedRunnersSettings _copyWith({
     Object? enabledRepositories = sdkOmittedValue,
     Object? selectedRepositoriesUrl = sdkOmittedValue,
-  }) => SelfHostedRunnersSettings(
-    enabledRepositories: identical(
-      enabledRepositories,
-      sdkOmittedValue,
-    ) ? this.enabledRepositories : enabledRepositories as SelfHostedRunnersSettingsEnabledRepositories,
-    selectedRepositoriesUrl: identical(
-      selectedRepositoriesUrl,
-      sdkOmittedValue,
-    ) ? this.selectedRepositoriesUrl : selectedRepositoriesUrl as String?,
-  );
+  }) =>
+      SelfHostedRunnersSettings(
+        enabledRepositories: identical(
+          enabledRepositories,
+          sdkOmittedValue,
+        )
+            ? this.enabledRepositories
+            : enabledRepositories
+                as SelfHostedRunnersSettingsEnabledRepositories,
+        selectedRepositoriesUrl: identical(
+          selectedRepositoriesUrl,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoriesUrl
+            : selectedRepositoriesUrl as String?,
+      );
 
-  factory SelfHostedRunnersSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SelfHostedRunnersSettings(
-    enabledRepositories: sdkRequired<SelfHostedRunnersSettingsEnabledRepositories>(
-      json['enabled_repositories'] != null
-        ? SelfHostedRunnersSettingsEnabledRepositories.fromJson(json['enabled_repositories'] as String)
-        : null,
-      'enabled_repositories',
-    ),
-    selectedRepositoriesUrl: json['selected_repositories_url'] as String?,
-  ), json);
+  factory SelfHostedRunnersSettings.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SelfHostedRunnersSettings(
+            enabledRepositories:
+                sdkRequired<SelfHostedRunnersSettingsEnabledRepositories>(
+              json['enabled_repositories'] != null
+                  ? SelfHostedRunnersSettingsEnabledRepositories.fromJson(
+                      json['enabled_repositories'] as String)
+                  : null,
+              'enabled_repositories',
+            ),
+            selectedRepositoriesUrl:
+                json['selected_repositories_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled_repositories': enabledRepositories.toJson(),
-    if (selectedRepositoriesUrl case final value?) 'selected_repositories_url': value,
-  };
+        'enabled_repositories': enabledRepositories.toJson(),
+        if (selectedRepositoriesUrl case final value?)
+          'selected_repositories_url': value,
+      };
 }

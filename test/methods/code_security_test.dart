@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/code_security.dart' as code_security_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/code_security.dart'
+    as code_security_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,19 +13,24 @@ void main() {
   groupMethodTests('code_security', (config) {
     test('codeSecurityAttachConfiguration', () async {
       final example = MethodExample('codeSecurityAttachConfiguration');
-      final actual = await code_security_methods.codeSecurityAttachConfiguration(
+      final actual =
+          await code_security_methods.codeSecurityAttachConfiguration(
         config,
         org: 'org',
         configurationId: 1,
-        scope: CodeSecurityAttachConfigurationRequestBodyScope.fromJson('selected'),
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        scope: CodeSecurityAttachConfigurationRequestBodyScope.fromJson(
+            'selected'),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityAttachConfiguration answers 400 with its declared error body', () async {
+    test(
+        'codeSecurityAttachConfiguration answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityAttachConfiguration', '400');
       await example.expectError(
         400,
@@ -31,59 +38,78 @@ void main() {
           config,
           org: 'org',
           configurationId: 1,
-          scope: CodeSecurityAttachConfigurationRequestBodyScope.fromJson('selected'),
-          selectedRepositoryIds: (
-            example.argument('selectedRepositoryIds') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          scope: CodeSecurityAttachConfigurationRequestBodyScope.fromJson(
+              'selected'),
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
         ),
       );
     });
 
     test('codeSecurityAttachEnterpriseConfiguration', () async {
-      final example = MethodExample('codeSecurityAttachEnterpriseConfiguration');
-      final actual = await code_security_methods.codeSecurityAttachEnterpriseConfiguration(
+      final example =
+          MethodExample('codeSecurityAttachEnterpriseConfiguration');
+      final actual =
+          await code_security_methods.codeSecurityAttachEnterpriseConfiguration(
         config,
         enterprise: 'enterprise',
         configurationId: 1,
-        scope: CodeSecurityAttachEnterpriseConfigurationRequestBodyScope.fromJson('all'),
+        scope:
+            CodeSecurityAttachEnterpriseConfigurationRequestBodyScope.fromJson(
+                'all'),
       );
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityAttachEnterpriseConfiguration answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityAttachEnterpriseConfiguration', '403');
+    test(
+        'codeSecurityAttachEnterpriseConfiguration answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityAttachEnterpriseConfiguration', '403');
       await example.expectError(
         403,
         () => code_security_methods.codeSecurityAttachEnterpriseConfiguration(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
-          scope: CodeSecurityAttachEnterpriseConfigurationRequestBodyScope.fromJson('all'),
+          scope: CodeSecurityAttachEnterpriseConfigurationRequestBodyScope
+              .fromJson('all'),
         ),
       );
     });
 
     test('codeSecurityCreateConfiguration', () async {
       final example = MethodExample('codeSecurityCreateConfiguration');
-      final actual = await code_security_methods.codeSecurityCreateConfiguration(
+      final actual =
+          await code_security_methods.codeSecurityCreateConfiguration(
         config,
         org: 'org',
         name: 'octo-org recommended settings',
         description: 'This is a code security configuration for octo-org',
-        advancedSecurity: CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity.fromJson('enabled'),
+        advancedSecurity:
+            CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity.fromJson(
+                'enabled'),
         codeSecurity: null,
         dependencyGraph: null,
         dependencyGraphAutosubmitAction: null,
         dependencyGraphAutosubmitActionOptions: null,
-        dependabotAlerts: CodeSecurityCreateConfigurationRequestBodyDependabotAlerts.fromJson('enabled'),
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates.fromJson('not_set'),
+        dependabotAlerts:
+            CodeSecurityCreateConfigurationRequestBodyDependabotAlerts.fromJson(
+                'enabled'),
+        dependabotSecurityUpdates:
+            CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates
+                .fromJson('not_set'),
         dependabotDelegatedAlertDismissal: null,
         codeScanningOptions: null,
         codeScanningDefaultSetup: null,
         codeScanningDefaultSetupOptions: null,
         codeScanningDelegatedAlertDismissal: null,
         secretProtection: null,
-        secretScanning: CodeSecurityCreateConfigurationRequestBodySecretScanning.fromJson('enabled'),
+        secretScanning:
+            CodeSecurityCreateConfigurationRequestBodySecretScanning.fromJson(
+                'enabled'),
         secretScanningPushProtection: null,
         secretScanningDelegatedBypass: null,
         secretScanningDelegatedBypassOptions: null,
@@ -98,7 +124,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityCreateConfiguration answers 400 with its declared error body', () async {
+    test(
+        'codeSecurityCreateConfiguration answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityCreateConfiguration', '400');
       await example.expectError(
         400,
@@ -107,20 +135,28 @@ void main() {
           org: 'org',
           name: 'octo-org recommended settings',
           description: 'This is a code security configuration for octo-org',
-          advancedSecurity: CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity.fromJson('enabled'),
+          advancedSecurity:
+              CodeSecurityCreateConfigurationRequestBodyAdvancedSecurity
+                  .fromJson('enabled'),
           codeSecurity: null,
           dependencyGraph: null,
           dependencyGraphAutosubmitAction: null,
           dependencyGraphAutosubmitActionOptions: null,
-          dependabotAlerts: CodeSecurityCreateConfigurationRequestBodyDependabotAlerts.fromJson('enabled'),
-          dependabotSecurityUpdates: CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates.fromJson('not_set'),
+          dependabotAlerts:
+              CodeSecurityCreateConfigurationRequestBodyDependabotAlerts
+                  .fromJson('enabled'),
+          dependabotSecurityUpdates:
+              CodeSecurityCreateConfigurationRequestBodyDependabotSecurityUpdates
+                  .fromJson('not_set'),
           dependabotDelegatedAlertDismissal: null,
           codeScanningOptions: null,
           codeScanningDefaultSetup: null,
           codeScanningDefaultSetupOptions: null,
           codeScanningDelegatedAlertDismissal: null,
           secretProtection: null,
-          secretScanning: CodeSecurityCreateConfigurationRequestBodySecretScanning.fromJson('enabled'),
+          secretScanning:
+              CodeSecurityCreateConfigurationRequestBodySecretScanning.fromJson(
+                  'enabled'),
           secretScanningPushProtection: null,
           secretScanningDelegatedBypass: null,
           secretScanningDelegatedBypassOptions: null,
@@ -136,25 +172,36 @@ void main() {
     });
 
     test('codeSecurityCreateConfigurationForEnterprise', () async {
-      final example = MethodExample('codeSecurityCreateConfigurationForEnterprise');
-      final actual = await code_security_methods.codeSecurityCreateConfigurationForEnterprise(
+      final example =
+          MethodExample('codeSecurityCreateConfigurationForEnterprise');
+      final actual = await code_security_methods
+          .codeSecurityCreateConfigurationForEnterprise(
         config,
         enterprise: 'enterprise',
         name: 'High rish settings',
-        description: 'This is a code security configuration for octo-enterprise',
-        advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity.fromJson('enabled'),
+        description:
+            'This is a code security configuration for octo-enterprise',
+        advancedSecurity:
+            CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity
+                .fromJson('enabled'),
         codeSecurity: null,
         dependencyGraph: null,
         dependencyGraphAutosubmitAction: null,
         dependencyGraphAutosubmitActionOptions: null,
-        dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts.fromJson('enabled'),
-        dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates.fromJson('not_set'),
+        dependabotAlerts:
+            CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts
+                .fromJson('enabled'),
+        dependabotSecurityUpdates:
+            CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+                .fromJson('not_set'),
         codeScanningOptions: null,
         codeScanningDefaultSetup: null,
         codeScanningDefaultSetupOptions: null,
         codeScanningDelegatedAlertDismissal: null,
         secretProtection: null,
-        secretScanning: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning.fromJson('enabled'),
+        secretScanning:
+            CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning
+                .fromJson('enabled'),
         secretScanningPushProtection: null,
         secretScanningValidityChecks: null,
         secretScanningNonProviderPatterns: null,
@@ -167,28 +214,41 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityCreateConfigurationForEnterprise answers 400 with its declared error body', () async {
-      final example = MethodExample('codeSecurityCreateConfigurationForEnterprise', '400');
+    test(
+        'codeSecurityCreateConfigurationForEnterprise answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityCreateConfigurationForEnterprise', '400');
       await example.expectError(
         400,
-        () => code_security_methods.codeSecurityCreateConfigurationForEnterprise(
+        () =>
+            code_security_methods.codeSecurityCreateConfigurationForEnterprise(
           config,
           enterprise: 'enterprise',
           name: 'High rish settings',
-          description: 'This is a code security configuration for octo-enterprise',
-          advancedSecurity: CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity.fromJson('enabled'),
+          description:
+              'This is a code security configuration for octo-enterprise',
+          advancedSecurity:
+              CodeSecurityCreateConfigurationForEnterpriseRequestBodyAdvancedSecurity
+                  .fromJson('enabled'),
           codeSecurity: null,
           dependencyGraph: null,
           dependencyGraphAutosubmitAction: null,
           dependencyGraphAutosubmitActionOptions: null,
-          dependabotAlerts: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts.fromJson('enabled'),
-          dependabotSecurityUpdates: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates.fromJson('not_set'),
+          dependabotAlerts:
+              CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotAlerts
+                  .fromJson('enabled'),
+          dependabotSecurityUpdates:
+              CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependabotSecurityUpdates
+                  .fromJson('not_set'),
           codeScanningOptions: null,
           codeScanningDefaultSetup: null,
           codeScanningDefaultSetupOptions: null,
           codeScanningDelegatedAlertDismissal: null,
           secretProtection: null,
-          secretScanning: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning.fromJson('enabled'),
+          secretScanning:
+              CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanning
+                  .fromJson('enabled'),
           secretScanningPushProtection: null,
           secretScanningValidityChecks: null,
           secretScanningNonProviderPatterns: null,
@@ -202,14 +262,18 @@ void main() {
     });
 
     test('codeSecurityDeleteConfiguration', () async {
-      await code_security_methods.codeSecurityDeleteConfiguration(config, org: 'org', configurationId: 1);
+      await code_security_methods.codeSecurityDeleteConfiguration(config,
+          org: 'org', configurationId: 1);
     });
 
-    test('codeSecurityDeleteConfiguration answers 400 with its declared error body', () async {
+    test(
+        'codeSecurityDeleteConfiguration answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityDeleteConfiguration', '400');
       await example.expectError(
         400,
-        () => code_security_methods.codeSecurityDeleteConfiguration(config, org: 'org', configurationId: 1),
+        () => code_security_methods.codeSecurityDeleteConfiguration(config,
+            org: 'org', configurationId: 1),
       );
     });
 
@@ -221,11 +285,15 @@ void main() {
       );
     });
 
-    test('codeSecurityDeleteConfigurationForEnterprise answers 400 with its declared error body', () async {
-      final example = MethodExample('codeSecurityDeleteConfigurationForEnterprise', '400');
+    test(
+        'codeSecurityDeleteConfigurationForEnterprise answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityDeleteConfigurationForEnterprise', '400');
       await example.expectError(
         400,
-        () => code_security_methods.codeSecurityDeleteConfigurationForEnterprise(
+        () =>
+            code_security_methods.codeSecurityDeleteConfigurationForEnterprise(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
@@ -238,43 +306,53 @@ void main() {
       await code_security_methods.codeSecurityDetachConfiguration(
         config,
         org: 'org',
-        selectedRepositoryIds: (
-          example.argument('selectedRepositoryIds') as List
-        ).map((element) => (element as num).toInt()).toList(),
+        selectedRepositoryIds:
+            (example.argument('selectedRepositoryIds') as List)
+                .map((element) => (element as num).toInt())
+                .toList(),
       );
     });
 
-    test('codeSecurityDetachConfiguration answers 400 with its declared error body', () async {
+    test(
+        'codeSecurityDetachConfiguration answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityDetachConfiguration', '400');
       await example.expectError(
         400,
         () => code_security_methods.codeSecurityDetachConfiguration(
           config,
           org: 'org',
-          selectedRepositoryIds: (
-            example.argument('selectedRepositoryIds') as List
-          ).map((element) => (element as num).toInt()).toList(),
+          selectedRepositoryIds:
+              (example.argument('selectedRepositoryIds') as List)
+                  .map((element) => (element as num).toInt())
+                  .toList(),
         ),
       );
     });
 
     test('codeSecurityGetConfiguration', () async {
       final example = MethodExample('codeSecurityGetConfiguration');
-      final actual = await code_security_methods.codeSecurityGetConfiguration(config, org: 'org', configurationId: 1);
+      final actual = await code_security_methods
+          .codeSecurityGetConfiguration(config, org: 'org', configurationId: 1);
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetConfiguration answers 403 with its declared error body', () async {
+    test(
+        'codeSecurityGetConfiguration answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityGetConfiguration', '403');
       await example.expectError(
         403,
-        () => code_security_methods.codeSecurityGetConfiguration(config, org: 'org', configurationId: 1),
+        () => code_security_methods.codeSecurityGetConfiguration(config,
+            org: 'org', configurationId: 1),
       );
     });
 
     test('codeSecurityGetConfigurationForRepository', () async {
-      final example = MethodExample('codeSecurityGetConfigurationForRepository');
-      final actual = await code_security_methods.codeSecurityGetConfigurationForRepository(
+      final example =
+          MethodExample('codeSecurityGetConfigurationForRepository');
+      final actual =
+          await code_security_methods.codeSecurityGetConfigurationForRepository(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -282,8 +360,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetConfigurationForRepository answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetConfigurationForRepository', '403');
+    test(
+        'codeSecurityGetConfigurationForRepository answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityGetConfigurationForRepository', '403');
       await example.expectError(
         403,
         () => code_security_methods.codeSecurityGetConfigurationForRepository(
@@ -295,8 +376,10 @@ void main() {
     });
 
     test('codeSecurityGetConfigurationsForEnterprise', () async {
-      final example = MethodExample('codeSecurityGetConfigurationsForEnterprise');
-      final actual = await code_security_methods.codeSecurityGetConfigurationsForEnterprise(
+      final example =
+          MethodExample('codeSecurityGetConfigurationsForEnterprise');
+      final actual = await code_security_methods
+          .codeSecurityGetConfigurationsForEnterprise(
         config,
         enterprise: 'enterprise',
         perPage: 30,
@@ -306,8 +389,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetConfigurationsForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetConfigurationsForEnterprise', '403');
+    test(
+        'codeSecurityGetConfigurationsForEnterprise answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityGetConfigurationsForEnterprise', '403');
       await example.expectError(
         403,
         () => code_security_methods.codeSecurityGetConfigurationsForEnterprise(
@@ -322,10 +408,12 @@ void main() {
 
     test('codeSecurityGetConfigurationsForOrg', () async {
       final example = MethodExample('codeSecurityGetConfigurationsForOrg');
-      final actual = await code_security_methods.codeSecurityGetConfigurationsForOrg(
+      final actual =
+          await code_security_methods.codeSecurityGetConfigurationsForOrg(
         config,
         org: 'org',
-        targetType: CodeSecurityGetConfigurationsForOrgTargetType.fromJson('all'),
+        targetType:
+            CodeSecurityGetConfigurationsForOrgTargetType.fromJson('all'),
         perPage: 30,
         before: 'before',
         after: 'after',
@@ -333,14 +421,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetConfigurationsForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetConfigurationsForOrg', '403');
+    test(
+        'codeSecurityGetConfigurationsForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityGetConfigurationsForOrg', '403');
       await example.expectError(
         403,
         () => code_security_methods.codeSecurityGetConfigurationsForOrg(
           config,
           org: 'org',
-          targetType: CodeSecurityGetConfigurationsForOrgTargetType.fromJson('all'),
+          targetType:
+              CodeSecurityGetConfigurationsForOrgTargetType.fromJson('all'),
           perPage: 30,
           before: 'before',
           after: 'after',
@@ -350,28 +442,37 @@ void main() {
 
     test('codeSecurityGetDefaultConfigurations', () async {
       final example = MethodExample('codeSecurityGetDefaultConfigurations');
-      final actual = await code_security_methods.codeSecurityGetDefaultConfigurations(config, org: 'org');
+      final actual = await code_security_methods
+          .codeSecurityGetDefaultConfigurations(config, org: 'org');
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetDefaultConfigurations answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetDefaultConfigurations', '403');
+    test(
+        'codeSecurityGetDefaultConfigurations answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityGetDefaultConfigurations', '403');
       await example.expectError(
         403,
-        () => code_security_methods.codeSecurityGetDefaultConfigurations(config, org: 'org'),
+        () => code_security_methods.codeSecurityGetDefaultConfigurations(config,
+            org: 'org'),
       );
     });
 
     test('codeSecurityGetDefaultConfigurationsForEnterprise', () async {
-      final example = MethodExample('codeSecurityGetDefaultConfigurationsForEnterprise');
-      final actual = await code_security_methods.codeSecurityGetDefaultConfigurationsForEnterprise(
+      final example =
+          MethodExample('codeSecurityGetDefaultConfigurationsForEnterprise');
+      final actual = await code_security_methods
+          .codeSecurityGetDefaultConfigurationsForEnterprise(
         config,
         enterprise: 'enterprise',
       );
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetRepositoriesForConfiguration refuses a body that breaks its schema', () async {
+    test(
+        'codeSecurityGetRepositoriesForConfiguration refuses a body that breaks its schema',
+        () async {
       await expectLater(
         code_security_methods.codeSecurityGetRepositoriesForConfiguration(
           config,
@@ -386,8 +487,11 @@ void main() {
       );
     });
 
-    test('codeSecurityGetRepositoriesForConfiguration answers 400 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetRepositoriesForConfiguration', '400');
+    test(
+        'codeSecurityGetRepositoriesForConfiguration answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityGetRepositoriesForConfiguration', '400');
       await example.expectError(
         400,
         () => code_security_methods.codeSecurityGetRepositoriesForConfiguration(
@@ -402,9 +506,12 @@ void main() {
       );
     });
 
-    test('codeSecurityGetRepositoriesForEnterpriseConfiguration refuses a body that breaks its schema', () async {
+    test(
+        'codeSecurityGetRepositoriesForEnterpriseConfiguration refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        code_security_methods.codeSecurityGetRepositoriesForEnterpriseConfiguration(
+        code_security_methods
+            .codeSecurityGetRepositoriesForEnterpriseConfiguration(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
@@ -417,11 +524,15 @@ void main() {
       );
     });
 
-    test('codeSecurityGetRepositoriesForEnterpriseConfiguration answers 400 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetRepositoriesForEnterpriseConfiguration', '400');
+    test(
+        'codeSecurityGetRepositoriesForEnterpriseConfiguration answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codeSecurityGetRepositoriesForEnterpriseConfiguration', '400');
       await example.expectError(
         400,
-        () => code_security_methods.codeSecurityGetRepositoriesForEnterpriseConfiguration(
+        () => code_security_methods
+            .codeSecurityGetRepositoriesForEnterpriseConfiguration(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
@@ -434,8 +545,10 @@ void main() {
     });
 
     test('codeSecurityGetSingleConfigurationForEnterprise', () async {
-      final example = MethodExample('codeSecurityGetSingleConfigurationForEnterprise');
-      final actual = await code_security_methods.codeSecurityGetSingleConfigurationForEnterprise(
+      final example =
+          MethodExample('codeSecurityGetSingleConfigurationForEnterprise');
+      final actual = await code_security_methods
+          .codeSecurityGetSingleConfigurationForEnterprise(
         config,
         enterprise: 'enterprise',
         configurationId: 1,
@@ -443,11 +556,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityGetSingleConfigurationForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecurityGetSingleConfigurationForEnterprise', '403');
+    test(
+        'codeSecurityGetSingleConfigurationForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codeSecurityGetSingleConfigurationForEnterprise', '403');
       await example.expectError(
         403,
-        () => code_security_methods.codeSecurityGetSingleConfigurationForEnterprise(
+        () => code_security_methods
+            .codeSecurityGetSingleConfigurationForEnterprise(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
@@ -457,55 +574,74 @@ void main() {
 
     test('codeSecuritySetConfigurationAsDefault', () async {
       final example = MethodExample('codeSecuritySetConfigurationAsDefault');
-      final actual = await code_security_methods.codeSecuritySetConfigurationAsDefault(
+      final actual =
+          await code_security_methods.codeSecuritySetConfigurationAsDefault(
         config,
         org: 'org',
         configurationId: 1,
-        defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos.fromJson('all'),
+        defaultForNewRepos:
+            CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos
+                .fromJson('all'),
       );
       example.expectAnswer(actual);
     });
 
-    test('codeSecuritySetConfigurationAsDefault answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecuritySetConfigurationAsDefault', '403');
+    test(
+        'codeSecuritySetConfigurationAsDefault answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecuritySetConfigurationAsDefault', '403');
       await example.expectError(
         403,
         () => code_security_methods.codeSecuritySetConfigurationAsDefault(
           config,
           org: 'org',
           configurationId: 1,
-          defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos.fromJson('all'),
+          defaultForNewRepos:
+              CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos
+                  .fromJson('all'),
         ),
       );
     });
 
     test('codeSecuritySetConfigurationAsDefaultForEnterprise', () async {
-      final example = MethodExample('codeSecuritySetConfigurationAsDefaultForEnterprise');
-      final actual = await code_security_methods.codeSecuritySetConfigurationAsDefaultForEnterprise(
+      final example =
+          MethodExample('codeSecuritySetConfigurationAsDefaultForEnterprise');
+      final actual = await code_security_methods
+          .codeSecuritySetConfigurationAsDefaultForEnterprise(
         config,
         enterprise: 'enterprise',
         configurationId: 1,
-        defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos.fromJson('all'),
+        defaultForNewRepos:
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos
+                .fromJson('all'),
       );
       example.expectAnswer(actual);
     });
 
-    test('codeSecuritySetConfigurationAsDefaultForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('codeSecuritySetConfigurationAsDefaultForEnterprise', '403');
+    test(
+        'codeSecuritySetConfigurationAsDefaultForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'codeSecuritySetConfigurationAsDefaultForEnterprise', '403');
       await example.expectError(
         403,
-        () => code_security_methods.codeSecuritySetConfigurationAsDefaultForEnterprise(
+        () => code_security_methods
+            .codeSecuritySetConfigurationAsDefaultForEnterprise(
           config,
           enterprise: 'enterprise',
           configurationId: 1,
-          defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos.fromJson('all'),
+          defaultForNewRepos:
+              CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos
+                  .fromJson('all'),
         ),
       );
     });
 
     test('codeSecurityUpdateConfiguration', () async {
       final example = MethodExample('codeSecurityUpdateConfiguration');
-      final actual = await code_security_methods.codeSecurityUpdateConfiguration(
+      final actual =
+          await code_security_methods.codeSecurityUpdateConfiguration(
         config,
         org: 'org',
         configurationId: 1,
@@ -519,12 +655,16 @@ void main() {
         dependabotAlerts: null,
         dependabotSecurityUpdates: null,
         dependabotDelegatedAlertDismissal: null,
-        codeScanningDefaultSetup: CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup.fromJson('enabled'),
+        codeScanningDefaultSetup:
+            CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup
+                .fromJson('enabled'),
         codeScanningDefaultSetupOptions: null,
         codeScanningOptions: null,
         codeScanningDelegatedAlertDismissal: null,
         secretProtection: null,
-        secretScanning: CodeSecurityUpdateConfigurationRequestBodySecretScanning.fromJson('disabled'),
+        secretScanning:
+            CodeSecurityUpdateConfigurationRequestBodySecretScanning.fromJson(
+                'disabled'),
         secretScanningPushProtection: null,
         secretScanningDelegatedBypass: null,
         secretScanningDelegatedBypassOptions: null,
@@ -539,7 +679,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityUpdateConfiguration answers 400 with its declared error body', () async {
+    test(
+        'codeSecurityUpdateConfiguration answers 400 with its declared error body',
+        () async {
       final example = MethodExample('codeSecurityUpdateConfiguration', '400');
       await example.expectError(
         400,
@@ -557,12 +699,16 @@ void main() {
           dependabotAlerts: null,
           dependabotSecurityUpdates: null,
           dependabotDelegatedAlertDismissal: null,
-          codeScanningDefaultSetup: CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup.fromJson('enabled'),
+          codeScanningDefaultSetup:
+              CodeSecurityUpdateConfigurationRequestBodyCodeScanningDefaultSetup
+                  .fromJson('enabled'),
           codeScanningDefaultSetupOptions: null,
           codeScanningOptions: null,
           codeScanningDelegatedAlertDismissal: null,
           secretProtection: null,
-          secretScanning: CodeSecurityUpdateConfigurationRequestBodySecretScanning.fromJson('disabled'),
+          secretScanning:
+              CodeSecurityUpdateConfigurationRequestBodySecretScanning.fromJson(
+                  'disabled'),
           secretScanningPushProtection: null,
           secretScanningDelegatedBypass: null,
           secretScanningDelegatedBypassOptions: null,
@@ -578,8 +724,10 @@ void main() {
     });
 
     test('codeSecurityUpdateEnterpriseConfiguration', () async {
-      final example = MethodExample('codeSecurityUpdateEnterpriseConfiguration');
-      final actual = await code_security_methods.codeSecurityUpdateEnterpriseConfiguration(
+      final example =
+          MethodExample('codeSecurityUpdateEnterpriseConfiguration');
+      final actual =
+          await code_security_methods.codeSecurityUpdateEnterpriseConfiguration(
         config,
         enterprise: 'enterprise',
         configurationId: 1,
@@ -592,12 +740,16 @@ void main() {
         dependencyGraphAutosubmitActionOptions: null,
         dependabotAlerts: null,
         dependabotSecurityUpdates: null,
-        codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup.fromJson('enabled'),
+        codeScanningDefaultSetup:
+            CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup
+                .fromJson('enabled'),
         codeScanningDefaultSetupOptions: null,
         codeScanningOptions: null,
         codeScanningDelegatedAlertDismissal: null,
         secretProtection: null,
-        secretScanning: CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning.fromJson('disabled'),
+        secretScanning:
+            CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning
+                .fromJson('disabled'),
         secretScanningPushProtection: null,
         secretScanningValidityChecks: null,
         secretScanningNonProviderPatterns: null,
@@ -610,8 +762,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeSecurityUpdateEnterpriseConfiguration answers 400 with its declared error body', () async {
-      final example = MethodExample('codeSecurityUpdateEnterpriseConfiguration', '400');
+    test(
+        'codeSecurityUpdateEnterpriseConfiguration answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('codeSecurityUpdateEnterpriseConfiguration', '400');
       await example.expectError(
         400,
         () => code_security_methods.codeSecurityUpdateEnterpriseConfiguration(
@@ -627,12 +782,16 @@ void main() {
           dependencyGraphAutosubmitActionOptions: null,
           dependabotAlerts: null,
           dependabotSecurityUpdates: null,
-          codeScanningDefaultSetup: CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup.fromJson('enabled'),
+          codeScanningDefaultSetup:
+              CodeSecurityUpdateEnterpriseConfigurationRequestBodyCodeScanningDefaultSetup
+                  .fromJson('enabled'),
           codeScanningDefaultSetupOptions: null,
           codeScanningOptions: null,
           codeScanningDelegatedAlertDismissal: null,
           secretProtection: null,
-          secretScanning: CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning.fromJson('disabled'),
+          secretScanning:
+              CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanning
+                  .fromJson('disabled'),
           secretScanningPushProtection: null,
           secretScanningValidityChecks: null,
           secretScanningNonProviderPatterns: null,

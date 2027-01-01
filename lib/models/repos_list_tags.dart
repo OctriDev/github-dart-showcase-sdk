@@ -11,21 +11,25 @@ class TagCommit implements SdkJsonModel {
 
   TagCommit Function({String sha, String url}) get copyWith => _copyWith;
 
-  TagCommit _copyWith({Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) => TagCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  TagCommit _copyWith(
+          {Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      TagCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory TagCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagCommit(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory TagCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagCommit(
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Tag
@@ -58,31 +62,45 @@ class Tag implements SdkJsonModel {
     Object? zipballUrl = sdkOmittedValue,
     Object? tarballUrl = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => Tag(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as TagCommit,
-    zipballUrl: identical(zipballUrl, sdkOmittedValue) ? this.zipballUrl : zipballUrl as String,
-    tarballUrl: identical(tarballUrl, sdkOmittedValue) ? this.tarballUrl : tarballUrl as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      Tag(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as TagCommit,
+        zipballUrl: identical(zipballUrl, sdkOmittedValue)
+            ? this.zipballUrl
+            : zipballUrl as String,
+        tarballUrl: identical(tarballUrl, sdkOmittedValue)
+            ? this.tarballUrl
+            : tarballUrl as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tag(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    commit: sdkRequired<TagCommit>(
-      json['commit'] != null ? TagCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    zipballUrl: sdkRequired<String>(json['zipball_url'] as String?, 'zipball_url'),
-    tarballUrl: sdkRequired<String>(json['tarball_url'] as String?, 'tarball_url'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tag(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        commit: sdkRequired<TagCommit>(
+          json['commit'] != null
+              ? TagCommit.fromJson(json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+        zipballUrl:
+            sdkRequired<String>(json['zipball_url'] as String?, 'zipball_url'),
+        tarballUrl:
+            sdkRequired<String>(json['tarball_url'] as String?, 'tarball_url'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'commit': commit.toJson(),
-    'zipball_url': zipballUrl,
-    'tarball_url': tarballUrl,
-    'node_id': nodeId,
-  };
+        'name': name,
+        'commit': commit.toJson(),
+        'zipball_url': zipballUrl,
+        'tarball_url': tarballUrl,
+        'node_id': nodeId,
+      };
 }

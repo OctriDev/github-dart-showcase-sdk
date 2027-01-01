@@ -10,6 +10,7 @@ class PullRequestStacksCreateResponse implements SdkJsonModel {
   final String nodeId;
   final String url;
   final PullRequestStacksCreateResponseBase base;
+
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
   final String createdAt;
@@ -46,51 +47,68 @@ class PullRequestStacksCreateResponse implements SdkJsonModel {
     Object? open = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
-  }) => PullRequestStacksCreateResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStacksCreateResponseBase,
-    open: identical(open, sdkOmittedValue) ? this.open : open as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestStackPullRequest>,
-  );
+  }) =>
+      PullRequestStacksCreateResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStacksCreateResponseBase,
+        open: identical(open, sdkOmittedValue) ? this.open : open as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestStackPullRequest>,
+      );
 
   factory PullRequestStacksCreateResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksCreateResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    base: sdkRequired<PullRequestStacksCreateResponseBase>(
-      json['base'] != null ? PullRequestStacksCreateResponseBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    open: sdkRequired<bool>(json['open'] as bool?, 'open'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => PullRequestStackPullRequest.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PullRequestStacksCreateResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            base: sdkRequired<PullRequestStacksCreateResponseBase>(
+              json['base'] != null
+                  ? PullRequestStacksCreateResponseBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            open: sdkRequired<bool>(json['open'] as bool?, 'open'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => PullRequestStackPullRequest.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'node_id': nodeId,
-    'url': url,
-    'base': base.toJson(),
-    'open': open,
-    'created_at': createdAt,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'node_id': nodeId,
+        'url': url,
+        'base': base.toJson(),
+        'open': open,
+        'created_at': createdAt,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+      };
 }
 
 class PullRequestStacksGetResponseBase implements SdkJsonModel {
@@ -98,21 +116,26 @@ class PullRequestStacksGetResponseBase implements SdkJsonModel {
 
   const PullRequestStacksGetResponseBase({required this.ref});
 
-  PullRequestStacksGetResponseBase Function({String ref}) get copyWith => _copyWith;
+  PullRequestStacksGetResponseBase Function({String ref}) get copyWith =>
+      _copyWith;
 
-  PullRequestStacksGetResponseBase _copyWith({Object? ref = sdkOmittedValue}) => PullRequestStacksGetResponseBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-  );
+  PullRequestStacksGetResponseBase _copyWith({Object? ref = sdkOmittedValue}) =>
+      PullRequestStacksGetResponseBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+      );
 
-  factory PullRequestStacksGetResponseBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksGetResponseBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-  ), json);
+  factory PullRequestStacksGetResponseBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksGetResponseBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-  };
+        'ref': ref,
+      };
 }
 
 class PullRequestStacksGetResponse implements SdkJsonModel {
@@ -121,6 +144,7 @@ class PullRequestStacksGetResponse implements SdkJsonModel {
   final String nodeId;
   final String url;
   final PullRequestStacksGetResponseBase base;
+
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
   final String createdAt;
@@ -157,51 +181,68 @@ class PullRequestStacksGetResponse implements SdkJsonModel {
     Object? open = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
-  }) => PullRequestStacksGetResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStacksGetResponseBase,
-    open: identical(open, sdkOmittedValue) ? this.open : open as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestStackPullRequest>,
-  );
+  }) =>
+      PullRequestStacksGetResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStacksGetResponseBase,
+        open: identical(open, sdkOmittedValue) ? this.open : open as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestStackPullRequest>,
+      );
 
   factory PullRequestStacksGetResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksGetResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    base: sdkRequired<PullRequestStacksGetResponseBase>(
-      json['base'] != null ? PullRequestStacksGetResponseBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    open: sdkRequired<bool>(json['open'] as bool?, 'open'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => PullRequestStackPullRequest.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PullRequestStacksGetResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            base: sdkRequired<PullRequestStacksGetResponseBase>(
+              json['base'] != null
+                  ? PullRequestStacksGetResponseBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            open: sdkRequired<bool>(json['open'] as bool?, 'open'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => PullRequestStackPullRequest.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'node_id': nodeId,
-    'url': url,
-    'base': base.toJson(),
-    'open': open,
-    'created_at': createdAt,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'node_id': nodeId,
+        'url': url,
+        'base': base.toJson(),
+        'open': open,
+        'created_at': createdAt,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+      };
 }
 
 class PullRequestStacksAddRequestBody implements SdkJsonModel {
@@ -210,26 +251,33 @@ class PullRequestStacksAddRequestBody implements SdkJsonModel {
 
   const PullRequestStacksAddRequestBody({required this.pullRequests});
 
-  PullRequestStacksAddRequestBody Function({List<int> pullRequests}) get copyWith => _copyWith;
+  PullRequestStacksAddRequestBody Function({List<int> pullRequests})
+      get copyWith => _copyWith;
 
   PullRequestStacksAddRequestBody _copyWith(
-    {Object? pullRequests = sdkOmittedValue}
-  ) => PullRequestStacksAddRequestBody(
-    pullRequests: identical(pullRequests, sdkOmittedValue) ? this.pullRequests : pullRequests as List<int>,
-  );
+          {Object? pullRequests = sdkOmittedValue}) =>
+      PullRequestStacksAddRequestBody(
+        pullRequests: identical(pullRequests, sdkOmittedValue)
+            ? this.pullRequests
+            : pullRequests as List<int>,
+      );
 
   factory PullRequestStacksAddRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksAddRequestBody(
-    pullRequests: sdkRequired<List<int>>(
-      (json['pull_requests'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'pull_requests',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PullRequestStacksAddRequestBody(
+            pullRequests: sdkRequired<List<int>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_requests': pullRequests,
-  };
+        'pull_requests': pullRequests,
+      };
 }
 
 class PullRequestStacksAddResponseBase implements SdkJsonModel {
@@ -237,21 +285,26 @@ class PullRequestStacksAddResponseBase implements SdkJsonModel {
 
   const PullRequestStacksAddResponseBase({required this.ref});
 
-  PullRequestStacksAddResponseBase Function({String ref}) get copyWith => _copyWith;
+  PullRequestStacksAddResponseBase Function({String ref}) get copyWith =>
+      _copyWith;
 
-  PullRequestStacksAddResponseBase _copyWith({Object? ref = sdkOmittedValue}) => PullRequestStacksAddResponseBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-  );
+  PullRequestStacksAddResponseBase _copyWith({Object? ref = sdkOmittedValue}) =>
+      PullRequestStacksAddResponseBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+      );
 
-  factory PullRequestStacksAddResponseBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksAddResponseBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-  ), json);
+  factory PullRequestStacksAddResponseBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksAddResponseBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-  };
+        'ref': ref,
+      };
 }
 
 class PullRequestStacksAddResponse implements SdkJsonModel {
@@ -260,6 +313,7 @@ class PullRequestStacksAddResponse implements SdkJsonModel {
   final String nodeId;
   final String url;
   final PullRequestStacksAddResponseBase base;
+
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
   final String createdAt;
@@ -296,51 +350,68 @@ class PullRequestStacksAddResponse implements SdkJsonModel {
     Object? open = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
-  }) => PullRequestStacksAddResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStacksAddResponseBase,
-    open: identical(open, sdkOmittedValue) ? this.open : open as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestStackPullRequest>,
-  );
+  }) =>
+      PullRequestStacksAddResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStacksAddResponseBase,
+        open: identical(open, sdkOmittedValue) ? this.open : open as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestStackPullRequest>,
+      );
 
   factory PullRequestStacksAddResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksAddResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    base: sdkRequired<PullRequestStacksAddResponseBase>(
-      json['base'] != null ? PullRequestStacksAddResponseBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    open: sdkRequired<bool>(json['open'] as bool?, 'open'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => PullRequestStackPullRequest.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PullRequestStacksAddResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            base: sdkRequired<PullRequestStacksAddResponseBase>(
+              json['base'] != null
+                  ? PullRequestStacksAddResponseBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            open: sdkRequired<bool>(json['open'] as bool?, 'open'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => PullRequestStackPullRequest.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'node_id': nodeId,
-    'url': url,
-    'base': base.toJson(),
-    'open': open,
-    'created_at': createdAt,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'node_id': nodeId,
+        'url': url,
+        'base': base.toJson(),
+        'open': open,
+        'created_at': createdAt,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+      };
 }
 
 class PullRequestStacksUnstackResponseBase implements SdkJsonModel {
@@ -348,23 +419,27 @@ class PullRequestStacksUnstackResponseBase implements SdkJsonModel {
 
   const PullRequestStacksUnstackResponseBase({required this.ref});
 
-  PullRequestStacksUnstackResponseBase Function({String ref}) get copyWith => _copyWith;
+  PullRequestStacksUnstackResponseBase Function({String ref}) get copyWith =>
+      _copyWith;
 
   PullRequestStacksUnstackResponseBase _copyWith(
-    {Object? ref = sdkOmittedValue}
-  ) => PullRequestStacksUnstackResponseBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-  );
+          {Object? ref = sdkOmittedValue}) =>
+      PullRequestStacksUnstackResponseBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+      );
 
-  factory PullRequestStacksUnstackResponseBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksUnstackResponseBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-  ), json);
+  factory PullRequestStacksUnstackResponseBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksUnstackResponseBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-  };
+        'ref': ref,
+      };
 }
 
 class PullRequestStacksUnstackResponse implements SdkJsonModel {
@@ -373,6 +448,7 @@ class PullRequestStacksUnstackResponse implements SdkJsonModel {
   final String nodeId;
   final String url;
   final PullRequestStacksUnstackResponseBase base;
+
   /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
   final bool open;
   final String createdAt;
@@ -409,49 +485,67 @@ class PullRequestStacksUnstackResponse implements SdkJsonModel {
     Object? open = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? pullRequests = sdkOmittedValue,
-  }) => PullRequestStacksUnstackResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestStacksUnstackResponseBase,
-    open: identical(open, sdkOmittedValue) ? this.open : open as bool,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    pullRequests: identical(
-      pullRequests,
-      sdkOmittedValue,
-    ) ? this.pullRequests : pullRequests as List<PullRequestStackPullRequest>,
-  );
+  }) =>
+      PullRequestStacksUnstackResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestStacksUnstackResponseBase,
+        open: identical(open, sdkOmittedValue) ? this.open : open as bool,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        pullRequests: identical(
+          pullRequests,
+          sdkOmittedValue,
+        )
+            ? this.pullRequests
+            : pullRequests as List<PullRequestStackPullRequest>,
+      );
 
-  factory PullRequestStacksUnstackResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksUnstackResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    base: sdkRequired<PullRequestStacksUnstackResponseBase>(
-      json['base'] != null ? PullRequestStacksUnstackResponseBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    open: sdkRequired<bool>(json['open'] as bool?, 'open'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
-      (json['pull_requests'] as List?)?.map(
-        (e) => PullRequestStackPullRequest.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'pull_requests',
-    ),
-  ), json);
+  factory PullRequestStacksUnstackResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksUnstackResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            base: sdkRequired<PullRequestStacksUnstackResponseBase>(
+              json['base'] != null
+                  ? PullRequestStacksUnstackResponseBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            open: sdkRequired<bool>(json['open'] as bool?, 'open'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            pullRequests: sdkRequired<List<PullRequestStackPullRequest>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => PullRequestStackPullRequest.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'node_id': nodeId,
-    'url': url,
-    'base': base.toJson(),
-    'open': open,
-    'created_at': createdAt,
-    'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'number': number,
+        'node_id': nodeId,
+        'url': url,
+        'base': base.toJson(),
+        'open': open,
+        'created_at': createdAt,
+        'pull_requests': pullRequests.map((item) => item.toJson()).toList(),
+      };
 }

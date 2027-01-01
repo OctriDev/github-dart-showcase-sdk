@@ -4,28 +4,30 @@
 part of 'pulls.dart';
 
 final class PullsListDirection {
-
   final String value;
 
   const PullsListDirection._(this.value);
 
-  factory PullsListDirection.fromJson(String value) => PullsListDirection._(value);
+  factory PullsListDirection.fromJson(String value) =>
+      PullsListDirection._(value);
 
   static const asc = PullsListDirection._('asc');
   static const desc = PullsListDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullsListSort {
-
   final String value;
 
   const PullsListSort._(this.value);
@@ -39,16 +41,18 @@ final class PullsListSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullsListState {
-
   final String value;
 
   const PullsListState._(this.value);
@@ -61,10 +65,13 @@ final class PullsListState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullsListState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullsListState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

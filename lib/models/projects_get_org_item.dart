@@ -6,8 +6,13 @@ part of 'projects.dart';
 sealed class ProjectsGetOrgItemFields extends SdkUnion {
   const ProjectsGetOrgItemFields();
   factory ProjectsGetOrgItemFields.fromJson(Object? json) {
-    if (json is String) { return ProjectsGetOrgItemFieldsString(json); }
-    if (json is List) { return ProjectsGetOrgItemFieldsList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return ProjectsGetOrgItemFieldsString(json);
+    }
+    if (json is List) {
+      return ProjectsGetOrgItemFieldsList(
+          json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for ProjectsGetOrgItemFields");
   }
 }
@@ -15,11 +20,13 @@ sealed class ProjectsGetOrgItemFields extends SdkUnion {
 final class ProjectsGetOrgItemFieldsString extends ProjectsGetOrgItemFields {
   final String value;
   const ProjectsGetOrgItemFieldsString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ProjectsGetOrgItemFieldsList extends ProjectsGetOrgItemFields {
   final List<String> value;
   const ProjectsGetOrgItemFieldsList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

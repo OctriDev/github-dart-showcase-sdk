@@ -6,10 +6,13 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleCommitterEmailPatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
+
   /// If true, the rule will fail if the pattern matches.
   final bool? negate;
+
   /// The operator to use for matching.
   final RepositoryRuleCommitterEmailPatternParametersOperator operator_;
+
   /// The pattern to match with.
   final String pattern;
 
@@ -32,36 +35,48 @@ class RepositoryRuleCommitterEmailPatternParameters implements SdkJsonModel {
     Object? negate = sdkOmittedValue,
     Object? operator_ = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
-  }) => RepositoryRuleCommitterEmailPatternParameters(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    negate: identical(negate, sdkOmittedValue) ? this.negate : negate as bool?,
-    operator_: identical(
-      operator_,
-      sdkOmittedValue,
-    ) ? this.operator_ : operator_ as RepositoryRuleCommitterEmailPatternParametersOperator,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-  );
+  }) =>
+      RepositoryRuleCommitterEmailPatternParameters(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        negate:
+            identical(negate, sdkOmittedValue) ? this.negate : negate as bool?,
+        operator_: identical(
+          operator_,
+          sdkOmittedValue,
+        )
+            ? this.operator_
+            : operator_
+                as RepositoryRuleCommitterEmailPatternParametersOperator,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+      );
 
-  factory RepositoryRuleCommitterEmailPatternParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCommitterEmailPatternParameters(
-    name: json['name'] as String?,
-    negate: json['negate'] as bool?,
-    operator_: sdkRequired<RepositoryRuleCommitterEmailPatternParametersOperator>(
-      json['operator'] != null
-        ? RepositoryRuleCommitterEmailPatternParametersOperator.fromJson(json['operator'] as String)
-        : null,
-      'operator',
-    ),
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-  ), json);
+  factory RepositoryRuleCommitterEmailPatternParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCommitterEmailPatternParameters(
+            name: json['name'] as String?,
+            negate: json['negate'] as bool?,
+            operator_: sdkRequired<
+                RepositoryRuleCommitterEmailPatternParametersOperator>(
+              json['operator'] != null
+                  ? RepositoryRuleCommitterEmailPatternParametersOperator
+                      .fromJson(json['operator'] as String)
+                  : null,
+              'operator',
+            ),
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (negate case final value?) 'negate': value,
-    'operator': operator_.toJson(),
-    'pattern': pattern,
-  };
+        if (name case final value?) 'name': value,
+        if (negate case final value?) 'negate': value,
+        'operator': operator_.toJson(),
+        'pattern': pattern,
+      };
 }
 
 /// Parameters to be used for the committer_email_pattern rule
@@ -69,7 +84,8 @@ class RepositoryRuleCommitterEmailPattern implements SdkJsonModel {
   final RepositoryRuleCommitterEmailPatternType type;
   final RepositoryRuleCommitterEmailPatternParameters? parameters;
 
-  const RepositoryRuleCommitterEmailPattern({required this.type, this.parameters});
+  const RepositoryRuleCommitterEmailPattern(
+      {required this.type, this.parameters});
 
   RepositoryRuleCommitterEmailPattern Function({
     RepositoryRuleCommitterEmailPatternType type,
@@ -79,28 +95,40 @@ class RepositoryRuleCommitterEmailPattern implements SdkJsonModel {
   RepositoryRuleCommitterEmailPattern _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleCommitterEmailPattern(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleCommitterEmailPatternType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleCommitterEmailPatternParameters?,
-  );
+  }) =>
+      RepositoryRuleCommitterEmailPattern(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleCommitterEmailPatternType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleCommitterEmailPatternParameters?,
+      );
 
-  factory RepositoryRuleCommitterEmailPattern.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleCommitterEmailPattern(
-    type: sdkRequired<RepositoryRuleCommitterEmailPatternType>(
-      json['type'] != null ? RepositoryRuleCommitterEmailPatternType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleCommitterEmailPatternParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRuleCommitterEmailPattern.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleCommitterEmailPattern(
+            type: sdkRequired<RepositoryRuleCommitterEmailPatternType>(
+              json['type'] != null
+                  ? RepositoryRuleCommitterEmailPatternType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleCommitterEmailPatternParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

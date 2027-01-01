@@ -7,22 +7,31 @@ part of 'projects.dart';
 class NullableProjectsV2StatusUpdate implements SdkJsonModel {
   /// The unique identifier of the status update.
   final double id;
+
   /// The node ID of the status update.
   final String nodeId;
+
   /// The node ID of the project that this status update belongs to.
   final String? projectNodeId;
+
   /// A GitHub user.
   final SimpleUser? creator;
+
   /// The time when the status update was created.
   final String createdAt;
+
   /// The time when the status update was last updated.
   final String updatedAt;
+
   /// The current status.
   final NullableProjectsV2StatusUpdateStatus? status;
+
   /// The start date of the period covered by the update.
   final String? startDate;
+
   /// The target date associated with the update.
   final String? targetDate;
+
   /// Body of the status update
   final String? body;
 
@@ -63,44 +72,69 @@ class NullableProjectsV2StatusUpdate implements SdkJsonModel {
     Object? startDate = sdkOmittedValue,
     Object? targetDate = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => NullableProjectsV2StatusUpdate(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    projectNodeId: identical(projectNodeId, sdkOmittedValue) ? this.projectNodeId : projectNodeId as String?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as SimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as NullableProjectsV2StatusUpdateStatus?,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String?,
-    targetDate: identical(targetDate, sdkOmittedValue) ? this.targetDate : targetDate as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-  );
+  }) =>
+      NullableProjectsV2StatusUpdate(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        projectNodeId: identical(projectNodeId, sdkOmittedValue)
+            ? this.projectNodeId
+            : projectNodeId as String?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as SimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as NullableProjectsV2StatusUpdateStatus?,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String?,
+        targetDate: identical(targetDate, sdkOmittedValue)
+            ? this.targetDate
+            : targetDate as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+      );
 
   factory NullableProjectsV2StatusUpdate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableProjectsV2StatusUpdate(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    projectNodeId: json['project_node_id'] as String?,
-    creator: json['creator'] != null ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    status: json['status'] != null ? NullableProjectsV2StatusUpdateStatus.fromJson(json['status'] as String) : null,
-    startDate: json['start_date'] as String?,
-    targetDate: json['target_date'] as String?,
-    body: json['body'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          NullableProjectsV2StatusUpdate(
+            id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            projectNodeId: json['project_node_id'] as String?,
+            creator: json['creator'] != null
+                ? SimpleUser.fromJson(json['creator'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            status: json['status'] != null
+                ? NullableProjectsV2StatusUpdateStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            startDate: json['start_date'] as String?,
+            targetDate: json['target_date'] as String?,
+            body: json['body'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    if (projectNodeId case final value?) 'project_node_id': value,
-    if (creator case final value?) 'creator': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (status case final value?) 'status': value.toJson(),
-    if (startDate case final value?) 'start_date': value,
-    if (targetDate case final value?) 'target_date': value,
-    if (body case final value?) 'body': value,
-  };
+        'id': id,
+        'node_id': nodeId,
+        if (projectNodeId case final value?) 'project_node_id': value,
+        if (creator case final value?) 'creator': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (status case final value?) 'status': value.toJson(),
+        if (startDate case final value?) 'start_date': value,
+        if (targetDate case final value?) 'target_date': value,
+        if (body case final value?) 'body': value,
+      };
 }

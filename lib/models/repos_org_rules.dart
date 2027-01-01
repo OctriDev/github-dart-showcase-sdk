@@ -8,55 +8,77 @@ sealed class OrgRules extends SdkUnion {
   factory OrgRules.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<OrgRules>(json, [
-        () => OrgRulesRepositoryRuleCreation(RepositoryRuleCreation.fromJson(json)),
+        () => OrgRulesRepositoryRuleCreation(
+            RepositoryRuleCreation.fromJson(json)),
         () => OrgRulesRepositoryRuleUpdate(RepositoryRuleUpdate.fromJson(json)),
-        () => OrgRulesRepositoryRuleDeletion(RepositoryRuleDeletion.fromJson(json)),
-        () => OrgRulesRepositoryRuleRequiredLinearHistory(RepositoryRuleRequiredLinearHistory.fromJson(json)),
-        () => OrgRulesRepositoryRuleRequiredDeployments(RepositoryRuleRequiredDeployments.fromJson(json)),
-        () => OrgRulesRepositoryRuleRequiredSignatures(RepositoryRuleRequiredSignatures.fromJson(json)),
-        () => OrgRulesRepositoryRulePullRequest(RepositoryRulePullRequest.fromJson(json)),
-        () => OrgRulesRepositoryRuleRequiredStatusChecks(RepositoryRuleRequiredStatusChecks.fromJson(json)),
-        () => OrgRulesRepositoryRuleNonFastForward(RepositoryRuleNonFastForward.fromJson(json)),
-        () => OrgRulesRepositoryRuleCommitMessagePattern(RepositoryRuleCommitMessagePattern.fromJson(json)),
-        () => OrgRulesRepositoryRuleCommitAuthorEmailPattern(RepositoryRuleCommitAuthorEmailPattern.fromJson(json)),
-        () => OrgRulesRepositoryRuleCommitterEmailPattern(RepositoryRuleCommitterEmailPattern.fromJson(json)),
-        () => OrgRulesRepositoryRuleBranchNamePattern(RepositoryRuleBranchNamePattern.fromJson(json)),
-        () => OrgRulesRepositoryRuleTagNamePattern(RepositoryRuleTagNamePattern.fromJson(json)),
-        () => OrgRulesRepositoryRuleFilePathRestriction(RepositoryRuleFilePathRestriction.fromJson(json)),
-        () => OrgRulesRepositoryRuleMaxFilePathLength(RepositoryRuleMaxFilePathLength.fromJson(json)),
-        () => OrgRulesRepositoryRuleFileExtensionRestriction(RepositoryRuleFileExtensionRestriction.fromJson(json)),
-        () => OrgRulesRepositoryRuleMaxFileSize(RepositoryRuleMaxFileSize.fromJson(json)),
-        () => OrgRulesRepositoryRuleWorkflows(RepositoryRuleWorkflows.fromJson(json)),
-        () => OrgRulesRepositoryRuleCodeScanning(RepositoryRuleCodeScanning.fromJson(json)),
-        () => OrgRulesRepositoryRuleCopilotCodeReview(RepositoryRuleCopilotCodeReview.fromJson(json)),
+        () => OrgRulesRepositoryRuleDeletion(
+            RepositoryRuleDeletion.fromJson(json)),
+        () => OrgRulesRepositoryRuleRequiredLinearHistory(
+            RepositoryRuleRequiredLinearHistory.fromJson(json)),
+        () => OrgRulesRepositoryRuleRequiredDeployments(
+            RepositoryRuleRequiredDeployments.fromJson(json)),
+        () => OrgRulesRepositoryRuleRequiredSignatures(
+            RepositoryRuleRequiredSignatures.fromJson(json)),
+        () => OrgRulesRepositoryRulePullRequest(
+            RepositoryRulePullRequest.fromJson(json)),
+        () => OrgRulesRepositoryRuleRequiredStatusChecks(
+            RepositoryRuleRequiredStatusChecks.fromJson(json)),
+        () => OrgRulesRepositoryRuleNonFastForward(
+            RepositoryRuleNonFastForward.fromJson(json)),
+        () => OrgRulesRepositoryRuleCommitMessagePattern(
+            RepositoryRuleCommitMessagePattern.fromJson(json)),
+        () => OrgRulesRepositoryRuleCommitAuthorEmailPattern(
+            RepositoryRuleCommitAuthorEmailPattern.fromJson(json)),
+        () => OrgRulesRepositoryRuleCommitterEmailPattern(
+            RepositoryRuleCommitterEmailPattern.fromJson(json)),
+        () => OrgRulesRepositoryRuleBranchNamePattern(
+            RepositoryRuleBranchNamePattern.fromJson(json)),
+        () => OrgRulesRepositoryRuleTagNamePattern(
+            RepositoryRuleTagNamePattern.fromJson(json)),
+        () => OrgRulesRepositoryRuleFilePathRestriction(
+            RepositoryRuleFilePathRestriction.fromJson(json)),
+        () => OrgRulesRepositoryRuleMaxFilePathLength(
+            RepositoryRuleMaxFilePathLength.fromJson(json)),
+        () => OrgRulesRepositoryRuleFileExtensionRestriction(
+            RepositoryRuleFileExtensionRestriction.fromJson(json)),
+        () => OrgRulesRepositoryRuleMaxFileSize(
+            RepositoryRuleMaxFileSize.fromJson(json)),
+        () => OrgRulesRepositoryRuleWorkflows(
+            RepositoryRuleWorkflows.fromJson(json)),
+        () => OrgRulesRepositoryRuleCodeScanning(
+            RepositoryRuleCodeScanning.fromJson(json)),
+        () => OrgRulesRepositoryRuleCopilotCodeReview(
+            RepositoryRuleCopilotCodeReview.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "creation",
-        "update",
-        "deletion",
-        "required_linear_history",
-        "required_deployments",
-        "required_signatures",
-        "pull_request",
-        "required_status_checks",
-        "non_fast_forward",
-        "commit_message_pattern",
-        "commit_author_email_pattern",
-        "committer_email_pattern",
-        "branch_name_pattern",
-        "tag_name_pattern",
-        "file_path_restriction",
-        "max_file_path_length",
-        "file_extension_restriction",
-        "max_file_size",
-        "workflows",
-        "code_scanning",
-        "copilot_code_review",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "creation",
+          "update",
+          "deletion",
+          "required_linear_history",
+          "required_deployments",
+          "required_signatures",
+          "pull_request",
+          "required_status_checks",
+          "non_fast_forward",
+          "commit_message_pattern",
+          "commit_author_email_pattern",
+          "committer_email_pattern",
+          "branch_name_pattern",
+          "tag_name_pattern",
+          "file_path_restriction",
+          "max_file_path_length",
+          "file_extension_restriction",
+          "max_file_size",
+          "workflows",
+          "code_scanning",
+          "copilot_code_review",
+        }.contains(json["type"])) {
       return UnknownOrgRules(json);
     }
     throw FormatException("No variant matched for OrgRules");
@@ -66,133 +88,156 @@ sealed class OrgRules extends SdkUnion {
 final class OrgRulesRepositoryRuleCreation extends OrgRules {
   final RepositoryRuleCreation value;
   const OrgRulesRepositoryRuleCreation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleUpdate extends OrgRules {
   final RepositoryRuleUpdate value;
   const OrgRulesRepositoryRuleUpdate(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleDeletion extends OrgRules {
   final RepositoryRuleDeletion value;
   const OrgRulesRepositoryRuleDeletion(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleRequiredLinearHistory extends OrgRules {
   final RepositoryRuleRequiredLinearHistory value;
   const OrgRulesRepositoryRuleRequiredLinearHistory(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleRequiredDeployments extends OrgRules {
   final RepositoryRuleRequiredDeployments value;
   const OrgRulesRepositoryRuleRequiredDeployments(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleRequiredSignatures extends OrgRules {
   final RepositoryRuleRequiredSignatures value;
   const OrgRulesRepositoryRuleRequiredSignatures(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRulePullRequest extends OrgRules {
   final RepositoryRulePullRequest value;
   const OrgRulesRepositoryRulePullRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleRequiredStatusChecks extends OrgRules {
   final RepositoryRuleRequiredStatusChecks value;
   const OrgRulesRepositoryRuleRequiredStatusChecks(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleNonFastForward extends OrgRules {
   final RepositoryRuleNonFastForward value;
   const OrgRulesRepositoryRuleNonFastForward(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleCommitMessagePattern extends OrgRules {
   final RepositoryRuleCommitMessagePattern value;
   const OrgRulesRepositoryRuleCommitMessagePattern(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleCommitAuthorEmailPattern extends OrgRules {
   final RepositoryRuleCommitAuthorEmailPattern value;
   const OrgRulesRepositoryRuleCommitAuthorEmailPattern(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleCommitterEmailPattern extends OrgRules {
   final RepositoryRuleCommitterEmailPattern value;
   const OrgRulesRepositoryRuleCommitterEmailPattern(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleBranchNamePattern extends OrgRules {
   final RepositoryRuleBranchNamePattern value;
   const OrgRulesRepositoryRuleBranchNamePattern(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleTagNamePattern extends OrgRules {
   final RepositoryRuleTagNamePattern value;
   const OrgRulesRepositoryRuleTagNamePattern(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleFilePathRestriction extends OrgRules {
   final RepositoryRuleFilePathRestriction value;
   const OrgRulesRepositoryRuleFilePathRestriction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleMaxFilePathLength extends OrgRules {
   final RepositoryRuleMaxFilePathLength value;
   const OrgRulesRepositoryRuleMaxFilePathLength(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleFileExtensionRestriction extends OrgRules {
   final RepositoryRuleFileExtensionRestriction value;
   const OrgRulesRepositoryRuleFileExtensionRestriction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleMaxFileSize extends OrgRules {
   final RepositoryRuleMaxFileSize value;
   const OrgRulesRepositoryRuleMaxFileSize(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleWorkflows extends OrgRules {
   final RepositoryRuleWorkflows value;
   const OrgRulesRepositoryRuleWorkflows(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleCodeScanning extends OrgRules {
   final RepositoryRuleCodeScanning value;
   const OrgRulesRepositoryRuleCodeScanning(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class OrgRulesRepositoryRuleCopilotCodeReview extends OrgRules {
   final RepositoryRuleCopilotCodeReview value;
   const OrgRulesRepositoryRuleCopilotCodeReview(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [OrgRules] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownOrgRules extends OrgRules {
   final Map<String, dynamic> raw;
   const UnknownOrgRules(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

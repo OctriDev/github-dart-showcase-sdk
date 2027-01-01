@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/search.dart' as search_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -65,7 +66,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('searchIssuesAndPullRequests answers 401 with its declared error body', () async {
+    test('searchIssuesAndPullRequests answers 401 with its declared error body',
+        () async {
       final example = MethodExample('searchIssuesAndPullRequests', '401');
       await example.expectError(
         401,
@@ -77,7 +79,8 @@ void main() {
           perPage: 30,
           page: 1,
           advancedSearch: 'advanced_search',
-          searchType: SearchIssuesAndPullRequestsSearchType.fromJson('semantic'),
+          searchType:
+              SearchIssuesAndPullRequestsSearchType.fromJson('semantic'),
         ),
       );
     });
@@ -142,7 +145,8 @@ void main() {
 
     test('searchTopics', () async {
       final example = MethodExample('searchTopics');
-      final actual = await search_methods.searchTopics(config, q: 'q', perPage: 30, page: 1);
+      final actual = await search_methods.searchTopics(config,
+          q: 'q', perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 

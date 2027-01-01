@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/agent_tasks.dart' as agent_tasks_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/agent_tasks.dart'
+    as agent_tasks_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -25,7 +27,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentTasksCreateTaskInRepo answers 400 with its declared error body', () async {
+    test('agentTasksCreateTaskInRepo answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentTasksCreateTaskInRepo', '400');
       await example.expectError(
         400,
@@ -45,13 +48,18 @@ void main() {
 
     test('agentTasksGetTaskById', () async {
       final example = MethodExample('agentTasksGetTaskById');
-      final actual = await agent_tasks_methods.agentTasksGetTaskById(config, taskId: 'task-1');
+      final actual = await agent_tasks_methods.agentTasksGetTaskById(config,
+          taskId: 'task-1');
       example.expectAnswer(actual);
     });
 
-    test('agentTasksGetTaskById answers 400 with its declared error body', () async {
+    test('agentTasksGetTaskById answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentTasksGetTaskById', '400');
-      await example.expectError(400, () => agent_tasks_methods.agentTasksGetTaskById(config, taskId: 'task-1'));
+      await example.expectError(
+          400,
+          () => agent_tasks_methods.agentTasksGetTaskById(config,
+              taskId: 'task-1'));
     });
 
     test('agentTasksGetTaskByRepoAndId', () async {
@@ -65,11 +73,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentTasksGetTaskByRepoAndId answers 400 with its declared error body', () async {
+    test(
+        'agentTasksGetTaskByRepoAndId answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentTasksGetTaskByRepoAndId', '400');
       await example.expectError(
         400,
-        () => agent_tasks_methods.agentTasksGetTaskByRepoAndId(config, owner: 'owner', repo: 'repo', taskId: 'task-1'),
+        () => agent_tasks_methods.agentTasksGetTaskByRepoAndId(config,
+            owner: 'owner', repo: 'repo', taskId: 'task-1'),
       );
     });
 
@@ -88,7 +99,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentTasksListTasks answers 400 with its declared error body', () async {
+    test('agentTasksListTasks answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentTasksListTasks', '400');
       await example.expectError(
         400,
@@ -118,12 +130,15 @@ void main() {
         state: 'state',
         isArchived: false,
         since: '2024-01-01T00:00:00Z',
-        creatorId: (example.argument('creatorId') as List).map((element) => (element as num).toInt()).toList(),
+        creatorId: (example.argument('creatorId') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('agentTasksListTasksForRepo answers 400 with its declared error body', () async {
+    test('agentTasksListTasksForRepo answers 400 with its declared error body',
+        () async {
       final example = MethodExample('agentTasksListTasksForRepo', '400');
       await example.expectError(
         400,
@@ -138,7 +153,9 @@ void main() {
           state: 'state',
           isArchived: false,
           since: '2024-01-01T00:00:00Z',
-          creatorId: (example.argument('creatorId') as List).map((element) => (element as num).toInt()).toList(),
+          creatorId: (example.argument('creatorId') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });

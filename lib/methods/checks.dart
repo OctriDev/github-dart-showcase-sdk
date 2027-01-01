@@ -73,7 +73,8 @@ Future<CheckRun> checksCreate(ClientConfig config,
     validateItems('actions', actions, max: 3);
   }
 
-  return (await sdkRequest<CheckRun>('POST',
+  return (await sdkRequest<CheckRun>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-runs',
           config: config,
@@ -90,7 +91,8 @@ Future<CheckRun> checksCreate(ClientConfig config,
             'actions': SdkUtils.optional(actions)
           },
           operationId: 'checksCreate',
-          fromJsonRaw: (value) => CheckRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -109,13 +111,15 @@ Future<CheckRun> checksGet(ClientConfig config,
     required String repo,
     required int checkRunId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckRun>('GET',
+  return (await sdkRequest<CheckRun>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
               '/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
           config: config,
           operationId: 'checksGet',
-          fromJsonRaw: (value) => CheckRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -135,14 +139,16 @@ Future<CheckRun> checksUpdate(ClientConfig config,
     required int checkRunId,
     required ChecksUpdateBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckRun>('PATCH',
+  return (await sdkRequest<CheckRun>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
               '/${SdkUtils.pathSegment('check_run_id', checkRunId)}',
           config: config,
           body: body,
           operationId: 'checksUpdate',
-          fromJsonRaw: (value) => CheckRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -167,16 +173,18 @@ Future<List<CheckAnnotation>> checksListAnnotations(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<CheckAnnotation>>('GET',
+  return (await sdkRequest<List<CheckAnnotation>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
               '/${SdkUtils.pathSegment('check_run_id', checkRunId)}/annotations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'checksListAnnotations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => CheckAnnotation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  CheckAnnotation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -200,7 +208,8 @@ Future<Map<String, dynamic>> checksRerequestRun(ClientConfig config,
     required String repo,
     required int checkRunId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-runs'
               '/${SdkUtils.pathSegment('check_run_id', checkRunId)}/rerequest',
@@ -209,10 +218,10 @@ Future<Map<String, dynamic>> checksRerequestRun(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -233,13 +242,15 @@ Future<CheckSuite> checksCreateSuite(ClientConfig config,
     required String repo,
     required String headSha,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckSuite>('POST',
+  return (await sdkRequest<CheckSuite>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-suites',
           config: config,
           body: {'head_sha': headSha},
           operationId: 'checksCreateSuite',
-          fromJsonRaw: (value) => CheckSuite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckSuite.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -257,15 +268,18 @@ Future<CheckSuite> checksCreateSuite(ClientConfig config,
 Future<CheckSuitePreference> checksSetSuitesPreferences(ClientConfig config,
     {required String owner,
     required String repo,
-    List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>? autoTriggerChecks,
+    List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?
+        autoTriggerChecks,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckSuitePreference>('PATCH',
+  return (await sdkRequest<CheckSuitePreference>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-suites/preferences',
           config: config,
           body: {'auto_trigger_checks': SdkUtils.optional(autoTriggerChecks)},
           operationId: 'checksSetSuitesPreferences',
-          fromJsonRaw: (value) => CheckSuitePreference.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckSuitePreference.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -284,13 +298,15 @@ Future<CheckSuite> checksGetSuite(ClientConfig config,
     required String repo,
     required int checkSuiteId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CheckSuite>('GET',
+  return (await sdkRequest<CheckSuite>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
               '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}',
           config: config,
           operationId: 'checksGetSuite',
-          fromJsonRaw: (value) => CheckSuite.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckSuite.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -324,7 +340,8 @@ Future<ChecksListForSuiteResponse> checksListForSuite(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChecksListForSuiteResponse>('GET',
+  return (await sdkRequest<ChecksListForSuiteResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
               '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/check-runs',
@@ -337,7 +354,8 @@ Future<ChecksListForSuiteResponse> checksListForSuite(ClientConfig config,
             'page': page
           },
           operationId: 'checksListForSuite',
-          fromJsonRaw: (value) => ChecksListForSuiteResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ChecksListForSuiteResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -356,7 +374,8 @@ Future<Map<String, dynamic>> checksRerequestSuite(ClientConfig config,
     required String repo,
     required int checkSuiteId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/check-suites'
               '/${SdkUtils.pathSegment('check_suite_id', checkSuiteId)}/rerequest',
@@ -411,7 +430,8 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
     int? page,
     int? appId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChecksListForRefResponse>('GET',
+  return (await sdkRequest<ChecksListForRefResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('ref', ref)}/check-runs',
@@ -425,7 +445,8 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
             'app_id': appId
           },
           operationId: 'checksListForRef',
-          fromJsonRaw: (value) => ChecksListForRefResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChecksListForRefResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -452,17 +473,18 @@ Future<ChecksListForRefResponse> checksListForRef(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ChecksListSuitesForRefResponse>
-    checksListSuitesForRef(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String ref,
-        int? appId,
-        String? checkName,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ChecksListSuitesForRefResponse>('GET',
+Future<ChecksListSuitesForRefResponse> checksListSuitesForRef(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String ref,
+    int? appId,
+    String? checkName,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ChecksListSuitesForRefResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/commits'
               '/${SdkUtils.pathSegment('ref', ref)}/check-suites',
@@ -474,7 +496,8 @@ Future<ChecksListSuitesForRefResponse>
             'page': page
           },
           operationId: 'checksListSuitesForRef',
-          fromJsonRaw: (value) => ChecksListSuitesForRefResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ChecksListSuitesForRefResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

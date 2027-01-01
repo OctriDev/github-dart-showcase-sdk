@@ -7,12 +7,16 @@ part of 'actions_nullable.dart';
 class NullableActionsHostedRunnerPoolImage implements SdkJsonModel {
   /// The ID of the image. Use this ID for the `image` parameter when creating a new larger runner.
   final String id;
+
   /// Image size in GB.
   final int sizeGb;
+
   /// Display name for this image.
   final String displayName;
+
   /// The image provider.
   final NullableActionsHostedRunnerPoolImageSource source;
+
   /// The image version of the hosted runner pool.
   final String? version;
 
@@ -38,111 +42,144 @@ class NullableActionsHostedRunnerPoolImage implements SdkJsonModel {
     Object? displayName = sdkOmittedValue,
     Object? source = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => NullableActionsHostedRunnerPoolImage(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    sizeGb: identical(sizeGb, sdkOmittedValue) ? this.sizeGb : sizeGb as int,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as NullableActionsHostedRunnerPoolImageSource,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      NullableActionsHostedRunnerPoolImage(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        sizeGb:
+            identical(sizeGb, sdkOmittedValue) ? this.sizeGb : sizeGb as int,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as NullableActionsHostedRunnerPoolImageSource,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory NullableActionsHostedRunnerPoolImage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableActionsHostedRunnerPoolImage(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    sizeGb: sdkRequired<int>((json['size_gb'] as num?)?.toInt(), 'size_gb'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    source: sdkRequired<NullableActionsHostedRunnerPoolImageSource>(
-      json['source'] != null ? NullableActionsHostedRunnerPoolImageSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    version: json['version'] as String?,
-  ), json);
+  factory NullableActionsHostedRunnerPoolImage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableActionsHostedRunnerPoolImage(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            sizeGb:
+                sdkRequired<int>((json['size_gb'] as num?)?.toInt(), 'size_gb'),
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+            source: sdkRequired<NullableActionsHostedRunnerPoolImageSource>(
+              json['source'] != null
+                  ? NullableActionsHostedRunnerPoolImageSource.fromJson(
+                      json['source'] as String)
+                  : null,
+              'source',
+            ),
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'size_gb': sizeGb,
-    'display_name': displayName,
-    'source': source.toJson(),
-    if (version case final value?) 'version': value,
-  };
+        'id': id,
+        'size_gb': sizeGb,
+        'display_name': displayName,
+        'source': source.toJson(),
+        if (version case final value?) 'version': value,
+      };
 }
 
 /// Information about the Git author
 class NullableSimpleCommitAuthor implements SdkJsonModel {
   /// Name of the commit's author
   final String name;
+
   /// Git email address of the commit's author
   final String email;
 
   const NullableSimpleCommitAuthor({required this.name, required this.email});
 
-  NullableSimpleCommitAuthor Function({String name, String email}) get copyWith => _copyWith;
+  NullableSimpleCommitAuthor Function({String name, String email})
+      get copyWith => _copyWith;
 
   NullableSimpleCommitAuthor _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => NullableSimpleCommitAuthor(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-  );
+  }) =>
+      NullableSimpleCommitAuthor(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+      );
 
-  factory NullableSimpleCommitAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableSimpleCommitAuthor(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-  ), json);
+  factory NullableSimpleCommitAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableSimpleCommitAuthor(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'email': email,
-  };
+        'name': name,
+        'email': email,
+      };
 }
 
 /// Information about the Git committer
 class NullableSimpleCommitCommitter implements SdkJsonModel {
   /// Name of the commit's committer
   final String name;
+
   /// Git email address of the commit's committer
   final String email;
 
-  const NullableSimpleCommitCommitter({required this.name, required this.email});
+  const NullableSimpleCommitCommitter(
+      {required this.name, required this.email});
 
-  NullableSimpleCommitCommitter Function({String name, String email}) get copyWith => _copyWith;
+  NullableSimpleCommitCommitter Function({String name, String email})
+      get copyWith => _copyWith;
 
   NullableSimpleCommitCommitter _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => NullableSimpleCommitCommitter(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-  );
+  }) =>
+      NullableSimpleCommitCommitter(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+      );
 
   factory NullableSimpleCommitCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableSimpleCommitCommitter(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-  ), json);
+      sdkKeepRawJson(
+          NullableSimpleCommitCommitter(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'email': email,
-  };
+        'name': name,
+        'email': email,
+      };
 }
 
 /// A commit.
 class NullableSimpleCommit implements SdkJsonModel {
   /// SHA for the commit
   final String id;
+
   /// SHA for the commit's tree
   final String treeId;
+
   /// Message describing the purpose of the commit
   final String message;
+
   /// Timestamp of the commit
   final String timestamp;
+
   /// Information about the Git author
   final NullableSimpleCommitAuthor? author;
+
   /// Information about the Git committer
   final NullableSimpleCommitCommitter? committer;
 
@@ -171,33 +208,51 @@ class NullableSimpleCommit implements SdkJsonModel {
     Object? timestamp = sdkOmittedValue,
     Object? author = sdkOmittedValue,
     Object? committer = sdkOmittedValue,
-  }) => NullableSimpleCommit(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    treeId: identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as NullableSimpleCommitAuthor?,
-    committer: identical(committer, sdkOmittedValue) ? this.committer : committer as NullableSimpleCommitCommitter?,
-  );
+  }) =>
+      NullableSimpleCommit(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        treeId:
+            identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as NullableSimpleCommitAuthor?,
+        committer: identical(committer, sdkOmittedValue)
+            ? this.committer
+            : committer as NullableSimpleCommitCommitter?,
+      );
 
-  factory NullableSimpleCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableSimpleCommit(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    author: json['author'] != null ? NullableSimpleCommitAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-    committer: json['committer'] != null ? NullableSimpleCommitCommitter.fromJson(
-      json['committer'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory NullableSimpleCommit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableSimpleCommit(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            timestamp:
+                sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+            author: json['author'] != null
+                ? NullableSimpleCommitAuthor.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            committer: json['committer'] != null
+                ? NullableSimpleCommitCommitter.fromJson(
+                    json['committer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'tree_id': treeId,
-    'message': message,
-    'timestamp': timestamp,
-    'author': author?.toJson(),
-    'committer': committer?.toJson(),
-  };
+        'id': id,
+        'tree_id': treeId,
+        'message': message,
+        'timestamp': timestamp,
+        'author': author?.toJson(),
+        'committer': committer?.toJson(),
+      };
 }

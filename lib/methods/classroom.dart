@@ -15,7 +15,8 @@ import '../types.dart';
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAnAssignment(ClientConfig config,
     {required int assignmentId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
@@ -24,7 +25,9 @@ Future<void> classroomGetAnAssignment(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomGetAnAssignment',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -38,17 +41,23 @@ Future<void> classroomGetAnAssignment(ClientConfig config,
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<void> classroomListAcceptedAssignmentsForAnAssignment(ClientConfig config,
-    {required int assignmentId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<void> classroomListAcceptedAssignmentsForAnAssignment(
+    ClientConfig config,
+    {required int assignmentId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'GET',
           '/assignments/${SdkUtils.pathSegment('assignment_id', assignmentId)}'
               '/accepted_assignments',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomListAcceptedAssignmentsForAnAssignment',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -61,17 +70,21 @@ Future<void> classroomListAcceptedAssignmentsForAnAssignment(ClientConfig config
 /// [assignmentId] The unique identifier of the classroom assignment.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAssignmentGrades(ClientConfig config,
     {required int assignmentId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/assignments/${SdkUtils.pathSegment('assignment_id', assignmentId)}'
               '/grades',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomGetAssignmentGrades',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -81,7 +94,8 @@ Future<void> classroomGetAssignmentGrades(ClientConfig config,
 /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> classroomListClassrooms(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET', '/classrooms',
@@ -89,7 +103,9 @@ Future<void> classroomListClassrooms(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomListClassrooms',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -102,7 +118,8 @@ Future<void> classroomListClassrooms(ClientConfig config,
 /// [classroomId] The unique identifier of the classroom.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> classroomGetAClassroom(ClientConfig config,
     {required int classroomId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('GET',
@@ -111,7 +128,9 @@ Future<void> classroomGetAClassroom(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomGetAClassroom',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -124,16 +143,20 @@ Future<void> classroomGetAClassroom(ClientConfig config,
 /// [classroomId] The unique identifier of the classroom.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> classroomListAssignmentsForAClassroom(ClientConfig config,
     {required int classroomId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/classrooms/${SdkUtils.pathSegment('classroom_id', classroomId)}'
               '/assignments',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'classroomListAssignmentsForAClassroom',
           options: requestOptions,
-          errors: {'410': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '410': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

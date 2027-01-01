@@ -7,8 +7,10 @@ part of 'copilot.dart';
 class CopilotUsageMetrics28DayReport implements SdkJsonModel {
   /// The URLs to download the latest Copilot usage metrics report for the enterprise/organization.
   final List<String> downloadLinks;
+
   /// The start date of the report period in `YYYY-MM-DD` format.
   final String reportStartDay;
+
   /// The end date of the report period in `YYYY-MM-DD` format.
   final String reportEndDay;
 
@@ -28,26 +30,39 @@ class CopilotUsageMetrics28DayReport implements SdkJsonModel {
     Object? downloadLinks = sdkOmittedValue,
     Object? reportStartDay = sdkOmittedValue,
     Object? reportEndDay = sdkOmittedValue,
-  }) => CopilotUsageMetrics28DayReport(
-    downloadLinks: identical(downloadLinks, sdkOmittedValue) ? this.downloadLinks : downloadLinks as List<String>,
-    reportStartDay: identical(reportStartDay, sdkOmittedValue) ? this.reportStartDay : reportStartDay as String,
-    reportEndDay: identical(reportEndDay, sdkOmittedValue) ? this.reportEndDay : reportEndDay as String,
-  );
+  }) =>
+      CopilotUsageMetrics28DayReport(
+        downloadLinks: identical(downloadLinks, sdkOmittedValue)
+            ? this.downloadLinks
+            : downloadLinks as List<String>,
+        reportStartDay: identical(reportStartDay, sdkOmittedValue)
+            ? this.reportStartDay
+            : reportStartDay as String,
+        reportEndDay: identical(reportEndDay, sdkOmittedValue)
+            ? this.reportEndDay
+            : reportEndDay as String,
+      );
 
   factory CopilotUsageMetrics28DayReport.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CopilotUsageMetrics28DayReport(
-    downloadLinks: sdkRequired<List<String>>(
-      (json['download_links'] as List?)?.map((e) => e as String).toList(),
-      'download_links',
-    ),
-    reportStartDay: sdkRequired<String>(json['report_start_day'] as String?, 'report_start_day'),
-    reportEndDay: sdkRequired<String>(json['report_end_day'] as String?, 'report_end_day'),
-  ), json);
+      sdkKeepRawJson(
+          CopilotUsageMetrics28DayReport(
+            downloadLinks: sdkRequired<List<String>>(
+              (json['download_links'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'download_links',
+            ),
+            reportStartDay: sdkRequired<String>(
+                json['report_start_day'] as String?, 'report_start_day'),
+            reportEndDay: sdkRequired<String>(
+                json['report_end_day'] as String?, 'report_end_day'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'download_links': downloadLinks,
-    'report_start_day': reportStartDay,
-    'report_end_day': reportEndDay,
-  };
+        'download_links': downloadLinks,
+        'report_start_day': reportStartDay,
+        'report_end_day': reportEndDay,
+      };
 }

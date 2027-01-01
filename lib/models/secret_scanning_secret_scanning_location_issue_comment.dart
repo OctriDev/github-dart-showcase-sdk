@@ -8,30 +8,42 @@ part of 'secret_scanning_secret_scanning_location.dart';
 class SecretScanningLocationIssueComment implements SdkJsonModel {
   /// The API URL to get the issue comment where the secret was detected.
   final String issueCommentUrl;
+
   /// The GitHub URL for the issue comment where the secret was detected.
   final String? htmlUrl;
 
-  const SecretScanningLocationIssueComment({required this.issueCommentUrl, this.htmlUrl});
+  const SecretScanningLocationIssueComment(
+      {required this.issueCommentUrl, this.htmlUrl});
 
-  SecretScanningLocationIssueComment Function({String issueCommentUrl, String? htmlUrl}) get copyWith => _copyWith;
+  SecretScanningLocationIssueComment Function(
+      {String issueCommentUrl, String? htmlUrl}) get copyWith => _copyWith;
 
   SecretScanningLocationIssueComment _copyWith({
     Object? issueCommentUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => SecretScanningLocationIssueComment(
-    issueCommentUrl: identical(issueCommentUrl, sdkOmittedValue) ? this.issueCommentUrl : issueCommentUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      SecretScanningLocationIssueComment(
+        issueCommentUrl: identical(issueCommentUrl, sdkOmittedValue)
+            ? this.issueCommentUrl
+            : issueCommentUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory SecretScanningLocationIssueComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationIssueComment(
-    issueCommentUrl: sdkRequired<String>(json['issue_comment_url'] as String?, 'issue_comment_url'),
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory SecretScanningLocationIssueComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationIssueComment(
+            issueCommentUrl: sdkRequired<String>(
+                json['issue_comment_url'] as String?, 'issue_comment_url'),
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'issue_comment_url': issueCommentUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        'issue_comment_url': issueCommentUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }

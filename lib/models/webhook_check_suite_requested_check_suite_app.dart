@@ -9,20 +9,26 @@ part of 'webhook_check_suite_requested.dart';
 class WebhookCheckSuiteRequestedCheckSuiteApp implements SdkJsonModel {
   final String? createdAt;
   final String? description;
+
   /// The list of events for the GitHub app
   final List<WebhookCheckSuiteRequestedCheckSuiteAppEventsItem>? events;
   final String? externalUrl;
   final String htmlUrl;
+
   /// Unique identifier of the GitHub app
   final int? id;
+
   /// Client ID of the GitHub app
   final String? clientId;
+
   /// The name of the GitHub app
   final String name;
   final String nodeId;
   final WebhookCheckSuiteRequestedCheckSuiteAppOwner? owner;
+
   /// The set of permissions for the GitHub app
   final WebhookCheckSuiteRequestedCheckSuiteAppPermissions? permissions;
+
   /// The slug name of the GitHub app
   final String? slug;
   final String? updatedAt;
@@ -73,73 +79,106 @@ class WebhookCheckSuiteRequestedCheckSuiteApp implements SdkJsonModel {
     Object? permissions = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuiteApp(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    events: identical(
-      events,
-      sdkOmittedValue,
-    ) ? this.events : events as List<WebhookCheckSuiteRequestedCheckSuiteAppEventsItem>?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as WebhookCheckSuiteRequestedCheckSuiteAppOwner?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as WebhookCheckSuiteRequestedCheckSuiteAppPermissions?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuiteApp(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        events: identical(
+          events,
+          sdkOmittedValue,
+        )
+            ? this.events
+            : events
+                as List<WebhookCheckSuiteRequestedCheckSuiteAppEventsItem>?,
+        externalUrl: identical(externalUrl, sdkOmittedValue)
+            ? this.externalUrl
+            : externalUrl as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as WebhookCheckSuiteRequestedCheckSuiteAppOwner?,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions
+                as WebhookCheckSuiteRequestedCheckSuiteAppPermissions?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuiteApp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuiteApp(
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    events: (json['events'] as List?)?.map(
-      (e) => WebhookCheckSuiteRequestedCheckSuiteAppEventsItem.fromJson(e as String)
-    ).toList(),
-    externalUrl: json['external_url'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: (json['id'] as num?)?.toInt(),
-    clientId: json['client_id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    owner: json['owner'] != null
-      ? WebhookCheckSuiteRequestedCheckSuiteAppOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    permissions: json['permissions'] != null ? WebhookCheckSuiteRequestedCheckSuiteAppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    slug: json['slug'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuiteApp.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuiteApp(
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            events: (json['events'] as List?)
+                ?.map((e) =>
+                    WebhookCheckSuiteRequestedCheckSuiteAppEventsItem.fromJson(
+                        e as String))
+                .toList(),
+            externalUrl: json['external_url'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: (json['id'] as num?)?.toInt(),
+            clientId: json['client_id'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            owner: json['owner'] != null
+                ? WebhookCheckSuiteRequestedCheckSuiteAppOwner.fromJson(
+                    json['owner'] as Map<String, dynamic>)
+                : null,
+            permissions: json['permissions'] != null
+                ? WebhookCheckSuiteRequestedCheckSuiteAppPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+            slug: json['slug'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-    'external_url': externalUrl,
-    'html_url': htmlUrl,
-    'id': id,
-    if (clientId case final value?) 'client_id': value,
-    'name': name,
-    'node_id': nodeId,
-    'owner': owner?.toJson(),
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (slug case final value?) 'slug': value,
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+        'external_url': externalUrl,
+        'html_url': htmlUrl,
+        'id': id,
+        if (clientId case final value?) 'client_id': value,
+        'name': name,
+        'node_id': nodeId,
+        'owner': owner?.toJson(),
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (slug case final value?) 'slug': value,
+        'updated_at': updatedAt,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
-class WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor implements SdkJsonModel {
+class WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor
+    implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
@@ -163,34 +202,43 @@ class WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor implements SdkJsonMod
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
-class WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter implements SdkJsonModel {
+class WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter
+    implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
@@ -214,33 +262,41 @@ class WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter implements SdkJson
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 class WebhookCheckSuiteRequestedCheckSuiteHeadCommit implements SdkJsonModel {
   /// Metaproperties for Git author/committer information.
   final WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor author;
+
   /// Metaproperties for Git author/committer information.
   final WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter committer;
   final String id;
@@ -273,53 +329,73 @@ class WebhookCheckSuiteRequestedCheckSuiteHeadCommit implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? timestamp = sdkOmittedValue,
     Object? treeId = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuiteHeadCommit(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor,
-    committer: identical(
-      committer,
-      sdkOmittedValue,
-    ) ? this.committer : committer as WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    treeId: identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuiteHeadCommit(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author as WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor,
+        committer: identical(
+          committer,
+          sdkOmittedValue,
+        )
+            ? this.committer
+            : committer
+                as WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        treeId:
+            identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuiteHeadCommit(
-    author: sdkRequired<WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor>(
-      json['author'] != null
-        ? WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor.fromJson(json['author'] as Map<String, dynamic>)
-        : null,
-      'author',
-    ),
-    committer: sdkRequired<WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter>(
-      json['committer'] != null ? WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter.fromJson(
-        json['committer'] as Map<String, dynamic>
-      ) : null,
-      'committer',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuiteHeadCommit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuiteHeadCommit(
+            author: sdkRequired<
+                WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor>(
+              json['author'] != null
+                  ? WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor
+                      .fromJson(json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            committer: sdkRequired<
+                WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter>(
+              json['committer'] != null
+                  ? WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter
+                      .fromJson(json['committer'] as Map<String, dynamic>)
+                  : null,
+              'committer',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            timestamp:
+                sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+            treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'committer': committer.toJson(),
-    'id': id,
-    'message': message,
-    'timestamp': timestamp,
-    'tree_id': treeId,
-  };
+        'author': author.toJson(),
+        'committer': committer.toJson(),
+        'id': id,
+        'message': message,
+        'timestamp': timestamp,
+        'tree_id': treeId,
+      };
 }
 
-class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo implements SdkJsonModel {
+class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo
+    implements SdkJsonModel {
   final int id;
   final String name;
   final String url;
@@ -340,28 +416,33 @@ class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo implements Sd
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+      };
 }
 
-class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase implements SdkJsonModel {
+class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase
+    implements SdkJsonModel {
   final String ref;
   final WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo repo;
   final String sha;
@@ -382,36 +463,46 @@ class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase implements SdkJso
     Object? ref = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    repo: identical(
-      repo,
-      sdkOmittedValue,
-    ) ? this.repo : repo as WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        repo: identical(
+          repo,
+          sdkOmittedValue,
+        )
+            ? this.repo
+            : repo
+                as WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    repo: sdkRequired<WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo>(
-      json['repo'] != null
-        ? WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo.fromJson(json['repo'] as Map<String, dynamic>)
-        : null,
-      'repo',
-    ),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            repo: sdkRequired<
+                WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo>(
+              json['repo'] != null
+                  ? WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo
+                      .fromJson(json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'repo': repo.toJson(),
-    'sha': sha,
-  };
+        'ref': ref,
+        'repo': repo.toJson(),
+        'sha': sha,
+      };
 }
 
-class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo implements SdkJsonModel {
+class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo
+    implements SdkJsonModel {
   final int id;
   final String name;
   final String url;
@@ -432,23 +523,27 @@ class WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo implements Sd
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+      };
 }

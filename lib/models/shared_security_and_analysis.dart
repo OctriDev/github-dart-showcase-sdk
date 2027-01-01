@@ -8,15 +8,21 @@ class SecurityAndAnalysis implements SdkJsonModel {
   /// For standalone Code Scanning or Secret Protection products, this parameter cannot be used.
   final SecurityAndAnalysisAdvancedSecurity? advancedSecurity;
   final SecurityAndAnalysisCodeSecurity? codeSecurity;
+
   /// Enable or disable Dependabot security updates for the repository.
   final SecurityAndAnalysisDependabotSecurityUpdates? dependabotSecurityUpdates;
   final SecurityAndAnalysisSecretScanning? secretScanning;
-  final SecurityAndAnalysisSecretScanningPushProtection? secretScanningPushProtection;
-  final SecurityAndAnalysisSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns;
+  final SecurityAndAnalysisSecretScanningPushProtection?
+      secretScanningPushProtection;
+  final SecurityAndAnalysisSecretScanningNonProviderPatterns?
+      secretScanningNonProviderPatterns;
   final SecurityAndAnalysisSecretScanningAiDetection? secretScanningAiDetection;
-  final SecurityAndAnalysisSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal;
-  final SecurityAndAnalysisSecretScanningDelegatedBypass? secretScanningDelegatedBypass;
-  final SecurityAndAnalysisSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions;
+  final SecurityAndAnalysisSecretScanningDelegatedAlertDismissal?
+      secretScanningDelegatedAlertDismissal;
+  final SecurityAndAnalysisSecretScanningDelegatedBypass?
+      secretScanningDelegatedBypass;
+  final SecurityAndAnalysisSecretScanningDelegatedBypassOptions?
+      secretScanningDelegatedBypassOptions;
 
   const SecurityAndAnalysis({
     this.advancedSecurity,
@@ -36,12 +42,17 @@ class SecurityAndAnalysis implements SdkJsonModel {
     SecurityAndAnalysisCodeSecurity? codeSecurity,
     SecurityAndAnalysisDependabotSecurityUpdates? dependabotSecurityUpdates,
     SecurityAndAnalysisSecretScanning? secretScanning,
-    SecurityAndAnalysisSecretScanningPushProtection? secretScanningPushProtection,
-    SecurityAndAnalysisSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
+    SecurityAndAnalysisSecretScanningPushProtection?
+        secretScanningPushProtection,
+    SecurityAndAnalysisSecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
     SecurityAndAnalysisSecretScanningAiDetection? secretScanningAiDetection,
-    SecurityAndAnalysisSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-    SecurityAndAnalysisSecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-    SecurityAndAnalysisSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
+    SecurityAndAnalysisSecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    SecurityAndAnalysisSecretScanningDelegatedBypass?
+        secretScanningDelegatedBypass,
+    SecurityAndAnalysisSecretScanningDelegatedBypassOptions?
+        secretScanningDelegatedBypassOptions,
   }) get copyWith => _copyWith;
 
   SecurityAndAnalysis _copyWith({
@@ -55,116 +66,157 @@ class SecurityAndAnalysis implements SdkJsonModel {
     Object? secretScanningDelegatedAlertDismissal = sdkOmittedValue,
     Object? secretScanningDelegatedBypass = sdkOmittedValue,
     Object? secretScanningDelegatedBypassOptions = sdkOmittedValue,
-  }) => SecurityAndAnalysis(
-    advancedSecurity: identical(
-      advancedSecurity,
-      sdkOmittedValue,
-    ) ? this.advancedSecurity : advancedSecurity as SecurityAndAnalysisAdvancedSecurity?,
-    codeSecurity: identical(
-      codeSecurity,
-      sdkOmittedValue,
-    ) ? this.codeSecurity : codeSecurity as SecurityAndAnalysisCodeSecurity?,
-    dependabotSecurityUpdates: identical(
-      dependabotSecurityUpdates,
-      sdkOmittedValue,
-    ) ? this.dependabotSecurityUpdates : dependabotSecurityUpdates as SecurityAndAnalysisDependabotSecurityUpdates?,
-    secretScanning: identical(
-      secretScanning,
-      sdkOmittedValue,
-    ) ? this.secretScanning : secretScanning as SecurityAndAnalysisSecretScanning?,
-    secretScanningPushProtection: identical(
-      secretScanningPushProtection,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningPushProtection
-      : secretScanningPushProtection as SecurityAndAnalysisSecretScanningPushProtection?,
-    secretScanningNonProviderPatterns: identical(
-      secretScanningNonProviderPatterns,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningNonProviderPatterns
-      : secretScanningNonProviderPatterns as SecurityAndAnalysisSecretScanningNonProviderPatterns?,
-    secretScanningAiDetection: identical(
-      secretScanningAiDetection,
-      sdkOmittedValue,
-    ) ? this.secretScanningAiDetection : secretScanningAiDetection as SecurityAndAnalysisSecretScanningAiDetection?,
-    secretScanningDelegatedAlertDismissal: identical(
-      secretScanningDelegatedAlertDismissal,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedAlertDismissal
-      : secretScanningDelegatedAlertDismissal as SecurityAndAnalysisSecretScanningDelegatedAlertDismissal?,
-    secretScanningDelegatedBypass: identical(
-      secretScanningDelegatedBypass,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypass
-      : secretScanningDelegatedBypass as SecurityAndAnalysisSecretScanningDelegatedBypass?,
-    secretScanningDelegatedBypassOptions: identical(
-      secretScanningDelegatedBypassOptions,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypassOptions
-      : secretScanningDelegatedBypassOptions as SecurityAndAnalysisSecretScanningDelegatedBypassOptions?,
-  );
+  }) =>
+      SecurityAndAnalysis(
+        advancedSecurity: identical(
+          advancedSecurity,
+          sdkOmittedValue,
+        )
+            ? this.advancedSecurity
+            : advancedSecurity as SecurityAndAnalysisAdvancedSecurity?,
+        codeSecurity: identical(
+          codeSecurity,
+          sdkOmittedValue,
+        )
+            ? this.codeSecurity
+            : codeSecurity as SecurityAndAnalysisCodeSecurity?,
+        dependabotSecurityUpdates: identical(
+          dependabotSecurityUpdates,
+          sdkOmittedValue,
+        )
+            ? this.dependabotSecurityUpdates
+            : dependabotSecurityUpdates
+                as SecurityAndAnalysisDependabotSecurityUpdates?,
+        secretScanning: identical(
+          secretScanning,
+          sdkOmittedValue,
+        )
+            ? this.secretScanning
+            : secretScanning as SecurityAndAnalysisSecretScanning?,
+        secretScanningPushProtection: identical(
+          secretScanningPushProtection,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningPushProtection
+            : secretScanningPushProtection
+                as SecurityAndAnalysisSecretScanningPushProtection?,
+        secretScanningNonProviderPatterns: identical(
+          secretScanningNonProviderPatterns,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningNonProviderPatterns
+            : secretScanningNonProviderPatterns
+                as SecurityAndAnalysisSecretScanningNonProviderPatterns?,
+        secretScanningAiDetection: identical(
+          secretScanningAiDetection,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningAiDetection
+            : secretScanningAiDetection
+                as SecurityAndAnalysisSecretScanningAiDetection?,
+        secretScanningDelegatedAlertDismissal: identical(
+          secretScanningDelegatedAlertDismissal,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedAlertDismissal
+            : secretScanningDelegatedAlertDismissal
+                as SecurityAndAnalysisSecretScanningDelegatedAlertDismissal?,
+        secretScanningDelegatedBypass: identical(
+          secretScanningDelegatedBypass,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypass
+            : secretScanningDelegatedBypass
+                as SecurityAndAnalysisSecretScanningDelegatedBypass?,
+        secretScanningDelegatedBypassOptions: identical(
+          secretScanningDelegatedBypassOptions,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypassOptions
+            : secretScanningDelegatedBypassOptions
+                as SecurityAndAnalysisSecretScanningDelegatedBypassOptions?,
+      );
 
-  factory SecurityAndAnalysis.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecurityAndAnalysis(
-    advancedSecurity: json['advanced_security'] != null ? SecurityAndAnalysisAdvancedSecurity.fromJson(
-      json['advanced_security'] as Map<String, dynamic>
-    ) : null,
-    codeSecurity: json['code_security'] != null ? SecurityAndAnalysisCodeSecurity.fromJson(
-      json['code_security'] as Map<String, dynamic>
-    ) : null,
-    dependabotSecurityUpdates: json['dependabot_security_updates'] != null
-      ? SecurityAndAnalysisDependabotSecurityUpdates.fromJson(
-      json['dependabot_security_updates'] as Map<String, dynamic>
-    ) : null,
-    secretScanning: json['secret_scanning'] != null ? SecurityAndAnalysisSecretScanning.fromJson(
-      json['secret_scanning'] as Map<String, dynamic>
-    ) : null,
-    secretScanningPushProtection: json['secret_scanning_push_protection'] != null
-      ? SecurityAndAnalysisSecretScanningPushProtection.fromJson(
-      json['secret_scanning_push_protection'] as Map<String, dynamic>
-    ) : null,
-    secretScanningNonProviderPatterns: json['secret_scanning_non_provider_patterns'] != null
-      ? SecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(
-      json['secret_scanning_non_provider_patterns'] as Map<String, dynamic>
-    ) : null,
-    secretScanningAiDetection: json['secret_scanning_ai_detection'] != null
-      ? SecurityAndAnalysisSecretScanningAiDetection.fromJson(
-      json['secret_scanning_ai_detection'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedAlertDismissal: json[
-      'secret_scanning_delegated_alert_dismissal'
-    ] != null ? SecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(
-      json['secret_scanning_delegated_alert_dismissal'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedBypass: json['secret_scanning_delegated_bypass'] != null
-      ? SecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(
-      json['secret_scanning_delegated_bypass'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedBypassOptions: json[
-      'secret_scanning_delegated_bypass_options'
-    ] != null ? SecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(
-      json['secret_scanning_delegated_bypass_options'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SecurityAndAnalysis.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysis(
+            advancedSecurity: json['advanced_security'] != null
+                ? SecurityAndAnalysisAdvancedSecurity.fromJson(
+                    json['advanced_security'] as Map<String, dynamic>)
+                : null,
+            codeSecurity: json['code_security'] != null
+                ? SecurityAndAnalysisCodeSecurity.fromJson(
+                    json['code_security'] as Map<String, dynamic>)
+                : null,
+            dependabotSecurityUpdates: json['dependabot_security_updates'] !=
+                    null
+                ? SecurityAndAnalysisDependabotSecurityUpdates.fromJson(
+                    json['dependabot_security_updates'] as Map<String, dynamic>)
+                : null,
+            secretScanning: json['secret_scanning'] != null
+                ? SecurityAndAnalysisSecretScanning.fromJson(
+                    json['secret_scanning'] as Map<String, dynamic>)
+                : null,
+            secretScanningPushProtection:
+                json['secret_scanning_push_protection'] != null
+                    ? SecurityAndAnalysisSecretScanningPushProtection.fromJson(
+                        json['secret_scanning_push_protection']
+                            as Map<String, dynamic>)
+                    : null,
+            secretScanningNonProviderPatterns:
+                json['secret_scanning_non_provider_patterns'] != null
+                    ? SecurityAndAnalysisSecretScanningNonProviderPatterns
+                        .fromJson(json['secret_scanning_non_provider_patterns']
+                            as Map<String, dynamic>)
+                    : null,
+            secretScanningAiDetection:
+                json['secret_scanning_ai_detection'] != null
+                    ? SecurityAndAnalysisSecretScanningAiDetection.fromJson(
+                        json['secret_scanning_ai_detection']
+                            as Map<String, dynamic>)
+                    : null,
+            secretScanningDelegatedAlertDismissal:
+                json['secret_scanning_delegated_alert_dismissal'] != null
+                    ? SecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+                        .fromJson(
+                            json['secret_scanning_delegated_alert_dismissal']
+                                as Map<String, dynamic>)
+                    : null,
+            secretScanningDelegatedBypass:
+                json['secret_scanning_delegated_bypass'] != null
+                    ? SecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(
+                        json['secret_scanning_delegated_bypass']
+                            as Map<String, dynamic>)
+                    : null,
+            secretScanningDelegatedBypassOptions:
+                json['secret_scanning_delegated_bypass_options'] != null
+                    ? SecurityAndAnalysisSecretScanningDelegatedBypassOptions
+                        .fromJson(
+                            json['secret_scanning_delegated_bypass_options']
+                                as Map<String, dynamic>)
+                    : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (advancedSecurity case final value?) 'advanced_security': value.toJson(),
-    if (codeSecurity case final value?) 'code_security': value.toJson(),
-    if (dependabotSecurityUpdates case final value?) 'dependabot_security_updates': value.toJson(),
-    if (secretScanning case final value?) 'secret_scanning': value.toJson(),
-    if (secretScanningPushProtection case final value?) 'secret_scanning_push_protection': value.toJson(),
-    if (secretScanningNonProviderPatterns case final value?) 'secret_scanning_non_provider_patterns': value.toJson(),
-    if (secretScanningAiDetection case final value?) 'secret_scanning_ai_detection': value.toJson(),
-    if (
-      secretScanningDelegatedAlertDismissal case final value?
-    ) 'secret_scanning_delegated_alert_dismissal': value.toJson(),
-    if (secretScanningDelegatedBypass case final value?) 'secret_scanning_delegated_bypass': value.toJson(),
-    if (
-      secretScanningDelegatedBypassOptions case final value?
-    ) 'secret_scanning_delegated_bypass_options': value.toJson(),
-  };
+        if (advancedSecurity case final value?)
+          'advanced_security': value.toJson(),
+        if (codeSecurity case final value?) 'code_security': value.toJson(),
+        if (dependabotSecurityUpdates case final value?)
+          'dependabot_security_updates': value.toJson(),
+        if (secretScanning case final value?) 'secret_scanning': value.toJson(),
+        if (secretScanningPushProtection case final value?)
+          'secret_scanning_push_protection': value.toJson(),
+        if (secretScanningNonProviderPatterns case final value?)
+          'secret_scanning_non_provider_patterns': value.toJson(),
+        if (secretScanningAiDetection case final value?)
+          'secret_scanning_ai_detection': value.toJson(),
+        if (secretScanningDelegatedAlertDismissal case final value?)
+          'secret_scanning_delegated_alert_dismissal': value.toJson(),
+        if (secretScanningDelegatedBypass case final value?)
+          'secret_scanning_delegated_bypass': value.toJson(),
+        if (secretScanningDelegatedBypassOptions case final value?)
+          'secret_scanning_delegated_bypass_options': value.toJson(),
+      };
 }

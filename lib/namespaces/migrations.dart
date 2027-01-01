@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class MigrationsNamespace {
   final ClientConfig _config;
   MigrationsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
   /// (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
   Future<List<Migration>> listForOrg(
@@ -158,7 +159,8 @@ class MigrationsNamespace {
   /// encountered an error. The import progress…
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<Import> getImportStatus(
       {required String owner,
       required String repo,
@@ -178,7 +180,8 @@ class MigrationsNamespace {
   /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<Import> startImport(
       {required String owner,
       required String repo,
@@ -211,7 +214,8 @@ class MigrationsNamespace {
   /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<Import> updateImport(
       {required String owner,
       required String repo,
@@ -238,12 +242,14 @@ class MigrationsNamespace {
   /// [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> cancelImport(
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return migrations_methods.migrationsCancelImport(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return migrations_methods.migrationsCancelImport(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Each type of source control system represents authors in a different way. For example, a Git commit author has a
@@ -257,7 +263,8 @@ class MigrationsNamespace {
   /// [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<List<PorterAuthor>> getCommitAuthors(
       {required String owner,
       required String repo,
@@ -282,7 +289,8 @@ class MigrationsNamespace {
   /// [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<PorterAuthor> mapCommitAuthor(
       {required String owner,
       required String repo,
@@ -307,7 +315,8 @@ class MigrationsNamespace {
   /// [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<List<PorterLargeFile>> getLargeFiles(
       {required String owner,
       required String repo,
@@ -328,7 +337,8 @@ class MigrationsNamespace {
   /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<Import> setLfsPreference(
       {required String owner,
       required String repo,
@@ -469,5 +479,4 @@ class MigrationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

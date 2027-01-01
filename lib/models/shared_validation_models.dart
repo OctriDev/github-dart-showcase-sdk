@@ -36,33 +36,46 @@ class ValidationErrorErrorsItem implements SdkJsonModel {
     Object? code = sdkOmittedValue,
     Object? index = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => ValidationErrorErrorsItem(
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    field: identical(field, sdkOmittedValue) ? this.field : field as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as ValidationErrorErrorsItemValue?,
-  );
+  }) =>
+      ValidationErrorErrorsItem(
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        field:
+            identical(field, sdkOmittedValue) ? this.field : field as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as ValidationErrorErrorsItemValue?,
+      );
 
-  factory ValidationErrorErrorsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidationErrorErrorsItem(
-    resource: json['resource'] as String?,
-    field: json['field'] as String?,
-    message: json['message'] as String?,
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    index: (json['index'] as num?)?.toInt(),
-    value: json['value'] != null ? ValidationErrorErrorsItemValue.fromJson(json['value']) : null,
-  ), json);
+  factory ValidationErrorErrorsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidationErrorErrorsItem(
+            resource: json['resource'] as String?,
+            field: json['field'] as String?,
+            message: json['message'] as String?,
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+            index: (json['index'] as num?)?.toInt(),
+            value: json['value'] != null
+                ? ValidationErrorErrorsItemValue.fromJson(json['value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resource case final value?) 'resource': value,
-    if (field case final value?) 'field': value,
-    if (message case final value?) 'message': value,
-    'code': code,
-    if (index case final value?) 'index': value,
-    if (value case final value?) 'value': value.toJson(),
-  };
+        if (resource case final value?) 'resource': value,
+        if (field case final value?) 'field': value,
+        if (message case final value?) 'message': value,
+        'code': code,
+        if (index case final value?) 'index': value,
+        if (value case final value?) 'value': value.toJson(),
+      };
 }
 
 /// Validation Error
@@ -71,7 +84,8 @@ class ValidationError implements SdkJsonModel {
   final String documentationUrl;
   final List<ValidationErrorErrorsItem>? errors;
 
-  const ValidationError({required this.message, required this.documentationUrl, this.errors});
+  const ValidationError(
+      {required this.message, required this.documentationUrl, this.errors});
 
   ValidationError Function({
     String message,
@@ -83,54 +97,80 @@ class ValidationError implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => ValidationError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<ValidationErrorErrorsItem>?,
-  );
+  }) =>
+      ValidationError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<ValidationErrorErrorsItem>?,
+      );
 
-  factory ValidationError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidationError(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-    errors: (json['errors'] as List?)?.map(
-      (e) => ValidationErrorErrorsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ValidationError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ValidationError(
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        documentationUrl: sdkRequired<String>(
+            json['documentation_url'] as String?, 'documentation_url'),
+        errors: (json['errors'] as List?)
+            ?.map((e) =>
+                ValidationErrorErrorsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'documentation_url': documentationUrl,
-    if (errors case final value?) 'errors': value.map((item) => item.toJson()).toList(),
-  };
+        'message': message,
+        'documentation_url': documentationUrl,
+        if (errors case final value?)
+          'errors': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class ValidationErrorErrorsItemValue extends SdkUnion {
   const ValidationErrorErrorsItemValue();
   factory ValidationErrorErrorsItemValue.fromJson(Object? json) {
-    if (json is String) { return ValidationErrorErrorsItemValueString(json); }
-    if (json is num) { return ValidationErrorErrorsItemValueInt(json.toInt()); }
-    if (json is List) { return ValidationErrorErrorsItemValueList(json.map((item) => item as String).toList()); }
-    throw FormatException("No variant matched for ValidationErrorErrorsItemValue");
+    if (json is String) {
+      return ValidationErrorErrorsItemValueString(json);
+    }
+    if (json is num) {
+      return ValidationErrorErrorsItemValueInt(json.toInt());
+    }
+    if (json is List) {
+      return ValidationErrorErrorsItemValueList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for ValidationErrorErrorsItemValue");
   }
 }
 
-final class ValidationErrorErrorsItemValueString extends ValidationErrorErrorsItemValue {
+final class ValidationErrorErrorsItemValueString
+    extends ValidationErrorErrorsItemValue {
   final String value;
   const ValidationErrorErrorsItemValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ValidationErrorErrorsItemValueInt extends ValidationErrorErrorsItemValue {
+final class ValidationErrorErrorsItemValueInt
+    extends ValidationErrorErrorsItemValue {
   final int value;
   const ValidationErrorErrorsItemValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ValidationErrorErrorsItemValueList extends ValidationErrorErrorsItemValue {
+final class ValidationErrorErrorsItemValueList
+    extends ValidationErrorErrorsItemValue {
   final List<String> value;
   const ValidationErrorErrorsItemValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 /// Validation Error Simple
@@ -139,7 +179,8 @@ class ValidationErrorSimple implements SdkJsonModel {
   final String documentationUrl;
   final List<String>? errors;
 
-  const ValidationErrorSimple({required this.message, required this.documentationUrl, this.errors});
+  const ValidationErrorSimple(
+      {required this.message, required this.documentationUrl, this.errors});
 
   ValidationErrorSimple Function({
     String message,
@@ -151,22 +192,33 @@ class ValidationErrorSimple implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => ValidationErrorSimple(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    documentationUrl: identical(documentationUrl, sdkOmittedValue) ? this.documentationUrl : documentationUrl as String,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<String>?,
-  );
+  }) =>
+      ValidationErrorSimple(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        documentationUrl: identical(documentationUrl, sdkOmittedValue)
+            ? this.documentationUrl
+            : documentationUrl as String,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<String>?,
+      );
 
-  factory ValidationErrorSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidationErrorSimple(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    documentationUrl: sdkRequired<String>(json['documentation_url'] as String?, 'documentation_url'),
-    errors: (json['errors'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ValidationErrorSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidationErrorSimple(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            documentationUrl: sdkRequired<String>(
+                json['documentation_url'] as String?, 'documentation_url'),
+            errors: (json['errors'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'documentation_url': documentationUrl,
-    if (errors case final value?) 'errors': value,
-  };
+        'message': message,
+        'documentation_url': documentationUrl,
+        if (errors case final value?) 'errors': value,
+      };
 }

@@ -6,13 +6,15 @@ part of '../git_hub.dart';
 class ActionsNamespace {
   final ClientConfig _config;
   ActionsNamespace(ClientConfig config) : _config = config;
+
   /// Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
   /// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
   /// `admin:enterprise` scope to use this endpoint. &gt; [!NOTE] &gt; The "Enterprise administration" fine-grained
   /// permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
   /// token (classic).
-  Future<ActionsCacheRetentionLimitForEnterprise> getActionsCacheRetentionLimitForEnterprise(
-      {required String enterprise, RequestOptions? requestOptions}) async {
+  Future<ActionsCacheRetentionLimitForEnterprise>
+      getActionsCacheRetentionLimitForEnterprise(
+          {required String enterprise, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetActionsCacheRetentionLimitForEnterprise(
       _config,
       enterprise: enterprise,
@@ -42,8 +44,9 @@ class ActionsNamespace {
   /// `admin:enterprise` scope to use this endpoint. &gt; [!NOTE] &gt; The "Enterprise administration" fine-grained
   /// permission is not available to callers. To use this API, you must use an OAuth app token or a personal access
   /// token (classic).
-  Future<ActionsCacheStorageLimitForEnterprise> getActionsCacheStorageLimitForEnterprise(
-      {required String enterprise, RequestOptions? requestOptions}) async {
+  Future<ActionsCacheStorageLimitForEnterprise>
+      getActionsCacheStorageLimitForEnterprise(
+          {required String enterprise, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetActionsCacheStorageLimitForEnterprise(
       _config,
       enterprise: enterprise,
@@ -71,8 +74,9 @@ class ActionsNamespace {
   /// Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
   /// set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
   /// `admin:organization` scope to use this endpoint.
-  Future<ActionsCacheRetentionLimitForOrganization> getActionsCacheRetentionLimitForOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<ActionsCacheRetentionLimitForOrganization>
+      getActionsCacheRetentionLimitForOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetActionsCacheRetentionLimitForOrganization(
       _config,
       org: org,
@@ -98,8 +102,9 @@ class ActionsNamespace {
   /// Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not set
   /// a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
   /// scope to use this endpoint.
-  Future<ActionsCacheStorageLimitForOrganization> getActionsCacheStorageLimitForOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<ActionsCacheStorageLimitForOrganization>
+      getActionsCacheStorageLimitForOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetActionsCacheStorageLimitForOrganization(
       _config,
       org: org,
@@ -127,7 +132,8 @@ class ActionsNamespace {
   /// OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
   Future<ActionsCacheUsageOrgEnterprise> getActionsCacheUsageForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetActionsCacheUsageForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsGetActionsCacheUsageForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
@@ -194,7 +200,8 @@ class ActionsNamespace {
   /// `manage_runners:org` scope to use this endpoint.
   Future<ActionsListCustomImagesForOrgResponse> listCustomImagesForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsListCustomImagesForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsListCustomImagesForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens (classic)
@@ -242,12 +249,11 @@ class ActionsNamespace {
 
   /// Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
   /// (classic) need the `manage_runners:org` scope to use this endpoint.
-  Future<ActionsHostedRunnerCustomImageVersion>
-      getCustomImageVersionForOrg(
-          {required String org,
-          required int imageDefinitionId,
-          required String version,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsHostedRunnerCustomImageVersion> getCustomImageVersionForOrg(
+      {required String org,
+      required int imageDefinitionId,
+      required String version,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetCustomImageVersionForOrg(
       _config,
       org: org,
@@ -274,8 +280,9 @@ class ActionsNamespace {
   }
 
   /// Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
-  Future<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> getHostedRunnersGithubOwnedImagesForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse>
+      getHostedRunnersGithubOwnedImagesForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetHostedRunnersGithubOwnedImagesForOrg(
       _config,
       org: org,
@@ -284,8 +291,9 @@ class ActionsNamespace {
   }
 
   /// Get the list of partner images available for GitHub-hosted runners for an organization.
-  Future<ActionsGetHostedRunnersPartnerImagesForOrgResponse> getHostedRunnersPartnerImagesForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<ActionsGetHostedRunnersPartnerImagesForOrgResponse>
+      getHostedRunnersPartnerImagesForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetHostedRunnersPartnerImagesForOrg(
       _config,
       org: org,
@@ -296,19 +304,24 @@ class ActionsNamespace {
   /// Get the GitHub-hosted runners limits for an organization.
   Future<ActionsHostedRunnerLimits> getHostedRunnersLimitsForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetHostedRunnersLimitsForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsGetHostedRunnersLimitsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Get the list of machine specs available for GitHub-hosted runners for an organization.
-  Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse> getHostedRunnersMachineSpecsForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetHostedRunnersMachineSpecsForOrg(_config, org: org, requestOptions: requestOptions);
+  Future<ActionsGetHostedRunnersMachineSpecsForOrgResponse>
+      getHostedRunnersMachineSpecsForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods.actionsGetHostedRunnersMachineSpecsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Get the list of platforms available for GitHub-hosted runners for an organization.
-  Future<ActionsGetHostedRunnersPlatformsForOrgResponse> getHostedRunnersPlatformsForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetHostedRunnersPlatformsForOrg(_config, org: org, requestOptions: requestOptions);
+  Future<ActionsGetHostedRunnersPlatformsForOrgResponse>
+      getHostedRunnersPlatformsForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods.actionsGetHostedRunnersPlatformsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
@@ -372,8 +385,9 @@ class ActionsNamespace {
 
   /// Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
   /// organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-  Future<ActionsOrganizationPermissions> getGithubActionsPermissionsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<ActionsOrganizationPermissions>
+      getGithubActionsPermissionsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetGithubActionsPermissionsOrganization(
       _config,
       org: org,
@@ -405,9 +419,11 @@ class ActionsNamespace {
   /// statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
   /// tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
   /// permission to use this endpoint.
-  Future<ActionsArtifactAndLogRetentionResponse> getArtifactAndLogRetentionSettingsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetArtifactAndLogRetentionSettingsOrganization(
+  Future<ActionsArtifactAndLogRetentionResponse>
+      getArtifactAndLogRetentionSettingsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods
+        .actionsGetArtifactAndLogRetentionSettingsOrganization(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -423,7 +439,8 @@ class ActionsNamespace {
       {required String org,
       required int days,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetArtifactAndLogRetentionSettingsOrganization(
+    return actions_methods
+        .actionsSetArtifactAndLogRetentionSettingsOrganization(
       _config,
       org: org,
       days: days,
@@ -433,9 +450,11 @@ class ActionsNamespace {
 
   /// Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
   /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
-  Future<ActionsForkPrContributorApproval> getForkPrContributorApprovalPermissionsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetForkPrContributorApprovalPermissionsOrganization(
+  Future<ActionsForkPrContributorApproval>
+      getForkPrContributorApprovalPermissionsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods
+        .actionsGetForkPrContributorApprovalPermissionsOrganization(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -448,7 +467,8 @@ class ActionsNamespace {
       {required String org,
       required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetForkPrContributorApprovalPermissionsOrganization(
+    return actions_methods
+        .actionsSetForkPrContributorApprovalPermissionsOrganization(
       _config,
       org: org,
       approvalPolicy: approvalPolicy,
@@ -458,9 +478,11 @@ class ActionsNamespace {
 
   /// Gets the settings for whether workflows from fork pull requests can run on private repositories in an
   /// organization.
-  Future<ActionsForkPrWorkflowsPrivateRepos> getPrivateRepoForkPrWorkflowsSettingsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
+  Future<ActionsForkPrWorkflowsPrivateRepos>
+      getPrivateRepoForkPrWorkflowsSettingsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods
+        .actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -476,7 +498,8 @@ class ActionsNamespace {
       bool? sendSecretsAndVariables,
       bool? requireApprovalForForkPrWorkflows,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+    return actions_methods
+        .actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
       _config,
       org: org,
       runWorkflowsFromForkPullRequests: runWorkflowsFromForkPullRequests,
@@ -497,7 +520,8 @@ class ActionsNamespace {
           int? perPage,
           int? page,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+    return actions_methods
+        .actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
       _config,
       org: org,
       perPage: perPage,
@@ -514,7 +538,8 @@ class ActionsNamespace {
       {required String org,
       required List<int> selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+    return actions_methods
+        .actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
       _config,
       org: org,
       selectedRepositoryIds: selectedRepositoryIds,
@@ -530,7 +555,8 @@ class ActionsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsEnableSelectedRepositoryGithubActionsOrganization(
+    return actions_methods
+        .actionsEnableSelectedRepositoryGithubActionsOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -546,7 +572,8 @@ class ActionsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsDisableSelectedRepositoryGithubActionsOrganization(
+    return actions_methods
+        .actionsDisableSelectedRepositoryGithubActionsOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -560,7 +587,8 @@ class ActionsNamespace {
   /// `admin:org` scope to use this endpoint.
   Future<SelectedActions> getAllowedActionsOrganization(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetAllowedActionsOrganization(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsGetAllowedActionsOrganization(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the
@@ -598,7 +626,8 @@ class ActionsNamespace {
   /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
   Future<void> setSelfHostedRunnersPermissionsOrganization(
       {required String org,
-      required ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories enabledRepositories,
+      required ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          enabledRepositories,
       RequestOptions? requestOptions}) async {
     return actions_methods.actionsSetSelfHostedRunnersPermissionsOrganization(
       _config,
@@ -617,7 +646,8 @@ class ActionsNamespace {
           int? perPage,
           int? page,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+    return actions_methods
+        .actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
       _config,
       org: org,
       perPage: perPage,
@@ -633,7 +663,8 @@ class ActionsNamespace {
       {required String org,
       required List<int> selectedRepositoryIds,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+    return actions_methods
+        .actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
       _config,
       org: org,
       selectedRepositoryIds: selectedRepositoryIds,
@@ -648,7 +679,8 @@ class ActionsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+    return actions_methods
+        .actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -663,7 +695,8 @@ class ActionsNamespace {
       {required String org,
       required int repositoryId,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+    return actions_methods
+        .actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
       _config,
       org: org,
       repositoryId: repositoryId,
@@ -676,9 +709,11 @@ class ActionsNamespace {
   /// permissions of the GITHUB_TOKEN for your
   /// organization](https://docs.github.com/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#setting-the-permissions-of-the-github_token-for-your-organization)."
   /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-  Future<ActionsGetDefaultWorkflowPermissions> getGithubActionsDefaultWorkflowPermissionsOrganization(
-      {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+  Future<ActionsGetDefaultWorkflowPermissions>
+      getGithubActionsDefaultWorkflowPermissionsOrganization(
+          {required String org, RequestOptions? requestOptions}) async {
+    return actions_methods
+        .actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
       _config,
       org: org,
       requestOptions: requestOptions,
@@ -695,7 +730,8 @@ class ActionsNamespace {
       ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
       bool? canApprovePullRequestReviews,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+    return actions_methods
+        .actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
       _config,
       org: org,
       defaultWorkflowPermissions: defaultWorkflowPermissions,
@@ -1095,7 +1131,8 @@ class ActionsNamespace {
   /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
   Future<List<RunnerApplication>> listRunnerApplicationsForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsListRunnerApplicationsForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsListRunnerApplicationsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Generates a configuration that can be passed to the runner application at startup. The authenticated user must
@@ -1128,7 +1165,8 @@ class ActionsNamespace {
   /// (classic) need the `repo` scope to use this endpoint.
   Future<AuthenticationToken> createRegistrationTokenForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsCreateRegistrationTokenForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsCreateRegistrationTokenForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization. The
@@ -1139,7 +1177,8 @@ class ActionsNamespace {
   /// private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
   Future<AuthenticationToken> createRemoveTokenForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsCreateRemoveTokenForOrg(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsCreateRemoveTokenForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to
@@ -1233,7 +1272,8 @@ class ActionsNamespace {
           {required String org,
           required int runnerId,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
+    return actions_methods
+        .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
       _config,
       org: org,
       runnerId: runnerId,
@@ -1246,12 +1286,11 @@ class ActionsNamespace {
   /// Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and personal
   /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
   /// scope is also required.
-  Future<ActionsRunnerLabels>
-      removeCustomLabelFromSelfHostedRunnerForOrg(
-          {required String org,
-          required int runnerId,
-          required String name,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsRunnerLabels> removeCustomLabelFromSelfHostedRunnerForOrg(
+      {required String org,
+      required int runnerId,
+      required String name,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
       _config,
       org: org,
@@ -1286,7 +1325,8 @@ class ActionsNamespace {
   /// endpoint.
   Future<ActionsPublicKey> getOrgPublicKey(
       {required String org, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetOrgPublicKey(_config, org: org, requestOptions: requestOptions);
+    return actions_methods.actionsGetOrgPublicKey(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
@@ -1485,7 +1525,8 @@ class ActionsNamespace {
       {required String org,
       required String name,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetOrgVariable(_config, org: org, name: name, requestOptions: requestOptions);
+    return actions_methods.actionsGetOrgVariable(_config,
+        org: org, name: name, requestOptions: requestOptions);
   }
 
   /// Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
@@ -1520,7 +1561,8 @@ class ActionsNamespace {
       {required String org,
       required String name,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsDeleteOrgVariable(_config, org: org, name: name, requestOptions: requestOptions);
+    return actions_methods.actionsDeleteOrgVariable(_config,
+        org: org, name: name, requestOptions: requestOptions);
   }
 
   /// Lists all repositories that can access an organization variable that is available to selected repositories.
@@ -2030,11 +2072,10 @@ class ActionsNamespace {
   /// Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and the
   /// actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens (classic)
   /// need the `repo` scope to use this endpoint.
-  Future<ActionsRepositoryPermissions>
-      getGithubActionsPermissionsRepository(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsRepositoryPermissions> getGithubActionsPermissionsRepository(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetGithubActionsPermissionsRepository(
       _config,
       owner: owner,
@@ -2069,11 +2110,10 @@ class ActionsNamespace {
   /// components in a private
   /// repository](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#allowing-access-to-components-in-a-private-repository)."
   /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-  Future<ActionsWorkflowAccessToRepository>
-      getWorkflowAccessToRepository(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsWorkflowAccessToRepository> getWorkflowAccessToRepository(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsGetWorkflowAccessToRepository(
       _config,
       owner: owner,
@@ -2143,7 +2183,8 @@ class ActionsNamespace {
           {required String owner,
           required String repo,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetForkPrContributorApprovalPermissionsRepository(
+    return actions_methods
+        .actionsGetForkPrContributorApprovalPermissionsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2158,7 +2199,8 @@ class ActionsNamespace {
       required String repo,
       required ActionsForkPrContributorApprovalApprovalPolicy approvalPolicy,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetForkPrContributorApprovalPermissionsRepository(
+    return actions_methods
+        .actionsSetForkPrContributorApprovalPermissionsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2174,7 +2216,8 @@ class ActionsNamespace {
           {required String owner,
           required String repo,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+    return actions_methods
+        .actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2192,7 +2235,8 @@ class ActionsNamespace {
       bool? sendSecretsAndVariables,
       bool? requireApprovalForForkPrWorkflows,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+    return actions_methods
+        .actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2252,7 +2296,8 @@ class ActionsNamespace {
           {required String owner,
           required String repo,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
+    return actions_methods
+        .actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2271,7 +2316,8 @@ class ActionsNamespace {
       ActionsDefaultWorkflowPermissions? defaultWorkflowPermissions,
       bool? canApprovePullRequestReviews,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
+    return actions_methods
+        .actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
       _config,
       owner: owner,
       repo: repo,
@@ -2597,7 +2643,8 @@ class ActionsNamespace {
           required String repo,
           required int runnerId,
           RequestOptions? requestOptions}) async {
-    return actions_methods.actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
+    return actions_methods
+        .actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
       _config,
       owner: owner,
       repo: repo,
@@ -2610,13 +2657,12 @@ class ActionsNamespace {
   /// runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
   /// Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and personal
   /// access tokens (classic) need the `repo` scope to use this endpoint.
-  Future<ActionsRunnerLabels>
-      removeCustomLabelFromSelfHostedRunnerForRepo(
-          {required String owner,
-          required String repo,
-          required int runnerId,
-          required String name,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsRunnerLabels> removeCustomLabelFromSelfHostedRunnerForRepo(
+      {required String owner,
+      required String repo,
+      required int runnerId,
+      required String name,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
       _config,
       owner: owner,
@@ -2737,16 +2783,15 @@ class ActionsNamespace {
 
   /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
   /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-  Future<ActionsListWorkflowRunArtifactsResponse>
-      listWorkflowRunArtifacts(
-          {required String owner,
-          required String repo,
-          required int runId,
-          int? perPage,
-          int? page,
-          String? name,
-          SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsListWorkflowRunArtifactsResponse> listWorkflowRunArtifacts(
+      {required String owner,
+      required String repo,
+      required int runId,
+      int? perPage,
+      int? page,
+      String? name,
+      SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsListWorkflowRunArtifacts(
       _config,
       owner: owner,
@@ -3104,7 +3149,8 @@ class ActionsNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGetRepoPublicKey(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return actions_methods.actionsGetRepoPublicKey(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Gets a single repository secret without revealing its encrypted value. The authenticated user must have
@@ -3523,14 +3569,13 @@ class ActionsNamespace {
   /// Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
   /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
   /// endpoint.
-  Future<ActionsListEnvironmentVariablesResponse>
-      listEnvironmentVariables(
-          {required String owner,
-          required String repo,
-          required String environmentName,
-          int? perPage,
-          int? page,
-          RequestOptions? requestOptions}) async {
+  Future<ActionsListEnvironmentVariablesResponse> listEnvironmentVariables(
+      {required String owner,
+      required String repo,
+      required String environmentName,
+      int? perPage,
+      int? page,
+      RequestOptions? requestOptions}) async {
     return actions_methods.actionsListEnvironmentVariables(
       _config,
       owner: owner,
@@ -3623,5 +3668,4 @@ class ActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

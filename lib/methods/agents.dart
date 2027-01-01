@@ -29,7 +29,8 @@ Future<AgentsListOrgSecretsResponse> agentsListOrgSecrets(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListOrgSecrets',
-          fromJsonRaw: (value) => AgentsListOrgSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentsListOrgSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -46,7 +47,8 @@ Future<ActionsPublicKey> agentsGetOrgPublicKey(ClientConfig config,
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets/public-key',
           config: config,
           operationId: 'agentsGetOrgPublicKey',
-          fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -62,12 +64,14 @@ Future<OrganizationActionsSecret> agentsGetOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationActionsSecret>('GET',
+  return (await sdkRequest<OrganizationActionsSecret>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'agentsGetOrgSecret',
-          fromJsonRaw: (value) => OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrganizationActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -114,7 +118,8 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateOrgSecret(ClientConfig config,
     '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})\$',
   );
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -141,7 +146,8 @@ Future<void> agentsDeleteOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -171,13 +177,16 @@ Future<AgentsListSelectedReposForOrgSecretResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListSelectedReposForOrgSecretResponse>('GET',
+  return (await sdkRequest<AgentsListSelectedReposForOrgSecretResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'agentsListSelectedReposForOrgSecret',
-          fromJsonRaw: (value) => AgentsListSelectedReposForOrgSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentsListSelectedReposForOrgSecretResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -204,7 +213,8 @@ Future<void> agentsSetSelectedReposForOrgSecret(ClientConfig config,
     required String secretName,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
@@ -234,7 +244,8 @@ Future<void> agentsAddSelectedRepoToOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -264,7 +275,8 @@ Future<void> agentsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -287,18 +299,19 @@ Future<void> agentsRemoveSelectedRepoFromOrgSecret(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<AgentsListOrgVariablesResponse>
-    agentsListOrgVariables(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<AgentsListOrgVariablesResponse> agentsListOrgVariables(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<AgentsListOrgVariablesResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListOrgVariables',
-          fromJsonRaw: (value) => AgentsListOrgVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentsListOrgVariablesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -350,12 +363,14 @@ Future<OrganizationActionsVariable> agentsGetOrgVariable(ClientConfig config,
     {required String org,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrganizationActionsVariable>('GET',
+  return (await sdkRequest<OrganizationActionsVariable>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'agentsGetOrgVariable',
-          fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrganizationActionsVariable.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -383,7 +398,8 @@ Future<void> agentsUpdateOrgVariable(ClientConfig config,
     AgentsUpdateOrgVariableRequestBodyVisibility? visibility,
     List<int>? selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
@@ -410,7 +426,8 @@ Future<void> agentsDeleteOrgVariable(ClientConfig config,
     {required String org,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
@@ -440,13 +457,16 @@ Future<AgentsListSelectedReposForOrgVariableResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListSelectedReposForOrgVariableResponse>('GET',
+  return (await sdkRequest<AgentsListSelectedReposForOrgVariableResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'agentsListSelectedReposForOrgVariable',
-          fromJsonRaw: (value) => AgentsListSelectedReposForOrgVariableResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentsListSelectedReposForOrgVariableResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -466,7 +486,8 @@ Future<void> agentsSetSelectedReposForOrgVariable(ClientConfig config,
     required String name,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories',
           config: config,
@@ -495,7 +516,8 @@ Future<void> agentsAddSelectedRepoToOrgVariable(ClientConfig config,
     required String name,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -524,7 +546,8 @@ Future<void> agentsRemoveSelectedRepoFromOrgVariable(ClientConfig config,
     required String name,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -555,13 +578,16 @@ Future<AgentsListRepoOrganizationSecretsResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListRepoOrganizationSecretsResponse>('GET',
+  return (await sdkRequest<AgentsListRepoOrganizationSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/organization-secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoOrganizationSecrets',
-          fromJsonRaw: (value) => AgentsListRepoOrganizationSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentsListRepoOrganizationSecretsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -586,13 +612,16 @@ Future<AgentsListRepoOrganizationVariablesResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListRepoOrganizationVariablesResponse>('GET',
+  return (await sdkRequest<AgentsListRepoOrganizationVariablesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/organization-variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoOrganizationVariables',
-          fromJsonRaw: (value) => AgentsListRepoOrganizationVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentsListRepoOrganizationVariablesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -616,13 +645,15 @@ Future<AgentsListRepoSecretsResponse> agentsListRepoSecrets(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListRepoSecretsResponse>('GET',
+  return (await sdkRequest<AgentsListRepoSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoSecrets',
-          fromJsonRaw: (value) => AgentsListRepoSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentsListRepoSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -638,12 +669,14 @@ Future<ActionsPublicKey> agentsGetRepoPublicKey(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsPublicKey>('GET',
+  return (await sdkRequest<ActionsPublicKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets/public-key',
           config: config,
           operationId: 'agentsGetRepoPublicKey',
-          fromJsonRaw: (value) => ActionsPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -661,13 +694,15 @@ Future<ActionsSecret> agentsGetRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsSecret>('GET',
+  return (await sdkRequest<ActionsSecret>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'agentsGetRepoSecret',
-          fromJsonRaw: (value) => ActionsSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -701,7 +736,8 @@ Future<Map<String, dynamic>> agentsCreateOrUpdateRepoSecret(ClientConfig config,
     '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})\$',
   );
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -726,7 +762,8 @@ Future<void> agentsDeleteRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -749,20 +786,22 @@ Future<void> agentsDeleteRepoSecret(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<AgentsListRepoVariablesResponse>
-    agentsListRepoVariables(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AgentsListRepoVariablesResponse>('GET',
+Future<AgentsListRepoVariablesResponse> agentsListRepoVariables(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AgentsListRepoVariablesResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'agentsListRepoVariables',
-          fromJsonRaw: (value) => AgentsListRepoVariablesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AgentsListRepoVariablesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -782,7 +821,8 @@ Future<Map<String, dynamic>> agentsCreateRepoVariable(ClientConfig config,
     required String name,
     required String value_,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/variables',
           config: config,
@@ -805,13 +845,15 @@ Future<ActionsVariable> agentsGetRepoVariable(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActionsVariable>('GET',
+  return (await sdkRequest<ActionsVariable>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'agentsGetRepoVariable',
-          fromJsonRaw: (value) => ActionsVariable.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionsVariable.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -833,7 +875,8 @@ Future<void> agentsUpdateRepoVariable(ClientConfig config,
     String? name_2,
     String? value_,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',
@@ -861,7 +904,8 @@ Future<void> agentsDeleteRepoVariable(ClientConfig config,
     required String repo,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/agents/variables'
               '/${SdkUtils.pathSegment('name', name)}',

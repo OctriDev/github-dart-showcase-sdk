@@ -8,6 +8,7 @@ class Installation implements SdkJsonModel {
   /// The ID of the installation.
   final int id;
   final InstallationAccount? account;
+
   /// Describe whether all repositories have been selected or there's a selection involved
   final InstallationRepositorySelection repositorySelection;
   final String accessTokensUrl;
@@ -15,9 +16,11 @@ class Installation implements SdkJsonModel {
   final String htmlUrl;
   final int appId;
   final String? clientId;
+
   /// The ID of the user or organization this token is being scoped to.
   final int targetId;
   final String targetType;
+
   /// The permissions granted to the fine-grained access token.
   final AppPermissions permissions;
   final List<String> events;
@@ -27,6 +30,7 @@ class Installation implements SdkJsonModel {
   final bool? hasMultipleSingleFiles;
   final List<String>? singleFilePaths;
   final String appSlug;
+
   /// A GitHub user.
   final NullableSimpleUser? suspendedBy;
   final String? suspendedAt;
@@ -102,97 +106,156 @@ class Installation implements SdkJsonModel {
     Object? suspendedBy = sdkOmittedValue,
     Object? suspendedAt = sdkOmittedValue,
     Object? contactEmail = sdkOmittedValue,
-  }) => Installation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    account: identical(account, sdkOmittedValue) ? this.account : account as InstallationAccount?,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as InstallationRepositorySelection,
-    accessTokensUrl: identical(accessTokensUrl, sdkOmittedValue) ? this.accessTokensUrl : accessTokensUrl as String,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    targetId: identical(targetId, sdkOmittedValue) ? this.targetId : targetId as int,
-    targetType: identical(targetType, sdkOmittedValue) ? this.targetType : targetType as String,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as AppPermissions,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    singleFileName: identical(singleFileName, sdkOmittedValue) ? this.singleFileName : singleFileName as String?,
-    hasMultipleSingleFiles: identical(
-      hasMultipleSingleFiles,
-      sdkOmittedValue,
-    ) ? this.hasMultipleSingleFiles : hasMultipleSingleFiles as bool?,
-    singleFilePaths: identical(
-      singleFilePaths,
-      sdkOmittedValue,
-    ) ? this.singleFilePaths : singleFilePaths as List<String>?,
-    appSlug: identical(appSlug, sdkOmittedValue) ? this.appSlug : appSlug as String,
-    suspendedBy: identical(suspendedBy, sdkOmittedValue) ? this.suspendedBy : suspendedBy as NullableSimpleUser?,
-    suspendedAt: identical(suspendedAt, sdkOmittedValue) ? this.suspendedAt : suspendedAt as String?,
-    contactEmail: identical(contactEmail, sdkOmittedValue) ? this.contactEmail : contactEmail as String?,
-  );
+  }) =>
+      Installation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as InstallationAccount?,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection as InstallationRepositorySelection,
+        accessTokensUrl: identical(accessTokensUrl, sdkOmittedValue)
+            ? this.accessTokensUrl
+            : accessTokensUrl as String,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        targetId: identical(targetId, sdkOmittedValue)
+            ? this.targetId
+            : targetId as int,
+        targetType: identical(targetType, sdkOmittedValue)
+            ? this.targetType
+            : targetType as String,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as AppPermissions,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        singleFileName: identical(singleFileName, sdkOmittedValue)
+            ? this.singleFileName
+            : singleFileName as String?,
+        hasMultipleSingleFiles: identical(
+          hasMultipleSingleFiles,
+          sdkOmittedValue,
+        )
+            ? this.hasMultipleSingleFiles
+            : hasMultipleSingleFiles as bool?,
+        singleFilePaths: identical(
+          singleFilePaths,
+          sdkOmittedValue,
+        )
+            ? this.singleFilePaths
+            : singleFilePaths as List<String>?,
+        appSlug: identical(appSlug, sdkOmittedValue)
+            ? this.appSlug
+            : appSlug as String,
+        suspendedBy: identical(suspendedBy, sdkOmittedValue)
+            ? this.suspendedBy
+            : suspendedBy as NullableSimpleUser?,
+        suspendedAt: identical(suspendedAt, sdkOmittedValue)
+            ? this.suspendedAt
+            : suspendedAt as String?,
+        contactEmail: identical(contactEmail, sdkOmittedValue)
+            ? this.contactEmail
+            : contactEmail as String?,
+      );
 
-  factory Installation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Installation(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    account: json['account'] != null ? InstallationAccount.fromJson(json['account']) : null,
-    repositorySelection: sdkRequired<InstallationRepositorySelection>(
-      json['repository_selection'] != null
-        ? InstallationRepositorySelection.fromJson(json['repository_selection'] as String)
-        : null,
-      'repository_selection',
-    ),
-    accessTokensUrl: sdkRequired<String>(json['access_tokens_url'] as String?, 'access_tokens_url'),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
-    clientId: json['client_id'] as String?,
-    targetId: sdkRequired<int>((json['target_id'] as num?)?.toInt(), 'target_id'),
-    targetType: sdkRequired<String>(json['target_type'] as String?, 'target_type'),
-    permissions: sdkRequired<AppPermissions>(
-      json['permissions'] != null ? AppPermissions.fromJson(json['permissions'] as Map<String, dynamic>) : null,
-      'permissions',
-    ),
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    singleFileName: json['single_file_name'] as String?,
-    hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
-    singleFilePaths: (json['single_file_paths'] as List?)?.map((e) => e as String).toList(),
-    appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
-    suspendedBy: json['suspended_by'] != null ? NullableSimpleUser.fromJson(
-      json['suspended_by'] as Map<String, dynamic>
-    ) : null,
-    suspendedAt: json['suspended_at'] as String?,
-    contactEmail: json['contact_email'] as String?,
-  ), json);
+  factory Installation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Installation(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        account: json['account'] != null
+            ? InstallationAccount.fromJson(json['account'])
+            : null,
+        repositorySelection: sdkRequired<InstallationRepositorySelection>(
+          json['repository_selection'] != null
+              ? InstallationRepositorySelection.fromJson(
+                  json['repository_selection'] as String)
+              : null,
+          'repository_selection',
+        ),
+        accessTokensUrl: sdkRequired<String>(
+            json['access_tokens_url'] as String?, 'access_tokens_url'),
+        repositoriesUrl: sdkRequired<String>(
+            json['repositories_url'] as String?, 'repositories_url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
+        clientId: json['client_id'] as String?,
+        targetId:
+            sdkRequired<int>((json['target_id'] as num?)?.toInt(), 'target_id'),
+        targetType:
+            sdkRequired<String>(json['target_type'] as String?, 'target_type'),
+        permissions: sdkRequired<AppPermissions>(
+          json['permissions'] != null
+              ? AppPermissions.fromJson(
+                  json['permissions'] as Map<String, dynamic>)
+              : null,
+          'permissions',
+        ),
+        events: sdkRequired<List<String>>(
+            (json['events'] as List?)?.map((e) => e as String).toList(),
+            'events'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        singleFileName: json['single_file_name'] as String?,
+        hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
+        singleFilePaths: (json['single_file_paths'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
+        suspendedBy: json['suspended_by'] != null
+            ? NullableSimpleUser.fromJson(
+                json['suspended_by'] as Map<String, dynamic>)
+            : null,
+        suspendedAt: json['suspended_at'] as String?,
+        contactEmail: json['contact_email'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'account': account?.toJson(),
-    'repository_selection': repositorySelection.toJson(),
-    'access_tokens_url': accessTokensUrl,
-    'repositories_url': repositoriesUrl,
-    'html_url': htmlUrl,
-    'app_id': appId,
-    if (clientId case final value?) 'client_id': value,
-    'target_id': targetId,
-    'target_type': targetType,
-    'permissions': permissions.toJson(),
-    'events': events,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'single_file_name': singleFileName,
-    if (hasMultipleSingleFiles case final value?) 'has_multiple_single_files': value,
-    if (singleFilePaths case final value?) 'single_file_paths': value,
-    'app_slug': appSlug,
-    'suspended_by': suspendedBy?.toJson(),
-    'suspended_at': suspendedAt,
-    if (contactEmail case final value?) 'contact_email': value,
-  };
+        'id': id,
+        'account': account?.toJson(),
+        'repository_selection': repositorySelection.toJson(),
+        'access_tokens_url': accessTokensUrl,
+        'repositories_url': repositoriesUrl,
+        'html_url': htmlUrl,
+        'app_id': appId,
+        if (clientId case final value?) 'client_id': value,
+        'target_id': targetId,
+        'target_type': targetType,
+        'permissions': permissions.toJson(),
+        'events': events,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'single_file_name': singleFileName,
+        if (hasMultipleSingleFiles case final value?)
+          'has_multiple_single_files': value,
+        if (singleFilePaths case final value?) 'single_file_paths': value,
+        'app_slug': appSlug,
+        'suspended_by': suspendedBy?.toJson(),
+        'suspended_at': suspendedAt,
+        if (contactEmail case final value?) 'contact_email': value,
+      };
 }
 
 sealed class InstallationAccount extends SdkUnion {
@@ -203,7 +266,9 @@ sealed class InstallationAccount extends SdkUnion {
         () => InstallationAccountSimpleUser(SimpleUser.fromJson(json)),
         () => InstallationAccountEnterprise(Enterprise.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for InstallationAccount");
   }
@@ -212,11 +277,13 @@ sealed class InstallationAccount extends SdkUnion {
 final class InstallationAccountSimpleUser extends InstallationAccount {
   final SimpleUser value;
   const InstallationAccountSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class InstallationAccountEnterprise extends InstallationAccount {
   final Enterprise value;
   const InstallationAccountEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

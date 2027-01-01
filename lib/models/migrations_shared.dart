@@ -10,36 +10,48 @@ class ImportProjectChoicesItem implements SdkJsonModel {
 
   const ImportProjectChoicesItem({this.vcs, this.tfvcProject, this.humanName});
 
-  ImportProjectChoicesItem Function({String? vcs, String? tfvcProject, String? humanName}) get copyWith => _copyWith;
+  ImportProjectChoicesItem Function(
+      {String? vcs,
+      String? tfvcProject,
+      String? humanName}) get copyWith => _copyWith;
 
   ImportProjectChoicesItem _copyWith({
     Object? vcs = sdkOmittedValue,
     Object? tfvcProject = sdkOmittedValue,
     Object? humanName = sdkOmittedValue,
-  }) => ImportProjectChoicesItem(
-    vcs: identical(vcs, sdkOmittedValue) ? this.vcs : vcs as String?,
-    tfvcProject: identical(tfvcProject, sdkOmittedValue) ? this.tfvcProject : tfvcProject as String?,
-    humanName: identical(humanName, sdkOmittedValue) ? this.humanName : humanName as String?,
-  );
+  }) =>
+      ImportProjectChoicesItem(
+        vcs: identical(vcs, sdkOmittedValue) ? this.vcs : vcs as String?,
+        tfvcProject: identical(tfvcProject, sdkOmittedValue)
+            ? this.tfvcProject
+            : tfvcProject as String?,
+        humanName: identical(humanName, sdkOmittedValue)
+            ? this.humanName
+            : humanName as String?,
+      );
 
-  factory ImportProjectChoicesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImportProjectChoicesItem(
-    vcs: json['vcs'] as String?,
-    tfvcProject: json['tfvc_project'] as String?,
-    humanName: json['human_name'] as String?,
-  ), json);
+  factory ImportProjectChoicesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImportProjectChoicesItem(
+            vcs: json['vcs'] as String?,
+            tfvcProject: json['tfvc_project'] as String?,
+            humanName: json['human_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vcs case final value?) 'vcs': value,
-    if (tfvcProject case final value?) 'tfvc_project': value,
-    if (humanName case final value?) 'human_name': value,
-  };
+        if (vcs case final value?) 'vcs': value,
+        if (tfvcProject case final value?) 'tfvc_project': value,
+        if (humanName case final value?) 'human_name': value,
+      };
 }
 
 /// A repository import from an external source.
 class Import implements SdkJsonModel {
   final String? vcs;
   final bool? useLfs;
+
   /// The URL of the originating repository.
   final String vcsUrl;
   final String? svcRoot;
@@ -139,97 +151,147 @@ class Import implements SdkJsonModel {
     Object? authorsUrl = sdkOmittedValue,
     Object? repositoryUrl = sdkOmittedValue,
     Object? svnRoot = sdkOmittedValue,
-  }) => Import(
-    vcs: identical(vcs, sdkOmittedValue) ? this.vcs : vcs as String?,
-    useLfs: identical(useLfs, sdkOmittedValue) ? this.useLfs : useLfs as bool?,
-    vcsUrl: identical(vcsUrl, sdkOmittedValue) ? this.vcsUrl : vcsUrl as String,
-    svcRoot: identical(svcRoot, sdkOmittedValue) ? this.svcRoot : svcRoot as String?,
-    tfvcProject: identical(tfvcProject, sdkOmittedValue) ? this.tfvcProject : tfvcProject as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ImportStatus,
-    statusText: identical(statusText, sdkOmittedValue) ? this.statusText : statusText as String?,
-    failedStep: identical(failedStep, sdkOmittedValue) ? this.failedStep : failedStep as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    importPercent: identical(importPercent, sdkOmittedValue) ? this.importPercent : importPercent as int?,
-    commitCount: identical(commitCount, sdkOmittedValue) ? this.commitCount : commitCount as int?,
-    pushPercent: identical(pushPercent, sdkOmittedValue) ? this.pushPercent : pushPercent as int?,
-    hasLargeFiles: identical(hasLargeFiles, sdkOmittedValue) ? this.hasLargeFiles : hasLargeFiles as bool?,
-    largeFilesSize: identical(largeFilesSize, sdkOmittedValue) ? this.largeFilesSize : largeFilesSize as int?,
-    largeFilesCount: identical(largeFilesCount, sdkOmittedValue) ? this.largeFilesCount : largeFilesCount as int?,
-    projectChoices: identical(
-      projectChoices,
-      sdkOmittedValue,
-    ) ? this.projectChoices : projectChoices as List<ImportProjectChoicesItem>?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    authorsCount: identical(authorsCount, sdkOmittedValue) ? this.authorsCount : authorsCount as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    authorsUrl: identical(authorsUrl, sdkOmittedValue) ? this.authorsUrl : authorsUrl as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    svnRoot: identical(svnRoot, sdkOmittedValue) ? this.svnRoot : svnRoot as String?,
-  );
+  }) =>
+      Import(
+        vcs: identical(vcs, sdkOmittedValue) ? this.vcs : vcs as String?,
+        useLfs:
+            identical(useLfs, sdkOmittedValue) ? this.useLfs : useLfs as bool?,
+        vcsUrl:
+            identical(vcsUrl, sdkOmittedValue) ? this.vcsUrl : vcsUrl as String,
+        svcRoot: identical(svcRoot, sdkOmittedValue)
+            ? this.svcRoot
+            : svcRoot as String?,
+        tfvcProject: identical(tfvcProject, sdkOmittedValue)
+            ? this.tfvcProject
+            : tfvcProject as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ImportStatus,
+        statusText: identical(statusText, sdkOmittedValue)
+            ? this.statusText
+            : statusText as String?,
+        failedStep: identical(failedStep, sdkOmittedValue)
+            ? this.failedStep
+            : failedStep as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        importPercent: identical(importPercent, sdkOmittedValue)
+            ? this.importPercent
+            : importPercent as int?,
+        commitCount: identical(commitCount, sdkOmittedValue)
+            ? this.commitCount
+            : commitCount as int?,
+        pushPercent: identical(pushPercent, sdkOmittedValue)
+            ? this.pushPercent
+            : pushPercent as int?,
+        hasLargeFiles: identical(hasLargeFiles, sdkOmittedValue)
+            ? this.hasLargeFiles
+            : hasLargeFiles as bool?,
+        largeFilesSize: identical(largeFilesSize, sdkOmittedValue)
+            ? this.largeFilesSize
+            : largeFilesSize as int?,
+        largeFilesCount: identical(largeFilesCount, sdkOmittedValue)
+            ? this.largeFilesCount
+            : largeFilesCount as int?,
+        projectChoices: identical(
+          projectChoices,
+          sdkOmittedValue,
+        )
+            ? this.projectChoices
+            : projectChoices as List<ImportProjectChoicesItem>?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        authorsCount: identical(authorsCount, sdkOmittedValue)
+            ? this.authorsCount
+            : authorsCount as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        authorsUrl: identical(authorsUrl, sdkOmittedValue)
+            ? this.authorsUrl
+            : authorsUrl as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        svnRoot: identical(svnRoot, sdkOmittedValue)
+            ? this.svnRoot
+            : svnRoot as String?,
+      );
 
-  factory Import.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Import(
-    vcs: json['vcs'] as String?,
-    useLfs: json['use_lfs'] as bool?,
-    vcsUrl: sdkRequired<String>(json['vcs_url'] as String?, 'vcs_url'),
-    svcRoot: json['svc_root'] as String?,
-    tfvcProject: json['tfvc_project'] as String?,
-    status: sdkRequired<ImportStatus>(
-      json['status'] != null ? ImportStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    statusText: json['status_text'] as String?,
-    failedStep: json['failed_step'] as String?,
-    errorMessage: json['error_message'] as String?,
-    importPercent: (json['import_percent'] as num?)?.toInt(),
-    commitCount: (json['commit_count'] as num?)?.toInt(),
-    pushPercent: (json['push_percent'] as num?)?.toInt(),
-    hasLargeFiles: json['has_large_files'] as bool?,
-    largeFilesSize: (json['large_files_size'] as num?)?.toInt(),
-    largeFilesCount: (json['large_files_count'] as num?)?.toInt(),
-    projectChoices: (json['project_choices'] as List?)?.map(
-      (e) => ImportProjectChoicesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    message: json['message'] as String?,
-    authorsCount: (json['authors_count'] as num?)?.toInt(),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    authorsUrl: sdkRequired<String>(json['authors_url'] as String?, 'authors_url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    svnRoot: json['svn_root'] as String?,
-  ), json);
+  factory Import.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Import(
+        vcs: json['vcs'] as String?,
+        useLfs: json['use_lfs'] as bool?,
+        vcsUrl: sdkRequired<String>(json['vcs_url'] as String?, 'vcs_url'),
+        svcRoot: json['svc_root'] as String?,
+        tfvcProject: json['tfvc_project'] as String?,
+        status: sdkRequired<ImportStatus>(
+          json['status'] != null
+              ? ImportStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        statusText: json['status_text'] as String?,
+        failedStep: json['failed_step'] as String?,
+        errorMessage: json['error_message'] as String?,
+        importPercent: (json['import_percent'] as num?)?.toInt(),
+        commitCount: (json['commit_count'] as num?)?.toInt(),
+        pushPercent: (json['push_percent'] as num?)?.toInt(),
+        hasLargeFiles: json['has_large_files'] as bool?,
+        largeFilesSize: (json['large_files_size'] as num?)?.toInt(),
+        largeFilesCount: (json['large_files_count'] as num?)?.toInt(),
+        projectChoices: (json['project_choices'] as List?)
+            ?.map((e) =>
+                ImportProjectChoicesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        message: json['message'] as String?,
+        authorsCount: (json['authors_count'] as num?)?.toInt(),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        authorsUrl:
+            sdkRequired<String>(json['authors_url'] as String?, 'authors_url'),
+        repositoryUrl: sdkRequired<String>(
+            json['repository_url'] as String?, 'repository_url'),
+        svnRoot: json['svn_root'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vcs': vcs,
-    if (useLfs case final value?) 'use_lfs': value,
-    'vcs_url': vcsUrl,
-    if (svcRoot case final value?) 'svc_root': value,
-    if (tfvcProject case final value?) 'tfvc_project': value,
-    'status': status.toJson(),
-    if (statusText case final value?) 'status_text': value,
-    if (failedStep case final value?) 'failed_step': value,
-    if (errorMessage case final value?) 'error_message': value,
-    if (importPercent case final value?) 'import_percent': value,
-    if (commitCount case final value?) 'commit_count': value,
-    if (pushPercent case final value?) 'push_percent': value,
-    if (hasLargeFiles case final value?) 'has_large_files': value,
-    if (largeFilesSize case final value?) 'large_files_size': value,
-    if (largeFilesCount case final value?) 'large_files_count': value,
-    if (projectChoices case final value?) 'project_choices': value.map((item) => item.toJson()).toList(),
-    if (message case final value?) 'message': value,
-    if (authorsCount case final value?) 'authors_count': value,
-    'url': url,
-    'html_url': htmlUrl,
-    'authors_url': authorsUrl,
-    'repository_url': repositoryUrl,
-    if (svnRoot case final value?) 'svn_root': value,
-  };
+        'vcs': vcs,
+        if (useLfs case final value?) 'use_lfs': value,
+        'vcs_url': vcsUrl,
+        if (svcRoot case final value?) 'svc_root': value,
+        if (tfvcProject case final value?) 'tfvc_project': value,
+        'status': status.toJson(),
+        if (statusText case final value?) 'status_text': value,
+        if (failedStep case final value?) 'failed_step': value,
+        if (errorMessage case final value?) 'error_message': value,
+        if (importPercent case final value?) 'import_percent': value,
+        if (commitCount case final value?) 'commit_count': value,
+        if (pushPercent case final value?) 'push_percent': value,
+        if (hasLargeFiles case final value?) 'has_large_files': value,
+        if (largeFilesSize case final value?) 'large_files_size': value,
+        if (largeFilesCount case final value?) 'large_files_count': value,
+        if (projectChoices case final value?)
+          'project_choices': value.map((item) => item.toJson()).toList(),
+        if (message case final value?) 'message': value,
+        if (authorsCount case final value?) 'authors_count': value,
+        'url': url,
+        'html_url': htmlUrl,
+        'authors_url': authorsUrl,
+        'repository_url': repositoryUrl,
+        if (svnRoot case final value?) 'svn_root': value,
+      };
 }
 
 /// A migration.
 class Migration implements SdkJsonModel {
   final int id;
+
   /// A GitHub user.
   final NullableSimpleUser? owner;
   final String guid;
@@ -241,6 +303,7 @@ class Migration implements SdkJsonModel {
   final bool excludeReleases;
   final bool excludeOwnerProjects;
   final bool orgMetadataOnly;
+
   /// The repositories included in the migration. Only returned for export migrations.
   final List<Repository> repositories;
   final String url;
@@ -248,6 +311,7 @@ class Migration implements SdkJsonModel {
   final String updatedAt;
   final String nodeId;
   final String? archiveUrl;
+
   /// Exclude related items from being returned in the response in order to improve performance of the request. The
   /// array can include any of: `"repositories"`.
   final List<String>? exclude;
@@ -313,78 +377,121 @@ class Migration implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? archiveUrl = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => Migration(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as NullableSimpleUser?,
-    guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    lockRepositories: identical(lockRepositories, sdkOmittedValue) ? this.lockRepositories : lockRepositories as bool,
-    excludeMetadata: identical(excludeMetadata, sdkOmittedValue) ? this.excludeMetadata : excludeMetadata as bool,
-    excludeGitData: identical(excludeGitData, sdkOmittedValue) ? this.excludeGitData : excludeGitData as bool,
-    excludeAttachments: identical(
-      excludeAttachments,
-      sdkOmittedValue,
-    ) ? this.excludeAttachments : excludeAttachments as bool,
-    excludeReleases: identical(excludeReleases, sdkOmittedValue) ? this.excludeReleases : excludeReleases as bool,
-    excludeOwnerProjects: identical(
-      excludeOwnerProjects,
-      sdkOmittedValue,
-    ) ? this.excludeOwnerProjects : excludeOwnerProjects as bool,
-    orgMetadataOnly: identical(orgMetadataOnly, sdkOmittedValue) ? this.orgMetadataOnly : orgMetadataOnly as bool,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    archiveUrl: identical(archiveUrl, sdkOmittedValue) ? this.archiveUrl : archiveUrl as String?,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>?,
-  );
+  }) =>
+      Migration(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as NullableSimpleUser?,
+        guid: identical(guid, sdkOmittedValue) ? this.guid : guid as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        lockRepositories: identical(lockRepositories, sdkOmittedValue)
+            ? this.lockRepositories
+            : lockRepositories as bool,
+        excludeMetadata: identical(excludeMetadata, sdkOmittedValue)
+            ? this.excludeMetadata
+            : excludeMetadata as bool,
+        excludeGitData: identical(excludeGitData, sdkOmittedValue)
+            ? this.excludeGitData
+            : excludeGitData as bool,
+        excludeAttachments: identical(
+          excludeAttachments,
+          sdkOmittedValue,
+        )
+            ? this.excludeAttachments
+            : excludeAttachments as bool,
+        excludeReleases: identical(excludeReleases, sdkOmittedValue)
+            ? this.excludeReleases
+            : excludeReleases as bool,
+        excludeOwnerProjects: identical(
+          excludeOwnerProjects,
+          sdkOmittedValue,
+        )
+            ? this.excludeOwnerProjects
+            : excludeOwnerProjects as bool,
+        orgMetadataOnly: identical(orgMetadataOnly, sdkOmittedValue)
+            ? this.orgMetadataOnly
+            : orgMetadataOnly as bool,
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<Repository>,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        archiveUrl: identical(archiveUrl, sdkOmittedValue)
+            ? this.archiveUrl
+            : archiveUrl as String?,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>?,
+      );
 
-  factory Migration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Migration(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    owner: json['owner'] != null ? NullableSimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-    guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    lockRepositories: sdkRequired<bool>(json['lock_repositories'] as bool?, 'lock_repositories'),
-    excludeMetadata: sdkRequired<bool>(json['exclude_metadata'] as bool?, 'exclude_metadata'),
-    excludeGitData: sdkRequired<bool>(json['exclude_git_data'] as bool?, 'exclude_git_data'),
-    excludeAttachments: sdkRequired<bool>(json['exclude_attachments'] as bool?, 'exclude_attachments'),
-    excludeReleases: sdkRequired<bool>(json['exclude_releases'] as bool?, 'exclude_releases'),
-    excludeOwnerProjects: sdkRequired<bool>(json['exclude_owner_projects'] as bool?, 'exclude_owner_projects'),
-    orgMetadataOnly: sdkRequired<bool>(json['org_metadata_only'] as bool?, 'org_metadata_only'),
-    repositories: sdkRequired<List<Repository>>(
-      (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    archiveUrl: json['archive_url'] as String?,
-    exclude: (json['exclude'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory Migration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Migration(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        owner: json['owner'] != null
+            ? NullableSimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+            : null,
+        guid: sdkRequired<String>(json['guid'] as String?, 'guid'),
+        state: sdkRequired<String>(json['state'] as String?, 'state'),
+        lockRepositories: sdkRequired<bool>(
+            json['lock_repositories'] as bool?, 'lock_repositories'),
+        excludeMetadata: sdkRequired<bool>(
+            json['exclude_metadata'] as bool?, 'exclude_metadata'),
+        excludeGitData: sdkRequired<bool>(
+            json['exclude_git_data'] as bool?, 'exclude_git_data'),
+        excludeAttachments: sdkRequired<bool>(
+            json['exclude_attachments'] as bool?, 'exclude_attachments'),
+        excludeReleases: sdkRequired<bool>(
+            json['exclude_releases'] as bool?, 'exclude_releases'),
+        excludeOwnerProjects: sdkRequired<bool>(
+            json['exclude_owner_projects'] as bool?, 'exclude_owner_projects'),
+        orgMetadataOnly: sdkRequired<bool>(
+            json['org_metadata_only'] as bool?, 'org_metadata_only'),
+        repositories: sdkRequired<List<Repository>>(
+          (json['repositories'] as List?)
+              ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'repositories',
+        ),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        archiveUrl: json['archive_url'] as String?,
+        exclude: (json['exclude'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'owner': owner?.toJson(),
-    'guid': guid,
-    'state': state,
-    'lock_repositories': lockRepositories,
-    'exclude_metadata': excludeMetadata,
-    'exclude_git_data': excludeGitData,
-    'exclude_attachments': excludeAttachments,
-    'exclude_releases': excludeReleases,
-    'exclude_owner_projects': excludeOwnerProjects,
-    'org_metadata_only': orgMetadataOnly,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-    'url': url,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'node_id': nodeId,
-    if (archiveUrl case final value?) 'archive_url': value,
-    if (exclude case final value?) 'exclude': value,
-  };
+        'id': id,
+        'owner': owner?.toJson(),
+        'guid': guid,
+        'state': state,
+        'lock_repositories': lockRepositories,
+        'exclude_metadata': excludeMetadata,
+        'exclude_git_data': excludeGitData,
+        'exclude_attachments': excludeAttachments,
+        'exclude_releases': excludeReleases,
+        'exclude_owner_projects': excludeOwnerProjects,
+        'org_metadata_only': orgMetadataOnly,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+        'url': url,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'node_id': nodeId,
+        if (archiveUrl case final value?) 'archive_url': value,
+        if (exclude case final value?) 'exclude': value,
+      };
 }
 
 /// Porter Author
@@ -425,34 +532,46 @@ class PorterAuthor implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? importUrl = sdkOmittedValue,
-  }) => PorterAuthor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    remoteId: identical(remoteId, sdkOmittedValue) ? this.remoteId : remoteId as String,
-    remoteName: identical(remoteName, sdkOmittedValue) ? this.remoteName : remoteName as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    importUrl: identical(importUrl, sdkOmittedValue) ? this.importUrl : importUrl as String,
-  );
+  }) =>
+      PorterAuthor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        remoteId: identical(remoteId, sdkOmittedValue)
+            ? this.remoteId
+            : remoteId as String,
+        remoteName: identical(remoteName, sdkOmittedValue)
+            ? this.remoteName
+            : remoteName as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        importUrl: identical(importUrl, sdkOmittedValue)
+            ? this.importUrl
+            : importUrl as String,
+      );
 
-  factory PorterAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PorterAuthor(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    remoteId: sdkRequired<String>(json['remote_id'] as String?, 'remote_id'),
-    remoteName: sdkRequired<String>(json['remote_name'] as String?, 'remote_name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    importUrl: sdkRequired<String>(json['import_url'] as String?, 'import_url'),
-  ), json);
+  factory PorterAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PorterAuthor(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        remoteId:
+            sdkRequired<String>(json['remote_id'] as String?, 'remote_id'),
+        remoteName:
+            sdkRequired<String>(json['remote_name'] as String?, 'remote_name'),
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        importUrl:
+            sdkRequired<String>(json['import_url'] as String?, 'import_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'remote_id': remoteId,
-    'remote_name': remoteName,
-    'email': email,
-    'name': name,
-    'url': url,
-    'import_url': importUrl,
-  };
+        'id': id,
+        'remote_id': remoteId,
+        'remote_name': remoteName,
+        'email': email,
+        'name': name,
+        'url': url,
+        'import_url': importUrl,
+      };
 }

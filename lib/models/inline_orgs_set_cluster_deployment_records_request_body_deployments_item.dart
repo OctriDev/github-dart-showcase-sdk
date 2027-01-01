@@ -4,30 +4,40 @@
 part of 'inline.dart';
 
 // Inline operation models
-class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem implements SdkJsonModel {
+class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem
+    implements SdkJsonModel {
   /// The name of the artifact.
   final String name;
+
   /// The hex encoded digest of the artifact.
   final String digest;
+
   /// The artifact version.
   final String? version;
+
   /// The deployment status of the artifact.
   final OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus? status;
+
   /// The unique identifier for the deployment represented by the new record. To accommodate differing
   /// containers and namespaces within a record set, the following format is recommended:
   /// {namespaceName}-{deploymentName}-{containerName}.
   /// The deployment_name must be unique across all entries in the deployments array.
   final String deploymentName;
+
   /// The name of the GitHub repository associated with the artifact. This should be used
   /// when there are no provenance attestations available for the artifact. The repository
   /// must belong to the organization specified in the path parameter.
   /// If a provenance attestation is available for the artifact, the API will use
   /// the repository information from the attestation instead of this parameter.
   final String? githubRepository;
+
   /// Key-value pairs to tag the deployment record.
   final Map<String, String>? tags;
+
   /// A list of runtime risks associated with the deployment.
-  final List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>? runtimeRisks;
+  final List<
+          OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>?
+      runtimeRisks;
 
   const OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem({
     required this.name,
@@ -48,7 +58,8 @@ class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem implements SdkJs
     String deploymentName,
     String? githubRepository,
     Map<String, String>? tags,
-    List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>? runtimeRisks,
+    List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>?
+        runtimeRisks,
   }) get copyWith => _copyWith;
 
   OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem _copyWith({
@@ -60,72 +71,100 @@ class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem implements SdkJs
     Object? githubRepository = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? runtimeRisks = sdkOmittedValue,
-  }) => OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus?,
-    deploymentName: identical(deploymentName, sdkOmittedValue) ? this.deploymentName : deploymentName as String,
-    githubRepository: identical(
-      githubRepository,
-      sdkOmittedValue,
-    ) ? this.githubRepository : githubRepository as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    runtimeRisks: identical(
-      runtimeRisks,
-      sdkOmittedValue,
-    )
-      ? this.runtimeRisks
-      : runtimeRisks as List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>?,
-  );
+  }) =>
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        digest:
+            identical(digest, sdkOmittedValue) ? this.digest : digest as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status
+                as OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus?,
+        deploymentName: identical(deploymentName, sdkOmittedValue)
+            ? this.deploymentName
+            : deploymentName as String,
+        githubRepository: identical(
+          githubRepository,
+          sdkOmittedValue,
+        )
+            ? this.githubRepository
+            : githubRepository as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        runtimeRisks: identical(
+          runtimeRisks,
+          sdkOmittedValue,
+        )
+            ? this.runtimeRisks
+            : runtimeRisks as List<
+                OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem>?,
+      );
 
-  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    digest: sdkRequired<String>(json['digest'] as String?, 'digest'),
-    version: json['version'] as String?,
-    status: json['status'] != null
-      ? OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus.fromJson(json['status'] as String)
-      : null,
-    deploymentName: sdkRequired<String>(json['deployment_name'] as String?, 'deployment_name'),
-    githubRepository: json['github_repository'] as String?,
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    runtimeRisks: (json['runtime_risks'] as List?)?.map(
-      (e) => OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            digest: sdkRequired<String>(json['digest'] as String?, 'digest'),
+            version: json['version'] as String?,
+            status: json['status'] != null
+                ? OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus
+                    .fromJson(json['status'] as String)
+                : null,
+            deploymentName: sdkRequired<String>(
+                json['deployment_name'] as String?, 'deployment_name'),
+            githubRepository: json['github_repository'] as String?,
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            runtimeRisks: (json['runtime_risks'] as List?)
+                ?.map((e) =>
+                    OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+                        .fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'digest': digest,
-    if (version case final value?) 'version': value,
-    if (status case final value?) 'status': value.toJson(),
-    'deployment_name': deploymentName,
-    if (githubRepository case final value?) 'github_repository': value,
-    if (tags case final value?) 'tags': value,
-    if (runtimeRisks case final value?) 'runtime_risks': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'digest': digest,
+        if (version case final value?) 'version': value,
+        if (status case final value?) 'status': value.toJson(),
+        'deployment_name': deploymentName,
+        if (githubRepository case final value?) 'github_repository': value,
+        if (tags case final value?) 'tags': value,
+        if (runtimeRisks case final value?)
+          'runtime_risks': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OrgsSetClusterDeploymentRecordsRequestBody implements SdkJsonModel {
   /// The stage of the deployment.
   final String logicalEnvironment;
+
   /// The physical region of the deployment.
   final String? physicalEnvironment;
+
   /// The list of deployments to record.
-  final List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem> deployments;
+  final List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>
+      deployments;
+
   /// When enabled, deployments associated with repositories the actor can write to are processed
   /// while deployments associated with repositories that cannot be resolved or written to by the actor
   /// are skipped and reported in the `errors` array. When false (the default), the endpoint returns
   /// an error if any targeted repository cannot be resolved, the actor lacks write access, or no matching attestation
   /// can be found.
   final bool? partialSuccess;
+
   /// If true, the endpoint will return the set records in the response body
   final bool? returnRecords;
 
@@ -151,45 +190,66 @@ class OrgsSetClusterDeploymentRecordsRequestBody implements SdkJsonModel {
     Object? deployments = sdkOmittedValue,
     Object? partialSuccess = sdkOmittedValue,
     Object? returnRecords = sdkOmittedValue,
-  }) => OrgsSetClusterDeploymentRecordsRequestBody(
-    logicalEnvironment: identical(
-      logicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.logicalEnvironment : logicalEnvironment as String,
-    physicalEnvironment: identical(
-      physicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.physicalEnvironment : physicalEnvironment as String?,
-    deployments: identical(
-      deployments,
-      sdkOmittedValue,
-    ) ? this.deployments : deployments as List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>,
-    partialSuccess: identical(partialSuccess, sdkOmittedValue) ? this.partialSuccess : partialSuccess as bool?,
-    returnRecords: identical(returnRecords, sdkOmittedValue) ? this.returnRecords : returnRecords as bool?,
-  );
+  }) =>
+      OrgsSetClusterDeploymentRecordsRequestBody(
+        logicalEnvironment: identical(
+          logicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.logicalEnvironment
+            : logicalEnvironment as String,
+        physicalEnvironment: identical(
+          physicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.physicalEnvironment
+            : physicalEnvironment as String?,
+        deployments: identical(
+          deployments,
+          sdkOmittedValue,
+        )
+            ? this.deployments
+            : deployments as List<
+                OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>,
+        partialSuccess: identical(partialSuccess, sdkOmittedValue)
+            ? this.partialSuccess
+            : partialSuccess as bool?,
+        returnRecords: identical(returnRecords, sdkOmittedValue)
+            ? this.returnRecords
+            : returnRecords as bool?,
+      );
 
-  factory OrgsSetClusterDeploymentRecordsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsSetClusterDeploymentRecordsRequestBody(
-    logicalEnvironment: sdkRequired<String>(json['logical_environment'] as String?, 'logical_environment'),
-    physicalEnvironment: json['physical_environment'] as String?,
-    deployments: sdkRequired<List<OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>>(
-      (json['deployments'] as List?)?.map(
-        (e) => OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'deployments',
-    ),
-    partialSuccess: json['partial_success'] as bool?,
-    returnRecords: json['return_records'] as bool?,
-  ), json);
+  factory OrgsSetClusterDeploymentRecordsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsSetClusterDeploymentRecordsRequestBody(
+            logicalEnvironment: sdkRequired<String>(
+                json['logical_environment'] as String?, 'logical_environment'),
+            physicalEnvironment: json['physical_environment'] as String?,
+            deployments: sdkRequired<
+                List<
+                    OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem>>(
+              (json['deployments'] as List?)
+                  ?.map((e) =>
+                      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'deployments',
+            ),
+            partialSuccess: json['partial_success'] as bool?,
+            returnRecords: json['return_records'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'logical_environment': logicalEnvironment,
-    if (physicalEnvironment case final value?) 'physical_environment': value,
-    'deployments': deployments.map((item) => item.toJson()).toList(),
-    if (partialSuccess case final value?) 'partial_success': value,
-    if (returnRecords case final value?) 'return_records': value,
-  };
+        'logical_environment': logicalEnvironment,
+        if (physicalEnvironment case final value?)
+          'physical_environment': value,
+        'deployments': deployments.map((item) => item.toJson()).toList(),
+        if (partialSuccess case final value?) 'partial_success': value,
+        if (returnRecords case final value?) 'return_records': value,
+      };
 }
 
 class OrgsSetClusterDeploymentRecordsResponse implements SdkJsonModel {
@@ -197,7 +257,8 @@ class OrgsSetClusterDeploymentRecordsResponse implements SdkJsonModel {
   final int totalCount;
   final List<ArtifactDeploymentRecord>? deploymentRecords;
 
-  const OrgsSetClusterDeploymentRecordsResponse({required this.totalCount, this.deploymentRecords});
+  const OrgsSetClusterDeploymentRecordsResponse(
+      {required this.totalCount, this.deploymentRecords});
 
   OrgsSetClusterDeploymentRecordsResponse Function({
     int totalCount,
@@ -207,46 +268,68 @@ class OrgsSetClusterDeploymentRecordsResponse implements SdkJsonModel {
   OrgsSetClusterDeploymentRecordsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? deploymentRecords = sdkOmittedValue,
-  }) => OrgsSetClusterDeploymentRecordsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    deploymentRecords: identical(
-      deploymentRecords,
-      sdkOmittedValue,
-    ) ? this.deploymentRecords : deploymentRecords as List<ArtifactDeploymentRecord>?,
-  );
+  }) =>
+      OrgsSetClusterDeploymentRecordsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        deploymentRecords: identical(
+          deploymentRecords,
+          sdkOmittedValue,
+        )
+            ? this.deploymentRecords
+            : deploymentRecords as List<ArtifactDeploymentRecord>?,
+      );
 
-  factory OrgsSetClusterDeploymentRecordsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsSetClusterDeploymentRecordsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    deploymentRecords: (json['deployment_records'] as List?)?.map(
-      (e) => ArtifactDeploymentRecord.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory OrgsSetClusterDeploymentRecordsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsSetClusterDeploymentRecordsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            deploymentRecords: (json['deployment_records'] as List?)
+                ?.map((e) => ArtifactDeploymentRecord.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    if (deploymentRecords case final value?) 'deployment_records': value.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        if (deploymentRecords case final value?)
+          'deployment_records': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem implements SdkJsonModel {
+class OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem
+    implements SdkJsonModel {
   /// The name of the artifact.
   final String name;
+
   /// The hex encoded digest of the artifact.
   final String digest;
+
   /// The artifact version.
   final String? version;
+
   /// The deployment status of the artifact.
-  final OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus? status;
+  final OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus?
+      status;
+
   /// The unique identifier for the deployment represented by the new record.
   final String deploymentName;
+
   /// The name of the GitHub repository associated with the artifact.
   final String? githubRepository;
+
   /// Key-value pairs to tag the deployment record.
   final Map<String, String>? tags;
+
   /// A list of runtime risks associated with the deployment.
-  final List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>? runtimeRisks;
+  final List<
+          OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>?
+      runtimeRisks;
 
   const OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem({
     required this.name,
@@ -263,11 +346,13 @@ class OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem implements
     String name,
     String digest,
     String? version,
-    OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus? status,
+    OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus?
+        status,
     String deploymentName,
     String? githubRepository,
     Map<String, String>? tags,
-    List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>? runtimeRisks,
+    List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>?
+        runtimeRisks,
   }) get copyWith => _copyWith;
 
   OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem _copyWith({
@@ -279,66 +364,92 @@ class OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem implements
     Object? githubRepository = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? runtimeRisks = sdkOmittedValue,
-  }) => OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus?,
-    deploymentName: identical(deploymentName, sdkOmittedValue) ? this.deploymentName : deploymentName as String,
-    githubRepository: identical(
-      githubRepository,
-      sdkOmittedValue,
-    ) ? this.githubRepository : githubRepository as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    runtimeRisks: identical(
-      runtimeRisks,
-      sdkOmittedValue,
-    )
-      ? this.runtimeRisks
-      : runtimeRisks as List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>?,
-  );
+  }) =>
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        digest:
+            identical(digest, sdkOmittedValue) ? this.digest : digest as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status
+                as OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus?,
+        deploymentName: identical(deploymentName, sdkOmittedValue)
+            ? this.deploymentName
+            : deploymentName as String,
+        githubRepository: identical(
+          githubRepository,
+          sdkOmittedValue,
+        )
+            ? this.githubRepository
+            : githubRepository as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        runtimeRisks: identical(
+          runtimeRisks,
+          sdkOmittedValue,
+        )
+            ? this.runtimeRisks
+            : runtimeRisks as List<
+                OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem>?,
+      );
 
-  factory OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    digest: sdkRequired<String>(json['digest'] as String?, 'digest'),
-    version: json['version'] as String?,
-    status: json['status'] != null
-      ? OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus.fromJson(json['status'] as String)
-      : null,
-    deploymentName: sdkRequired<String>(json['deployment_name'] as String?, 'deployment_name'),
-    githubRepository: json['github_repository'] as String?,
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    runtimeRisks: (json['runtime_risks'] as List?)?.map(
-      (e) => OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            digest: sdkRequired<String>(json['digest'] as String?, 'digest'),
+            version: json['version'] as String?,
+            status: json['status'] != null
+                ? OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemStatus
+                    .fromJson(json['status'] as String)
+                : null,
+            deploymentName: sdkRequired<String>(
+                json['deployment_name'] as String?, 'deployment_name'),
+            githubRepository: json['github_repository'] as String?,
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            runtimeRisks: (json['runtime_risks'] as List?)
+                ?.map((e) =>
+                    OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+                        .fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'digest': digest,
-    if (version case final value?) 'version': value,
-    if (status case final value?) 'status': value.toJson(),
-    'deployment_name': deploymentName,
-    if (githubRepository case final value?) 'github_repository': value,
-    if (tags case final value?) 'tags': value,
-    if (runtimeRisks case final value?) 'runtime_risks': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'digest': digest,
+        if (version case final value?) 'version': value,
+        if (status case final value?) 'status': value.toJson(),
+        'deployment_name': deploymentName,
+        if (githubRepository case final value?) 'github_repository': value,
+        if (tags case final value?) 'tags': value,
+        if (runtimeRisks case final value?)
+          'runtime_risks': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OrgsCreateClusterDeploymentRecordsJobRequestBody implements SdkJsonModel {
   /// The stage of the deployment.
   final String logicalEnvironment;
+
   /// The physical region of the deployment.
   final String? physicalEnvironment;
+
   /// The list of deployments to record.
-  final List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem> deployments;
+  final List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>
+      deployments;
 
   const OrgsCreateClusterDeploymentRecordsJobRequestBody({
     required this.logicalEnvironment,
@@ -349,55 +460,75 @@ class OrgsCreateClusterDeploymentRecordsJobRequestBody implements SdkJsonModel {
   OrgsCreateClusterDeploymentRecordsJobRequestBody Function({
     String logicalEnvironment,
     String? physicalEnvironment,
-    List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem> deployments,
+    List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>
+        deployments,
   }) get copyWith => _copyWith;
 
   OrgsCreateClusterDeploymentRecordsJobRequestBody _copyWith({
     Object? logicalEnvironment = sdkOmittedValue,
     Object? physicalEnvironment = sdkOmittedValue,
     Object? deployments = sdkOmittedValue,
-  }) => OrgsCreateClusterDeploymentRecordsJobRequestBody(
-    logicalEnvironment: identical(
-      logicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.logicalEnvironment : logicalEnvironment as String,
-    physicalEnvironment: identical(
-      physicalEnvironment,
-      sdkOmittedValue,
-    ) ? this.physicalEnvironment : physicalEnvironment as String?,
-    deployments: identical(
-      deployments,
-      sdkOmittedValue,
-    ) ? this.deployments : deployments as List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>,
-  );
+  }) =>
+      OrgsCreateClusterDeploymentRecordsJobRequestBody(
+        logicalEnvironment: identical(
+          logicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.logicalEnvironment
+            : logicalEnvironment as String,
+        physicalEnvironment: identical(
+          physicalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.physicalEnvironment
+            : physicalEnvironment as String?,
+        deployments: identical(
+          deployments,
+          sdkOmittedValue,
+        )
+            ? this.deployments
+            : deployments as List<
+                OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>,
+      );
 
-  factory OrgsCreateClusterDeploymentRecordsJobRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCreateClusterDeploymentRecordsJobRequestBody(
-    logicalEnvironment: sdkRequired<String>(json['logical_environment'] as String?, 'logical_environment'),
-    physicalEnvironment: json['physical_environment'] as String?,
-    deployments: sdkRequired<List<OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>>(
-      (json['deployments'] as List?)?.map(
-        (e) => OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'deployments',
-    ),
-  ), json);
+  factory OrgsCreateClusterDeploymentRecordsJobRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsCreateClusterDeploymentRecordsJobRequestBody(
+            logicalEnvironment: sdkRequired<String>(
+                json['logical_environment'] as String?, 'logical_environment'),
+            physicalEnvironment: json['physical_environment'] as String?,
+            deployments: sdkRequired<
+                List<
+                    OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem>>(
+              (json['deployments'] as List?)
+                  ?.map((e) =>
+                      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'deployments',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'logical_environment': logicalEnvironment,
-    if (physicalEnvironment case final value?) 'physical_environment': value,
-    'deployments': deployments.map((item) => item.toJson()).toList(),
-  };
+        'logical_environment': logicalEnvironment,
+        if (physicalEnvironment case final value?)
+          'physical_environment': value,
+        'deployments': deployments.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OrgsCreateClusterDeploymentRecordsJobResponse implements SdkJsonModel {
   /// The ID of the created job.
   final int jobId;
+
   /// Deployments that were rejected during authorization.
   final List<Map<String, dynamic>>? errors;
 
-  const OrgsCreateClusterDeploymentRecordsJobResponse({required this.jobId, this.errors});
+  const OrgsCreateClusterDeploymentRecordsJobResponse(
+      {required this.jobId, this.errors});
 
   OrgsCreateClusterDeploymentRecordsJobResponse Function({
     int jobId,
@@ -407,33 +538,46 @@ class OrgsCreateClusterDeploymentRecordsJobResponse implements SdkJsonModel {
   OrgsCreateClusterDeploymentRecordsJobResponse _copyWith({
     Object? jobId = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => OrgsCreateClusterDeploymentRecordsJobResponse(
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<Map<String, dynamic>>?,
-  );
+  }) =>
+      OrgsCreateClusterDeploymentRecordsJobResponse(
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<Map<String, dynamic>>?,
+      );
 
-  factory OrgsCreateClusterDeploymentRecordsJobResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsCreateClusterDeploymentRecordsJobResponse(
-    jobId: sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
-    errors: (json['errors'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory OrgsCreateClusterDeploymentRecordsJobResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsCreateClusterDeploymentRecordsJobResponse(
+            jobId:
+                sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
+            errors: (json['errors'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'job_id': jobId,
-    if (errors case final value?) 'errors': value,
-  };
+        'job_id': jobId,
+        if (errors case final value?) 'errors': value,
+      };
 }
 
 class OrgsGetClusterDeploymentRecordsJobResponse implements SdkJsonModel {
   /// The ID of the job.
   final int jobId;
+
   /// The current status of the job.
   final OrgsGetClusterDeploymentRecordsJobResponseStatus status;
+
   /// When the job started processing (only present when processing, completed, or failed).
   final String? startedAt;
+
   /// The number of records successfully mutated (only present when completed).
   final int? totalCount;
+
   /// Processing errors (only present when completed or failed).
   final List<Map<String, dynamic>>? errors;
 
@@ -459,37 +603,54 @@ class OrgsGetClusterDeploymentRecordsJobResponse implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
-  }) => OrgsGetClusterDeploymentRecordsJobResponse(
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as OrgsGetClusterDeploymentRecordsJobResponseStatus,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as List<Map<String, dynamic>>?,
-  );
+  }) =>
+      OrgsGetClusterDeploymentRecordsJobResponse(
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as OrgsGetClusterDeploymentRecordsJobResponseStatus,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as List<Map<String, dynamic>>?,
+      );
 
-  factory OrgsGetClusterDeploymentRecordsJobResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrgsGetClusterDeploymentRecordsJobResponse(
-    jobId: sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
-    status: sdkRequired<OrgsGetClusterDeploymentRecordsJobResponseStatus>(
-      json['status'] != null
-        ? OrgsGetClusterDeploymentRecordsJobResponseStatus.fromJson(json['status'] as String)
-        : null,
-      'status',
-    ),
-    startedAt: json['started_at'] as String?,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    errors: (json['errors'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory OrgsGetClusterDeploymentRecordsJobResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrgsGetClusterDeploymentRecordsJobResponse(
+            jobId:
+                sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
+            status:
+                sdkRequired<OrgsGetClusterDeploymentRecordsJobResponseStatus>(
+              json['status'] != null
+                  ? OrgsGetClusterDeploymentRecordsJobResponseStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            startedAt: json['started_at'] as String?,
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            errors: (json['errors'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'job_id': jobId,
-    'status': status.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (totalCount case final value?) 'total_count': value,
-    if (errors case final value?) 'errors': value,
-  };
+        'job_id': jobId,
+        'status': status.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (totalCount case final value?) 'total_count': value,
+        if (errors case final value?) 'errors': value,
+      };
 }

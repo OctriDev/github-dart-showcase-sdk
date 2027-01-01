@@ -4,24 +4,27 @@
 part of 'search.dart';
 
 final class SearchCommitsOrder {
-
   final String value;
 
   const SearchCommitsOrder._(this.value);
 
-  factory SearchCommitsOrder.fromJson(String value) => SearchCommitsOrder._(value);
+  factory SearchCommitsOrder.fromJson(String value) =>
+      SearchCommitsOrder._(value);
 
   static const desc = SearchCommitsOrder._('desc');
   static const asc = SearchCommitsOrder._('asc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchCommitsOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchCommitsOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class SearchResultTextMatchesItemMatchesItem implements SdkJsonModel {
@@ -30,27 +33,36 @@ class SearchResultTextMatchesItemMatchesItem implements SdkJsonModel {
 
   const SearchResultTextMatchesItemMatchesItem({this.text, this.indices});
 
-  SearchResultTextMatchesItemMatchesItem Function({String? text, List<int>? indices}) get copyWith => _copyWith;
+  SearchResultTextMatchesItemMatchesItem Function(
+      {String? text, List<int>? indices}) get copyWith => _copyWith;
 
   SearchResultTextMatchesItemMatchesItem _copyWith({
     Object? text = sdkOmittedValue,
     Object? indices = sdkOmittedValue,
-  }) => SearchResultTextMatchesItemMatchesItem(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    indices: identical(indices, sdkOmittedValue) ? this.indices : indices as List<int>?,
-  );
+  }) =>
+      SearchResultTextMatchesItemMatchesItem(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        indices: identical(indices, sdkOmittedValue)
+            ? this.indices
+            : indices as List<int>?,
+      );
 
-  factory SearchResultTextMatchesItemMatchesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SearchResultTextMatchesItemMatchesItem(
-    text: json['text'] as String?,
-    indices: (json['indices'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory SearchResultTextMatchesItemMatchesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SearchResultTextMatchesItemMatchesItem(
+            text: json['text'] as String?,
+            indices: (json['indices'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (text case final value?) 'text': value,
-    if (indices case final value?) 'indices': value,
-  };
+        if (text case final value?) 'text': value,
+        if (indices case final value?) 'indices': value,
+      };
 }
 
 class SearchResultTextMatchesItem implements SdkJsonModel {
@@ -60,7 +72,12 @@ class SearchResultTextMatchesItem implements SdkJsonModel {
   final String? fragment;
   final List<SearchResultTextMatchesItemMatchesItem>? matches;
 
-  const SearchResultTextMatchesItem({this.objectUrl, this.objectType, this.property, this.fragment, this.matches});
+  const SearchResultTextMatchesItem(
+      {this.objectUrl,
+      this.objectType,
+      this.property,
+      this.fragment,
+      this.matches});
 
   SearchResultTextMatchesItem Function({
     String? objectUrl,
@@ -76,35 +93,51 @@ class SearchResultTextMatchesItem implements SdkJsonModel {
     Object? property = sdkOmittedValue,
     Object? fragment = sdkOmittedValue,
     Object? matches = sdkOmittedValue,
-  }) => SearchResultTextMatchesItem(
-    objectUrl: identical(objectUrl, sdkOmittedValue) ? this.objectUrl : objectUrl as String?,
-    objectType: identical(objectType, sdkOmittedValue) ? this.objectType : objectType as String?,
-    property: identical(property, sdkOmittedValue) ? this.property : property as String?,
-    fragment: identical(fragment, sdkOmittedValue) ? this.fragment : fragment as String?,
-    matches: identical(
-      matches,
-      sdkOmittedValue,
-    ) ? this.matches : matches as List<SearchResultTextMatchesItemMatchesItem>?,
-  );
+  }) =>
+      SearchResultTextMatchesItem(
+        objectUrl: identical(objectUrl, sdkOmittedValue)
+            ? this.objectUrl
+            : objectUrl as String?,
+        objectType: identical(objectType, sdkOmittedValue)
+            ? this.objectType
+            : objectType as String?,
+        property: identical(property, sdkOmittedValue)
+            ? this.property
+            : property as String?,
+        fragment: identical(fragment, sdkOmittedValue)
+            ? this.fragment
+            : fragment as String?,
+        matches: identical(
+          matches,
+          sdkOmittedValue,
+        )
+            ? this.matches
+            : matches as List<SearchResultTextMatchesItemMatchesItem>?,
+      );
 
-  factory SearchResultTextMatchesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchResultTextMatchesItem(
-    objectUrl: json['object_url'] as String?,
-    objectType: json['object_type'] as String?,
-    property: json['property'] as String?,
-    fragment: json['fragment'] as String?,
-    matches: (json['matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItemMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory SearchResultTextMatchesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SearchResultTextMatchesItem(
+            objectUrl: json['object_url'] as String?,
+            objectType: json['object_type'] as String?,
+            property: json['property'] as String?,
+            fragment: json['fragment'] as String?,
+            matches: (json['matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItemMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (objectUrl case final value?) 'object_url': value,
-    if (objectType case final value?) 'object_type': value,
-    if (property case final value?) 'property': value,
-    if (fragment case final value?) 'fragment': value,
-    if (matches case final value?) 'matches': value.map((item) => item.toJson()).toList(),
-  };
+        if (objectUrl case final value?) 'object_url': value,
+        if (objectType case final value?) 'object_type': value,
+        if (property case final value?) 'property': value,
+        if (fragment case final value?) 'fragment': value,
+        if (matches case final value?)
+          'matches': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 // SearchResultTextMatches = List<SearchResultTextMatchesItem>

@@ -41,34 +41,51 @@ class ThreadSubscription implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? threadUrl = sdkOmittedValue,
     Object? repositoryUrl = sdkOmittedValue,
-  }) => ThreadSubscription(
-    subscribed: identical(subscribed, sdkOmittedValue) ? this.subscribed : subscribed as bool,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    threadUrl: identical(threadUrl, sdkOmittedValue) ? this.threadUrl : threadUrl as String?,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String?,
-  );
+  }) =>
+      ThreadSubscription(
+        subscribed: identical(subscribed, sdkOmittedValue)
+            ? this.subscribed
+            : subscribed as bool,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        threadUrl: identical(threadUrl, sdkOmittedValue)
+            ? this.threadUrl
+            : threadUrl as String?,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String?,
+      );
 
-  factory ThreadSubscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThreadSubscription(
-    subscribed: sdkRequired<bool>(json['subscribed'] as bool?, 'subscribed'),
-    ignored: sdkRequired<bool>(json['ignored'] as bool?, 'ignored'),
-    reason: json['reason'] as String?,
-    createdAt: json['created_at'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    threadUrl: json['thread_url'] as String?,
-    repositoryUrl: json['repository_url'] as String?,
-  ), json);
+  factory ThreadSubscription.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ThreadSubscription(
+            subscribed:
+                sdkRequired<bool>(json['subscribed'] as bool?, 'subscribed'),
+            ignored: sdkRequired<bool>(json['ignored'] as bool?, 'ignored'),
+            reason: json['reason'] as String?,
+            createdAt: json['created_at'] as String?,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            threadUrl: json['thread_url'] as String?,
+            repositoryUrl: json['repository_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subscribed': subscribed,
-    'ignored': ignored,
-    'reason': reason,
-    'created_at': createdAt,
-    'url': url,
-    if (threadUrl case final value?) 'thread_url': value,
-    if (repositoryUrl case final value?) 'repository_url': value,
-  };
+        'subscribed': subscribed,
+        'ignored': ignored,
+        'reason': reason,
+        'created_at': createdAt,
+        'url': url,
+        if (threadUrl case final value?) 'thread_url': value,
+        if (repositoryUrl case final value?) 'repository_url': value,
+      };
 }

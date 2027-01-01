@@ -15,6 +15,7 @@ class Status implements SdkJsonModel {
   final String context;
   final String createdAt;
   final String updatedAt;
+
   /// A GitHub user.
   final NullableSimpleUser? creator;
 
@@ -58,76 +59,107 @@ class Status implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? creator = sdkOmittedValue,
-  }) => Status(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String?,
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as NullableSimpleUser?,
-  );
+  }) =>
+      Status(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String?,
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as NullableSimpleUser?,
+      );
 
-  factory Status.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Status(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    avatarUrl: json['avatar_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    description: json['description'] as String?,
-    targetUrl: json['target_url'] as String?,
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    creator: json['creator'] != null ? NullableSimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Status.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Status(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        avatarUrl: json['avatar_url'] as String?,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        state: sdkRequired<String>(json['state'] as String?, 'state'),
+        description: json['description'] as String?,
+        targetUrl: json['target_url'] as String?,
+        context: sdkRequired<String>(json['context'] as String?, 'context'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        creator: json['creator'] != null
+            ? NullableSimpleUser.fromJson(
+                json['creator'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'avatar_url': avatarUrl,
-    'id': id,
-    'node_id': nodeId,
-    'state': state,
-    'description': description,
-    'target_url': targetUrl,
-    'context': context,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'creator': creator?.toJson(),
-  };
+        'url': url,
+        'avatar_url': avatarUrl,
+        'id': id,
+        'node_id': nodeId,
+        'state': state,
+        'description': description,
+        'target_url': targetUrl,
+        'context': context,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'creator': creator?.toJson(),
+      };
 }
 
 class StatusCheckPolicyChecksItem implements SdkJsonModel {
   final String context;
   final int? appId;
 
-  const StatusCheckPolicyChecksItem({required this.context, required this.appId});
+  const StatusCheckPolicyChecksItem(
+      {required this.context, required this.appId});
 
-  StatusCheckPolicyChecksItem Function({String context, int? appId}) get copyWith => _copyWith;
+  StatusCheckPolicyChecksItem Function({String context, int? appId})
+      get copyWith => _copyWith;
 
   StatusCheckPolicyChecksItem _copyWith({
     Object? context = sdkOmittedValue,
     Object? appId = sdkOmittedValue,
-  }) => StatusCheckPolicyChecksItem(
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
-  );
+  }) =>
+      StatusCheckPolicyChecksItem(
+        context: identical(context, sdkOmittedValue)
+            ? this.context
+            : context as String,
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
+      );
 
-  factory StatusCheckPolicyChecksItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StatusCheckPolicyChecksItem(
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    appId: (json['app_id'] as num?)?.toInt(),
-  ), json);
+  factory StatusCheckPolicyChecksItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StatusCheckPolicyChecksItem(
+            context: sdkRequired<String>(json['context'] as String?, 'context'),
+            appId: (json['app_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'context': context,
-    'app_id': appId,
-  };
+        'context': context,
+        'app_id': appId,
+      };
 }
 
 /// Status Check Policy
@@ -160,31 +192,48 @@ class StatusCheckPolicy implements SdkJsonModel {
     Object? contexts = sdkOmittedValue,
     Object? checks = sdkOmittedValue,
     Object? contextsUrl = sdkOmittedValue,
-  }) => StatusCheckPolicy(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool,
-    contexts: identical(contexts, sdkOmittedValue) ? this.contexts : contexts as List<String>,
-    checks: identical(checks, sdkOmittedValue) ? this.checks : checks as List<StatusCheckPolicyChecksItem>,
-    contextsUrl: identical(contextsUrl, sdkOmittedValue) ? this.contextsUrl : contextsUrl as String,
-  );
+  }) =>
+      StatusCheckPolicy(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool,
+        contexts: identical(contexts, sdkOmittedValue)
+            ? this.contexts
+            : contexts as List<String>,
+        checks: identical(checks, sdkOmittedValue)
+            ? this.checks
+            : checks as List<StatusCheckPolicyChecksItem>,
+        contextsUrl: identical(contextsUrl, sdkOmittedValue)
+            ? this.contextsUrl
+            : contextsUrl as String,
+      );
 
-  factory StatusCheckPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StatusCheckPolicy(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    strict: sdkRequired<bool>(json['strict'] as bool?, 'strict'),
-    contexts: sdkRequired<List<String>>((json['contexts'] as List?)?.map((e) => e as String).toList(), 'contexts'),
-    checks: sdkRequired<List<StatusCheckPolicyChecksItem>>(
-      (json['checks'] as List?)?.map((e) => StatusCheckPolicyChecksItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'checks',
-    ),
-    contextsUrl: sdkRequired<String>(json['contexts_url'] as String?, 'contexts_url'),
-  ), json);
+  factory StatusCheckPolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StatusCheckPolicy(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            strict: sdkRequired<bool>(json['strict'] as bool?, 'strict'),
+            contexts: sdkRequired<List<String>>(
+                (json['contexts'] as List?)?.map((e) => e as String).toList(),
+                'contexts'),
+            checks: sdkRequired<List<StatusCheckPolicyChecksItem>>(
+              (json['checks'] as List?)
+                  ?.map((e) => StatusCheckPolicyChecksItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'checks',
+            ),
+            contextsUrl: sdkRequired<String>(
+                json['contexts_url'] as String?, 'contexts_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'strict': strict,
-    'contexts': contexts,
-    'checks': checks.map((item) => item.toJson()).toList(),
-    'contexts_url': contextsUrl,
-  };
+        'url': url,
+        'strict': strict,
+        'contexts': contexts,
+        'checks': checks.map((item) => item.toJson()).toList(),
+        'contexts_url': contextsUrl,
+      };
 }

@@ -4,23 +4,25 @@
 part of 'search.dart';
 
 final class SearchIssuesAndPullRequestsSearchType {
-
   final String value;
 
   const SearchIssuesAndPullRequestsSearchType._(this.value);
 
   factory SearchIssuesAndPullRequestsSearchType.fromJson(String value) =>
-    SearchIssuesAndPullRequestsSearchType._(value);
+      SearchIssuesAndPullRequestsSearchType._(value);
 
   static const semantic = SearchIssuesAndPullRequestsSearchType._('semantic');
   static const hybrid = SearchIssuesAndPullRequestsSearchType._('hybrid');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchIssuesAndPullRequestsSearchType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchIssuesAndPullRequestsSearchType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

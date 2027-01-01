@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_review_thread_unresolved_pull_request_head_repo_pushed_at.dart';
 
-sealed class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt();
-  factory WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt");
+  factory WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtInt
-  extends WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt {
   final int value;
-  const WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtString
-  extends WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt {
   final String value;
-  const WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -8,21 +8,28 @@ class PackageVersionMetadataContainer implements SdkJsonModel {
 
   const PackageVersionMetadataContainer({required this.tags});
 
-  PackageVersionMetadataContainer Function({List<String> tags}) get copyWith => _copyWith;
+  PackageVersionMetadataContainer Function({List<String> tags}) get copyWith =>
+      _copyWith;
 
-  PackageVersionMetadataContainer _copyWith({Object? tags = sdkOmittedValue}) => PackageVersionMetadataContainer(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
-  );
+  PackageVersionMetadataContainer _copyWith({Object? tags = sdkOmittedValue}) =>
+      PackageVersionMetadataContainer(
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
+      );
 
   factory PackageVersionMetadataContainer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PackageVersionMetadataContainer(
-    tags: sdkRequired<List<String>>((json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
-  ), json);
+      sdkKeepRawJson(
+          PackageVersionMetadataContainer(
+            tags: sdkRequired<List<String>>(
+                (json['tags'] as List?)?.map((e) => e as String).toList(),
+                'tags'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tags': tags,
-  };
+        'tags': tags,
+      };
 }
 
 class PackageVersionMetadataDocker implements SdkJsonModel {
@@ -30,21 +37,25 @@ class PackageVersionMetadataDocker implements SdkJsonModel {
 
   const PackageVersionMetadataDocker({this.tag});
 
-  PackageVersionMetadataDocker Function({List<String>? tag}) get copyWith => _copyWith;
+  PackageVersionMetadataDocker Function({List<String>? tag}) get copyWith =>
+      _copyWith;
 
-  PackageVersionMetadataDocker _copyWith({Object? tag = sdkOmittedValue}) => PackageVersionMetadataDocker(
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as List<String>?,
-  );
+  PackageVersionMetadataDocker _copyWith({Object? tag = sdkOmittedValue}) =>
+      PackageVersionMetadataDocker(
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as List<String>?,
+      );
 
   factory PackageVersionMetadataDocker.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PackageVersionMetadataDocker(
-    tag: (json['tag'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          PackageVersionMetadataDocker(
+            tag: (json['tag'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tag case final value?) 'tag': value,
-  };
+        if (tag case final value?) 'tag': value,
+      };
 }
 
 class PackageVersionMetadata implements SdkJsonModel {
@@ -52,7 +63,8 @@ class PackageVersionMetadata implements SdkJsonModel {
   final PackageVersionMetadataContainer? container;
   final PackageVersionMetadataDocker? docker;
 
-  const PackageVersionMetadata({required this.packageType, this.container, this.docker});
+  const PackageVersionMetadata(
+      {required this.packageType, this.container, this.docker});
 
   PackageVersionMetadata Function({
     PackageVersionMetadataPackageType packageType,
@@ -64,34 +76,52 @@ class PackageVersionMetadata implements SdkJsonModel {
     Object? packageType = sdkOmittedValue,
     Object? container = sdkOmittedValue,
     Object? docker = sdkOmittedValue,
-  }) => PackageVersionMetadata(
-    packageType: identical(packageType, sdkOmittedValue) ? this.packageType : packageType as PackageVersionMetadataPackageType,
-    container: identical(container, sdkOmittedValue) ? this.container : container as PackageVersionMetadataContainer?,
-    docker: identical(docker, sdkOmittedValue) ? this.docker : docker as PackageVersionMetadataDocker?,
-  );
+  }) =>
+      PackageVersionMetadata(
+        packageType: identical(packageType, sdkOmittedValue)
+            ? this.packageType
+            : packageType as PackageVersionMetadataPackageType,
+        container: identical(container, sdkOmittedValue)
+            ? this.container
+            : container as PackageVersionMetadataContainer?,
+        docker: identical(docker, sdkOmittedValue)
+            ? this.docker
+            : docker as PackageVersionMetadataDocker?,
+      );
 
-  factory PackageVersionMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PackageVersionMetadata(
-    packageType: sdkRequired<PackageVersionMetadataPackageType>(json['package_type'] != null ? PackageVersionMetadataPackageType.fromJson(json['package_type'] as String) : null, 'package_type'),
-    container: json['container'] != null ? PackageVersionMetadataContainer.fromJson(
-      json['container'] as Map<String, dynamic>
-    ) : null,
-    docker: json['docker'] != null
-      ? PackageVersionMetadataDocker.fromJson(json['docker'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory PackageVersionMetadata.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PackageVersionMetadata(
+            packageType: sdkRequired<PackageVersionMetadataPackageType>(
+                json['package_type'] != null
+                    ? PackageVersionMetadataPackageType.fromJson(
+                        json['package_type'] as String)
+                    : null,
+                'package_type'),
+            container: json['container'] != null
+                ? PackageVersionMetadataContainer.fromJson(
+                    json['container'] as Map<String, dynamic>)
+                : null,
+            docker: json['docker'] != null
+                ? PackageVersionMetadataDocker.fromJson(
+                    json['docker'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'package_type': packageType.toJson(),
-    if (container case final value?) 'container': value.toJson(),
-    if (docker case final value?) 'docker': value.toJson(),
-  };
+        'package_type': packageType.toJson(),
+        if (container case final value?) 'container': value.toJson(),
+        if (docker case final value?) 'docker': value.toJson(),
+      };
 }
 
 /// A version of a software package
 class PackageVersion implements SdkJsonModel {
   /// Unique identifier of the package version.
   final int id;
+
   /// The name of the package version.
   final String name;
   final String url;
@@ -144,48 +174,71 @@ class PackageVersion implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? deletedAt = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => PackageVersion(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    packageHtmlUrl: identical(packageHtmlUrl, sdkOmittedValue) ? this.packageHtmlUrl : packageHtmlUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as PackageVersionMetadata?,
-  );
+  }) =>
+      PackageVersion(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        packageHtmlUrl: identical(packageHtmlUrl, sdkOmittedValue)
+            ? this.packageHtmlUrl
+            : packageHtmlUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as PackageVersionMetadata?,
+      );
 
-  factory PackageVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PackageVersion(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    packageHtmlUrl: sdkRequired<String>(json['package_html_url'] as String?, 'package_html_url'),
-    htmlUrl: json['html_url'] as String?,
-    license: json['license'] as String?,
-    description: json['description'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    deletedAt: json['deleted_at'] as String?,
-    metadata: json['metadata'] != null ? PackageVersionMetadata.fromJson(
-      json['metadata'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory PackageVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PackageVersion(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        packageHtmlUrl: sdkRequired<String>(
+            json['package_html_url'] as String?, 'package_html_url'),
+        htmlUrl: json['html_url'] as String?,
+        license: json['license'] as String?,
+        description: json['description'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        deletedAt: json['deleted_at'] as String?,
+        metadata: json['metadata'] != null
+            ? PackageVersionMetadata.fromJson(
+                json['metadata'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'url': url,
-    'package_html_url': packageHtmlUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (license case final value?) 'license': value,
-    if (description case final value?) 'description': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (metadata case final value?) 'metadata': value.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'url': url,
+        'package_html_url': packageHtmlUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (license case final value?) 'license': value,
+        if (description case final value?) 'description': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (metadata case final value?) 'metadata': value.toJson(),
+      };
 }

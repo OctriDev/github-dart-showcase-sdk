@@ -7,6 +7,7 @@ part of 'codespaces.dart';
 class CodespacesPublicKey implements SdkJsonModel {
   /// The identifier for the key.
   final String keyId;
+
   /// The Base64 encoded public key.
   final String key;
   final int? id;
@@ -14,7 +15,13 @@ class CodespacesPublicKey implements SdkJsonModel {
   final String? title;
   final String? createdAt;
 
-  const CodespacesPublicKey({required this.keyId, required this.key, this.id, this.url, this.title, this.createdAt});
+  const CodespacesPublicKey(
+      {required this.keyId,
+      required this.key,
+      this.id,
+      this.url,
+      this.title,
+      this.createdAt});
 
   CodespacesPublicKey Function({
     String keyId,
@@ -32,31 +39,38 @@ class CodespacesPublicKey implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => CodespacesPublicKey(
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      CodespacesPublicKey(
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory CodespacesPublicKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodespacesPublicKey(
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    id: (json['id'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    title: json['title'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory CodespacesPublicKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesPublicKey(
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            id: (json['id'] as num?)?.toInt(),
+            url: json['url'] as String?,
+            title: json['title'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key_id': keyId,
-    'key': key,
-    if (id case final value?) 'id': value,
-    if (url case final value?) 'url': value,
-    if (title case final value?) 'title': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        'key_id': keyId,
+        'key': key,
+        if (id case final value?) 'id': value,
+        if (url case final value?) 'url': value,
+        if (title case final value?) 'title': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }

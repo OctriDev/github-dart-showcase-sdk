@@ -5,21 +5,27 @@ import 'dart:convert';
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/repos.dart' as repos_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('repos', (config) {
     test('reposAcceptInvitationForAuthenticatedUser', () async {
-      await repos_methods.reposAcceptInvitationForAuthenticatedUser(config, invitationId: 1);
+      await repos_methods.reposAcceptInvitationForAuthenticatedUser(config,
+          invitationId: 1);
     });
 
-    test('reposAcceptInvitationForAuthenticatedUser answers 403 with its declared error body', () async {
-      final example = MethodExample('reposAcceptInvitationForAuthenticatedUser', '403');
+    test(
+        'reposAcceptInvitationForAuthenticatedUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposAcceptInvitationForAuthenticatedUser', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposAcceptInvitationForAuthenticatedUser(config, invitationId: 1),
+        () => repos_methods.reposAcceptInvitationForAuthenticatedUser(config,
+            invitationId: 1),
       );
     });
 
@@ -35,7 +41,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposAddAppAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposAddAppAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposAddAppAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -61,7 +69,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposAddCollaborator answers 403 with its declared error body', () async {
+    test('reposAddCollaborator answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposAddCollaborator', '403');
       await example.expectError(
         403,
@@ -82,12 +91,14 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         branch: 'branch',
-        body: ReposAddStatusCheckContextsBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: ReposAddStatusCheckContextsBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposAddStatusCheckContexts answers 403 with its declared error body', () async {
+    test('reposAddStatusCheckContexts answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposAddStatusCheckContexts', '403');
       await example.expectError(
         403,
@@ -96,25 +107,31 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposAddStatusCheckContextsBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: ReposAddStatusCheckContextsBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
-    test('reposAddTeamAccessRestrictions refuses a body that breaks its schema', () async {
+    test('reposAddTeamAccessRestrictions refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposAddTeamAccessRestrictions(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposAddTeamAccessRestrictionsBody.fromJson({'teams': ['justice-league']}),
+          body: ReposAddTeamAccessRestrictionsBody.fromJson({
+            'teams': ['justice-league']
+          }),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposAddTeamAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposAddTeamAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposAddTeamAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -123,7 +140,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposAddTeamAccessRestrictionsBody.fromJson({'teams': ['justice-league']}),
+          body: ReposAddTeamAccessRestrictionsBody.fromJson({
+            'teams': ['justice-league']
+          }),
         ),
       );
     });
@@ -140,7 +159,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposAddUserAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposAddUserAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposAddUserAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -159,11 +180,13 @@ void main() {
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
+        pagesDeploymentId:
+            ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
       );
     });
 
-    test('reposCancelPagesDeployment answers 404 with its declared error body', () async {
+    test('reposCancelPagesDeployment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCancelPagesDeployment', '404');
       await example.expectError(
         404,
@@ -171,7 +194,8 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
+          pagesDeploymentId:
+              ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
         ),
       );
     });
@@ -197,13 +221,15 @@ void main() {
 
     test('reposCheckImmutableReleases', () async {
       final example = MethodExample('reposCheckImmutableReleases');
-      final actual = await repos_methods.reposCheckImmutableReleases(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposCheckImmutableReleases(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('reposCheckPrivateVulnerabilityReporting', () async {
       final example = MethodExample('reposCheckPrivateVulnerabilityReporting');
-      final actual = await repos_methods.reposCheckPrivateVulnerabilityReporting(
+      final actual =
+          await repos_methods.reposCheckPrivateVulnerabilityReporting(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -211,16 +237,21 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCheckPrivateVulnerabilityReporting answers 422 with its declared error body', () async {
-      final example = MethodExample('reposCheckPrivateVulnerabilityReporting', '422');
+    test(
+        'reposCheckPrivateVulnerabilityReporting answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposCheckPrivateVulnerabilityReporting', '422');
       await example.expectError(
         422,
-        () => repos_methods.reposCheckPrivateVulnerabilityReporting(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposCheckPrivateVulnerabilityReporting(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposCheckVulnerabilityAlerts', () async {
-      await repos_methods.reposCheckVulnerabilityAlerts(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposCheckVulnerabilityAlerts(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposCodeownersErrors', () async {
@@ -247,7 +278,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCompareCommits answers 404 with its declared error body', () async {
+    test('reposCompareCommits answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCompareCommits', '404');
       await example.expectError(
         404,
@@ -269,13 +301,13 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         bundle: ReposCreateAttestationRequestBodyBundle.fromJson(
-          (example.argument('bundle') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('bundle') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreateAttestation answers 403 with its declared error body', () async {
+    test('reposCreateAttestation answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateAttestation', '403');
       await example.expectError(
         403,
@@ -284,8 +316,7 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           bundle: ReposCreateAttestationRequestBodyBundle.fromJson(
-            (example.argument('bundle') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('bundle') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -303,7 +334,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateAutolink answers 422 with its declared error body', () async {
+    test('reposCreateAutolink answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateAutolink', '422');
       await example.expectError(
         422,
@@ -333,7 +365,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateCommitComment answers 403 with its declared error body', () async {
+    test('reposCreateCommitComment answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateCommitComment', '403');
       await example.expectError(
         403,
@@ -361,8 +394,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateCommitSignatureProtection answers 404 with its declared error body', () async {
-      final example = MethodExample('reposCreateCommitSignatureProtection', '404');
+    test(
+        'reposCreateCommitSignatureProtection answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposCreateCommitSignatureProtection', '404');
       await example.expectError(
         404,
         () => repos_methods.reposCreateCommitSignatureProtection(
@@ -402,7 +438,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateDeployKey answers 422 with its declared error body', () async {
+    test('reposCreateDeployKey answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateDeployKey', '422');
       await example.expectError(
         422,
@@ -427,7 +464,8 @@ void main() {
         task: null,
         autoMerge: null,
         requiredContexts: null,
-        payload: ReposCreateDeploymentRequestPayload.fromJson({'deploy': 'migrate'}),
+        payload:
+            ReposCreateDeploymentRequestPayload.fromJson({'deploy': 'migrate'}),
         environment: null,
         description: 'Deploy request from hubot',
         transientEnvironment: null,
@@ -436,7 +474,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateDeployment answers 422 with its declared error body', () async {
+    test('reposCreateDeployment answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateDeployment', '422');
       await example.expectError(
         422,
@@ -448,7 +487,8 @@ void main() {
           task: null,
           autoMerge: null,
           requiredContexts: null,
-          payload: ReposCreateDeploymentRequestPayload.fromJson({'deploy': 'migrate'}),
+          payload: ReposCreateDeploymentRequestPayload.fromJson(
+              {'deploy': 'migrate'}),
           environment: null,
           description: 'Deploy request from hubot',
           transientEnvironment: null,
@@ -500,7 +540,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateDeploymentStatus answers 422 with its declared error body', () async {
+    test('reposCreateDeploymentStatus answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateDeploymentStatus', '422');
       await example.expectError(
         422,
@@ -509,7 +550,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           deploymentId: 1,
-          state: ReposCreateDeploymentStatusRequestBodyState.fromJson('success'),
+          state:
+              ReposCreateDeploymentStatusRequestBodyState.fromJson('success'),
           targetUrl: null,
           logUrl: 'https://example.com/deployment/42/output',
           description: 'Deployment finished successfully.',
@@ -527,11 +569,13 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         eventType: 'on-demand-test',
-        clientPayload: (example.argument('clientPayload') as Map).map((key, value) => MapEntry((key as String), value)),
+        clientPayload: (example.argument('clientPayload') as Map)
+            .map((key, value) => MapEntry((key as String), value)),
       );
     });
 
-    test('reposCreateDispatchEvent answers 404 with its declared error body', () async {
+    test('reposCreateDispatchEvent answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateDispatchEvent', '404');
       await example.expectError(
         404,
@@ -540,14 +584,15 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           eventType: 'on-demand-test',
-          clientPayload: (example.argument('clientPayload') as Map).map(
-            (key, value) => MapEntry((key as String), value)
-          ),
+          clientPayload: (example.argument('clientPayload') as Map)
+              .map((key, value) => MapEntry((key as String), value)),
         ),
       );
     });
 
-    test('reposCreateForAuthenticatedUser refuses a body that breaks its schema', () async {
+    test(
+        'reposCreateForAuthenticatedUser refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposCreateForAuthenticatedUser(
           config,
@@ -579,7 +624,9 @@ void main() {
       );
     });
 
-    test('reposCreateForAuthenticatedUser answers 400 with its declared error body', () async {
+    test(
+        'reposCreateForAuthenticatedUser answers 400 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateForAuthenticatedUser', '400');
       await example.expectError(
         400,
@@ -721,17 +768,21 @@ void main() {
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         target: ReposCreateOrgRulesetRequestBodyTarget.fromJson('branch'),
         bypassActors: [
-          RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+          RepositoryRulesetBypassActor.fromJson(
+              {'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
         ],
-        conditions: OrgRulesetConditions.fromJson((example.argument('conditions') as Map).cast<String, dynamic>()),
-        rules: (example.argument('rules') as List).map(
-          (element) => OrgRules.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        conditions: OrgRulesetConditions.fromJson(
+            (example.argument('conditions') as Map).cast<String, dynamic>()),
+        rules: (example.argument('rules') as List)
+            .map((element) =>
+                OrgRules.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreateOrgRuleset answers 404 with its declared error body', () async {
+    test('reposCreateOrgRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateOrgRuleset', '404');
       await example.expectError(
         404,
@@ -742,12 +793,18 @@ void main() {
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           target: ReposCreateOrgRulesetRequestBodyTarget.fromJson('branch'),
           bypassActors: [
-            RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+            RepositoryRulesetBypassActor.fromJson({
+              'actor_id': 234,
+              'actor_type': 'Team',
+              'bypass_mode': 'always'
+            })
           ],
-          conditions: OrgRulesetConditions.fromJson((example.argument('conditions') as Map).cast<String, dynamic>()),
-          rules: (example.argument('rules') as List).map(
-            (element) => OrgRules.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          conditions: OrgRulesetConditions.fromJson(
+              (example.argument('conditions') as Map).cast<String, dynamic>()),
+          rules: (example.argument('rules') as List)
+              .map((element) =>
+                  OrgRules.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -761,11 +818,11 @@ void main() {
         environmentName: 'Example Name',
         waitTimer: 30,
         preventSelfReview: false,
-        reviewers: (example.argument('reviewers') as List).map(
-          (element) => ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(
-            (element as Map).cast<String, dynamic>()
-          )
-        ).toList(),
+        reviewers: (example.argument('reviewers') as List)
+            .map((element) =>
+                ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+            .toList(),
         deploymentBranchPolicy: DeploymentBranchPolicySettings.fromJson({
           'protected_branches': false,
           'custom_branch_policies': true,
@@ -774,7 +831,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateOrUpdateEnvironment answers 422 with its declared error body', () async {
+    test(
+        'reposCreateOrUpdateEnvironment answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateOrUpdateEnvironment', '422');
       await example.expectError(
         422,
@@ -785,11 +844,11 @@ void main() {
           environmentName: 'Example Name',
           waitTimer: 30,
           preventSelfReview: false,
-          reviewers: (example.argument('reviewers') as List).map(
-            (element) => ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem.fromJson(
-              (element as Map).cast<String, dynamic>()
-            )
-          ).toList(),
+          reviewers: (example.argument('reviewers') as List)
+              .map((element) =>
+                  ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem
+                      .fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
           deploymentBranchPolicy: DeploymentBranchPolicySettings.fromJson({
             'protected_branches': false,
             'custom_branch_policies': true,
@@ -810,14 +869,15 @@ void main() {
         sha: null,
         branch: null,
         committer: ReposCreateOrUpdateFileContentsRequestBodyCommitter.fromJson(
-          (example.argument('committer') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('committer') as Map).cast<String, dynamic>()),
         author: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreateOrUpdateFileContents answers 404 with its declared error body', () async {
+    test(
+        'reposCreateOrUpdateFileContents answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateOrUpdateFileContents', '404');
       await example.expectError(
         404,
@@ -830,9 +890,10 @@ void main() {
           content: 'bXkgbmV3IGZpbGUgY29udGVudHM=',
           sha: null,
           branch: null,
-          committer: ReposCreateOrUpdateFileContentsRequestBodyCommitter.fromJson(
-            (example.argument('committer') as Map).cast<String, dynamic>()
-          ),
+          committer:
+              ReposCreateOrUpdateFileContentsRequestBodyCommitter.fromJson(
+                  (example.argument('committer') as Map)
+                      .cast<String, dynamic>()),
           author: null,
         ),
       );
@@ -853,7 +914,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreatePagesDeployment answers 400 with its declared error body', () async {
+    test('reposCreatePagesDeployment answers 400 with its declared error body',
+        () async {
       final example = MethodExample('reposCreatePagesDeployment', '400');
       await example.expectError(
         400,
@@ -877,12 +939,14 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         buildType: null,
-        source: ReposCreatePagesSiteRequestBodySource.fromJson({'branch': 'main', 'path': '/docs'}),
+        source: ReposCreatePagesSiteRequestBodySource.fromJson(
+            {'branch': 'main', 'path': '/docs'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreatePagesSite answers 409 with its declared error body', () async {
+    test('reposCreatePagesSite answers 409 with its declared error body',
+        () async {
       final example = MethodExample('reposCreatePagesSite', '409');
       await example.expectError(
         409,
@@ -891,7 +955,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           buildType: null,
-          source: ReposCreatePagesSiteRequestBodySource.fromJson({'branch': 'main', 'path': '/docs'}),
+          source: ReposCreatePagesSiteRequestBodySource.fromJson(
+              {'branch': 'main', 'path': '/docs'}),
         ),
       );
     });
@@ -915,7 +980,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCreateRelease answers 404 with its declared error body', () async {
+    test('reposCreateRelease answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateRelease', '404');
       await example.expectError(
         404,
@@ -946,19 +1012,21 @@ void main() {
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         target: ReposCreateRepoRulesetRequestBodyTarget.fromJson('branch'),
         bypassActors: [
-          RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+          RepositoryRulesetBypassActor.fromJson(
+              {'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
         ],
         conditions: RepositoryRulesetConditions.fromJson(
-          (example.argument('conditions') as Map).cast<String, dynamic>()
-        ),
-        rules: (example.argument('rules') as List).map(
-          (element) => RepositoryRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+            (example.argument('conditions') as Map).cast<String, dynamic>()),
+        rules: (example.argument('rules') as List)
+            .map((element) => RepositoryRule.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreateRepoRuleset answers 404 with its declared error body', () async {
+    test('reposCreateRepoRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateRepoRuleset', '404');
       await example.expectError(
         404,
@@ -970,19 +1038,24 @@ void main() {
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           target: ReposCreateRepoRulesetRequestBodyTarget.fromJson('branch'),
           bypassActors: [
-            RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+            RepositoryRulesetBypassActor.fromJson({
+              'actor_id': 234,
+              'actor_type': 'Team',
+              'bypass_mode': 'always'
+            })
           ],
           conditions: RepositoryRulesetConditions.fromJson(
-            (example.argument('conditions') as Map).cast<String, dynamic>()
-          ),
-          rules: (example.argument('rules') as List).map(
-            (element) => RepositoryRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+              (example.argument('conditions') as Map).cast<String, dynamic>()),
+          rules: (example.argument('rules') as List)
+              .map((element) => RepositoryRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
-    test('reposCreateUsingTemplate refuses a body that breaks its schema', () async {
+    test('reposCreateUsingTemplate refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposCreateUsingTemplate(
           config,
@@ -1006,15 +1079,15 @@ void main() {
         repo: 'Hello-World',
         name: 'web',
         config_: ReposCreateWebhookRequestBodyConfig.fromJson(
-          (example.argument('config') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('config') as Map).cast<String, dynamic>()),
         events: ['push', 'pull_request'],
         active: true,
       );
       example.expectAnswer(actual);
     });
 
-    test('reposCreateWebhook answers 403 with its declared error body', () async {
+    test('reposCreateWebhook answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposCreateWebhook', '403');
       await example.expectError(
         403,
@@ -1024,46 +1097,54 @@ void main() {
           repo: 'Hello-World',
           name: 'web',
           config_: ReposCreateWebhookRequestBodyConfig.fromJson(
-            (example.argument('config') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('config') as Map).cast<String, dynamic>()),
           events: ['push', 'pull_request'],
           active: true,
         ),
       );
     });
 
-    test('reposCustomPropertiesForReposCreateOrUpdateRepositoryValues', () async {
-      final example = MethodExample('reposCustomPropertiesForReposCreateOrUpdateRepositoryValues');
-      await repos_methods.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+    test('reposCustomPropertiesForReposCreateOrUpdateRepositoryValues',
+        () async {
+      final example = MethodExample(
+          'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues');
+      await repos_methods
+          .reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        properties: (example.argument('properties') as List).map(
-          (element) => CustomPropertyValue.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        properties: (example.argument('properties') as List)
+            .map((element) => CustomPropertyValue.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
     test(
-      'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues answers 403 with its declared error body',
-      () async {
-        final example = MethodExample('reposCustomPropertiesForReposCreateOrUpdateRepositoryValues', '403');
-        await example.expectError(
-          403,
-          () => repos_methods.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
-            config,
-            owner: 'octocat',
-            repo: 'Hello-World',
-            properties: (example.argument('properties') as List).map(
-              (element) => CustomPropertyValue.fromJson((element as Map).cast<String, dynamic>())
-            ).toList(),
-          ),
-        );
-      });
+        'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'reposCustomPropertiesForReposCreateOrUpdateRepositoryValues', '403');
+      await example.expectError(
+        403,
+        () => repos_methods
+            .reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+          config,
+          owner: 'octocat',
+          repo: 'Hello-World',
+          properties: (example.argument('properties') as List)
+              .map((element) => CustomPropertyValue.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+        ),
+      );
+    });
 
     test('reposCustomPropertiesForReposGetRepositoryValues', () async {
-      final example = MethodExample('reposCustomPropertiesForReposGetRepositoryValues');
-      final actual = await repos_methods.reposCustomPropertiesForReposGetRepositoryValues(
+      final example =
+          MethodExample('reposCustomPropertiesForReposGetRepositoryValues');
+      final actual =
+          await repos_methods.reposCustomPropertiesForReposGetRepositoryValues(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1071,8 +1152,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposCustomPropertiesForReposGetRepositoryValues answers 403 with its declared error body', () async {
-      final example = MethodExample('reposCustomPropertiesForReposGetRepositoryValues', '403');
+    test(
+        'reposCustomPropertiesForReposGetRepositoryValues answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'reposCustomPropertiesForReposGetRepositoryValues', '403');
       await example.expectError(
         403,
         () => repos_methods.reposCustomPropertiesForReposGetRepositoryValues(
@@ -1084,24 +1168,33 @@ void main() {
     });
 
     test('reposDeclineInvitationForAuthenticatedUser', () async {
-      await repos_methods.reposDeclineInvitationForAuthenticatedUser(config, invitationId: 1);
+      await repos_methods.reposDeclineInvitationForAuthenticatedUser(config,
+          invitationId: 1);
     });
 
-    test('reposDeclineInvitationForAuthenticatedUser answers 403 with its declared error body', () async {
-      final example = MethodExample('reposDeclineInvitationForAuthenticatedUser', '403');
+    test(
+        'reposDeclineInvitationForAuthenticatedUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposDeclineInvitationForAuthenticatedUser', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposDeclineInvitationForAuthenticatedUser(config, invitationId: 1),
+        () => repos_methods.reposDeclineInvitationForAuthenticatedUser(config,
+            invitationId: 1),
       );
     });
 
     test('reposDelete', () async {
-      await repos_methods.reposDelete(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDelete(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposDelete answers 307 with its declared error body', () async {
       final example = MethodExample('reposDelete', '307');
-      await example.expectError(307, () => repos_methods.reposDelete(config, owner: 'octocat', repo: 'Hello-World'));
+      await example.expectError(
+          307,
+          () => repos_methods.reposDelete(config,
+              owner: 'octocat', repo: 'Hello-World'));
     });
 
     test('reposDeleteAccessRestrictions', () async {
@@ -1122,7 +1215,9 @@ void main() {
       );
     });
 
-    test('reposDeleteAdminBranchProtection answers 404 with its declared error body', () async {
+    test(
+        'reposDeleteAdminBranchProtection answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteAdminBranchProtection', '404');
       await example.expectError(
         404,
@@ -1145,22 +1240,27 @@ void main() {
     });
 
     test('reposDeleteAutolink', () async {
-      await repos_methods.reposDeleteAutolink(config, owner: 'octocat', repo: 'Hello-World', autolinkId: 1);
+      await repos_methods.reposDeleteAutolink(config,
+          owner: 'octocat', repo: 'Hello-World', autolinkId: 1);
     });
 
-    test('reposDeleteAutolink answers 404 with its declared error body', () async {
+    test('reposDeleteAutolink answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteAutolink', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteAutolink(config, owner: 'octocat', repo: 'Hello-World', autolinkId: 1),
+        () => repos_methods.reposDeleteAutolink(config,
+            owner: 'octocat', repo: 'Hello-World', autolinkId: 1),
       );
     });
 
     test('reposDeleteBranchProtection', () async {
-      await repos_methods.reposDeleteBranchProtection(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch');
+      await repos_methods.reposDeleteBranchProtection(config,
+          owner: 'octocat', repo: 'Hello-World', branch: 'branch');
     });
 
-    test('reposDeleteBranchProtection answers 403 with its declared error body', () async {
+    test('reposDeleteBranchProtection answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteBranchProtection', '403');
       await example.expectError(
         403,
@@ -1174,14 +1274,17 @@ void main() {
     });
 
     test('reposDeleteCommitComment', () async {
-      await repos_methods.reposDeleteCommitComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1);
+      await repos_methods.reposDeleteCommitComment(config,
+          owner: 'octocat', repo: 'Hello-World', commentId: 1);
     });
 
-    test('reposDeleteCommitComment answers 404 with its declared error body', () async {
+    test('reposDeleteCommitComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteCommitComment', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteCommitComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => repos_methods.reposDeleteCommitComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
@@ -1194,8 +1297,11 @@ void main() {
       );
     });
 
-    test('reposDeleteCommitSignatureProtection answers 404 with its declared error body', () async {
-      final example = MethodExample('reposDeleteCommitSignatureProtection', '404');
+    test(
+        'reposDeleteCommitSignatureProtection answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposDeleteCommitSignatureProtection', '404');
       await example.expectError(
         404,
         () => repos_methods.reposDeleteCommitSignatureProtection(
@@ -1208,18 +1314,22 @@ void main() {
     });
 
     test('reposDeleteDeployKey', () async {
-      await repos_methods.reposDeleteDeployKey(config, owner: 'octocat', repo: 'Hello-World', keyId: 1);
+      await repos_methods.reposDeleteDeployKey(config,
+          owner: 'octocat', repo: 'Hello-World', keyId: 1);
     });
 
     test('reposDeleteDeployment', () async {
-      await repos_methods.reposDeleteDeployment(config, owner: 'octocat', repo: 'Hello-World', deploymentId: 1);
+      await repos_methods.reposDeleteDeployment(config,
+          owner: 'octocat', repo: 'Hello-World', deploymentId: 1);
     });
 
-    test('reposDeleteDeployment answers 404 with its declared error body', () async {
+    test('reposDeleteDeployment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteDeployment', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteDeployment(config, owner: 'octocat', repo: 'Hello-World', deploymentId: 1),
+        () => repos_methods.reposDeleteDeployment(config,
+            owner: 'octocat', repo: 'Hello-World', deploymentId: 1),
       );
     });
 
@@ -1274,27 +1384,36 @@ void main() {
     });
 
     test('reposDeleteInvitation', () async {
-      await repos_methods.reposDeleteInvitation(config, owner: 'octocat', repo: 'Hello-World', invitationId: 1);
+      await repos_methods.reposDeleteInvitation(config,
+          owner: 'octocat', repo: 'Hello-World', invitationId: 1);
     });
 
     test('reposDeleteOrgRuleset', () async {
-      await repos_methods.reposDeleteOrgRuleset(config, org: 'org', rulesetId: 1);
+      await repos_methods.reposDeleteOrgRuleset(config,
+          org: 'org', rulesetId: 1);
     });
 
-    test('reposDeleteOrgRuleset answers 404 with its declared error body', () async {
+    test('reposDeleteOrgRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteOrgRuleset', '404');
-      await example.expectError(404, () => repos_methods.reposDeleteOrgRuleset(config, org: 'org', rulesetId: 1));
+      await example.expectError(
+          404,
+          () => repos_methods.reposDeleteOrgRuleset(config,
+              org: 'org', rulesetId: 1));
     });
 
     test('reposDeletePagesSite', () async {
-      await repos_methods.reposDeletePagesSite(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDeletePagesSite(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('reposDeletePagesSite answers 404 with its declared error body', () async {
+    test('reposDeletePagesSite answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeletePagesSite', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeletePagesSite(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposDeletePagesSite(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -1307,8 +1426,11 @@ void main() {
       );
     });
 
-    test('reposDeletePullRequestReviewProtection answers 404 with its declared error body', () async {
-      final example = MethodExample('reposDeletePullRequestReviewProtection', '404');
+    test(
+        'reposDeletePullRequestReviewProtection answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposDeletePullRequestReviewProtection', '404');
       await example.expectError(
         404,
         () => repos_methods.reposDeletePullRequestReviewProtection(
@@ -1321,55 +1443,68 @@ void main() {
     });
 
     test('reposDeleteRelease', () async {
-      await repos_methods.reposDeleteRelease(config, owner: 'octocat', repo: 'Hello-World', releaseId: 1);
+      await repos_methods.reposDeleteRelease(config,
+          owner: 'octocat', repo: 'Hello-World', releaseId: 1);
     });
 
-    test('reposDeleteRelease answers 404 with its declared error body', () async {
+    test('reposDeleteRelease answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteRelease', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteRelease(config, owner: 'octocat', repo: 'Hello-World', releaseId: 1),
+        () => repos_methods.reposDeleteRelease(config,
+            owner: 'octocat', repo: 'Hello-World', releaseId: 1),
       );
     });
 
     test('reposDeleteReleaseAsset', () async {
-      await repos_methods.reposDeleteReleaseAsset(config, owner: 'octocat', repo: 'Hello-World', assetId: 1);
+      await repos_methods.reposDeleteReleaseAsset(config,
+          owner: 'octocat', repo: 'Hello-World', assetId: 1);
     });
 
-    test('reposDeleteReleaseAsset answers 404 with its declared error body', () async {
+    test('reposDeleteReleaseAsset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteReleaseAsset', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteReleaseAsset(config, owner: 'octocat', repo: 'Hello-World', assetId: 1),
+        () => repos_methods.reposDeleteReleaseAsset(config,
+            owner: 'octocat', repo: 'Hello-World', assetId: 1),
       );
     });
 
     test('reposDeleteRepoRuleset', () async {
-      await repos_methods.reposDeleteRepoRuleset(config, owner: 'octocat', repo: 'Hello-World', rulesetId: 1);
+      await repos_methods.reposDeleteRepoRuleset(config,
+          owner: 'octocat', repo: 'Hello-World', rulesetId: 1);
     });
 
-    test('reposDeleteRepoRuleset answers 404 with its declared error body', () async {
+    test('reposDeleteRepoRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteRepoRuleset', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteRepoRuleset(config, owner: 'octocat', repo: 'Hello-World', rulesetId: 1),
+        () => repos_methods.reposDeleteRepoRuleset(config,
+            owner: 'octocat', repo: 'Hello-World', rulesetId: 1),
       );
     });
 
     test('reposDeleteWebhook', () async {
-      await repos_methods.reposDeleteWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1);
+      await repos_methods.reposDeleteWebhook(config,
+          owner: 'octocat', repo: 'Hello-World', hookId: 1);
     });
 
-    test('reposDeleteWebhook answers 404 with its declared error body', () async {
+    test('reposDeleteWebhook answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposDeleteWebhook', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposDeleteWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1),
+        () => repos_methods.reposDeleteWebhook(config,
+            owner: 'octocat', repo: 'Hello-World', hookId: 1),
       );
     });
 
     test('reposDisableAutomatedSecurityFixes', () async {
-      await repos_methods.reposDisableAutomatedSecurityFixes(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDisableAutomatedSecurityFixes(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposDisableDeploymentProtectionRule', () async {
@@ -1383,63 +1518,84 @@ void main() {
     });
 
     test('reposDisableImmutableReleases', () async {
-      await repos_methods.reposDisableImmutableReleases(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDisableImmutableReleases(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('reposDisableImmutableReleases answers 409 with its declared error body', () async {
+    test(
+        'reposDisableImmutableReleases answers 409 with its declared error body',
+        () async {
       final example = MethodExample('reposDisableImmutableReleases', '409');
       await example.expectError(
         409,
-        () => repos_methods.reposDisableImmutableReleases(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposDisableImmutableReleases(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposDisablePrivateVulnerabilityReporting', () async {
-      await repos_methods.reposDisablePrivateVulnerabilityReporting(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDisablePrivateVulnerabilityReporting(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('reposDisablePrivateVulnerabilityReporting answers 422 with its declared error body', () async {
-      final example = MethodExample('reposDisablePrivateVulnerabilityReporting', '422');
+    test(
+        'reposDisablePrivateVulnerabilityReporting answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposDisablePrivateVulnerabilityReporting', '422');
       await example.expectError(
         422,
-        () => repos_methods.reposDisablePrivateVulnerabilityReporting(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposDisablePrivateVulnerabilityReporting(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposDisableVulnerabilityAlerts', () async {
-      await repos_methods.reposDisableVulnerabilityAlerts(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposDisableVulnerabilityAlerts(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposEnableAutomatedSecurityFixes', () async {
-      await repos_methods.reposEnableAutomatedSecurityFixes(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposEnableAutomatedSecurityFixes(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposEnableImmutableReleases', () async {
-      await repos_methods.reposEnableImmutableReleases(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposEnableImmutableReleases(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('reposEnableImmutableReleases answers 409 with its declared error body', () async {
+    test(
+        'reposEnableImmutableReleases answers 409 with its declared error body',
+        () async {
       final example = MethodExample('reposEnableImmutableReleases', '409');
       await example.expectError(
         409,
-        () => repos_methods.reposEnableImmutableReleases(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposEnableImmutableReleases(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposEnablePrivateVulnerabilityReporting', () async {
-      await repos_methods.reposEnablePrivateVulnerabilityReporting(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposEnablePrivateVulnerabilityReporting(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
-    test('reposEnablePrivateVulnerabilityReporting answers 422 with its declared error body', () async {
-      final example = MethodExample('reposEnablePrivateVulnerabilityReporting', '422');
+    test(
+        'reposEnablePrivateVulnerabilityReporting answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposEnablePrivateVulnerabilityReporting', '422');
       await example.expectError(
         422,
-        () => repos_methods.reposEnablePrivateVulnerabilityReporting(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposEnablePrivateVulnerabilityReporting(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposEnableVulnerabilityAlerts', () async {
-      await repos_methods.reposEnableVulnerabilityAlerts(config, owner: 'octocat', repo: 'Hello-World');
+      await repos_methods.reposEnableVulnerabilityAlerts(config,
+          owner: 'octocat', repo: 'Hello-World');
     });
 
     test('reposGenerateReleaseNotes', () async {
@@ -1456,7 +1612,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGenerateReleaseNotes answers 404 with its declared error body', () async {
+    test('reposGenerateReleaseNotes answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGenerateReleaseNotes', '404');
       await example.expectError(
         404,
@@ -1474,27 +1631,35 @@ void main() {
 
     test('reposGet', () async {
       final example = MethodExample('reposGet');
-      final actual = await repos_methods.reposGet(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGet(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('reposGet answers 301 with its declared error body', () async {
       final example = MethodExample('reposGet', '301');
-      await example.expectError(301, () => repos_methods.reposGet(config, owner: 'octocat', repo: 'Hello-World'));
+      await example.expectError(
+          301,
+          () => repos_methods.reposGet(config,
+              owner: 'octocat', repo: 'Hello-World'));
     });
 
-    test('reposGetAccessRestrictions refuses a body that breaks its schema', () async {
+    test('reposGetAccessRestrictions refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        repos_methods.reposGetAccessRestrictions(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        repos_methods.reposGetAccessRestrictions(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposGetAccessRestrictions answers 404 with its declared error body', () async {
+    test('reposGetAccessRestrictions answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetAccessRestrictions', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetAccessRestrictions(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        () => repos_methods.reposGetAccessRestrictions(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
       );
     });
 
@@ -1543,7 +1708,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetAllStatusCheckContexts answers 404 with its declared error body', () async {
+    test(
+        'reposGetAllStatusCheckContexts answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetAllStatusCheckContexts', '404');
       await example.expectError(
         404,
@@ -1568,17 +1735,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetAllTopics answers 404 with its declared error body', () async {
+    test('reposGetAllTopics answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetAllTopics', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetAllTopics(config, owner: 'octocat', repo: 'Hello-World', page: 1, perPage: 30),
+        () => repos_methods.reposGetAllTopics(config,
+            owner: 'octocat', repo: 'Hello-World', page: 1, perPage: 30),
       );
     });
 
     test('reposGetAppsWithAccessToProtectedBranch', () async {
       final example = MethodExample('reposGetAppsWithAccessToProtectedBranch');
-      final actual = await repos_methods.reposGetAppsWithAccessToProtectedBranch(
+      final actual =
+          await repos_methods.reposGetAppsWithAccessToProtectedBranch(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -1587,8 +1757,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetAppsWithAccessToProtectedBranch answers 404 with its declared error body', () async {
-      final example = MethodExample('reposGetAppsWithAccessToProtectedBranch', '404');
+    test(
+        'reposGetAppsWithAccessToProtectedBranch answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposGetAppsWithAccessToProtectedBranch', '404');
       await example.expectError(
         404,
         () => repos_methods.reposGetAppsWithAccessToProtectedBranch(
@@ -1602,7 +1775,8 @@ void main() {
 
     test('reposGetAutolink', () async {
       final example = MethodExample('reposGetAutolink');
-      final actual = await repos_methods.reposGetAutolink(config, owner: 'octocat', repo: 'Hello-World', autolinkId: 1);
+      final actual = await repos_methods.reposGetAutolink(config,
+          owner: 'octocat', repo: 'Hello-World', autolinkId: 1);
       example.expectAnswer(actual);
     });
 
@@ -1610,7 +1784,8 @@ void main() {
       final example = MethodExample('reposGetAutolink', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetAutolink(config, owner: 'octocat', repo: 'Hello-World', autolinkId: 1),
+        () => repos_methods.reposGetAutolink(config,
+            owner: 'octocat', repo: 'Hello-World', autolinkId: 1),
       );
     });
 
@@ -1629,22 +1804,27 @@ void main() {
       final example = MethodExample('reposGetBranch', '301');
       await example.expectError(
         301,
-        () => repos_methods.reposGetBranch(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        () => repos_methods.reposGetBranch(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
       );
     });
 
-    test('reposGetBranchProtection refuses a body that breaks its schema', () async {
+    test('reposGetBranchProtection refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        repos_methods.reposGetBranchProtection(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        repos_methods.reposGetBranchProtection(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposGetBranchProtection answers 404 with its declared error body', () async {
+    test('reposGetBranchProtection answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetBranchProtection', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetBranchProtection(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        () => repos_methods.reposGetBranchProtection(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
       );
     });
 
@@ -1687,11 +1867,14 @@ void main() {
 
     test('reposGetCodeFrequencyStats', () async {
       final example = MethodExample('reposGetCodeFrequencyStats');
-      final actual = await repos_methods.reposGetCodeFrequencyStats(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetCodeFrequencyStats(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetCollaboratorPermissionLevel refuses a body that breaks its schema', () async {
+    test(
+        'reposGetCollaboratorPermissionLevel refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposGetCollaboratorPermissionLevel(
           config,
@@ -1703,8 +1886,11 @@ void main() {
       );
     });
 
-    test('reposGetCollaboratorPermissionLevel answers 404 with its declared error body', () async {
-      final example = MethodExample('reposGetCollaboratorPermissionLevel', '404');
+    test(
+        'reposGetCollaboratorPermissionLevel answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposGetCollaboratorPermissionLevel', '404');
       await example.expectError(
         404,
         () => repos_methods.reposGetCollaboratorPermissionLevel(
@@ -1729,7 +1915,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetCombinedStatusForRef answers 404 with its declared error body', () async {
+    test(
+        'reposGetCombinedStatusForRef answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetCombinedStatusForRef', '404');
       await example.expectError(
         404,
@@ -1746,7 +1934,12 @@ void main() {
 
     test('reposGetCommit refuses a body that breaks its schema', () async {
       await expectLater(
-        repos_methods.reposGetCommit(config, owner: 'octocat', repo: 'Hello-World', ref: 'ref', page: 1, perPage: 30),
+        repos_methods.reposGetCommit(config,
+            owner: 'octocat',
+            repo: 'Hello-World',
+            ref: 'ref',
+            page: 1,
+            perPage: 30),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -1768,7 +1961,8 @@ void main() {
 
     test('reposGetCommitActivityStats', () async {
       final example = MethodExample('reposGetCommitActivityStats');
-      final actual = await repos_methods.reposGetCommitActivityStats(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetCommitActivityStats(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -1783,11 +1977,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetCommitComment answers 404 with its declared error body', () async {
+    test('reposGetCommitComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetCommitComment', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetCommitComment(config, owner: 'octocat', repo: 'Hello-World', commentId: 1),
+        () => repos_methods.reposGetCommitComment(config,
+            owner: 'octocat', repo: 'Hello-World', commentId: 1),
       );
     });
 
@@ -1802,7 +1998,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetCommitSignatureProtection answers 404 with its declared error body', () async {
+    test(
+        'reposGetCommitSignatureProtection answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetCommitSignatureProtection', '404');
       await example.expectError(
         404,
@@ -1817,7 +2015,8 @@ void main() {
 
     test('reposGetCommunityProfileMetrics', () async {
       final example = MethodExample('reposGetCommunityProfileMetrics');
-      final actual = await repos_methods.reposGetCommunityProfileMetrics(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetCommunityProfileMetrics(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -1837,13 +2036,15 @@ void main() {
       final example = MethodExample('reposGetContent', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposGetContent(config, owner: 'octocat', repo: 'Hello-World', path: 'path', ref: 'ref'),
+        () => repos_methods.reposGetContent(config,
+            owner: 'octocat', repo: 'Hello-World', path: 'path', ref: 'ref'),
       );
     });
 
     test('reposGetContributorsStats', () async {
       final example = MethodExample('reposGetContributorsStats');
-      final actual = await repos_methods.reposGetContributorsStats(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetContributorsStats(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -1861,15 +2062,18 @@ void main() {
 
     test('reposGetDeployKey', () async {
       final example = MethodExample('reposGetDeployKey');
-      final actual = await repos_methods.reposGetDeployKey(config, owner: 'octocat', repo: 'Hello-World', keyId: 1);
+      final actual = await repos_methods.reposGetDeployKey(config,
+          owner: 'octocat', repo: 'Hello-World', keyId: 1);
       example.expectAnswer(actual);
     });
 
-    test('reposGetDeployKey answers 404 with its declared error body', () async {
+    test('reposGetDeployKey answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetDeployKey', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetDeployKey(config, owner: 'octocat', repo: 'Hello-World', keyId: 1),
+        () => repos_methods.reposGetDeployKey(config,
+            owner: 'octocat', repo: 'Hello-World', keyId: 1),
       );
     });
 
@@ -1884,11 +2088,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetDeployment answers 404 with its declared error body', () async {
+    test('reposGetDeployment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetDeployment', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetDeployment(config, owner: 'octocat', repo: 'Hello-World', deploymentId: 1),
+        () => repos_methods.reposGetDeployment(config,
+            owner: 'octocat', repo: 'Hello-World', deploymentId: 1),
       );
     });
 
@@ -1916,7 +2122,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetDeploymentStatus answers 404 with its declared error body', () async {
+    test('reposGetDeploymentStatus answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetDeploymentStatus', '404');
       await example.expectError(
         404,
@@ -1943,47 +2150,59 @@ void main() {
 
     test('reposGetHashAlgorithm', () async {
       final example = MethodExample('reposGetHashAlgorithm');
-      final actual = await repos_methods.reposGetHashAlgorithm(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetHashAlgorithm(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetHashAlgorithm answers 403 with its declared error body', () async {
+    test('reposGetHashAlgorithm answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposGetHashAlgorithm', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposGetHashAlgorithm(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetHashAlgorithm(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposGetLatestPagesBuild', () async {
       final example = MethodExample('reposGetLatestPagesBuild');
-      final actual = await repos_methods.reposGetLatestPagesBuild(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetLatestPagesBuild(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('reposGetLatestRelease', () async {
       final example = MethodExample('reposGetLatestRelease');
-      final actual = await repos_methods.reposGetLatestRelease(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetLatestRelease(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetLatestRelease answers 404 with its declared error body', () async {
+    test('reposGetLatestRelease answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetLatestRelease', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetLatestRelease(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetLatestRelease(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposGetOrgRuleset', () async {
       final example = MethodExample('reposGetOrgRuleset');
-      final actual = await repos_methods.reposGetOrgRuleset(config, org: 'org', rulesetId: 1);
+      final actual = await repos_methods.reposGetOrgRuleset(config,
+          org: 'org', rulesetId: 1);
       example.expectAnswer(actual);
     });
 
-    test('reposGetOrgRuleset answers 404 with its declared error body', () async {
+    test('reposGetOrgRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetOrgRuleset', '404');
-      await example.expectError(404, () => repos_methods.reposGetOrgRuleset(config, org: 'org', rulesetId: 1));
+      await example.expectError(
+          404,
+          () => repos_methods.reposGetOrgRuleset(config,
+              org: 'org', rulesetId: 1));
     });
 
     test('reposGetOrgRulesets', () async {
@@ -1998,11 +2217,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetOrgRulesets answers 404 with its declared error body', () async {
+    test('reposGetOrgRulesets answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetOrgRulesets', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetOrgRulesets(config, org: 'org', perPage: 30, page: 1, targets: 'branch,tag,push'),
+        () => repos_methods.reposGetOrgRulesets(config,
+            org: 'org', perPage: 30, page: 1, targets: 'branch,tag,push'),
       );
     });
 
@@ -2017,11 +2238,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetOrgRuleSuite answers 404 with its declared error body', () async {
+    test('reposGetOrgRuleSuite answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetOrgRuleSuite', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetOrgRuleSuite(config, org: 'org', ruleSuiteId: 1, includeMetadata: false),
+        () => repos_methods.reposGetOrgRuleSuite(config,
+            org: 'org', ruleSuiteId: 1, includeMetadata: false),
       );
     });
 
@@ -2042,7 +2265,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetOrgRuleSuites answers 404 with its declared error body', () async {
+    test('reposGetOrgRuleSuites answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetOrgRuleSuites', '404');
       await example.expectError(
         404,
@@ -2063,18 +2287,23 @@ void main() {
 
     test('reposGetPages', () async {
       final example = MethodExample('reposGetPages');
-      final actual = await repos_methods.reposGetPages(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetPages(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('reposGetPages answers 404 with its declared error body', () async {
       final example = MethodExample('reposGetPages', '404');
-      await example.expectError(404, () => repos_methods.reposGetPages(config, owner: 'octocat', repo: 'Hello-World'));
+      await example.expectError(
+          404,
+          () => repos_methods.reposGetPages(config,
+              owner: 'octocat', repo: 'Hello-World'));
     });
 
     test('reposGetPagesBuild', () async {
       final example = MethodExample('reposGetPagesBuild');
-      final actual = await repos_methods.reposGetPagesBuild(config, owner: 'octocat', repo: 'Hello-World', buildId: 1);
+      final actual = await repos_methods.reposGetPagesBuild(config,
+          owner: 'octocat', repo: 'Hello-World', buildId: 1);
       example.expectAnswer(actual);
     });
 
@@ -2084,12 +2313,14 @@ void main() {
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
+        pagesDeploymentId:
+            ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposGetPagesDeployment answers 404 with its declared error body', () async {
+    test('reposGetPagesDeployment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetPagesDeployment', '404');
       await example.expectError(
         404,
@@ -2097,40 +2328,49 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
+          pagesDeploymentId:
+              ReposGetPagesDeploymentPagesDeploymentId.fromJson(30),
         ),
       );
     });
 
     test('reposGetPagesHealthCheck', () async {
       final example = MethodExample('reposGetPagesHealthCheck');
-      final actual = await repos_methods.reposGetPagesHealthCheck(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetPagesHealthCheck(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetPagesHealthCheck answers 404 with its declared error body', () async {
+    test('reposGetPagesHealthCheck answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetPagesHealthCheck', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetPagesHealthCheck(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetPagesHealthCheck(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposGetParticipationStats', () async {
       final example = MethodExample('reposGetParticipationStats');
-      final actual = await repos_methods.reposGetParticipationStats(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetParticipationStats(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetParticipationStats answers 404 with its declared error body', () async {
+    test('reposGetParticipationStats answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetParticipationStats', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetParticipationStats(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetParticipationStats(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
-    test('reposGetPullRequestReviewProtection refuses a body that breaks its schema', () async {
+    test(
+        'reposGetPullRequestReviewProtection refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposGetPullRequestReviewProtection(
           config,
@@ -2144,13 +2384,15 @@ void main() {
 
     test('reposGetPunchCardStats', () async {
       final example = MethodExample('reposGetPunchCardStats');
-      final actual = await repos_methods.reposGetPunchCardStats(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetPunchCardStats(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
     test('reposGetReadme', () async {
       final example = MethodExample('reposGetReadme');
-      final actual = await repos_methods.reposGetReadme(config, owner: 'octocat', repo: 'Hello-World', ref: 'ref');
+      final actual = await repos_methods.reposGetReadme(config,
+          owner: 'octocat', repo: 'Hello-World', ref: 'ref');
       example.expectAnswer(actual);
     });
 
@@ -2158,7 +2400,8 @@ void main() {
       final example = MethodExample('reposGetReadme', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetReadme(config, owner: 'octocat', repo: 'Hello-World', ref: 'ref'),
+        () => repos_methods.reposGetReadme(config,
+            owner: 'octocat', repo: 'Hello-World', ref: 'ref'),
       );
     });
 
@@ -2174,7 +2417,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetReadmeInDirectory answers 404 with its declared error body', () async {
+    test('reposGetReadmeInDirectory answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetReadmeInDirectory', '404');
       await example.expectError(
         404,
@@ -2190,7 +2434,8 @@ void main() {
 
     test('reposGetRelease', () async {
       final example = MethodExample('reposGetRelease');
-      final actual = await repos_methods.reposGetRelease(config, owner: 'octocat', repo: 'Hello-World', releaseId: 1);
+      final actual = await repos_methods.reposGetRelease(config,
+          owner: 'octocat', repo: 'Hello-World', releaseId: 1);
       example.expectAnswer(actual);
     });
 
@@ -2205,11 +2450,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetReleaseAsset answers 404 with its declared error body', () async {
+    test('reposGetReleaseAsset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetReleaseAsset', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetReleaseAsset(config, owner: 'octocat', repo: 'Hello-World', assetId: 1),
+        () => repos_methods.reposGetReleaseAsset(config,
+            owner: 'octocat', repo: 'Hello-World', assetId: 1),
       );
     });
 
@@ -2224,11 +2471,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetReleaseByTag answers 404 with its declared error body', () async {
+    test('reposGetReleaseByTag answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetReleaseByTag', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetReleaseByTag(config, owner: 'octocat', repo: 'Hello-World', tag: 'tag'),
+        () => repos_methods.reposGetReleaseByTag(config,
+            owner: 'octocat', repo: 'Hello-World', tag: 'tag'),
       );
     });
 
@@ -2244,7 +2493,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRuleset answers 404 with its declared error body', () async {
+    test('reposGetRepoRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRuleset', '404');
       await example.expectError(
         404,
@@ -2271,7 +2521,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRulesetHistory answers 404 with its declared error body', () async {
+    test('reposGetRepoRulesetHistory answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRulesetHistory', '404');
       await example.expectError(
         404,
@@ -2300,7 +2551,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRulesets answers 404 with its declared error body', () async {
+    test('reposGetRepoRulesets answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRulesets', '404');
       await example.expectError(
         404,
@@ -2328,7 +2580,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRulesetVersion answers 404 with its declared error body', () async {
+    test('reposGetRepoRulesetVersion answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRulesetVersion', '404');
       await example.expectError(
         404,
@@ -2354,7 +2607,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRuleSuite answers 404 with its declared error body', () async {
+    test('reposGetRepoRuleSuite answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRuleSuite', '404');
       await example.expectError(
         404,
@@ -2385,7 +2639,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetRepoRuleSuites answers 404 with its declared error body', () async {
+    test('reposGetRepoRuleSuites answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetRepoRuleSuites', '404');
       await example.expectError(
         404,
@@ -2404,14 +2659,18 @@ void main() {
       );
     });
 
-    test('reposGetStatusChecksProtection refuses a body that breaks its schema', () async {
+    test('reposGetStatusChecksProtection refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        repos_methods.reposGetStatusChecksProtection(config, owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
+        repos_methods.reposGetStatusChecksProtection(config,
+            owner: 'octocat', repo: 'Hello-World', branch: 'branch'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposGetStatusChecksProtection answers 404 with its declared error body', () async {
+    test(
+        'reposGetStatusChecksProtection answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposGetStatusChecksProtection', '404');
       await example.expectError(
         404,
@@ -2424,7 +2683,9 @@ void main() {
       );
     });
 
-    test('reposGetTeamsWithAccessToProtectedBranch refuses a body that breaks its schema', () async {
+    test(
+        'reposGetTeamsWithAccessToProtectedBranch refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposGetTeamsWithAccessToProtectedBranch(
           config,
@@ -2436,8 +2697,11 @@ void main() {
       );
     });
 
-    test('reposGetTeamsWithAccessToProtectedBranch answers 404 with its declared error body', () async {
-      final example = MethodExample('reposGetTeamsWithAccessToProtectedBranch', '404');
+    test(
+        'reposGetTeamsWithAccessToProtectedBranch answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposGetTeamsWithAccessToProtectedBranch', '404');
       await example.expectError(
         404,
         () => repos_methods.reposGetTeamsWithAccessToProtectedBranch(
@@ -2451,7 +2715,8 @@ void main() {
 
     test('reposGetTopPaths', () async {
       final example = MethodExample('reposGetTopPaths');
-      final actual = await repos_methods.reposGetTopPaths(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetTopPaths(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -2459,27 +2724,32 @@ void main() {
       final example = MethodExample('reposGetTopPaths', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposGetTopPaths(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetTopPaths(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposGetTopReferrers', () async {
       final example = MethodExample('reposGetTopReferrers');
-      final actual = await repos_methods.reposGetTopReferrers(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposGetTopReferrers(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposGetTopReferrers answers 403 with its declared error body', () async {
+    test('reposGetTopReferrers answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposGetTopReferrers', '403');
       await example.expectError(
         403,
-        () => repos_methods.reposGetTopReferrers(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposGetTopReferrers(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposGetUsersWithAccessToProtectedBranch', () async {
       final example = MethodExample('reposGetUsersWithAccessToProtectedBranch');
-      final actual = await repos_methods.reposGetUsersWithAccessToProtectedBranch(
+      final actual =
+          await repos_methods.reposGetUsersWithAccessToProtectedBranch(
         config,
         owner: 'octocat',
         repo: 'Hello-World',
@@ -2488,8 +2758,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetUsersWithAccessToProtectedBranch answers 404 with its declared error body', () async {
-      final example = MethodExample('reposGetUsersWithAccessToProtectedBranch', '404');
+    test(
+        'reposGetUsersWithAccessToProtectedBranch answers 404 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposGetUsersWithAccessToProtectedBranch', '404');
       await example.expectError(
         404,
         () => repos_methods.reposGetUsersWithAccessToProtectedBranch(
@@ -2527,7 +2800,8 @@ void main() {
 
     test('reposGetWebhook', () async {
       final example = MethodExample('reposGetWebhook');
-      final actual = await repos_methods.reposGetWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1);
+      final actual = await repos_methods.reposGetWebhook(config,
+          owner: 'octocat', repo: 'Hello-World', hookId: 1);
       example.expectAnswer(actual);
     });
 
@@ -2535,7 +2809,8 @@ void main() {
       final example = MethodExample('reposGetWebhook', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposGetWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1),
+        () => repos_methods.reposGetWebhook(config,
+            owner: 'octocat', repo: 'Hello-World', hookId: 1),
       );
     });
 
@@ -2562,7 +2837,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposGetWebhookDelivery answers 400 with its declared error body', () async {
+    test('reposGetWebhookDelivery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('reposGetWebhookDelivery', '400');
       await example.expectError(
         400,
@@ -2582,7 +2858,8 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           perPage: 30,
           before: 'before',
           after: 'after',
@@ -2595,7 +2872,8 @@ void main() {
       );
     });
 
-    test('reposListActivities answers 422 with its declared error body', () async {
+    test('reposListActivities answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposListActivities', '422');
       await example.expectError(
         422,
@@ -2603,7 +2881,8 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           perPage: 30,
           before: 'before',
           after: 'after',
@@ -2632,7 +2911,8 @@ void main() {
 
     test('reposListAutolinks', () async {
       final example = MethodExample('reposListAutolinks');
-      final actual = await repos_methods.reposListAutolinks(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposListAutolinks(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -2650,7 +2930,8 @@ void main() {
       );
     });
 
-    test('reposListBranches answers 404 with its declared error body', () async {
+    test('reposListBranches answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListBranches', '404');
       await example.expectError(
         404,
@@ -2676,7 +2957,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListBranchesForHeadCommit answers 409 with its declared error body', () async {
+    test(
+        'reposListBranchesForHeadCommit answers 409 with its declared error body',
+        () async {
       final example = MethodExample('reposListBranchesForHeadCommit', '409');
       await example.expectError(
         409,
@@ -2703,7 +2986,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListCollaborators answers 404 with its declared error body', () async {
+    test('reposListCollaborators answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListCollaborators', '404');
       await example.expectError(
         404,
@@ -2795,7 +3079,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListCommitStatusesForRef answers 301 with its declared error body', () async {
+    test(
+        'reposListCommitStatusesForRef answers 301 with its declared error body',
+        () async {
       final example = MethodExample('reposListCommitStatusesForRef', '301');
       await example.expectError(
         301,
@@ -2823,7 +3109,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListContributors answers 403 with its declared error body', () async {
+    test('reposListContributors answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposListContributors', '403');
       await example.expectError(
         403,
@@ -2839,8 +3126,10 @@ void main() {
     });
 
     test('reposListCustomDeploymentRuleIntegrations', () async {
-      final example = MethodExample('reposListCustomDeploymentRuleIntegrations');
-      final actual = await repos_methods.reposListCustomDeploymentRuleIntegrations(
+      final example =
+          MethodExample('reposListCustomDeploymentRuleIntegrations');
+      final actual =
+          await repos_methods.reposListCustomDeploymentRuleIntegrations(
         config,
         environmentName: 'Example Name',
         repo: 'Hello-World',
@@ -2905,7 +3194,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListDeploymentStatuses answers 404 with its declared error body', () async {
+    test('reposListDeploymentStatuses answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListDeploymentStatuses', '404');
       await example.expectError(
         404,
@@ -2937,7 +3227,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListForAuthenticatedUser answers 401 with its declared error body', () async {
+    test(
+        'reposListForAuthenticatedUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reposListForAuthenticatedUser', '401');
       await example.expectError(
         401,
@@ -3026,35 +3318,45 @@ void main() {
 
     test('reposListInvitationsForAuthenticatedUser', () async {
       final example = MethodExample('reposListInvitationsForAuthenticatedUser');
-      final actual = await repos_methods.reposListInvitationsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final actual =
+          await repos_methods.reposListInvitationsForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('reposListInvitationsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('reposListInvitationsForAuthenticatedUser', '401');
+    test(
+        'reposListInvitationsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposListInvitationsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => repos_methods.reposListInvitationsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => repos_methods.reposListInvitationsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('reposListIssueTypes', () async {
       final example = MethodExample('reposListIssueTypes');
-      final actual = await repos_methods.reposListIssueTypes(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposListIssueTypes(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('reposListIssueTypes answers 404 with its declared error body', () async {
+    test('reposListIssueTypes answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListIssueTypes', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposListIssueTypes(config, owner: 'octocat', repo: 'Hello-World'),
+        () => repos_methods.reposListIssueTypes(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('reposListLanguages', () async {
       final example = MethodExample('reposListLanguages');
-      final actual = await repos_methods.reposListLanguages(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposListLanguages(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -3078,10 +3380,13 @@ void main() {
 
     test('reposListPublic answers 422 with its declared error body', () async {
       final example = MethodExample('reposListPublic', '422');
-      await example.expectError(422, () => repos_methods.reposListPublic(config, since: 1));
+      await example.expectError(
+          422, () => repos_methods.reposListPublic(config, since: 1));
     });
 
-    test('reposListPullRequestsAssociatedWithCommit refuses a body that breaks its schema', () async {
+    test(
+        'reposListPullRequestsAssociatedWithCommit refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposListPullRequestsAssociatedWithCommit(
           config,
@@ -3095,8 +3400,11 @@ void main() {
       );
     });
 
-    test('reposListPullRequestsAssociatedWithCommit answers 409 with its declared error body', () async {
-      final example = MethodExample('reposListPullRequestsAssociatedWithCommit', '409');
+    test(
+        'reposListPullRequestsAssociatedWithCommit answers 409 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposListPullRequestsAssociatedWithCommit', '409');
       await example.expectError(
         409,
         () => repos_methods.reposListPullRequestsAssociatedWithCommit(
@@ -3135,11 +3443,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListReleases answers 404 with its declared error body', () async {
+    test('reposListReleases answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListReleases', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposListReleases(config, owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
+        () => repos_methods.reposListReleases(config,
+            owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
       );
     });
 
@@ -3157,7 +3467,8 @@ void main() {
 
     test('reposListTeams refuses a body that breaks its schema', () async {
       await expectLater(
-        repos_methods.reposListTeams(config, owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
+        repos_methods.reposListTeams(config,
+            owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
@@ -3166,7 +3477,8 @@ void main() {
       final example = MethodExample('reposListTeams', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposListTeams(config, owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
+        () => repos_methods.reposListTeams(config,
+            owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
       );
     });
 
@@ -3184,7 +3496,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListWebhookDeliveries answers 400 with its declared error body', () async {
+    test('reposListWebhookDeliveries answers 400 with its declared error body',
+        () async {
       final example = MethodExample('reposListWebhookDeliveries', '400');
       await example.expectError(
         400,
@@ -3212,11 +3525,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposListWebhooks answers 404 with its declared error body', () async {
+    test('reposListWebhooks answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposListWebhooks', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposListWebhooks(config, owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
+        () => repos_methods.reposListWebhooks(config,
+            owner: 'octocat', repo: 'Hello-World', perPage: 30, page: 1),
       );
     });
 
@@ -3261,14 +3576,16 @@ void main() {
     });
 
     test('reposPingWebhook', () async {
-      await repos_methods.reposPingWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1);
+      await repos_methods.reposPingWebhook(config,
+          owner: 'octocat', repo: 'Hello-World', hookId: 1);
     });
 
     test('reposPingWebhook answers 404 with its declared error body', () async {
       final example = MethodExample('reposPingWebhook', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposPingWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1),
+        () => repos_methods.reposPingWebhook(config,
+            owner: 'octocat', repo: 'Hello-World', hookId: 1),
       );
     });
 
@@ -3284,7 +3601,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposRedeliverWebhookDelivery answers 400 with its declared error body', () async {
+    test(
+        'reposRedeliverWebhookDelivery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('reposRedeliverWebhookDelivery', '400');
       await example.expectError(
         400,
@@ -3310,7 +3629,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposRemoveAppAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposRemoveAppAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposRemoveAppAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3333,7 +3654,8 @@ void main() {
       );
     });
 
-    test('reposRemoveCollaborator answers 403 with its declared error body', () async {
+    test('reposRemoveCollaborator answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposRemoveCollaborator', '403');
       await example.expectError(
         403,
@@ -3353,12 +3675,16 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         branch: 'branch',
-        body: ReposRemoveStatusCheckContextsBody.fromJson({'contexts': ['continuous-integration/jenkins']}),
+        body: ReposRemoveStatusCheckContextsBody.fromJson({
+          'contexts': ['continuous-integration/jenkins']
+        }),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposRemoveStatusCheckContexts answers 404 with its declared error body', () async {
+    test(
+        'reposRemoveStatusCheckContexts answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposRemoveStatusCheckContexts', '404');
       await example.expectError(
         404,
@@ -3367,7 +3693,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposRemoveStatusCheckContextsBody.fromJson({'contexts': ['continuous-integration/jenkins']}),
+          body: ReposRemoveStatusCheckContextsBody.fromJson({
+            'contexts': ['continuous-integration/jenkins']
+          }),
         ),
       );
     });
@@ -3381,20 +3709,26 @@ void main() {
       );
     });
 
-    test('reposRemoveTeamAccessRestrictions refuses a body that breaks its schema', () async {
+    test(
+        'reposRemoveTeamAccessRestrictions refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposRemoveTeamAccessRestrictions(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposRemoveTeamAccessRestrictionsBody.fromJson({'teams': ['octocats']}),
+          body: ReposRemoveTeamAccessRestrictionsBody.fromJson({
+            'teams': ['octocats']
+          }),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposRemoveTeamAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposRemoveTeamAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposRemoveTeamAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3403,7 +3737,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposRemoveTeamAccessRestrictionsBody.fromJson({'teams': ['octocats']}),
+          body: ReposRemoveTeamAccessRestrictionsBody.fromJson({
+            'teams': ['octocats']
+          }),
         ),
       );
     });
@@ -3420,7 +3756,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposRemoveUserAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposRemoveUserAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposRemoveUserAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3447,7 +3785,8 @@ void main() {
       );
     });
 
-    test('reposRenameBranch answers 403 with its declared error body', () async {
+    test('reposRenameBranch answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposRenameBranch', '403');
       await example.expectError(
         403,
@@ -3472,7 +3811,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposReplaceAllTopics answers 404 with its declared error body', () async {
+    test('reposReplaceAllTopics answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposReplaceAllTopics', '404');
       await example.expectError(
         404,
@@ -3487,7 +3827,8 @@ void main() {
 
     test('reposRequestPagesBuild', () async {
       final example = MethodExample('reposRequestPagesBuild');
-      final actual = await repos_methods.reposRequestPagesBuild(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await repos_methods.reposRequestPagesBuild(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
@@ -3514,7 +3855,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposSetAppAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposSetAppAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposSetAppAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3535,12 +3878,15 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         branch: 'branch',
-        body: ReposSetStatusCheckContextsBody.fromJson({'contexts': ['continuous-integration/travis-ci']}),
+        body: ReposSetStatusCheckContextsBody.fromJson({
+          'contexts': ['continuous-integration/travis-ci']
+        }),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposSetStatusCheckContexts answers 404 with its declared error body', () async {
+    test('reposSetStatusCheckContexts answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposSetStatusCheckContexts', '404');
       await example.expectError(
         404,
@@ -3549,25 +3895,32 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposSetStatusCheckContextsBody.fromJson({'contexts': ['continuous-integration/travis-ci']}),
+          body: ReposSetStatusCheckContextsBody.fromJson({
+            'contexts': ['continuous-integration/travis-ci']
+          }),
         ),
       );
     });
 
-    test('reposSetTeamAccessRestrictions refuses a body that breaks its schema', () async {
+    test('reposSetTeamAccessRestrictions refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposSetTeamAccessRestrictions(
           config,
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposSetTeamAccessRestrictionsBody.fromJson({'teams': ['justice-league']}),
+          body: ReposSetTeamAccessRestrictionsBody.fromJson({
+            'teams': ['justice-league']
+          }),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposSetTeamAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposSetTeamAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposSetTeamAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3576,7 +3929,9 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          body: ReposSetTeamAccessRestrictionsBody.fromJson({'teams': ['justice-league']}),
+          body: ReposSetTeamAccessRestrictionsBody.fromJson({
+            'teams': ['justice-league']
+          }),
         ),
       );
     });
@@ -3593,7 +3948,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposSetUserAccessRestrictions answers 422 with its declared error body', () async {
+    test(
+        'reposSetUserAccessRestrictions answers 422 with its declared error body',
+        () async {
       final example = MethodExample('reposSetUserAccessRestrictions', '422');
       await example.expectError(
         422,
@@ -3608,14 +3965,17 @@ void main() {
     });
 
     test('reposTestPushWebhook', () async {
-      await repos_methods.reposTestPushWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1);
+      await repos_methods.reposTestPushWebhook(config,
+          owner: 'octocat', repo: 'Hello-World', hookId: 1);
     });
 
-    test('reposTestPushWebhook answers 404 with its declared error body', () async {
+    test('reposTestPushWebhook answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposTestPushWebhook', '404');
       await example.expectError(
         404,
-        () => repos_methods.reposTestPushWebhook(config, owner: 'octocat', repo: 'Hello-World', hookId: 1),
+        () => repos_methods.reposTestPushWebhook(config,
+            owner: 'octocat', repo: 'Hello-World', hookId: 1),
       );
     });
 
@@ -3627,7 +3987,9 @@ void main() {
         repo: 'Hello-World',
         newOwner: 'github',
         newName: 'octorepo',
-        teamIds: (example.argument('teamIds') as List).map((element) => (element as num).toInt()).toList(),
+        teamIds: (example.argument('teamIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -3716,16 +4078,20 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         branch: 'branch',
-        requiredStatusChecks: ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks.fromJson(
-          (example.argument('requiredStatusChecks') as Map).cast<String, dynamic>()
-        ),
+        requiredStatusChecks:
+            ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks.fromJson(
+                (example.argument('requiredStatusChecks') as Map)
+                    .cast<String, dynamic>()),
         enforceAdmins: true,
-        requiredPullRequestReviews: ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews.fromJson(
-          (example.argument('requiredPullRequestReviews') as Map).cast<String, dynamic>()
-        ),
-        restrictions: ReposUpdateBranchProtectionRequestBodyRestrictions.fromJson(
-          (example.argument('restrictions') as Map).cast<String, dynamic>()
-        ),
+        requiredPullRequestReviews:
+            ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews
+                .fromJson(
+                    (example.argument('requiredPullRequestReviews') as Map)
+                        .cast<String, dynamic>()),
+        restrictions:
+            ReposUpdateBranchProtectionRequestBodyRestrictions.fromJson(
+                (example.argument('restrictions') as Map)
+                    .cast<String, dynamic>()),
         requiredLinearHistory: true,
         allowForcePushes: true,
         allowDeletions: true,
@@ -3737,7 +4103,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateBranchProtection answers 403 with its declared error body', () async {
+    test('reposUpdateBranchProtection answers 403 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateBranchProtection', '403');
       await example.expectError(
         403,
@@ -3746,16 +4113,20 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          requiredStatusChecks: ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks.fromJson(
-            (example.argument('requiredStatusChecks') as Map).cast<String, dynamic>()
-          ),
+          requiredStatusChecks:
+              ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks
+                  .fromJson((example.argument('requiredStatusChecks') as Map)
+                      .cast<String, dynamic>()),
           enforceAdmins: true,
-          requiredPullRequestReviews: ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews.fromJson(
-            (example.argument('requiredPullRequestReviews') as Map).cast<String, dynamic>()
-          ),
-          restrictions: ReposUpdateBranchProtectionRequestBodyRestrictions.fromJson(
-            (example.argument('restrictions') as Map).cast<String, dynamic>()
-          ),
+          requiredPullRequestReviews:
+              ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews
+                  .fromJson(
+                      (example.argument('requiredPullRequestReviews') as Map)
+                          .cast<String, dynamic>()),
+          restrictions:
+              ReposUpdateBranchProtectionRequestBodyRestrictions.fromJson(
+                  (example.argument('restrictions') as Map)
+                      .cast<String, dynamic>()),
           requiredLinearHistory: true,
           allowForcePushes: true,
           allowDeletions: true,
@@ -3779,7 +4150,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateCommitComment answers 404 with its declared error body', () async {
+    test('reposUpdateCommitComment answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateCommitComment', '404');
       await example.expectError(
         404,
@@ -3814,12 +4186,16 @@ void main() {
         cname: 'octocatblog.com',
         httpsEnforced: null,
         buildType: null,
-        source: ReposUpdateInformationAboutPagesSiteRequestSource.fromJson({'branch': 'main', 'path': '/'}),
+        source: ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(
+            {'branch': 'main', 'path': '/'}),
       );
     });
 
-    test('reposUpdateInformationAboutPagesSite answers 400 with its declared error body', () async {
-      final example = MethodExample('reposUpdateInformationAboutPagesSite', '400');
+    test(
+        'reposUpdateInformationAboutPagesSite answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposUpdateInformationAboutPagesSite', '400');
       await example.expectError(
         400,
         () => repos_methods.reposUpdateInformationAboutPagesSite(
@@ -3829,7 +4205,8 @@ void main() {
           cname: 'octocatblog.com',
           httpsEnforced: null,
           buildType: null,
-          source: ReposUpdateInformationAboutPagesSiteRequestSource.fromJson({'branch': 'main', 'path': '/'}),
+          source: ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(
+              {'branch': 'main', 'path': '/'}),
         ),
       );
     });
@@ -3841,7 +4218,8 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         invitationId: 1,
-        permissions: ReposUpdateInvitationRequestBodyPermissions.fromJson('write'),
+        permissions:
+            ReposUpdateInvitationRequestBodyPermissions.fromJson('write'),
       );
       example.expectAnswer(actual);
     });
@@ -3856,17 +4234,21 @@ void main() {
         target: ReposUpdateOrgRulesetRequestBodyTarget.fromJson('branch'),
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         bypassActors: [
-          RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+          RepositoryRulesetBypassActor.fromJson(
+              {'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
         ],
-        conditions: OrgRulesetConditions.fromJson((example.argument('conditions') as Map).cast<String, dynamic>()),
-        rules: (example.argument('rules') as List).map(
-          (element) => OrgRules.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        conditions: OrgRulesetConditions.fromJson(
+            (example.argument('conditions') as Map).cast<String, dynamic>()),
+        rules: (example.argument('rules') as List)
+            .map((element) =>
+                OrgRules.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateOrgRuleset answers 404 with its declared error body', () async {
+    test('reposUpdateOrgRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateOrgRuleset', '404');
       await example.expectError(
         404,
@@ -3878,17 +4260,25 @@ void main() {
           target: ReposUpdateOrgRulesetRequestBodyTarget.fromJson('branch'),
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           bypassActors: [
-            RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+            RepositoryRulesetBypassActor.fromJson({
+              'actor_id': 234,
+              'actor_type': 'Team',
+              'bypass_mode': 'always'
+            })
           ],
-          conditions: OrgRulesetConditions.fromJson((example.argument('conditions') as Map).cast<String, dynamic>()),
-          rules: (example.argument('rules') as List).map(
-            (element) => OrgRules.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          conditions: OrgRulesetConditions.fromJson(
+              (example.argument('conditions') as Map).cast<String, dynamic>()),
+          rules: (example.argument('rules') as List)
+              .map((element) =>
+                  OrgRules.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
-    test('reposUpdatePullRequestReviewProtection refuses a body that breaks its schema', () async {
+    test(
+        'reposUpdatePullRequestReviewProtection refuses a body that breaks its schema',
+        () async {
       final example = MethodExample('reposUpdatePullRequestReviewProtection');
       await expectLater(
         repos_methods.reposUpdatePullRequestReviewProtection(
@@ -3896,23 +4286,28 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          dismissalRestrictions: ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions.fromJson(
-            (example.argument('dismissalRestrictions') as Map).cast<String, dynamic>()
-          ),
+          dismissalRestrictions:
+              ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions
+                  .fromJson((example.argument('dismissalRestrictions') as Map)
+                      .cast<String, dynamic>()),
           dismissStaleReviews: true,
           requireCodeOwnerReviews: true,
           requiredApprovingReviewCount: 2,
           requireLastPushApproval: true,
-          bypassPullRequestAllowances: ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances.fromJson(
-            (example.argument('dismissalRestrictions') as Map).cast<String, dynamic>()
-          ),
+          bypassPullRequestAllowances:
+              ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances
+                  .fromJson((example.argument('dismissalRestrictions') as Map)
+                      .cast<String, dynamic>()),
         ),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('reposUpdatePullRequestReviewProtection answers 422 with its declared error body', () async {
-      final example = MethodExample('reposUpdatePullRequestReviewProtection', '422');
+    test(
+        'reposUpdatePullRequestReviewProtection answers 422 with its declared error body',
+        () async {
+      final example =
+          MethodExample('reposUpdatePullRequestReviewProtection', '422');
       await example.expectError(
         422,
         () => repos_methods.reposUpdatePullRequestReviewProtection(
@@ -3920,16 +4315,18 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           branch: 'branch',
-          dismissalRestrictions: ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions.fromJson(
-            (example.argument('dismissalRestrictions') as Map).cast<String, dynamic>()
-          ),
+          dismissalRestrictions:
+              ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions
+                  .fromJson((example.argument('dismissalRestrictions') as Map)
+                      .cast<String, dynamic>()),
           dismissStaleReviews: true,
           requireCodeOwnerReviews: true,
           requiredApprovingReviewCount: 2,
           requireLastPushApproval: true,
-          bypassPullRequestAllowances: ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances.fromJson(
-            (example.argument('dismissalRestrictions') as Map).cast<String, dynamic>()
-          ),
+          bypassPullRequestAllowances:
+              ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances
+                  .fromJson((example.argument('dismissalRestrictions') as Map)
+                      .cast<String, dynamic>()),
         ),
       );
     });
@@ -3953,7 +4350,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateRelease answers 404 with its declared error body', () async {
+    test('reposUpdateRelease answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateRelease', '404');
       await example.expectError(
         404,
@@ -3999,19 +4397,21 @@ void main() {
         target: ReposUpdateRepoRulesetRequestBodyTarget.fromJson('branch'),
         enforcement: RepositoryRuleEnforcement.fromJson('active'),
         bypassActors: [
-          RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+          RepositoryRulesetBypassActor.fromJson(
+              {'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
         ],
         conditions: RepositoryRulesetConditions.fromJson(
-          (example.argument('conditions') as Map).cast<String, dynamic>()
-        ),
-        rules: (example.argument('rules') as List).map(
-          (element) => RepositoryRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+            (example.argument('conditions') as Map).cast<String, dynamic>()),
+        rules: (example.argument('rules') as List)
+            .map((element) => RepositoryRule.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateRepoRuleset answers 404 with its declared error body', () async {
+    test('reposUpdateRepoRuleset answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateRepoRuleset', '404');
       await example.expectError(
         404,
@@ -4024,19 +4424,25 @@ void main() {
           target: ReposUpdateRepoRulesetRequestBodyTarget.fromJson('branch'),
           enforcement: RepositoryRuleEnforcement.fromJson('active'),
           bypassActors: [
-            RepositoryRulesetBypassActor.fromJson({'actor_id': 234, 'actor_type': 'Team', 'bypass_mode': 'always'})
+            RepositoryRulesetBypassActor.fromJson({
+              'actor_id': 234,
+              'actor_type': 'Team',
+              'bypass_mode': 'always'
+            })
           ],
           conditions: RepositoryRulesetConditions.fromJson(
-            (example.argument('conditions') as Map).cast<String, dynamic>()
-          ),
-          rules: (example.argument('rules') as List).map(
-            (element) => RepositoryRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+              (example.argument('conditions') as Map).cast<String, dynamic>()),
+          rules: (example.argument('rules') as List)
+              .map((element) => RepositoryRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
-    test('reposUpdateStatusCheckProtection refuses a body that breaks its schema', () async {
+    test(
+        'reposUpdateStatusCheckProtection refuses a body that breaks its schema',
+        () async {
       await expectLater(
         repos_methods.reposUpdateStatusCheckProtection(
           config,
@@ -4051,7 +4457,9 @@ void main() {
       );
     });
 
-    test('reposUpdateStatusCheckProtection answers 404 with its declared error body', () async {
+    test(
+        'reposUpdateStatusCheckProtection answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateStatusCheckProtection', '404');
       await example.expectError(
         404,
@@ -4083,7 +4491,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reposUpdateWebhook answers 404 with its declared error body', () async {
+    test('reposUpdateWebhook answers 404 with its declared error body',
+        () async {
       final example = MethodExample('reposUpdateWebhook', '404');
       await example.expectError(
         404,

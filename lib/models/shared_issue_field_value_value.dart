@@ -6,9 +6,15 @@ part of 'shared_issue.dart';
 sealed class IssueFieldValueValue extends SdkUnion {
   const IssueFieldValueValue();
   factory IssueFieldValueValue.fromJson(Object? json) {
-    if (json is String) { return IssueFieldValueValueString(json); }
-    if (json is int) { return IssueFieldValueValueInt(json); }
-    if (json is num) { return IssueFieldValueValueDouble(json.toDouble()); }
+    if (json is String) {
+      return IssueFieldValueValueString(json);
+    }
+    if (json is int) {
+      return IssueFieldValueValueInt(json);
+    }
+    if (json is num) {
+      return IssueFieldValueValueDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for IssueFieldValueValue");
   }
 }
@@ -16,17 +22,20 @@ sealed class IssueFieldValueValue extends SdkUnion {
 final class IssueFieldValueValueString extends IssueFieldValueValue {
   final String value;
   const IssueFieldValueValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssueFieldValueValueDouble extends IssueFieldValueValue {
   final double value;
   const IssueFieldValueValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssueFieldValueValueInt extends IssueFieldValueValue {
   final int value;
   const IssueFieldValueValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -8,6 +8,7 @@ class MarketplacePurchaseMarketplacePendingChange implements SdkJsonModel {
   final String? effectiveDate;
   final int? unitCount;
   final int? id;
+
   /// Marketplace Listing Plan
   final MarketplaceListingPlan? plan;
 
@@ -33,31 +34,46 @@ class MarketplacePurchaseMarketplacePendingChange implements SdkJsonModel {
     Object? unitCount = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? plan = sdkOmittedValue,
-  }) => MarketplacePurchaseMarketplacePendingChange(
-    isInstalled: identical(isInstalled, sdkOmittedValue) ? this.isInstalled : isInstalled as bool?,
-    effectiveDate: identical(effectiveDate, sdkOmittedValue) ? this.effectiveDate : effectiveDate as String?,
-    unitCount: identical(unitCount, sdkOmittedValue) ? this.unitCount : unitCount as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as MarketplaceListingPlan?,
-  );
+  }) =>
+      MarketplacePurchaseMarketplacePendingChange(
+        isInstalled: identical(isInstalled, sdkOmittedValue)
+            ? this.isInstalled
+            : isInstalled as bool?,
+        effectiveDate: identical(effectiveDate, sdkOmittedValue)
+            ? this.effectiveDate
+            : effectiveDate as String?,
+        unitCount: identical(unitCount, sdkOmittedValue)
+            ? this.unitCount
+            : unitCount as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as MarketplaceListingPlan?,
+      );
 
-  factory MarketplacePurchaseMarketplacePendingChange.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MarketplacePurchaseMarketplacePendingChange(
-    isInstalled: json['is_installed'] as bool?,
-    effectiveDate: json['effective_date'] as String?,
-    unitCount: (json['unit_count'] as num?)?.toInt(),
-    id: (json['id'] as num?)?.toInt(),
-    plan: json['plan'] != null ? MarketplaceListingPlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MarketplacePurchaseMarketplacePendingChange.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarketplacePurchaseMarketplacePendingChange(
+            isInstalled: json['is_installed'] as bool?,
+            effectiveDate: json['effective_date'] as String?,
+            unitCount: (json['unit_count'] as num?)?.toInt(),
+            id: (json['id'] as num?)?.toInt(),
+            plan: json['plan'] != null
+                ? MarketplaceListingPlan.fromJson(
+                    json['plan'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (isInstalled case final value?) 'is_installed': value,
-    if (effectiveDate case final value?) 'effective_date': value,
-    if (unitCount case final value?) 'unit_count': value,
-    if (id case final value?) 'id': value,
-    if (plan case final value?) 'plan': value.toJson(),
-  };
+        if (isInstalled case final value?) 'is_installed': value,
+        if (effectiveDate case final value?) 'effective_date': value,
+        if (unitCount case final value?) 'unit_count': value,
+        if (id case final value?) 'id': value,
+        if (plan case final value?) 'plan': value.toJson(),
+      };
 }
 
 class MarketplacePurchaseMarketplacePurchase implements SdkJsonModel {
@@ -68,6 +84,7 @@ class MarketplacePurchaseMarketplacePurchase implements SdkJsonModel {
   final bool? onFreeTrial;
   final String? freeTrialEndsOn;
   final String? updatedAt;
+
   /// Marketplace Listing Plan
   final MarketplaceListingPlan? plan;
 
@@ -102,40 +119,63 @@ class MarketplacePurchaseMarketplacePurchase implements SdkJsonModel {
     Object? freeTrialEndsOn = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? plan = sdkOmittedValue,
-  }) => MarketplacePurchaseMarketplacePurchase(
-    billingCycle: identical(billingCycle, sdkOmittedValue) ? this.billingCycle : billingCycle as String?,
-    nextBillingDate: identical(nextBillingDate, sdkOmittedValue) ? this.nextBillingDate : nextBillingDate as String?,
-    isInstalled: identical(isInstalled, sdkOmittedValue) ? this.isInstalled : isInstalled as bool?,
-    unitCount: identical(unitCount, sdkOmittedValue) ? this.unitCount : unitCount as int?,
-    onFreeTrial: identical(onFreeTrial, sdkOmittedValue) ? this.onFreeTrial : onFreeTrial as bool?,
-    freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue) ? this.freeTrialEndsOn : freeTrialEndsOn as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as MarketplaceListingPlan?,
-  );
+  }) =>
+      MarketplacePurchaseMarketplacePurchase(
+        billingCycle: identical(billingCycle, sdkOmittedValue)
+            ? this.billingCycle
+            : billingCycle as String?,
+        nextBillingDate: identical(nextBillingDate, sdkOmittedValue)
+            ? this.nextBillingDate
+            : nextBillingDate as String?,
+        isInstalled: identical(isInstalled, sdkOmittedValue)
+            ? this.isInstalled
+            : isInstalled as bool?,
+        unitCount: identical(unitCount, sdkOmittedValue)
+            ? this.unitCount
+            : unitCount as int?,
+        onFreeTrial: identical(onFreeTrial, sdkOmittedValue)
+            ? this.onFreeTrial
+            : onFreeTrial as bool?,
+        freeTrialEndsOn: identical(freeTrialEndsOn, sdkOmittedValue)
+            ? this.freeTrialEndsOn
+            : freeTrialEndsOn as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as MarketplaceListingPlan?,
+      );
 
-  factory MarketplacePurchaseMarketplacePurchase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MarketplacePurchaseMarketplacePurchase(
-    billingCycle: json['billing_cycle'] as String?,
-    nextBillingDate: json['next_billing_date'] as String?,
-    isInstalled: json['is_installed'] as bool?,
-    unitCount: (json['unit_count'] as num?)?.toInt(),
-    onFreeTrial: json['on_free_trial'] as bool?,
-    freeTrialEndsOn: json['free_trial_ends_on'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    plan: json['plan'] != null ? MarketplaceListingPlan.fromJson(json['plan'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MarketplacePurchaseMarketplacePurchase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarketplacePurchaseMarketplacePurchase(
+            billingCycle: json['billing_cycle'] as String?,
+            nextBillingDate: json['next_billing_date'] as String?,
+            isInstalled: json['is_installed'] as bool?,
+            unitCount: (json['unit_count'] as num?)?.toInt(),
+            onFreeTrial: json['on_free_trial'] as bool?,
+            freeTrialEndsOn: json['free_trial_ends_on'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            plan: json['plan'] != null
+                ? MarketplaceListingPlan.fromJson(
+                    json['plan'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (billingCycle case final value?) 'billing_cycle': value,
-    if (nextBillingDate case final value?) 'next_billing_date': value,
-    if (isInstalled case final value?) 'is_installed': value,
-    if (unitCount case final value?) 'unit_count': value,
-    if (onFreeTrial case final value?) 'on_free_trial': value,
-    if (freeTrialEndsOn case final value?) 'free_trial_ends_on': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (plan case final value?) 'plan': value.toJson(),
-  };
+        if (billingCycle case final value?) 'billing_cycle': value,
+        if (nextBillingDate case final value?) 'next_billing_date': value,
+        if (isInstalled case final value?) 'is_installed': value,
+        if (unitCount case final value?) 'unit_count': value,
+        if (onFreeTrial case final value?) 'on_free_trial': value,
+        if (freeTrialEndsOn case final value?) 'free_trial_ends_on': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (plan case final value?) 'plan': value.toJson(),
+      };
 }
 
 /// Marketplace Purchase
@@ -180,54 +220,71 @@ class MarketplacePurchase implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? marketplacePendingChange = sdkOmittedValue,
     Object? marketplacePurchase = sdkOmittedValue,
-  }) => MarketplacePurchase(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    organizationBillingEmail: identical(
-      organizationBillingEmail,
-      sdkOmittedValue,
-    ) ? this.organizationBillingEmail : organizationBillingEmail as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    marketplacePendingChange: identical(
-      marketplacePendingChange,
-      sdkOmittedValue,
-    ) ? this.marketplacePendingChange : marketplacePendingChange as MarketplacePurchaseMarketplacePendingChange?,
-    marketplacePurchase: identical(
-      marketplacePurchase,
-      sdkOmittedValue,
-    ) ? this.marketplacePurchase : marketplacePurchase as MarketplacePurchaseMarketplacePurchase,
-  );
+  }) =>
+      MarketplacePurchase(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        organizationBillingEmail: identical(
+          organizationBillingEmail,
+          sdkOmittedValue,
+        )
+            ? this.organizationBillingEmail
+            : organizationBillingEmail as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        marketplacePendingChange: identical(
+          marketplacePendingChange,
+          sdkOmittedValue,
+        )
+            ? this.marketplacePendingChange
+            : marketplacePendingChange
+                as MarketplacePurchaseMarketplacePendingChange?,
+        marketplacePurchase: identical(
+          marketplacePurchase,
+          sdkOmittedValue,
+        )
+            ? this.marketplacePurchase
+            : marketplacePurchase as MarketplacePurchaseMarketplacePurchase,
+      );
 
-  factory MarketplacePurchase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MarketplacePurchase(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    organizationBillingEmail: json['organization_billing_email'] as String?,
-    email: json['email'] as String?,
-    marketplacePendingChange: json['marketplace_pending_change'] != null
-      ? MarketplacePurchaseMarketplacePendingChange.fromJson(
-      json['marketplace_pending_change'] as Map<String, dynamic>
-    ) : null,
-    marketplacePurchase: sdkRequired<MarketplacePurchaseMarketplacePurchase>(
-      json['marketplace_purchase'] != null ? MarketplacePurchaseMarketplacePurchase.fromJson(
-        json['marketplace_purchase'] as Map<String, dynamic>
-      ) : null,
-      'marketplace_purchase',
-    ),
-  ), json);
+  factory MarketplacePurchase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MarketplacePurchase(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            organizationBillingEmail:
+                json['organization_billing_email'] as String?,
+            email: json['email'] as String?,
+            marketplacePendingChange: json['marketplace_pending_change'] != null
+                ? MarketplacePurchaseMarketplacePendingChange.fromJson(
+                    json['marketplace_pending_change'] as Map<String, dynamic>)
+                : null,
+            marketplacePurchase:
+                sdkRequired<MarketplacePurchaseMarketplacePurchase>(
+              json['marketplace_purchase'] != null
+                  ? MarketplacePurchaseMarketplacePurchase.fromJson(
+                      json['marketplace_purchase'] as Map<String, dynamic>)
+                  : null,
+              'marketplace_purchase',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'type': type,
-    'id': id,
-    'login': login,
-    if (organizationBillingEmail case final value?) 'organization_billing_email': value,
-    if (email case final value?) 'email': value,
-    if (marketplacePendingChange case final value?) 'marketplace_pending_change': value.toJson(),
-    'marketplace_purchase': marketplacePurchase.toJson(),
-  };
+        'url': url,
+        'type': type,
+        'id': id,
+        'login': login,
+        if (organizationBillingEmail case final value?)
+          'organization_billing_email': value,
+        if (email case final value?) 'email': value,
+        if (marketplacePendingChange case final value?)
+          'marketplace_pending_change': value.toJson(),
+        'marketplace_purchase': marketplacePurchase.toJson(),
+      };
 }

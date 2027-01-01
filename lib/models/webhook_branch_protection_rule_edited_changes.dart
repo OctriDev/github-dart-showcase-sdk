@@ -6,16 +6,26 @@ part of 'webhook_branch_protection_rule_edited.dart';
 /// If the action was `edited`, the changes to the rule.
 class WebhookBranchProtectionRuleEditedChanges implements SdkJsonModel {
   final WebhookBranchProtectionRuleEditedChangesAdminEnforced? adminEnforced;
-  final WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames? authorizedActorNames;
-  final WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly? authorizedActorsOnly;
-  final WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? authorizedDismissalActorsOnly;
-  final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? linearHistoryRequirementEnforcementLevel;
-  final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? lockBranchEnforcementLevel;
-  final WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? lockAllowsForkSync;
-  final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? pullRequestReviewsEnforcementLevel;
-  final WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? requireLastPushApproval;
-  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? requiredStatusChecks;
-  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? requiredStatusChecksEnforcementLevel;
+  final WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames?
+      authorizedActorNames;
+  final WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly?
+      authorizedActorsOnly;
+  final WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly?
+      authorizedDismissalActorsOnly;
+  final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel?
+      linearHistoryRequirementEnforcementLevel;
+  final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel?
+      lockBranchEnforcementLevel;
+  final WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync?
+      lockAllowsForkSync;
+  final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel?
+      pullRequestReviewsEnforcementLevel;
+  final WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval?
+      requireLastPushApproval;
+  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks?
+      requiredStatusChecks;
+  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel?
+      requiredStatusChecksEnforcementLevel;
 
   const WebhookBranchProtectionRuleEditedChanges({
     this.adminEnforced,
@@ -33,16 +43,26 @@ class WebhookBranchProtectionRuleEditedChanges implements SdkJsonModel {
 
   WebhookBranchProtectionRuleEditedChanges Function({
     WebhookBranchProtectionRuleEditedChangesAdminEnforced? adminEnforced,
-    WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames? authorizedActorNames,
-    WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly? authorizedActorsOnly,
-    WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? authorizedDismissalActorsOnly,
-    WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? linearHistoryRequirementEnforcementLevel,
-    WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? lockBranchEnforcementLevel,
-    WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? lockAllowsForkSync,
-    WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? pullRequestReviewsEnforcementLevel,
-    WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? requireLastPushApproval,
-    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? requiredStatusChecks,
-    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? requiredStatusChecksEnforcementLevel,
+    WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames?
+        authorizedActorNames,
+    WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly?
+        authorizedActorsOnly,
+    WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly?
+        authorizedDismissalActorsOnly,
+    WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel?
+        linearHistoryRequirementEnforcementLevel,
+    WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel?
+        lockBranchEnforcementLevel,
+    WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync?
+        lockAllowsForkSync,
+    WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel?
+        pullRequestReviewsEnforcementLevel,
+    WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval?
+        requireLastPushApproval,
+    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks?
+        requiredStatusChecks,
+    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel?
+        requiredStatusChecksEnforcementLevel,
   }) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChanges _copyWith({
@@ -57,165 +77,215 @@ class WebhookBranchProtectionRuleEditedChanges implements SdkJsonModel {
     Object? requireLastPushApproval = sdkOmittedValue,
     Object? requiredStatusChecks = sdkOmittedValue,
     Object? requiredStatusChecksEnforcementLevel = sdkOmittedValue,
-  }) => WebhookBranchProtectionRuleEditedChanges(
-    adminEnforced: identical(
-      adminEnforced,
-      sdkOmittedValue,
-    ) ? this.adminEnforced : adminEnforced as WebhookBranchProtectionRuleEditedChangesAdminEnforced?,
-    authorizedActorNames: identical(
-      authorizedActorNames,
-      sdkOmittedValue,
-    )
-      ? this.authorizedActorNames
-      : authorizedActorNames as WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames?,
-    authorizedActorsOnly: identical(
-      authorizedActorsOnly,
-      sdkOmittedValue,
-    )
-      ? this.authorizedActorsOnly
-      : authorizedActorsOnly as WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly?,
-    authorizedDismissalActorsOnly: identical(
-      authorizedDismissalActorsOnly,
-      sdkOmittedValue,
-    )
-      ? this.authorizedDismissalActorsOnly
-      : authorizedDismissalActorsOnly as WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly?,
-    linearHistoryRequirementEnforcementLevel: identical(
-      linearHistoryRequirementEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.linearHistoryRequirementEnforcementLevel
-      : linearHistoryRequirementEnforcementLevel as WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel?,
-    lockBranchEnforcementLevel: identical(
-      lockBranchEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.lockBranchEnforcementLevel
-      : lockBranchEnforcementLevel as WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel?,
-    lockAllowsForkSync: identical(
-      lockAllowsForkSync,
-      sdkOmittedValue,
-    ) ? this.lockAllowsForkSync : lockAllowsForkSync as WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync?,
-    pullRequestReviewsEnforcementLevel: identical(
-      pullRequestReviewsEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.pullRequestReviewsEnforcementLevel
-      : pullRequestReviewsEnforcementLevel as WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel?,
-    requireLastPushApproval: identical(
-      requireLastPushApproval,
-      sdkOmittedValue,
-    )
-      ? this.requireLastPushApproval
-      : requireLastPushApproval as WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval?,
-    requiredStatusChecks: identical(
-      requiredStatusChecks,
-      sdkOmittedValue,
-    )
-      ? this.requiredStatusChecks
-      : requiredStatusChecks as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks?,
-    requiredStatusChecksEnforcementLevel: identical(
-      requiredStatusChecksEnforcementLevel,
-      sdkOmittedValue,
-    )
-      ? this.requiredStatusChecksEnforcementLevel
-      : requiredStatusChecksEnforcementLevel as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel?,
-  );
+  }) =>
+      WebhookBranchProtectionRuleEditedChanges(
+        adminEnforced: identical(
+          adminEnforced,
+          sdkOmittedValue,
+        )
+            ? this.adminEnforced
+            : adminEnforced
+                as WebhookBranchProtectionRuleEditedChangesAdminEnforced?,
+        authorizedActorNames: identical(
+          authorizedActorNames,
+          sdkOmittedValue,
+        )
+            ? this.authorizedActorNames
+            : authorizedActorNames
+                as WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames?,
+        authorizedActorsOnly: identical(
+          authorizedActorsOnly,
+          sdkOmittedValue,
+        )
+            ? this.authorizedActorsOnly
+            : authorizedActorsOnly
+                as WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly?,
+        authorizedDismissalActorsOnly: identical(
+          authorizedDismissalActorsOnly,
+          sdkOmittedValue,
+        )
+            ? this.authorizedDismissalActorsOnly
+            : authorizedDismissalActorsOnly
+                as WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly?,
+        linearHistoryRequirementEnforcementLevel: identical(
+          linearHistoryRequirementEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.linearHistoryRequirementEnforcementLevel
+            : linearHistoryRequirementEnforcementLevel
+                as WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel?,
+        lockBranchEnforcementLevel: identical(
+          lockBranchEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.lockBranchEnforcementLevel
+            : lockBranchEnforcementLevel
+                as WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel?,
+        lockAllowsForkSync: identical(
+          lockAllowsForkSync,
+          sdkOmittedValue,
+        )
+            ? this.lockAllowsForkSync
+            : lockAllowsForkSync
+                as WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync?,
+        pullRequestReviewsEnforcementLevel: identical(
+          pullRequestReviewsEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewsEnforcementLevel
+            : pullRequestReviewsEnforcementLevel
+                as WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel?,
+        requireLastPushApproval: identical(
+          requireLastPushApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireLastPushApproval
+            : requireLastPushApproval
+                as WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval?,
+        requiredStatusChecks: identical(
+          requiredStatusChecks,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecks
+            : requiredStatusChecks
+                as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks?,
+        requiredStatusChecksEnforcementLevel: identical(
+          requiredStatusChecksEnforcementLevel,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecksEnforcementLevel
+            : requiredStatusChecksEnforcementLevel
+                as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel?,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChanges(
-    adminEnforced: json['admin_enforced'] != null ? WebhookBranchProtectionRuleEditedChangesAdminEnforced.fromJson(
-      json['admin_enforced'] as Map<String, dynamic>
-    ) : null,
-    authorizedActorNames: json['authorized_actor_names'] != null
-      ? WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames.fromJson(
-      json['authorized_actor_names'] as Map<String, dynamic>
-    ) : null,
-    authorizedActorsOnly: json['authorized_actors_only'] != null
-      ? WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly.fromJson(
-      json['authorized_actors_only'] as Map<String, dynamic>
-    ) : null,
-    authorizedDismissalActorsOnly: json['authorized_dismissal_actors_only'] != null
-      ? WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly.fromJson(
-      json['authorized_dismissal_actors_only'] as Map<String, dynamic>
-    ) : null,
-    linearHistoryRequirementEnforcementLevel: json[
-      'linear_history_requirement_enforcement_level'
-    ] != null ? WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel.fromJson(
-      json['linear_history_requirement_enforcement_level'] as Map<String, dynamic>
-    ) : null,
-    lockBranchEnforcementLevel: json['lock_branch_enforcement_level'] != null
-      ? WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel.fromJson(
-      json['lock_branch_enforcement_level'] as Map<String, dynamic>
-    ) : null,
-    lockAllowsForkSync: json['lock_allows_fork_sync'] != null
-      ? WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync.fromJson(
-      json['lock_allows_fork_sync'] as Map<String, dynamic>
-    ) : null,
-    pullRequestReviewsEnforcementLevel: json[
-      'pull_request_reviews_enforcement_level'
-    ] != null ? WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel.fromJson(
-      json['pull_request_reviews_enforcement_level'] as Map<String, dynamic>
-    ) : null,
-    requireLastPushApproval: json['require_last_push_approval'] != null
-      ? WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval.fromJson(
-      json['require_last_push_approval'] as Map<String, dynamic>
-    ) : null,
-    requiredStatusChecks: json['required_status_checks'] != null
-      ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks.fromJson(
-      json['required_status_checks'] as Map<String, dynamic>
-    ) : null,
-    requiredStatusChecksEnforcementLevel: json[
-      'required_status_checks_enforcement_level'
-    ] != null ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel.fromJson(
-      json['required_status_checks_enforcement_level'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChanges(
+            adminEnforced: json['admin_enforced'] != null
+                ? WebhookBranchProtectionRuleEditedChangesAdminEnforced
+                    .fromJson(json['admin_enforced'] as Map<String, dynamic>)
+                : null,
+            authorizedActorNames: json['authorized_actor_names'] != null
+                ? WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames
+                    .fromJson(
+                        json['authorized_actor_names'] as Map<String, dynamic>)
+                : null,
+            authorizedActorsOnly: json['authorized_actors_only'] != null
+                ? WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly
+                    .fromJson(
+                        json['authorized_actors_only'] as Map<String, dynamic>)
+                : null,
+            authorizedDismissalActorsOnly: json[
+                        'authorized_dismissal_actors_only'] !=
+                    null
+                ? WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly
+                    .fromJson(json['authorized_dismissal_actors_only']
+                        as Map<String, dynamic>)
+                : null,
+            linearHistoryRequirementEnforcementLevel: json[
+                        'linear_history_requirement_enforcement_level'] !=
+                    null
+                ? WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel
+                    .fromJson(
+                        json['linear_history_requirement_enforcement_level']
+                            as Map<String, dynamic>)
+                : null,
+            lockBranchEnforcementLevel: json['lock_branch_enforcement_level'] !=
+                    null
+                ? WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel
+                    .fromJson(json['lock_branch_enforcement_level']
+                        as Map<String, dynamic>)
+                : null,
+            lockAllowsForkSync: json['lock_allows_fork_sync'] != null
+                ? WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync
+                    .fromJson(
+                        json['lock_allows_fork_sync'] as Map<String, dynamic>)
+                : null,
+            pullRequestReviewsEnforcementLevel: json[
+                        'pull_request_reviews_enforcement_level'] !=
+                    null
+                ? WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel
+                    .fromJson(json['pull_request_reviews_enforcement_level']
+                        as Map<String, dynamic>)
+                : null,
+            requireLastPushApproval: json['require_last_push_approval'] != null
+                ? WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval
+                    .fromJson(json['require_last_push_approval']
+                        as Map<String, dynamic>)
+                : null,
+            requiredStatusChecks: json['required_status_checks'] != null
+                ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks
+                    .fromJson(
+                        json['required_status_checks'] as Map<String, dynamic>)
+                : null,
+            requiredStatusChecksEnforcementLevel: json[
+                        'required_status_checks_enforcement_level'] !=
+                    null
+                ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel
+                    .fromJson(json['required_status_checks_enforcement_level']
+                        as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (adminEnforced case final value?) 'admin_enforced': value.toJson(),
-    if (authorizedActorNames case final value?) 'authorized_actor_names': value.toJson(),
-    if (authorizedActorsOnly case final value?) 'authorized_actors_only': value.toJson(),
-    if (authorizedDismissalActorsOnly case final value?) 'authorized_dismissal_actors_only': value.toJson(),
-    if (
-      linearHistoryRequirementEnforcementLevel case final value?
-    ) 'linear_history_requirement_enforcement_level': value.toJson(),
-    if (lockBranchEnforcementLevel case final value?) 'lock_branch_enforcement_level': value.toJson(),
-    if (lockAllowsForkSync case final value?) 'lock_allows_fork_sync': value.toJson(),
-    if (pullRequestReviewsEnforcementLevel case final value?) 'pull_request_reviews_enforcement_level': value.toJson(),
-    if (requireLastPushApproval case final value?) 'require_last_push_approval': value.toJson(),
-    if (requiredStatusChecks case final value?) 'required_status_checks': value.toJson(),
-    if (
-      requiredStatusChecksEnforcementLevel case final value?
-    ) 'required_status_checks_enforcement_level': value.toJson(),
-  };
+        if (adminEnforced case final value?) 'admin_enforced': value.toJson(),
+        if (authorizedActorNames case final value?)
+          'authorized_actor_names': value.toJson(),
+        if (authorizedActorsOnly case final value?)
+          'authorized_actors_only': value.toJson(),
+        if (authorizedDismissalActorsOnly case final value?)
+          'authorized_dismissal_actors_only': value.toJson(),
+        if (linearHistoryRequirementEnforcementLevel case final value?)
+          'linear_history_requirement_enforcement_level': value.toJson(),
+        if (lockBranchEnforcementLevel case final value?)
+          'lock_branch_enforcement_level': value.toJson(),
+        if (lockAllowsForkSync case final value?)
+          'lock_allows_fork_sync': value.toJson(),
+        if (pullRequestReviewsEnforcementLevel case final value?)
+          'pull_request_reviews_enforcement_level': value.toJson(),
+        if (requireLastPushApproval case final value?)
+          'require_last_push_approval': value.toJson(),
+        if (requiredStatusChecks case final value?)
+          'required_status_checks': value.toJson(),
+        if (requiredStatusChecksEnforcementLevel case final value?)
+          'required_status_checks_enforcement_level': value.toJson(),
+      };
 }
 
 class WebhookBranchProtectionRuleEdited implements SdkJsonModel {
   final WebhookBranchProtectionRuleEditedAction action;
+
   /// If the action was `edited`, the changes to the rule.
   final WebhookBranchProtectionRuleEditedChanges? changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// The branch protection rule. Includes a `name` and all the [branch protection
   /// settings](https://docs.github.com/github/administering-a-repository/defining-the-mergeability-of-pull-requests/about-protected-branches#about-branch-protection-settings)
   /// applied to branches that match the name. Binary settings are boolean. Multi-level configurations are one of `off`,
   /// `non_admins`, or `everyone`. Actor and build lists are arrays of strings.
   final WebhooksRule rule;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -250,61 +320,94 @@ class WebhookBranchProtectionRuleEdited implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? rule = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookBranchProtectionRuleEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookBranchProtectionRuleEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookBranchProtectionRuleEditedChanges?,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as WebhooksRule,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookBranchProtectionRuleEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookBranchProtectionRuleEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookBranchProtectionRuleEditedChanges?,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        rule:
+            identical(rule, sdkOmittedValue) ? this.rule : rule as WebhooksRule,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookBranchProtectionRuleEdited.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEdited(
-    action: sdkRequired<WebhookBranchProtectionRuleEditedAction>(
-      json['action'] != null ? WebhookBranchProtectionRuleEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: json['changes'] != null
-      ? WebhookBranchProtectionRuleEditedChanges.fromJson(json['changes'] as Map<String, dynamic>)
-      : null,
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    rule: sdkRequired<WebhooksRule>(
-      json['rule'] != null ? WebhooksRule.fromJson(json['rule'] as Map<String, dynamic>) : null,
-      'rule',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookBranchProtectionRuleEdited.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEdited(
+            action: sdkRequired<WebhookBranchProtectionRuleEditedAction>(
+              json['action'] != null
+                  ? WebhookBranchProtectionRuleEditedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: json['changes'] != null
+                ? WebhookBranchProtectionRuleEditedChanges.fromJson(
+                    json['changes'] as Map<String, dynamic>)
+                : null,
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            rule: sdkRequired<WebhooksRule>(
+              json['rule'] != null
+                  ? WebhooksRule.fromJson(json['rule'] as Map<String, dynamic>)
+                  : null,
+              'rule',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (changes case final value?) 'changes': value.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'rule': rule.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (changes case final value?) 'changes': value.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'rule': rule.toJson(),
+        'sender': sender.toJson(),
+      };
 }

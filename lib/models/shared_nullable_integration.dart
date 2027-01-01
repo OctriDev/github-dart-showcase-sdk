@@ -18,8 +18,7 @@ class NullableIntegrationPermissions implements SdkJsonModel {
     this.metadata,
     this.contents,
     this.deployments,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   NullableIntegrationPermissions Function({
@@ -36,36 +35,54 @@ class NullableIntegrationPermissions implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? contents = sdkOmittedValue,
     Object? deployments = sdkOmittedValue,
-  }) => NullableIntegrationPermissions(
-    issues: identical(issues, sdkOmittedValue) ? this.issues : issues as String?,
-    checks: identical(checks, sdkOmittedValue) ? this.checks : checks as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as String?,
-    contents: identical(contents, sdkOmittedValue) ? this.contents : contents as String?,
-    deployments: identical(deployments, sdkOmittedValue) ? this.deployments : deployments as String?,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      NullableIntegrationPermissions(
+        issues: identical(issues, sdkOmittedValue)
+            ? this.issues
+            : issues as String?,
+        checks: identical(checks, sdkOmittedValue)
+            ? this.checks
+            : checks as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as String?,
+        contents: identical(contents, sdkOmittedValue)
+            ? this.contents
+            : contents as String?,
+        deployments: identical(deployments, sdkOmittedValue)
+            ? this.deployments
+            : deployments as String?,
+        additionalProperties: additionalProperties,
+      );
 
   factory NullableIntegrationPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableIntegrationPermissions(
-    issues: json['issues'] as String?,
-    checks: json['checks'] as String?,
-    metadata: json['metadata'] as String?,
-    contents: json['contents'] as String?,
-    deployments: json['deployments'] as String?,
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'issues', 'checks', 'metadata', 'contents', 'deployments'}.contains(key)
-    ),
-  ), json);
+      sdkKeepRawJson(
+          NullableIntegrationPermissions(
+            issues: json['issues'] as String?,
+            checks: json['checks'] as String?,
+            metadata: json['metadata'] as String?,
+            contents: json['contents'] as String?,
+            deployments: json['deployments'] as String?,
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'issues',
+                    'checks',
+                    'metadata',
+                    'contents',
+                    'deployments'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    if (issues case final value?) 'issues': value,
-    if (checks case final value?) 'checks': value,
-    if (metadata case final value?) 'metadata': value,
-    if (contents case final value?) 'contents': value,
-    if (deployments case final value?) 'deployments': value,
-  };
+        ...additionalProperties,
+        if (issues case final value?) 'issues': value,
+        if (checks case final value?) 'checks': value,
+        if (metadata case final value?) 'metadata': value,
+        if (contents case final value?) 'contents': value,
+        if (deployments case final value?) 'deployments': value,
+      };
 }
 
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
@@ -74,11 +91,13 @@ class NullableIntegrationPermissions implements SdkJsonModel {
 class NullableIntegration implements SdkJsonModel {
   /// Unique identifier of the GitHub app
   final int id;
+
   /// The slug name of the GitHub app
   final String? slug;
   final String nodeId;
   final String? clientId;
   final NullableIntegrationOwner owner;
+
   /// The name of the GitHub app
   final String name;
   final String? description;
@@ -86,11 +105,14 @@ class NullableIntegration implements SdkJsonModel {
   final String htmlUrl;
   final String createdAt;
   final String updatedAt;
+
   /// The set of permissions for the GitHub app
   final NullableIntegrationPermissions permissions;
+
   /// The list of events for the GitHub app. Note that the `installation_target`, `security_advisory`, and `meta` events
   /// are not included because they are global events and not specific to an installation.
   final List<String> events;
+
   /// The number of installations associated with the GitHub app. Only returned when the integration is requesting
   /// details about itself.
   final int? installationsCount;
@@ -144,69 +166,103 @@ class NullableIntegration implements SdkJsonModel {
     Object? permissions = sdkOmittedValue,
     Object? events = sdkOmittedValue,
     Object? installationsCount = sdkOmittedValue,
-  }) => NullableIntegration(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as NullableIntegrationOwner,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as NullableIntegrationPermissions,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    installationsCount: identical(
-      installationsCount,
-      sdkOmittedValue,
-    ) ? this.installationsCount : installationsCount as int?,
-  );
+  }) =>
+      NullableIntegration(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as NullableIntegrationOwner,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        externalUrl: identical(externalUrl, sdkOmittedValue)
+            ? this.externalUrl
+            : externalUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions as NullableIntegrationPermissions,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        installationsCount: identical(
+          installationsCount,
+          sdkOmittedValue,
+        )
+            ? this.installationsCount
+            : installationsCount as int?,
+      );
 
-  factory NullableIntegration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableIntegration(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    slug: json['slug'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    clientId: json['client_id'] as String?,
-    owner: sdkRequired<NullableIntegrationOwner>(
-      json['owner'] != null ? NullableIntegrationOwner.fromJson(json['owner']) : null,
-      'owner',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    externalUrl: sdkRequired<String>(json['external_url'] as String?, 'external_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    permissions: sdkRequired<NullableIntegrationPermissions>(
-      json['permissions'] != null ? NullableIntegrationPermissions.fromJson(
-        json['permissions'] as Map<String, dynamic>
-      ) : null,
-      'permissions',
-    ),
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    installationsCount: (json['installations_count'] as num?)?.toInt(),
-  ), json);
+  factory NullableIntegration.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableIntegration(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            slug: json['slug'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            clientId: json['client_id'] as String?,
+            owner: sdkRequired<NullableIntegrationOwner>(
+              json['owner'] != null
+                  ? NullableIntegrationOwner.fromJson(json['owner'])
+                  : null,
+              'owner',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            externalUrl: sdkRequired<String>(
+                json['external_url'] as String?, 'external_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            permissions: sdkRequired<NullableIntegrationPermissions>(
+              json['permissions'] != null
+                  ? NullableIntegrationPermissions.fromJson(
+                      json['permissions'] as Map<String, dynamic>)
+                  : null,
+              'permissions',
+            ),
+            events: sdkRequired<List<String>>(
+                (json['events'] as List?)?.map((e) => e as String).toList(),
+                'events'),
+            installationsCount: (json['installations_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (slug case final value?) 'slug': value,
-    'node_id': nodeId,
-    if (clientId case final value?) 'client_id': value,
-    'owner': owner.toJson(),
-    'name': name,
-    'description': description,
-    'external_url': externalUrl,
-    'html_url': htmlUrl,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'permissions': permissions.toJson(),
-    'events': events,
-    if (installationsCount case final value?) 'installations_count': value,
-  };
+        'id': id,
+        if (slug case final value?) 'slug': value,
+        'node_id': nodeId,
+        if (clientId case final value?) 'client_id': value,
+        'owner': owner.toJson(),
+        'name': name,
+        'description': description,
+        'external_url': externalUrl,
+        'html_url': htmlUrl,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'permissions': permissions.toJson(),
+        'events': events,
+        if (installationsCount case final value?) 'installations_count': value,
+      };
 }

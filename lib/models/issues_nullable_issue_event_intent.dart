@@ -9,6 +9,7 @@ part of 'issues_nullable.dart';
 class NullableIssueEventIntent implements SdkJsonModel {
   /// The reasoning the agent provided for the change.
   final String? rationale;
+
   /// The confidence level the agent had when performing this action.
   final NullableIssueEventIntentConfidence? confidence;
 
@@ -22,24 +23,33 @@ class NullableIssueEventIntent implements SdkJsonModel {
   NullableIssueEventIntent _copyWith({
     Object? rationale = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => NullableIssueEventIntent(
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as NullableIssueEventIntentConfidence?,
-  );
+  }) =>
+      NullableIssueEventIntent(
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence as NullableIssueEventIntentConfidence?,
+      );
 
-  factory NullableIssueEventIntent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableIssueEventIntent(
-    rationale: json['rationale'] as String?,
-    confidence: json['confidence'] != null
-      ? NullableIssueEventIntentConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+  factory NullableIssueEventIntent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableIssueEventIntent(
+            rationale: json['rationale'] as String?,
+            confidence: json['confidence'] != null
+                ? NullableIssueEventIntentConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rationale case final value?) 'rationale': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        if (rationale case final value?) 'rationale': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }

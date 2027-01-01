@@ -19,30 +19,37 @@ import '../types.dart';
 ///   determined. This parameter expects the format `{base}...{head}`.
 /// [name] The full path, relative to the repository root, of the dependency
 ///   manifest file.
-Future<List<DependencyGraphDiffItem>>
-    dependencyGraphDiffRange(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String basehead,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<DependencyGraphDiffItem>>('GET',
+Future<List<DependencyGraphDiffItem>> dependencyGraphDiffRange(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String basehead,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<DependencyGraphDiffItem>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/compare'
               '/${SdkUtils.pathSegment('basehead', basehead)}',
           config: config,
           query: {'name': name},
           operationId: 'dependencyGraphDiffRange',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => DependencyGraphDiffItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => DependencyGraphDiffItem.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -62,22 +69,25 @@ Future<List<DependencyGraphDiffItem>>
 ///   not case sensitive.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<DependencyGraphSpdxSbom> dependencyGraphExportSbom(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependencyGraphSpdxSbom>('GET',
+  return (await sdkRequest<DependencyGraphSpdxSbom>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom',
           config: config,
           operationId: 'dependencyGraphExportSbom',
-          fromJsonRaw: (value) => DependencyGraphSpdxSbom.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependencyGraphSpdxSbom.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -95,7 +105,8 @@ Future<void> dependencyGraphFetchSbomReport(ClientConfig config,
     required String repo,
     required String sbomUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
               '/fetch-report/${SdkUtils.pathSegment('sbom_uuid', sbomUuid)}',
@@ -104,9 +115,9 @@ Future<void> dependencyGraphFetchSbomReport(ClientConfig config,
           operationId: 'dependencyGraphFetchSbomReport',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -120,18 +131,21 @@ Future<DependencyGraphGenerateSbomReportResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DependencyGraphGenerateSbomReportResponse>('GET',
+  return (await sdkRequest<DependencyGraphGenerateSbomReportResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/sbom'
               '/generate-report',
           config: config,
           operationId: 'dependencyGraphGenerateSbomReport',
-          fromJsonRaw: (value) => DependencyGraphGenerateSbomReportResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependencyGraphGenerateSbomReportResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -174,7 +188,8 @@ Future<DependencyGraphCreateRepositorySnapshotResponse>
   sdkValidatePattern('ref', ref, '^refs/');
   sdkValidateDateTime('scanned', scanned);
 
-  return (await sdkRequest<DependencyGraphCreateRepositorySnapshotResponse>('POST',
+  return (await sdkRequest<DependencyGraphCreateRepositorySnapshotResponse>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/dependency-graph/snapshots',
           config: config,
@@ -189,7 +204,9 @@ Future<DependencyGraphCreateRepositorySnapshotResponse>
             'manifests': SdkUtils.optional(manifests)
           },
           operationId: 'dependencyGraphCreateRepositorySnapshot',
-          fromJsonRaw: (value) => DependencyGraphCreateRepositorySnapshotResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DependencyGraphCreateRepositorySnapshotResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

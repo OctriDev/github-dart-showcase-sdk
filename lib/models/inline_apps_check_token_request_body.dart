@@ -10,20 +10,29 @@ class AppsCheckTokenRequestBody implements SdkJsonModel {
 
   const AppsCheckTokenRequestBody({required this.accessToken});
 
-  AppsCheckTokenRequestBody Function({String accessToken}) get copyWith => _copyWith;
+  AppsCheckTokenRequestBody Function({String accessToken}) get copyWith =>
+      _copyWith;
 
-  AppsCheckTokenRequestBody _copyWith({Object? accessToken = sdkOmittedValue}) => AppsCheckTokenRequestBody(
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-  );
+  AppsCheckTokenRequestBody _copyWith(
+          {Object? accessToken = sdkOmittedValue}) =>
+      AppsCheckTokenRequestBody(
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+      );
 
-  factory AppsCheckTokenRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsCheckTokenRequestBody(
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-  ), json);
+  factory AppsCheckTokenRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsCheckTokenRequestBody(
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_token': accessToken,
-  };
+        'access_token': accessToken,
+      };
 }
 
 class AppsResetTokenRequestBody implements SdkJsonModel {
@@ -32,20 +41,29 @@ class AppsResetTokenRequestBody implements SdkJsonModel {
 
   const AppsResetTokenRequestBody({required this.accessToken});
 
-  AppsResetTokenRequestBody Function({String accessToken}) get copyWith => _copyWith;
+  AppsResetTokenRequestBody Function({String accessToken}) get copyWith =>
+      _copyWith;
 
-  AppsResetTokenRequestBody _copyWith({Object? accessToken = sdkOmittedValue}) => AppsResetTokenRequestBody(
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-  );
+  AppsResetTokenRequestBody _copyWith(
+          {Object? accessToken = sdkOmittedValue}) =>
+      AppsResetTokenRequestBody(
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+      );
 
-  factory AppsResetTokenRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsResetTokenRequestBody(
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-  ), json);
+  factory AppsResetTokenRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsResetTokenRequestBody(
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_token': accessToken,
-  };
+        'access_token': accessToken,
+      };
 }
 
 class AppsDeleteTokenRequestBody implements SdkJsonModel {
@@ -54,36 +72,50 @@ class AppsDeleteTokenRequestBody implements SdkJsonModel {
 
   const AppsDeleteTokenRequestBody({required this.accessToken});
 
-  AppsDeleteTokenRequestBody Function({String accessToken}) get copyWith => _copyWith;
+  AppsDeleteTokenRequestBody Function({String accessToken}) get copyWith =>
+      _copyWith;
 
-  AppsDeleteTokenRequestBody _copyWith({Object? accessToken = sdkOmittedValue}) => AppsDeleteTokenRequestBody(
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-  );
+  AppsDeleteTokenRequestBody _copyWith(
+          {Object? accessToken = sdkOmittedValue}) =>
+      AppsDeleteTokenRequestBody(
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+      );
 
-  factory AppsDeleteTokenRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeleteTokenRequestBody(
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-  ), json);
+  factory AppsDeleteTokenRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeleteTokenRequestBody(
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_token': accessToken,
-  };
+        'access_token': accessToken,
+      };
 }
 
 class AppsScopeTokenRequestBody implements SdkJsonModel {
   /// The access token used to authenticate to the GitHub API.
   final String accessToken;
+
   /// The name of the user or organization to scope the user access token to. **Required** unless `target_id` is
   /// specified.
   final String? target;
+
   /// The ID of the user or organization to scope the user access token to. **Required** unless `target` is specified.
   final int? targetId;
+
   /// The list of repository names to scope the user access token to. `repositories` may not be specified if
   /// `repository_ids` is specified.
   final List<String>? repositories;
+
   /// The list of repository IDs to scope the user access token to. `repository_ids` may not be specified if
   /// `repositories` is specified.
   final List<int>? repositoryIds;
+
   /// The permissions granted to the fine-grained access token.
   final AppPermissions? permissions;
 
@@ -112,38 +144,61 @@ class AppsScopeTokenRequestBody implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? repositoryIds = sdkOmittedValue,
     Object? permissions = sdkOmittedValue,
-  }) => AppsScopeTokenRequestBody(
-    accessToken: identical(accessToken, sdkOmittedValue) ? this.accessToken : accessToken as String,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String?,
-    targetId: identical(targetId, sdkOmittedValue) ? this.targetId : targetId as int?,
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<String>?,
-    repositoryIds: identical(repositoryIds, sdkOmittedValue) ? this.repositoryIds : repositoryIds as List<int>?,
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as AppPermissions?,
-  );
+  }) =>
+      AppsScopeTokenRequestBody(
+        accessToken: identical(accessToken, sdkOmittedValue)
+            ? this.accessToken
+            : accessToken as String,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as String?,
+        targetId: identical(targetId, sdkOmittedValue)
+            ? this.targetId
+            : targetId as int?,
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<String>?,
+        repositoryIds: identical(repositoryIds, sdkOmittedValue)
+            ? this.repositoryIds
+            : repositoryIds as List<int>?,
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as AppPermissions?,
+      );
 
-  factory AppsScopeTokenRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsScopeTokenRequestBody(
-    accessToken: sdkRequired<String>(json['access_token'] as String?, 'access_token'),
-    target: json['target'] as String?,
-    targetId: (json['target_id'] as num?)?.toInt(),
-    repositories: (json['repositories'] as List?)?.map((e) => e as String).toList(),
-    repositoryIds: (json['repository_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    permissions: json['permissions'] != null ? AppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppsScopeTokenRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsScopeTokenRequestBody(
+            accessToken: sdkRequired<String>(
+                json['access_token'] as String?, 'access_token'),
+            target: json['target'] as String?,
+            targetId: (json['target_id'] as num?)?.toInt(),
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repositoryIds: (json['repository_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            permissions: json['permissions'] != null
+                ? AppPermissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_token': accessToken,
-    if (target case final value?) 'target': value,
-    if (targetId case final value?) 'target_id': value,
-    if (repositories case final value?) 'repositories': value,
-    if (repositoryIds case final value?) 'repository_ids': value,
-    if (permissions case final value?) 'permissions': value.toJson(),
-  };
+        'access_token': accessToken,
+        if (target case final value?) 'target': value,
+        if (targetId case final value?) 'target_id': value,
+        if (repositories case final value?) 'repositories': value,
+        if (repositoryIds case final value?) 'repository_ids': value,
+        if (permissions case final value?) 'permissions': value.toJson(),
+      };
 }
 
-class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions implements SdkJsonModel {
+class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions
+    implements SdkJsonModel {
   final bool admin;
   final bool pull;
   final bool? triage;
@@ -158,7 +213,8 @@ class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions i
     this.maintain,
   });
 
-  AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions Function({
+  AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions
+      Function({
     bool admin,
     bool pull,
     bool? triage,
@@ -166,41 +222,52 @@ class AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions i
     bool? maintain,
   }) get copyWith => _copyWith;
 
-  AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions _copyWith({
+  AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions
+      _copyWith({
     Object? admin = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
     Object? triage = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
-  }) => AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-  );
+  }) =>
+          AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions(
+            admin:
+                identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+            pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+            triage: identical(triage, sdkOmittedValue)
+                ? this.triage
+                : triage as bool?,
+            push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+            maintain: identical(maintain, sdkOmittedValue)
+                ? this.maintain
+                : maintain as bool?,
+          );
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-  ), json);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-  };
+        'admin': admin,
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+      };
 }
 
 /// The status of the code search index for this repository
-class AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus implements SdkJsonModel {
+class AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus
+    implements SdkJsonModel {
   final bool? lexicalSearchOk;
   final String? lexicalCommitSha;
 
@@ -209,31 +276,41 @@ class AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchInd
     this.lexicalCommitSha,
   });
 
-  AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus Function({
+  AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus
+      Function({
     bool? lexicalSearchOk,
     String? lexicalCommitSha,
   }) get copyWith => _copyWith;
 
-  AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus _copyWith({
+  AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus
+      _copyWith({
     Object? lexicalSearchOk = sdkOmittedValue,
     Object? lexicalCommitSha = sdkOmittedValue,
-  }) => AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus(
-    lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue) ? this.lexicalSearchOk : lexicalSearchOk as bool?,
-    lexicalCommitSha: identical(
-      lexicalCommitSha,
-      sdkOmittedValue,
-    ) ? this.lexicalCommitSha : lexicalCommitSha as String?,
-  );
+  }) =>
+          AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus(
+            lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue)
+                ? this.lexicalSearchOk
+                : lexicalSearchOk as bool?,
+            lexicalCommitSha: identical(
+              lexicalCommitSha,
+              sdkOmittedValue,
+            )
+                ? this.lexicalCommitSha
+                : lexicalCommitSha as String?,
+          );
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus(
-    lexicalSearchOk: json['lexical_search_ok'] as bool?,
-    lexicalCommitSha: json['lexical_commit_sha'] as String?,
-  ), json);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus(
+            lexicalSearchOk: json['lexical_search_ok'] as bool?,
+            lexicalCommitSha: json['lexical_commit_sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
-    if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
-  };
+        if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
+        if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
+      };
 }

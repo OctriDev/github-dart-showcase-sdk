@@ -3,25 +3,37 @@
 
 part of 'webhook_pull_request_unassigned_pull_request_head_repo_created_at.dart';
 
-sealed class WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt();
-  factory WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt");
+  factory WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtInt
-  extends WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt {
   final int value;
   const WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtString
-  extends WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt {
+    extends WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt {
   final String value;
-  const WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

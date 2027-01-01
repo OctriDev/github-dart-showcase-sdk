@@ -45,37 +45,49 @@ class Key implements SdkJsonModel {
     Object? verified = sdkOmittedValue,
     Object? readOnly = sdkOmittedValue,
     Object? lastUsed = sdkOmittedValue,
-  }) => Key(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool,
-    lastUsed: identical(lastUsed, sdkOmittedValue) ? this.lastUsed : lastUsed as String?,
-  );
+  }) =>
+      Key(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool,
+        lastUsed: identical(lastUsed, sdkOmittedValue)
+            ? this.lastUsed
+            : lastUsed as String?,
+      );
 
-  factory Key.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Key(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
-    lastUsed: json['last_used'] as String?,
-  ), json);
+  factory Key.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Key(
+        key: sdkRequired<String>(json['key'] as String?, 'key'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+        readOnly: sdkRequired<bool>(json['read_only'] as bool?, 'read_only'),
+        lastUsed: json['last_used'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'id': id,
-    'url': url,
-    'title': title,
-    'created_at': createdAt,
-    'verified': verified,
-    'read_only': readOnly,
-    if (lastUsed case final value?) 'last_used': value,
-  };
+        'key': key,
+        'id': id,
+        'url': url,
+        'title': title,
+        'created_at': createdAt,
+        'verified': verified,
+        'read_only': readOnly,
+        if (lastUsed case final value?) 'last_used': value,
+      };
 }

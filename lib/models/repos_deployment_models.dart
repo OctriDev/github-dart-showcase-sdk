@@ -8,8 +8,10 @@ class DeploymentBranchPolicy implements SdkJsonModel {
   /// The unique identifier of the branch or tag policy.
   final int? id;
   final String? nodeId;
+
   /// The name pattern that branches or tags must match in order to deploy to the environment.
   final String? name;
+
   /// Whether this rule targets a branch or tag.
   final DeploymentBranchPolicyType? type;
 
@@ -27,27 +29,37 @@ class DeploymentBranchPolicy implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DeploymentBranchPolicy(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeploymentBranchPolicyType?,
-  );
+  }) =>
+      DeploymentBranchPolicy(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeploymentBranchPolicyType?,
+      );
 
-  factory DeploymentBranchPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeploymentBranchPolicy(
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? DeploymentBranchPolicyType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory DeploymentBranchPolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentBranchPolicy(
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            name: json['name'] as String?,
+            type: json['type'] != null
+                ? DeploymentBranchPolicyType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 class DeploymentBranchPolicyNamePattern implements SdkJsonModel {
@@ -60,21 +72,27 @@ class DeploymentBranchPolicyNamePattern implements SdkJsonModel {
 
   const DeploymentBranchPolicyNamePattern({required this.name});
 
-  DeploymentBranchPolicyNamePattern Function({String name}) get copyWith => _copyWith;
+  DeploymentBranchPolicyNamePattern Function({String name}) get copyWith =>
+      _copyWith;
 
-  DeploymentBranchPolicyNamePattern _copyWith({Object? name = sdkOmittedValue}) => DeploymentBranchPolicyNamePattern(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  DeploymentBranchPolicyNamePattern _copyWith(
+          {Object? name = sdkOmittedValue}) =>
+      DeploymentBranchPolicyNamePattern(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory DeploymentBranchPolicyNamePattern.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DeploymentBranchPolicyNamePattern(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory DeploymentBranchPolicyNamePattern.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentBranchPolicyNamePattern(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class DeploymentBranchPolicyNamePatternWithType implements SdkJsonModel {
@@ -84,10 +102,12 @@ class DeploymentBranchPolicyNamePatternWithType implements SdkJsonModel {
   /// For more information about pattern matching syntax, see the [Ruby File.fnmatch
   /// documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch).
   final String name;
+
   /// Whether this rule targets a branch or tag
   final DeploymentBranchPolicyNamePatternWithTypeType? type;
 
-  const DeploymentBranchPolicyNamePatternWithType({required this.name, this.type});
+  const DeploymentBranchPolicyNamePatternWithType(
+      {required this.name, this.type});
 
   DeploymentBranchPolicyNamePatternWithType Function({
     String name,
@@ -97,22 +117,31 @@ class DeploymentBranchPolicyNamePatternWithType implements SdkJsonModel {
   DeploymentBranchPolicyNamePatternWithType _copyWith({
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => DeploymentBranchPolicyNamePatternWithType(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeploymentBranchPolicyNamePatternWithTypeType?,
-  );
+  }) =>
+      DeploymentBranchPolicyNamePatternWithType(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeploymentBranchPolicyNamePatternWithTypeType?,
+      );
 
-  factory DeploymentBranchPolicyNamePatternWithType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DeploymentBranchPolicyNamePatternWithType(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] != null ? DeploymentBranchPolicyNamePatternWithTypeType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory DeploymentBranchPolicyNamePatternWithType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentBranchPolicyNamePatternWithType(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: json['type'] != null
+                ? DeploymentBranchPolicyNamePatternWithTypeType.fromJson(
+                    json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        'name': name,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// The type of deployment branch policy for this environment. To allow all branches to deploy, set to `null`.
@@ -121,12 +150,14 @@ class DeploymentBranchPolicySettings implements SdkJsonModel {
   /// `true`, `custom_branch_policies` must be `false`; if `protected_branches` is `false`, `custom_branch_policies`
   /// must be `true`.
   final bool protectedBranches;
+
   /// Whether only branches that match the specified name patterns can deploy to this environment. If
   /// `custom_branch_policies` is `true`, `protected_branches` must be `false`; if `custom_branch_policies` is `false`,
   /// `protected_branches` must be `true`.
   final bool customBranchPolicies;
 
-  const DeploymentBranchPolicySettings({required this.protectedBranches, required this.customBranchPolicies});
+  const DeploymentBranchPolicySettings(
+      {required this.protectedBranches, required this.customBranchPolicies});
 
   DeploymentBranchPolicySettings Function({
     bool protectedBranches,
@@ -136,42 +167,59 @@ class DeploymentBranchPolicySettings implements SdkJsonModel {
   DeploymentBranchPolicySettings _copyWith({
     Object? protectedBranches = sdkOmittedValue,
     Object? customBranchPolicies = sdkOmittedValue,
-  }) => DeploymentBranchPolicySettings(
-    protectedBranches: identical(
-      protectedBranches,
-      sdkOmittedValue,
-    ) ? this.protectedBranches : protectedBranches as bool,
-    customBranchPolicies: identical(
-      customBranchPolicies,
-      sdkOmittedValue,
-    ) ? this.customBranchPolicies : customBranchPolicies as bool,
-  );
+  }) =>
+      DeploymentBranchPolicySettings(
+        protectedBranches: identical(
+          protectedBranches,
+          sdkOmittedValue,
+        )
+            ? this.protectedBranches
+            : protectedBranches as bool,
+        customBranchPolicies: identical(
+          customBranchPolicies,
+          sdkOmittedValue,
+        )
+            ? this.customBranchPolicies
+            : customBranchPolicies as bool,
+      );
 
   factory DeploymentBranchPolicySettings.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DeploymentBranchPolicySettings(
-    protectedBranches: sdkRequired<bool>(json['protected_branches'] as bool?, 'protected_branches'),
-    customBranchPolicies: sdkRequired<bool>(json['custom_branch_policies'] as bool?, 'custom_branch_policies'),
-  ), json);
+      sdkKeepRawJson(
+          DeploymentBranchPolicySettings(
+            protectedBranches: sdkRequired<bool>(
+                json['protected_branches'] as bool?, 'protected_branches'),
+            customBranchPolicies: sdkRequired<bool>(
+                json['custom_branch_policies'] as bool?,
+                'custom_branch_policies'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'protected_branches': protectedBranches,
-    'custom_branch_policies': customBranchPolicies,
-  };
+        'protected_branches': protectedBranches,
+        'custom_branch_policies': customBranchPolicies,
+      };
 }
 
 /// Deployment protection rule
 class DeploymentProtectionRule implements SdkJsonModel {
   /// The unique identifier for the deployment protection rule.
   final int id;
+
   /// The node ID for the deployment protection rule.
   final String nodeId;
+
   /// Whether the deployment protection rule is enabled for the environment.
   final bool enabled;
+
   /// A GitHub App that is providing a custom deployment protection rule.
   final CustomDeploymentRuleApp app;
 
-  const DeploymentProtectionRule({required this.id, required this.nodeId, required this.enabled, required this.app});
+  const DeploymentProtectionRule(
+      {required this.id,
+      required this.nodeId,
+      required this.enabled,
+      required this.app});
 
   DeploymentProtectionRule Function({
     int id,
@@ -185,30 +233,42 @@ class DeploymentProtectionRule implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? app = sdkOmittedValue,
-  }) => DeploymentProtectionRule(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    app: identical(app, sdkOmittedValue) ? this.app : app as CustomDeploymentRuleApp,
-  );
+  }) =>
+      DeploymentProtectionRule(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        app: identical(app, sdkOmittedValue)
+            ? this.app
+            : app as CustomDeploymentRuleApp,
+      );
 
-  factory DeploymentProtectionRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeploymentProtectionRule(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    app: sdkRequired<CustomDeploymentRuleApp>(
-      json['app'] != null ? CustomDeploymentRuleApp.fromJson(json['app'] as Map<String, dynamic>) : null,
-      'app',
-    ),
-  ), json);
+  factory DeploymentProtectionRule.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentProtectionRule(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            app: sdkRequired<CustomDeploymentRuleApp>(
+              json['app'] != null
+                  ? CustomDeploymentRuleApp.fromJson(
+                      json['app'] as Map<String, dynamic>)
+                  : null,
+              'app',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'enabled': enabled,
-    'app': app.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'enabled': enabled,
+        'app': app.toJson(),
+      };
 }
 
 /// The status of a deployment.
@@ -216,24 +276,32 @@ class DeploymentStatus implements SdkJsonModel {
   final String url;
   final int id;
   final String nodeId;
+
   /// The state of the status.
   final DeploymentStatusState state;
+
   /// A GitHub user.
   final NullableSimpleUser? creator;
+
   /// A short description of the status.
   final String description;
+
   /// The environment of the deployment that the status is for.
   final String? environment;
+
   /// Closing down notice: the URL to associate with this status.
   final String targetUrl;
   final String createdAt;
   final String updatedAt;
   final String deploymentUrl;
   final String repositoryUrl;
+
   /// The URL for accessing your environment.
   final String? environmentUrl;
+
   /// The URL to associate with this status.
   final String? logUrl;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -291,66 +359,108 @@ class DeploymentStatus implements SdkJsonModel {
     Object? environmentUrl = sdkOmittedValue,
     Object? logUrl = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
-  }) => DeploymentStatus(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as DeploymentStatusState,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as NullableSimpleUser?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    deploymentUrl: identical(deploymentUrl, sdkOmittedValue) ? this.deploymentUrl : deploymentUrl as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    environmentUrl: identical(environmentUrl, sdkOmittedValue) ? this.environmentUrl : environmentUrl as String?,
-    logUrl: identical(logUrl, sdkOmittedValue) ? this.logUrl : logUrl as String?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-  );
+  }) =>
+      DeploymentStatus(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as DeploymentStatusState,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as NullableSimpleUser?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        deploymentUrl: identical(deploymentUrl, sdkOmittedValue)
+            ? this.deploymentUrl
+            : deploymentUrl as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        environmentUrl: identical(environmentUrl, sdkOmittedValue)
+            ? this.environmentUrl
+            : environmentUrl as String?,
+        logUrl: identical(logUrl, sdkOmittedValue)
+            ? this.logUrl
+            : logUrl as String?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+      );
 
-  factory DeploymentStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeploymentStatus(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    state: sdkRequired<DeploymentStatusState>(
-      json['state'] != null ? DeploymentStatusState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    creator: json['creator'] != null ? NullableSimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    environment: json['environment'] as String?,
-    targetUrl: sdkRequired<String>(json['target_url'] as String?, 'target_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    deploymentUrl: sdkRequired<String>(json['deployment_url'] as String?, 'deployment_url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    environmentUrl: json['environment_url'] as String?,
-    logUrl: json['log_url'] as String?,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DeploymentStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentStatus(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            state: sdkRequired<DeploymentStatusState>(
+              json['state'] != null
+                  ? DeploymentStatusState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            creator: json['creator'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['creator'] as Map<String, dynamic>)
+                : null,
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            environment: json['environment'] as String?,
+            targetUrl: sdkRequired<String>(
+                json['target_url'] as String?, 'target_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            deploymentUrl: sdkRequired<String>(
+                json['deployment_url'] as String?, 'deployment_url'),
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+            environmentUrl: json['environment_url'] as String?,
+            logUrl: json['log_url'] as String?,
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'node_id': nodeId,
-    'state': state.toJson(),
-    'creator': creator?.toJson(),
-    'description': description,
-    if (environment case final value?) 'environment': value,
-    'target_url': targetUrl,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'deployment_url': deploymentUrl,
-    'repository_url': repositoryUrl,
-    if (environmentUrl case final value?) 'environment_url': value,
-    if (logUrl case final value?) 'log_url': value,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-  };
+        'url': url,
+        'id': id,
+        'node_id': nodeId,
+        'state': state.toJson(),
+        'creator': creator?.toJson(),
+        'description': description,
+        if (environment case final value?) 'environment': value,
+        'target_url': targetUrl,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'deployment_url': deploymentUrl,
+        'repository_url': repositoryUrl,
+        if (environmentUrl case final value?) 'environment_url': value,
+        if (logUrl case final value?) 'log_url': value,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+      };
 }

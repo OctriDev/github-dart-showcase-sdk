@@ -4,18 +4,24 @@
 part of 'inline.dart';
 
 // Inline operation models
-class HostedComputeCreateNetworkConfigurationForOrgRequestBody implements SdkJsonModel {
+class HostedComputeCreateNetworkConfigurationForOrgRequestBody
+    implements SdkJsonModel {
   /// Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase
   /// letters a-z, numbers 0-9, '.', '-', and '_'.
   final String name;
+
   /// The hosted compute service to use for the network configuration.
-  final HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService? computeService;
+  final HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?
+      computeService;
+
   /// A list of identifiers of the network settings resources to use for the network configuration. Exactly one resource
   /// identifier must be specified in the list.
   final List<String> networkSettingsIds;
+
   /// A list of identifiers of the failover network settings resources to use for the network configuration. Exactly one
   /// resource identifier must be specified in the list.
   final List<String>? failoverNetworkSettingsIds;
+
   /// Indicates whether the failover network resource is enabled.
   final bool? failoverNetworkEnabled;
 
@@ -29,7 +35,8 @@ class HostedComputeCreateNetworkConfigurationForOrgRequestBody implements SdkJso
 
   HostedComputeCreateNetworkConfigurationForOrgRequestBody Function({
     String name,
-    HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
+    HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?
+        computeService,
     List<String> networkSettingsIds,
     List<String>? failoverNetworkSettingsIds,
     bool? failoverNetworkEnabled,
@@ -41,62 +48,89 @@ class HostedComputeCreateNetworkConfigurationForOrgRequestBody implements SdkJso
     Object? networkSettingsIds = sdkOmittedValue,
     Object? failoverNetworkSettingsIds = sdkOmittedValue,
     Object? failoverNetworkEnabled = sdkOmittedValue,
-  }) => HostedComputeCreateNetworkConfigurationForOrgRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    computeService: identical(
-      computeService,
-      sdkOmittedValue,
-    ) ? this.computeService : computeService as HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?,
-    networkSettingsIds: identical(
-      networkSettingsIds,
-      sdkOmittedValue,
-    ) ? this.networkSettingsIds : networkSettingsIds as List<String>,
-    failoverNetworkSettingsIds: identical(
-      failoverNetworkSettingsIds,
-      sdkOmittedValue,
-    ) ? this.failoverNetworkSettingsIds : failoverNetworkSettingsIds as List<String>?,
-    failoverNetworkEnabled: identical(
-      failoverNetworkEnabled,
-      sdkOmittedValue,
-    ) ? this.failoverNetworkEnabled : failoverNetworkEnabled as bool?,
-  );
+  }) =>
+      HostedComputeCreateNetworkConfigurationForOrgRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        computeService: identical(
+          computeService,
+          sdkOmittedValue,
+        )
+            ? this.computeService
+            : computeService
+                as HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService?,
+        networkSettingsIds: identical(
+          networkSettingsIds,
+          sdkOmittedValue,
+        )
+            ? this.networkSettingsIds
+            : networkSettingsIds as List<String>,
+        failoverNetworkSettingsIds: identical(
+          failoverNetworkSettingsIds,
+          sdkOmittedValue,
+        )
+            ? this.failoverNetworkSettingsIds
+            : failoverNetworkSettingsIds as List<String>?,
+        failoverNetworkEnabled: identical(
+          failoverNetworkEnabled,
+          sdkOmittedValue,
+        )
+            ? this.failoverNetworkEnabled
+            : failoverNetworkEnabled as bool?,
+      );
 
-  factory HostedComputeCreateNetworkConfigurationForOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedComputeCreateNetworkConfigurationForOrgRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    computeService: json['compute_service'] != null
-      ? HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(json['compute_service'] as String)
-      : null,
-    networkSettingsIds: sdkRequired<List<String>>(
-      (json['network_settings_ids'] as List?)?.map((e) => e as String).toList(),
-      'network_settings_ids',
-    ),
-    failoverNetworkSettingsIds: (json['failover_network_settings_ids'] as List?)?.map((e) => e as String).toList(),
-    failoverNetworkEnabled: json['failover_network_enabled'] as bool?,
-  ), json);
+  factory HostedComputeCreateNetworkConfigurationForOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedComputeCreateNetworkConfigurationForOrgRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            computeService: json['compute_service'] != null
+                ? HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService
+                    .fromJson(json['compute_service'] as String)
+                : null,
+            networkSettingsIds: sdkRequired<List<String>>(
+              (json['network_settings_ids'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'network_settings_ids',
+            ),
+            failoverNetworkSettingsIds:
+                (json['failover_network_settings_ids'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            failoverNetworkEnabled: json['failover_network_enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (computeService case final value?) 'compute_service': value.toJson(),
-    'network_settings_ids': networkSettingsIds,
-    if (failoverNetworkSettingsIds case final value?) 'failover_network_settings_ids': value,
-    if (failoverNetworkEnabled case final value?) 'failover_network_enabled': value,
-  };
+        'name': name,
+        if (computeService case final value?) 'compute_service': value.toJson(),
+        'network_settings_ids': networkSettingsIds,
+        if (failoverNetworkSettingsIds case final value?)
+          'failover_network_settings_ids': value,
+        if (failoverNetworkEnabled case final value?)
+          'failover_network_enabled': value,
+      };
 }
 
-class HostedComputeUpdateNetworkConfigurationForOrgRequestBody implements SdkJsonModel {
+class HostedComputeUpdateNetworkConfigurationForOrgRequestBody
+    implements SdkJsonModel {
   /// Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase
   /// letters a-z, numbers 0-9, '.', '-', and '_'.
   final String? name;
+
   /// The hosted compute service to use for the network configuration.
-  final HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService? computeService;
+  final HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?
+      computeService;
+
   /// A list of identifiers of the network settings resources to use for the network configuration. Exactly one resource
   /// identifier must be specified in the list.
   final List<String>? networkSettingsIds;
+
   /// A list of identifiers of the failover network settings resources to use for the network configuration. Exactly one
   /// resource identifier must be specified in the list.
   final List<String>? failoverNetworkSettingsIds;
+
   /// Indicates whether the failover network resource is enabled.
   final bool? failoverNetworkEnabled;
 
@@ -110,7 +144,8 @@ class HostedComputeUpdateNetworkConfigurationForOrgRequestBody implements SdkJso
 
   HostedComputeUpdateNetworkConfigurationForOrgRequestBody Function({
     String? name,
-    HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService? computeService,
+    HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?
+        computeService,
     List<String>? networkSettingsIds,
     List<String>? failoverNetworkSettingsIds,
     bool? failoverNetworkEnabled,
@@ -122,56 +157,81 @@ class HostedComputeUpdateNetworkConfigurationForOrgRequestBody implements SdkJso
     Object? networkSettingsIds = sdkOmittedValue,
     Object? failoverNetworkSettingsIds = sdkOmittedValue,
     Object? failoverNetworkEnabled = sdkOmittedValue,
-  }) => HostedComputeUpdateNetworkConfigurationForOrgRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    computeService: identical(
-      computeService,
-      sdkOmittedValue,
-    ) ? this.computeService : computeService as HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?,
-    networkSettingsIds: identical(
-      networkSettingsIds,
-      sdkOmittedValue,
-    ) ? this.networkSettingsIds : networkSettingsIds as List<String>?,
-    failoverNetworkSettingsIds: identical(
-      failoverNetworkSettingsIds,
-      sdkOmittedValue,
-    ) ? this.failoverNetworkSettingsIds : failoverNetworkSettingsIds as List<String>?,
-    failoverNetworkEnabled: identical(
-      failoverNetworkEnabled,
-      sdkOmittedValue,
-    ) ? this.failoverNetworkEnabled : failoverNetworkEnabled as bool?,
-  );
+  }) =>
+      HostedComputeUpdateNetworkConfigurationForOrgRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        computeService: identical(
+          computeService,
+          sdkOmittedValue,
+        )
+            ? this.computeService
+            : computeService
+                as HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService?,
+        networkSettingsIds: identical(
+          networkSettingsIds,
+          sdkOmittedValue,
+        )
+            ? this.networkSettingsIds
+            : networkSettingsIds as List<String>?,
+        failoverNetworkSettingsIds: identical(
+          failoverNetworkSettingsIds,
+          sdkOmittedValue,
+        )
+            ? this.failoverNetworkSettingsIds
+            : failoverNetworkSettingsIds as List<String>?,
+        failoverNetworkEnabled: identical(
+          failoverNetworkEnabled,
+          sdkOmittedValue,
+        )
+            ? this.failoverNetworkEnabled
+            : failoverNetworkEnabled as bool?,
+      );
 
-  factory HostedComputeUpdateNetworkConfigurationForOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HostedComputeUpdateNetworkConfigurationForOrgRequestBody(
-    name: json['name'] as String?,
-    computeService: json['compute_service'] != null
-      ? HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService.fromJson(json['compute_service'] as String)
-      : null,
-    networkSettingsIds: (json['network_settings_ids'] as List?)?.map((e) => e as String).toList(),
-    failoverNetworkSettingsIds: (json['failover_network_settings_ids'] as List?)?.map((e) => e as String).toList(),
-    failoverNetworkEnabled: json['failover_network_enabled'] as bool?,
-  ), json);
+  factory HostedComputeUpdateNetworkConfigurationForOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HostedComputeUpdateNetworkConfigurationForOrgRequestBody(
+            name: json['name'] as String?,
+            computeService: json['compute_service'] != null
+                ? HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService
+                    .fromJson(json['compute_service'] as String)
+                : null,
+            networkSettingsIds: (json['network_settings_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            failoverNetworkSettingsIds:
+                (json['failover_network_settings_ids'] as List?)
+                    ?.map((e) => e as String)
+                    .toList(),
+            failoverNetworkEnabled: json['failover_network_enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (computeService case final value?) 'compute_service': value.toJson(),
-    if (networkSettingsIds case final value?) 'network_settings_ids': value,
-    if (failoverNetworkSettingsIds case final value?) 'failover_network_settings_ids': value,
-    if (failoverNetworkEnabled case final value?) 'failover_network_enabled': value,
-  };
+        if (name case final value?) 'name': value,
+        if (computeService case final value?) 'compute_service': value.toJson(),
+        if (networkSettingsIds case final value?) 'network_settings_ids': value,
+        if (failoverNetworkSettingsIds case final value?)
+          'failover_network_settings_ids': value,
+        if (failoverNetworkEnabled case final value?)
+          'failover_network_enabled': value,
+      };
 }
 
 class TeamsCreateRequestBody implements SdkJsonModel {
   /// The name of the team.
   final String name;
+
   /// The description of the team.
   final String? description;
+
   /// List GitHub usernames for organization members who will become team maintainers.
   final List<String>? maintainers;
+
   /// The full name (e.g., "organization-name/repository-name") of repositories to add the team to.
   final List<String>? repoNames;
+
   /// The level of privacy this team should have. The options are:
   /// **For a non-nested team:**
   ///  * `secret` - only visible to organization owners and members of this team.
@@ -181,16 +241,20 @@ class TeamsCreateRequestBody implements SdkJsonModel {
   ///  * `closed` - visible to all members of this organization.
   /// Default for child team: `closed`
   final TeamsCreateRequestBodyPrivacy? privacy;
+
   /// The notification setting the team has chosen. The options are:
   ///  * `notifications_enabled` - team members receive notifications when the team is @mentioned.
   ///  * `notifications_disabled` - no one receives notifications.
   /// Default: `notifications_enabled`
   final TeamsCreateRequestBodyNotificationSetting? notificationSetting;
+
   /// **Closing down notice**. The permission that new repositories will be added to the team with when none is
   /// specified.
   final TeamsCreateRequestBodyPermission? permission;
+
   /// The ID of a team to set as the parent team.
   final int? parentTeamId;
+
   /// The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.
   final String? parentTeamSlug;
 
@@ -228,59 +292,90 @@ class TeamsCreateRequestBody implements SdkJsonModel {
     Object? permission = sdkOmittedValue,
     Object? parentTeamId = sdkOmittedValue,
     Object? parentTeamSlug = sdkOmittedValue,
-  }) => TeamsCreateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    maintainers: identical(maintainers, sdkOmittedValue) ? this.maintainers : maintainers as List<String>?,
-    repoNames: identical(repoNames, sdkOmittedValue) ? this.repoNames : repoNames as List<String>?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as TeamsCreateRequestBodyPrivacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as TeamsCreateRequestBodyNotificationSetting?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as TeamsCreateRequestBodyPermission?,
-    parentTeamId: identical(parentTeamId, sdkOmittedValue) ? this.parentTeamId : parentTeamId as int?,
-    parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue) ? this.parentTeamSlug : parentTeamSlug as String?,
-  );
+  }) =>
+      TeamsCreateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        maintainers: identical(maintainers, sdkOmittedValue)
+            ? this.maintainers
+            : maintainers as List<String>?,
+        repoNames: identical(repoNames, sdkOmittedValue)
+            ? this.repoNames
+            : repoNames as List<String>?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as TeamsCreateRequestBodyPrivacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as TeamsCreateRequestBodyNotificationSetting?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as TeamsCreateRequestBodyPermission?,
+        parentTeamId: identical(parentTeamId, sdkOmittedValue)
+            ? this.parentTeamId
+            : parentTeamId as int?,
+        parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue)
+            ? this.parentTeamSlug
+            : parentTeamSlug as String?,
+      );
 
-  factory TeamsCreateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamsCreateRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    maintainers: (json['maintainers'] as List?)?.map((e) => e as String).toList(),
-    repoNames: (json['repo_names'] as List?)?.map((e) => e as String).toList(),
-    privacy: json['privacy'] != null ? TeamsCreateRequestBodyPrivacy.fromJson(json['privacy'] as String) : null,
-    notificationSetting: json['notification_setting'] != null
-      ? TeamsCreateRequestBodyNotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-    permission: json['permission'] != null
-      ? TeamsCreateRequestBodyPermission.fromJson(json['permission'] as String)
-      : null,
-    parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
-    parentTeamSlug: json['parent_team_slug'] as String?,
-  ), json);
+  factory TeamsCreateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsCreateRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            maintainers: (json['maintainers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repoNames:
+                (json['repo_names'] as List?)?.map((e) => e as String).toList(),
+            privacy: json['privacy'] != null
+                ? TeamsCreateRequestBodyPrivacy.fromJson(
+                    json['privacy'] as String)
+                : null,
+            notificationSetting: json['notification_setting'] != null
+                ? TeamsCreateRequestBodyNotificationSetting.fromJson(
+                    json['notification_setting'] as String)
+                : null,
+            permission: json['permission'] != null
+                ? TeamsCreateRequestBodyPermission.fromJson(
+                    json['permission'] as String)
+                : null,
+            parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
+            parentTeamSlug: json['parent_team_slug'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (maintainers case final value?) 'maintainers': value,
-    if (repoNames case final value?) 'repo_names': value,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    if (permission case final value?) 'permission': value.toJson(),
-    if (parentTeamId case final value?) 'parent_team_id': value,
-    if (parentTeamSlug case final value?) 'parent_team_slug': value,
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (maintainers case final value?) 'maintainers': value,
+        if (repoNames case final value?) 'repo_names': value,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        if (permission case final value?) 'permission': value.toJson(),
+        if (parentTeamId case final value?) 'parent_team_id': value,
+        if (parentTeamSlug case final value?) 'parent_team_slug': value,
+      };
 }
 
 class TeamsUpdateInOrgRequestBody implements SdkJsonModel {
   /// The name of the team.
   final String? name;
+
   /// The description of the team.
   final String? description;
+
   /// The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy`
   /// intact. When a team is nested, the `privacy` for parent teams cannot be `secret`. The options are:
   /// **For a non-nested team:**
@@ -289,18 +384,23 @@ class TeamsUpdateInOrgRequestBody implements SdkJsonModel {
   /// **For a parent or child team:**
   ///  * `closed` - visible to all members of this organization.
   final TeamsUpdateInOrgRequestBodyPrivacy? privacy;
+
   /// The notification setting the team has chosen. Editing teams without specifying this parameter leaves
   /// `notification_setting` intact. The options are:
   ///  * `notifications_enabled` - team members receive notifications when the team is @mentioned.
   ///  * `notifications_disabled` - no one receives notifications.
   final TeamsUpdateInOrgRequestBodyNotificationSetting? notificationSetting;
+
   /// **Closing down notice**. The permission that new repositories will be added to the team with when none is
   /// specified.
   final TeamsUpdateInOrgRequestBodyPermission? permission;
+
   /// The ID of a team to set as the parent team.
   final int? parentTeamId;
+
   /// The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.
   final String? parentTeamSlug;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -333,77 +433,108 @@ class TeamsUpdateInOrgRequestBody implements SdkJsonModel {
     Object? permission = sdkOmittedValue,
     Object? parentTeamId = sdkOmittedValue,
     Object? parentTeamSlug = sdkOmittedValue,
-  }) => TeamsUpdateInOrgRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as TeamsUpdateInOrgRequestBodyPrivacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as TeamsUpdateInOrgRequestBodyNotificationSetting?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as TeamsUpdateInOrgRequestBodyPermission?,
-    parentTeamId: identical(parentTeamId, sdkOmittedValue) ? this.parentTeamId : parentTeamId as int?,
-    parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue) ? this.parentTeamSlug : parentTeamSlug as String?,
-    clear: clear,
-  );
+  }) =>
+      TeamsUpdateInOrgRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as TeamsUpdateInOrgRequestBodyPrivacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting
+                as TeamsUpdateInOrgRequestBodyNotificationSetting?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as TeamsUpdateInOrgRequestBodyPermission?,
+        parentTeamId: identical(parentTeamId, sdkOmittedValue)
+            ? this.parentTeamId
+            : parentTeamId as int?,
+        parentTeamSlug: identical(parentTeamSlug, sdkOmittedValue)
+            ? this.parentTeamSlug
+            : parentTeamSlug as String?,
+        clear: clear,
+      );
 
-  factory TeamsUpdateInOrgRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamsUpdateInOrgRequestBody(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    privacy: json['privacy'] != null ? TeamsUpdateInOrgRequestBodyPrivacy.fromJson(json['privacy'] as String) : null,
-    notificationSetting: json['notification_setting'] != null
-      ? TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-    permission: json['permission'] != null
-      ? TeamsUpdateInOrgRequestBodyPermission.fromJson(json['permission'] as String)
-      : null,
-    parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
-    parentTeamSlug: json['parent_team_slug'] as String?,
-  ), json);
+  factory TeamsUpdateInOrgRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsUpdateInOrgRequestBody(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            privacy: json['privacy'] != null
+                ? TeamsUpdateInOrgRequestBodyPrivacy.fromJson(
+                    json['privacy'] as String)
+                : null,
+            notificationSetting: json['notification_setting'] != null
+                ? TeamsUpdateInOrgRequestBodyNotificationSetting.fromJson(
+                    json['notification_setting'] as String)
+                : null,
+            permission: json['permission'] != null
+                ? TeamsUpdateInOrgRequestBodyPermission.fromJson(
+                    json['permission'] as String)
+                : null,
+            parentTeamId: (json['parent_team_id'] as num?)?.toInt(),
+            parentTeamSlug: json['parent_team_slug'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'parent_team_id', 'parent_team_slug'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    if (permission case final value?) 'permission': value.toJson(),
-    if (parentTeamId case final value?) 'parent_team_id': value,
-    if (parentTeamSlug case final value?) 'parent_team_slug': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'parent_team_id', 'parent_team_slug'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        if (permission case final value?) 'permission': value.toJson(),
+        if (parentTeamId case final value?) 'parent_team_id': value,
+        if (parentTeamSlug case final value?) 'parent_team_slug': value,
+      };
 }
 
-class TeamsAddOrUpdateMembershipForUserInOrgRequestBody implements SdkJsonModel {
+class TeamsAddOrUpdateMembershipForUserInOrgRequestBody
+    implements SdkJsonModel {
   /// The role that this user should have in the team.
   final TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? role;
 
   const TeamsAddOrUpdateMembershipForUserInOrgRequestBody({this.role});
 
-  TeamsAddOrUpdateMembershipForUserInOrgRequestBody Function({
-    TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? role
-  }) get copyWith => _copyWith;
+  TeamsAddOrUpdateMembershipForUserInOrgRequestBody Function(
+          {TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? role})
+      get copyWith => _copyWith;
 
   TeamsAddOrUpdateMembershipForUserInOrgRequestBody _copyWith(
-    {Object? role = sdkOmittedValue}
-  ) => TeamsAddOrUpdateMembershipForUserInOrgRequestBody(
-    role: identical(role, sdkOmittedValue) ? this.role : role as TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole?,
-  );
+          {Object? role = sdkOmittedValue}) =>
+      TeamsAddOrUpdateMembershipForUserInOrgRequestBody(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole?,
+      );
 
-  factory TeamsAddOrUpdateMembershipForUserInOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamsAddOrUpdateMembershipForUserInOrgRequestBody(
-    role: json['role'] != null
-      ? TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole.fromJson(json['role'] as String)
-      : null,
-  ), json);
+  factory TeamsAddOrUpdateMembershipForUserInOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsAddOrUpdateMembershipForUserInOrgRequestBody(
+            role: json['role'] != null
+                ? TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole
+                    .fromJson(json['role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value.toJson(),
-  };
+        if (role case final value?) 'role': value.toJson(),
+      };
 }
 
 class TeamsAddOrUpdateRepoPermissionsInOrgRequestBody implements SdkJsonModel {
@@ -415,21 +546,27 @@ class TeamsAddOrUpdateRepoPermissionsInOrgRequestBody implements SdkJsonModel {
 
   const TeamsAddOrUpdateRepoPermissionsInOrgRequestBody({this.permission});
 
-  TeamsAddOrUpdateRepoPermissionsInOrgRequestBody Function({String? permission}) get copyWith => _copyWith;
+  TeamsAddOrUpdateRepoPermissionsInOrgRequestBody Function({String? permission})
+      get copyWith => _copyWith;
 
   TeamsAddOrUpdateRepoPermissionsInOrgRequestBody _copyWith(
-    {Object? permission = sdkOmittedValue}
-  ) => TeamsAddOrUpdateRepoPermissionsInOrgRequestBody(
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String?,
-  );
+          {Object? permission = sdkOmittedValue}) =>
+      TeamsAddOrUpdateRepoPermissionsInOrgRequestBody(
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String?,
+      );
 
-  factory TeamsAddOrUpdateRepoPermissionsInOrgRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TeamsAddOrUpdateRepoPermissionsInOrgRequestBody(
-    permission: json['permission'] as String?,
-  ), json);
+  factory TeamsAddOrUpdateRepoPermissionsInOrgRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamsAddOrUpdateRepoPermissionsInOrgRequestBody(
+            permission: json['permission'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (permission case final value?) 'permission': value,
-  };
+        if (permission case final value?) 'permission': value,
+      };
 }

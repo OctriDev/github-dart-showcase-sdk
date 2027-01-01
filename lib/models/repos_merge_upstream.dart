@@ -21,22 +21,33 @@ class MergedUpstream implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? mergeType = sdkOmittedValue,
     Object? baseBranch = sdkOmittedValue,
-  }) => MergedUpstream(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    mergeType: identical(mergeType, sdkOmittedValue) ? this.mergeType : mergeType as MergedUpstreamMergeType?,
-    baseBranch: identical(baseBranch, sdkOmittedValue) ? this.baseBranch : baseBranch as String?,
-  );
+  }) =>
+      MergedUpstream(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        mergeType: identical(mergeType, sdkOmittedValue)
+            ? this.mergeType
+            : mergeType as MergedUpstreamMergeType?,
+        baseBranch: identical(baseBranch, sdkOmittedValue)
+            ? this.baseBranch
+            : baseBranch as String?,
+      );
 
-  factory MergedUpstream.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergedUpstream(
-    message: json['message'] as String?,
-    mergeType: json['merge_type'] != null ? MergedUpstreamMergeType.fromJson(json['merge_type'] as String) : null,
-    baseBranch: json['base_branch'] as String?,
-  ), json);
+  factory MergedUpstream.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MergedUpstream(
+        message: json['message'] as String?,
+        mergeType: json['merge_type'] != null
+            ? MergedUpstreamMergeType.fromJson(json['merge_type'] as String)
+            : null,
+        baseBranch: json['base_branch'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (mergeType case final value?) 'merge_type': value.toJson(),
-    if (baseBranch case final value?) 'base_branch': value,
-  };
+        if (message case final value?) 'message': value,
+        if (mergeType case final value?) 'merge_type': value.toJson(),
+        if (baseBranch case final value?) 'base_branch': value,
+      };
 }

@@ -8,53 +8,73 @@ class IssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final NullableSimpleUser? actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final NullableIssue? issue;
+
   /// Issue Event Label
   final IssueEventLabel? label;
+
   /// A GitHub user.
   final NullableSimpleUser? assignee;
+
   /// A GitHub user.
   final NullableSimpleUser? assigner;
+
   /// A GitHub user.
   final NullableSimpleUser? reviewRequester;
+
   /// A GitHub user.
   final NullableSimpleUser? requestedReviewer;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final Team? requestedTeam;
   final IssueEventDismissedReview? dismissedReview;
+
   /// Issue Event Milestone
   final IssueEventMilestone? milestone;
+
   /// Issue Event Project Card
   final IssueEventProjectCard? projectCard;
+
   /// Issue Event Rename
   final IssueEventRename? rename;
+
   /// The type of issue.
   final IssueTypeWebhook? issueType;
+
   /// The type of issue.
   final IssueTypeWebhook? prevIssueType;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? subIssue;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? parentIssue;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? blockedBy;
+
   /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events).
   final NullableIssueReference? blocking;
+
   /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null` when
   /// the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the
   /// repository; the property is omitted entirely when the feature is disabled or the event type does not support
   /// intent.
   final NullableIssueEventIntent? intent;
+
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
   final String? lockReason;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -154,143 +174,232 @@ class IssueEvent implements SdkJsonModel {
     Object? authorAssociation = sdkOmittedValue,
     Object? lockReason = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
-  }) => IssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as NullableSimpleUser?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as NullableIssue?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as IssueEventLabel?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as NullableSimpleUser?,
-    assigner: identical(assigner, sdkOmittedValue) ? this.assigner : assigner as NullableSimpleUser?,
-    reviewRequester: identical(
-      reviewRequester,
-      sdkOmittedValue,
-    ) ? this.reviewRequester : reviewRequester as NullableSimpleUser?,
-    requestedReviewer: identical(
-      requestedReviewer,
-      sdkOmittedValue,
-    ) ? this.requestedReviewer : requestedReviewer as NullableSimpleUser?,
-    requestedTeam: identical(requestedTeam, sdkOmittedValue) ? this.requestedTeam : requestedTeam as Team?,
-    dismissedReview: identical(
-      dismissedReview,
-      sdkOmittedValue,
-    ) ? this.dismissedReview : dismissedReview as IssueEventDismissedReview?,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as IssueEventMilestone?,
-    projectCard: identical(projectCard, sdkOmittedValue) ? this.projectCard : projectCard as IssueEventProjectCard?,
-    rename: identical(rename, sdkOmittedValue) ? this.rename : rename as IssueEventRename?,
-    issueType: identical(issueType, sdkOmittedValue) ? this.issueType : issueType as IssueTypeWebhook?,
-    prevIssueType: identical(prevIssueType, sdkOmittedValue) ? this.prevIssueType : prevIssueType as IssueTypeWebhook?,
-    subIssue: identical(subIssue, sdkOmittedValue) ? this.subIssue : subIssue as NullableIssueReference?,
-    parentIssue: identical(parentIssue, sdkOmittedValue) ? this.parentIssue : parentIssue as NullableIssueReference?,
-    blockedBy: identical(blockedBy, sdkOmittedValue) ? this.blockedBy : blockedBy as NullableIssueReference?,
-    blocking: identical(blocking, sdkOmittedValue) ? this.blocking : blocking as NullableIssueReference?,
-    intent: identical(intent, sdkOmittedValue) ? this.intent : intent as NullableIssueEventIntent?,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation?,
-    lockReason: identical(lockReason, sdkOmittedValue) ? this.lockReason : lockReason as String?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-  );
+  }) =>
+      IssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as NullableSimpleUser?,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        issue: identical(issue, sdkOmittedValue)
+            ? this.issue
+            : issue as NullableIssue?,
+        label: identical(label, sdkOmittedValue)
+            ? this.label
+            : label as IssueEventLabel?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as NullableSimpleUser?,
+        assigner: identical(assigner, sdkOmittedValue)
+            ? this.assigner
+            : assigner as NullableSimpleUser?,
+        reviewRequester: identical(
+          reviewRequester,
+          sdkOmittedValue,
+        )
+            ? this.reviewRequester
+            : reviewRequester as NullableSimpleUser?,
+        requestedReviewer: identical(
+          requestedReviewer,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewer
+            : requestedReviewer as NullableSimpleUser?,
+        requestedTeam: identical(requestedTeam, sdkOmittedValue)
+            ? this.requestedTeam
+            : requestedTeam as Team?,
+        dismissedReview: identical(
+          dismissedReview,
+          sdkOmittedValue,
+        )
+            ? this.dismissedReview
+            : dismissedReview as IssueEventDismissedReview?,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as IssueEventMilestone?,
+        projectCard: identical(projectCard, sdkOmittedValue)
+            ? this.projectCard
+            : projectCard as IssueEventProjectCard?,
+        rename: identical(rename, sdkOmittedValue)
+            ? this.rename
+            : rename as IssueEventRename?,
+        issueType: identical(issueType, sdkOmittedValue)
+            ? this.issueType
+            : issueType as IssueTypeWebhook?,
+        prevIssueType: identical(prevIssueType, sdkOmittedValue)
+            ? this.prevIssueType
+            : prevIssueType as IssueTypeWebhook?,
+        subIssue: identical(subIssue, sdkOmittedValue)
+            ? this.subIssue
+            : subIssue as NullableIssueReference?,
+        parentIssue: identical(parentIssue, sdkOmittedValue)
+            ? this.parentIssue
+            : parentIssue as NullableIssueReference?,
+        blockedBy: identical(blockedBy, sdkOmittedValue)
+            ? this.blockedBy
+            : blockedBy as NullableIssueReference?,
+        blocking: identical(blocking, sdkOmittedValue)
+            ? this.blocking
+            : blocking as NullableIssueReference?,
+        intent: identical(intent, sdkOmittedValue)
+            ? this.intent
+            : intent as NullableIssueEventIntent?,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation?,
+        lockReason: identical(lockReason, sdkOmittedValue)
+            ? this.lockReason
+            : lockReason as String?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+      );
 
-  factory IssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: json['actor'] != null ? NullableSimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    issue: json['issue'] != null ? NullableIssue.fromJson(json['issue'] as Map<String, dynamic>) : null,
-    label: json['label'] != null ? IssueEventLabel.fromJson(json['label'] as Map<String, dynamic>) : null,
-    assignee: json['assignee'] != null ? NullableSimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assigner: json['assigner'] != null ? NullableSimpleUser.fromJson(json['assigner'] as Map<String, dynamic>) : null,
-    reviewRequester: json['review_requester'] != null ? NullableSimpleUser.fromJson(
-      json['review_requester'] as Map<String, dynamic>
-    ) : null,
-    requestedReviewer: json['requested_reviewer'] != null ? NullableSimpleUser.fromJson(
-      json['requested_reviewer'] as Map<String, dynamic>
-    ) : null,
-    requestedTeam: json['requested_team'] != null ? Team.fromJson(
-      json['requested_team'] as Map<String, dynamic>
-    ) : null,
-    dismissedReview: json['dismissed_review'] != null ? IssueEventDismissedReview.fromJson(
-      json['dismissed_review'] as Map<String, dynamic>
-    ) : null,
-    milestone: json['milestone'] != null ? IssueEventMilestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    projectCard: json['project_card'] != null ? IssueEventProjectCard.fromJson(
-      json['project_card'] as Map<String, dynamic>
-    ) : null,
-    rename: json['rename'] != null ? IssueEventRename.fromJson(json['rename'] as Map<String, dynamic>) : null,
-    issueType: json['issue_type'] != null ? IssueTypeWebhook.fromJson(
-      json['issue_type'] as Map<String, dynamic>
-    ) : null,
-    prevIssueType: json['prev_issue_type'] != null ? IssueTypeWebhook.fromJson(
-      json['prev_issue_type'] as Map<String, dynamic>
-    ) : null,
-    subIssue: json['sub_issue'] != null ? NullableIssueReference.fromJson(
-      json['sub_issue'] as Map<String, dynamic>
-    ) : null,
-    parentIssue: json['parent_issue'] != null ? NullableIssueReference.fromJson(
-      json['parent_issue'] as Map<String, dynamic>
-    ) : null,
-    blockedBy: json['blocked_by'] != null ? NullableIssueReference.fromJson(
-      json['blocked_by'] as Map<String, dynamic>
-    ) : null,
-    blocking: json['blocking'] != null ? NullableIssueReference.fromJson(
-      json['blocking'] as Map<String, dynamic>
-    ) : null,
-    intent: json['intent'] != null ? NullableIssueEventIntent.fromJson(json['intent'] as Map<String, dynamic>) : null,
-    authorAssociation: json['author_association'] != null
-      ? AuthorAssociation.fromJson(json['author_association'] as String)
-      : null,
-    lockReason: json['lock_reason'] as String?,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory IssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IssueEvent(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        actor: json['actor'] != null
+            ? NullableSimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+            : null,
+        event: sdkRequired<String>(json['event'] as String?, 'event'),
+        commitId: json['commit_id'] as String?,
+        commitUrl: json['commit_url'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        issue: json['issue'] != null
+            ? NullableIssue.fromJson(json['issue'] as Map<String, dynamic>)
+            : null,
+        label: json['label'] != null
+            ? IssueEventLabel.fromJson(json['label'] as Map<String, dynamic>)
+            : null,
+        assignee: json['assignee'] != null
+            ? NullableSimpleUser.fromJson(
+                json['assignee'] as Map<String, dynamic>)
+            : null,
+        assigner: json['assigner'] != null
+            ? NullableSimpleUser.fromJson(
+                json['assigner'] as Map<String, dynamic>)
+            : null,
+        reviewRequester: json['review_requester'] != null
+            ? NullableSimpleUser.fromJson(
+                json['review_requester'] as Map<String, dynamic>)
+            : null,
+        requestedReviewer: json['requested_reviewer'] != null
+            ? NullableSimpleUser.fromJson(
+                json['requested_reviewer'] as Map<String, dynamic>)
+            : null,
+        requestedTeam: json['requested_team'] != null
+            ? Team.fromJson(json['requested_team'] as Map<String, dynamic>)
+            : null,
+        dismissedReview: json['dismissed_review'] != null
+            ? IssueEventDismissedReview.fromJson(
+                json['dismissed_review'] as Map<String, dynamic>)
+            : null,
+        milestone: json['milestone'] != null
+            ? IssueEventMilestone.fromJson(
+                json['milestone'] as Map<String, dynamic>)
+            : null,
+        projectCard: json['project_card'] != null
+            ? IssueEventProjectCard.fromJson(
+                json['project_card'] as Map<String, dynamic>)
+            : null,
+        rename: json['rename'] != null
+            ? IssueEventRename.fromJson(json['rename'] as Map<String, dynamic>)
+            : null,
+        issueType: json['issue_type'] != null
+            ? IssueTypeWebhook.fromJson(
+                json['issue_type'] as Map<String, dynamic>)
+            : null,
+        prevIssueType: json['prev_issue_type'] != null
+            ? IssueTypeWebhook.fromJson(
+                json['prev_issue_type'] as Map<String, dynamic>)
+            : null,
+        subIssue: json['sub_issue'] != null
+            ? NullableIssueReference.fromJson(
+                json['sub_issue'] as Map<String, dynamic>)
+            : null,
+        parentIssue: json['parent_issue'] != null
+            ? NullableIssueReference.fromJson(
+                json['parent_issue'] as Map<String, dynamic>)
+            : null,
+        blockedBy: json['blocked_by'] != null
+            ? NullableIssueReference.fromJson(
+                json['blocked_by'] as Map<String, dynamic>)
+            : null,
+        blocking: json['blocking'] != null
+            ? NullableIssueReference.fromJson(
+                json['blocking'] as Map<String, dynamic>)
+            : null,
+        intent: json['intent'] != null
+            ? NullableIssueEventIntent.fromJson(
+                json['intent'] as Map<String, dynamic>)
+            : null,
+        authorAssociation: json['author_association'] != null
+            ? AuthorAssociation.fromJson(json['author_association'] as String)
+            : null,
+        lockReason: json['lock_reason'] as String?,
+        performedViaGithubApp: json['performed_via_github_app'] != null
+            ? NullableIntegration.fromJson(
+                json['performed_via_github_app'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor?.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    if (issue case final value?) 'issue': value.toJson(),
-    if (label case final value?) 'label': value.toJson(),
-    if (assignee case final value?) 'assignee': value.toJson(),
-    if (assigner case final value?) 'assigner': value.toJson(),
-    if (reviewRequester case final value?) 'review_requester': value.toJson(),
-    if (requestedReviewer case final value?) 'requested_reviewer': value.toJson(),
-    if (requestedTeam case final value?) 'requested_team': value.toJson(),
-    if (dismissedReview case final value?) 'dismissed_review': value.toJson(),
-    if (milestone case final value?) 'milestone': value.toJson(),
-    if (projectCard case final value?) 'project_card': value.toJson(),
-    if (rename case final value?) 'rename': value.toJson(),
-    if (issueType case final value?) 'issue_type': value.toJson(),
-    if (prevIssueType case final value?) 'prev_issue_type': value.toJson(),
-    if (subIssue case final value?) 'sub_issue': value.toJson(),
-    if (parentIssue case final value?) 'parent_issue': value.toJson(),
-    if (blockedBy case final value?) 'blocked_by': value.toJson(),
-    if (blocking case final value?) 'blocking': value.toJson(),
-    if (intent case final value?) 'intent': value.toJson(),
-    if (authorAssociation case final value?) 'author_association': value.toJson(),
-    if (lockReason case final value?) 'lock_reason': value,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor?.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        if (issue case final value?) 'issue': value.toJson(),
+        if (label case final value?) 'label': value.toJson(),
+        if (assignee case final value?) 'assignee': value.toJson(),
+        if (assigner case final value?) 'assigner': value.toJson(),
+        if (reviewRequester case final value?)
+          'review_requester': value.toJson(),
+        if (requestedReviewer case final value?)
+          'requested_reviewer': value.toJson(),
+        if (requestedTeam case final value?) 'requested_team': value.toJson(),
+        if (dismissedReview case final value?)
+          'dismissed_review': value.toJson(),
+        if (milestone case final value?) 'milestone': value.toJson(),
+        if (projectCard case final value?) 'project_card': value.toJson(),
+        if (rename case final value?) 'rename': value.toJson(),
+        if (issueType case final value?) 'issue_type': value.toJson(),
+        if (prevIssueType case final value?) 'prev_issue_type': value.toJson(),
+        if (subIssue case final value?) 'sub_issue': value.toJson(),
+        if (parentIssue case final value?) 'parent_issue': value.toJson(),
+        if (blockedBy case final value?) 'blocked_by': value.toJson(),
+        if (blocking case final value?) 'blocking': value.toJson(),
+        if (intent case final value?) 'intent': value.toJson(),
+        if (authorAssociation case final value?)
+          'author_association': value.toJson(),
+        if (lockReason case final value?) 'lock_reason': value,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+      };
 }

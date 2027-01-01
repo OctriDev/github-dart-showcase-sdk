@@ -10,19 +10,25 @@ class NullableIssueCommentMinimized implements SdkJsonModel {
 
   const NullableIssueCommentMinimized({required this.reason});
 
-  NullableIssueCommentMinimized Function({String? reason}) get copyWith => _copyWith;
+  NullableIssueCommentMinimized Function({String? reason}) get copyWith =>
+      _copyWith;
 
-  NullableIssueCommentMinimized _copyWith({Object? reason = sdkOmittedValue}) => NullableIssueCommentMinimized(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  NullableIssueCommentMinimized _copyWith({Object? reason = sdkOmittedValue}) =>
+      NullableIssueCommentMinimized(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
   factory NullableIssueCommentMinimized.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NullableIssueCommentMinimized(
-    reason: json['reason'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          NullableIssueCommentMinimized(
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reason': reason,
-  };
+        'reason': reason,
+      };
 }

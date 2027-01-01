@@ -7,10 +7,12 @@ part of 'code_security.dart';
 class CodeSecurityConfigurationForRepository implements SdkJsonModel {
   /// The attachment status of the code security configuration on the repository.
   final CodeSecurityConfigurationForRepositoryStatus? status;
+
   /// A code security configuration
   final CodeSecurityConfiguration? configuration;
 
-  const CodeSecurityConfigurationForRepository({this.status, this.configuration});
+  const CodeSecurityConfigurationForRepository(
+      {this.status, this.configuration});
 
   CodeSecurityConfigurationForRepository Function({
     CodeSecurityConfigurationForRepositoryStatus? status,
@@ -20,27 +22,37 @@ class CodeSecurityConfigurationForRepository implements SdkJsonModel {
   CodeSecurityConfigurationForRepository _copyWith({
     Object? status = sdkOmittedValue,
     Object? configuration = sdkOmittedValue,
-  }) => CodeSecurityConfigurationForRepository(
-    status: identical(status, sdkOmittedValue) ? this.status : status as CodeSecurityConfigurationForRepositoryStatus?,
-    configuration: identical(
-      configuration,
-      sdkOmittedValue,
-    ) ? this.configuration : configuration as CodeSecurityConfiguration?,
-  );
+  }) =>
+      CodeSecurityConfigurationForRepository(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CodeSecurityConfigurationForRepositoryStatus?,
+        configuration: identical(
+          configuration,
+          sdkOmittedValue,
+        )
+            ? this.configuration
+            : configuration as CodeSecurityConfiguration?,
+      );
 
-  factory CodeSecurityConfigurationForRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodeSecurityConfigurationForRepository(
-    status: json['status'] != null
-      ? CodeSecurityConfigurationForRepositoryStatus.fromJson(json['status'] as String)
-      : null,
-    configuration: json['configuration'] != null ? CodeSecurityConfiguration.fromJson(
-      json['configuration'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CodeSecurityConfigurationForRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeSecurityConfigurationForRepository(
+            status: json['status'] != null
+                ? CodeSecurityConfigurationForRepositoryStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            configuration: json['configuration'] != null
+                ? CodeSecurityConfiguration.fromJson(
+                    json['configuration'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-    if (configuration case final value?) 'configuration': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+        if (configuration case final value?) 'configuration': value.toJson(),
+      };
 }

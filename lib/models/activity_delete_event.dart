@@ -9,34 +9,52 @@ class DeleteEvent implements SdkJsonModel {
   final String fullRef;
   final String pusherType;
 
-  const DeleteEvent({required this.ref, required this.refType, required this.fullRef, required this.pusherType});
+  const DeleteEvent(
+      {required this.ref,
+      required this.refType,
+      required this.fullRef,
+      required this.pusherType});
 
-  DeleteEvent Function({String ref, String refType, String fullRef, String pusherType}) get copyWith => _copyWith;
+  DeleteEvent Function(
+      {String ref,
+      String refType,
+      String fullRef,
+      String pusherType}) get copyWith => _copyWith;
 
   DeleteEvent _copyWith({
     Object? ref = sdkOmittedValue,
     Object? refType = sdkOmittedValue,
     Object? fullRef = sdkOmittedValue,
     Object? pusherType = sdkOmittedValue,
-  }) => DeleteEvent(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    refType: identical(refType, sdkOmittedValue) ? this.refType : refType as String,
-    fullRef: identical(fullRef, sdkOmittedValue) ? this.fullRef : fullRef as String,
-    pusherType: identical(pusherType, sdkOmittedValue) ? this.pusherType : pusherType as String,
-  );
+  }) =>
+      DeleteEvent(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        refType: identical(refType, sdkOmittedValue)
+            ? this.refType
+            : refType as String,
+        fullRef: identical(fullRef, sdkOmittedValue)
+            ? this.fullRef
+            : fullRef as String,
+        pusherType: identical(pusherType, sdkOmittedValue)
+            ? this.pusherType
+            : pusherType as String,
+      );
 
-  factory DeleteEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteEvent(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    refType: sdkRequired<String>(json['ref_type'] as String?, 'ref_type'),
-    fullRef: sdkRequired<String>(json['full_ref'] as String?, 'full_ref'),
-    pusherType: sdkRequired<String>(json['pusher_type'] as String?, 'pusher_type'),
-  ), json);
+  factory DeleteEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeleteEvent(
+        ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+        refType: sdkRequired<String>(json['ref_type'] as String?, 'ref_type'),
+        fullRef: sdkRequired<String>(json['full_ref'] as String?, 'full_ref'),
+        pusherType:
+            sdkRequired<String>(json['pusher_type'] as String?, 'pusher_type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'ref_type': refType,
-    'full_ref': fullRef,
-    'pusher_type': pusherType,
-  };
+        'ref': ref,
+        'ref_type': refType,
+        'full_ref': fullRef,
+        'pusher_type': pusherType,
+      };
 }

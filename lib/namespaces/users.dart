@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class UsersNamespace {
   final ClientConfig _config;
   UsersNamespace(ClientConfig config) : _config = config;
+
   /// OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope, for
   /// this endpoint to return the private user response. The private user response includes additional fields such as
   /// `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
@@ -16,7 +17,8 @@ class UsersNamespace {
   /// `followers` and `following`, may differ from an unauthenticated response.
   Future<UsersGetAuthenticatedResponse> getAuthenticated(
       {RequestOptions? requestOptions}) async {
-    return users_methods.usersGetAuthenticated(_config, requestOptions: requestOptions);
+    return users_methods.usersGetAuthenticated(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update your
@@ -61,13 +63,15 @@ class UsersNamespace {
   /// blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
   Future<void> checkBlocked(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersCheckBlocked(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersCheckBlocked(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
   Future<void> block(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersBlock(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersBlock(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
@@ -76,12 +80,14 @@ class UsersNamespace {
   /// Unblocks the given user and returns a 204.
   Future<void> unblock(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersUnblock(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersUnblock(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// Sets the visibility for your primary email addresses.
   Future<List<Email>> setPrimaryEmailVisibilityForAuthenticatedUser(
-      {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility visibility,
+      {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+          visibility,
       RequestOptions? requestOptions}) async {
     return users_methods.usersSetPrimaryEmailVisibilityForAuthenticatedUser(
       _config,
@@ -110,7 +116,8 @@ class UsersNamespace {
   Future<List<Email>> addEmailForAuthenticatedUser(
       {UsersAddEmailForAuthenticatedUserBody? body,
       RequestOptions? requestOptions}) async {
-    return users_methods.usersAddEmailForAuthenticatedUser(_config, body: body, requestOptions: requestOptions);
+    return users_methods.usersAddEmailForAuthenticatedUser(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Removes one or more email addresses from the authenticated user's account. Supply at least one address in
@@ -121,7 +128,8 @@ class UsersNamespace {
   Future<void> deleteEmailForAuthenticatedUser(
       {UsersDeleteEmailForAuthenticatedUserBody? body,
       RequestOptions? requestOptions}) async {
-    return users_methods.usersDeleteEmailForAuthenticatedUser(_config, body: body, requestOptions: requestOptions);
+    return users_methods.usersDeleteEmailForAuthenticatedUser(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Lists the people following the authenticated user.
@@ -162,13 +170,15 @@ class UsersNamespace {
   /// tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
   Future<void> follow(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersFollow(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersFollow(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
   Future<void> unfollow(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersUnfollow(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersUnfollow(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
@@ -383,7 +393,8 @@ class UsersNamespace {
   /// information, see [Emails API](https://docs.github.com/rest/users/emails).
   Future<UsersGetByIdResponse> getById(
       {required int accountId, RequestOptions? requestOptions}) async {
-    return users_methods.usersGetById(_config, accountId: accountId, requestOptions: requestOptions);
+    return users_methods.usersGetById(_config,
+        accountId: accountId, requestOptions: requestOptions);
   }
 
   /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
@@ -392,7 +403,8 @@ class UsersNamespace {
   /// for the next page of users.
   Future<List<SimpleUser>> list(
       {int? since, int? perPage, RequestOptions? requestOptions}) async {
-    return users_methods.usersList(_config, since: since, perPage: perPage, requestOptions: requestOptions);
+    return users_methods.usersList(_config,
+        since: since, perPage: perPage, requestOptions: requestOptions);
   }
 
   /// Provides publicly available information about someone with a GitHub account. If the specified user has a [private
@@ -417,7 +429,8 @@ class UsersNamespace {
   /// information, see…
   Future<UsersGetByUsernameResponse> getByUsername(
       {required String username, RequestOptions? requestOptions}) async {
-    return users_methods.usersGetByUsername(_config, username: username, requestOptions: requestOptions);
+    return users_methods.usersGetByUsername(_config,
+        username: username, requestOptions: requestOptions);
   }
 
   /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a user.
@@ -655,5 +668,4 @@ class UsersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

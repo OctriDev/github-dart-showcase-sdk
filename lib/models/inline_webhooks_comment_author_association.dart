@@ -6,17 +6,19 @@ part of 'inline.dart';
 // Inline operation models
 /// How the author is associated with the repository.
 final class WebhooksCommentAuthorAssociation {
-
   final String value;
 
   const WebhooksCommentAuthorAssociation._(this.value);
 
-  factory WebhooksCommentAuthorAssociation.fromJson(String value) => WebhooksCommentAuthorAssociation._(value);
+  factory WebhooksCommentAuthorAssociation.fromJson(String value) =>
+      WebhooksCommentAuthorAssociation._(value);
 
-  static const collaborator = WebhooksCommentAuthorAssociation._('COLLABORATOR');
+  static const collaborator =
+      WebhooksCommentAuthorAssociation._('COLLABORATOR');
   static const contributor = WebhooksCommentAuthorAssociation._('CONTRIBUTOR');
   static const firstTimer = WebhooksCommentAuthorAssociation._('FIRST_TIMER');
-  static const firstTimeContributor = WebhooksCommentAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
+  static const firstTimeContributor =
+      WebhooksCommentAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
   static const mannequin = WebhooksCommentAuthorAssociation._('MANNEQUIN');
   static const member = WebhooksCommentAuthorAssociation._('MEMBER');
   static const none = WebhooksCommentAuthorAssociation._('NONE');
@@ -24,21 +26,24 @@ final class WebhooksCommentAuthorAssociation {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksCommentAuthorAssociation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksCommentAuthorAssociation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksCommentUserType {
-
   final String value;
 
   const WebhooksCommentUserType._(this.value);
 
-  factory WebhooksCommentUserType.fromJson(String value) => WebhooksCommentUserType._(value);
+  factory WebhooksCommentUserType.fromJson(String value) =>
+      WebhooksCommentUserType._(value);
 
   static const bot = WebhooksCommentUserType._('Bot');
   static const user = WebhooksCommentUserType._('User');
@@ -46,247 +51,286 @@ final class WebhooksCommentUserType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksCommentUserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksCommentUserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertAssignedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertAssignedAction._(this.value);
 
   factory WebhookSecretScanningAlertAssignedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertAssignedAction._(value);
+      WebhookSecretScanningAlertAssignedAction._(value);
 
-  static const assigned = WebhookSecretScanningAlertAssignedAction._('assigned');
+  static const assigned =
+      WebhookSecretScanningAlertAssignedAction._('assigned');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSecretScanningAlertAssignedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertAssignedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertCreatedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertCreatedAction._(this.value);
 
   factory WebhookSecretScanningAlertCreatedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertCreatedAction._(value);
+      WebhookSecretScanningAlertCreatedAction._(value);
 
   static const created = WebhookSecretScanningAlertCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSecretScanningAlertCreatedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertCreatedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertLocationCreatedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertLocationCreatedAction._(this.value);
 
-  factory WebhookSecretScanningAlertLocationCreatedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertLocationCreatedAction._(value);
+  factory WebhookSecretScanningAlertLocationCreatedAction.fromJson(
+          String value) =>
+      WebhookSecretScanningAlertLocationCreatedAction._(value);
 
-  static const created = WebhookSecretScanningAlertLocationCreatedAction._('created');
+  static const created =
+      WebhookSecretScanningAlertLocationCreatedAction._('created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertLocationCreatedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertLocationCreatedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertMetadataCreatedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertMetadataCreatedAction._(this.value);
 
-  factory WebhookSecretScanningAlertMetadataCreatedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertMetadataCreatedAction._(value);
+  factory WebhookSecretScanningAlertMetadataCreatedAction.fromJson(
+          String value) =>
+      WebhookSecretScanningAlertMetadataCreatedAction._(value);
 
-  static const metadataCreated = WebhookSecretScanningAlertMetadataCreatedAction._('metadata_created');
+  static const metadataCreated =
+      WebhookSecretScanningAlertMetadataCreatedAction._('metadata_created');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertMetadataCreatedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertMetadataCreatedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertMetadataRemovedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertMetadataRemovedAction._(this.value);
 
-  factory WebhookSecretScanningAlertMetadataRemovedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertMetadataRemovedAction._(value);
+  factory WebhookSecretScanningAlertMetadataRemovedAction.fromJson(
+          String value) =>
+      WebhookSecretScanningAlertMetadataRemovedAction._(value);
 
-  static const metadataRemoved = WebhookSecretScanningAlertMetadataRemovedAction._('metadata_removed');
+  static const metadataRemoved =
+      WebhookSecretScanningAlertMetadataRemovedAction._('metadata_removed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertMetadataRemovedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertMetadataRemovedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertPubliclyLeakedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertPubliclyLeakedAction._(this.value);
 
-  factory WebhookSecretScanningAlertPubliclyLeakedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertPubliclyLeakedAction._(value);
+  factory WebhookSecretScanningAlertPubliclyLeakedAction.fromJson(
+          String value) =>
+      WebhookSecretScanningAlertPubliclyLeakedAction._(value);
 
-  static const publiclyLeaked = WebhookSecretScanningAlertPubliclyLeakedAction._('publicly_leaked');
+  static const publiclyLeaked =
+      WebhookSecretScanningAlertPubliclyLeakedAction._('publicly_leaked');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertPubliclyLeakedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertPubliclyLeakedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertReopenedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertReopenedAction._(this.value);
 
   factory WebhookSecretScanningAlertReopenedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertReopenedAction._(value);
+      WebhookSecretScanningAlertReopenedAction._(value);
 
-  static const reopened = WebhookSecretScanningAlertReopenedAction._('reopened');
+  static const reopened =
+      WebhookSecretScanningAlertReopenedAction._('reopened');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSecretScanningAlertReopenedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertReopenedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertResolvedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertResolvedAction._(this.value);
 
   factory WebhookSecretScanningAlertResolvedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertResolvedAction._(value);
+      WebhookSecretScanningAlertResolvedAction._(value);
 
-  static const resolved = WebhookSecretScanningAlertResolvedAction._('resolved');
+  static const resolved =
+      WebhookSecretScanningAlertResolvedAction._('resolved');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSecretScanningAlertResolvedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertResolvedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertUnassignedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertUnassignedAction._(this.value);
 
   factory WebhookSecretScanningAlertUnassignedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertUnassignedAction._(value);
+      WebhookSecretScanningAlertUnassignedAction._(value);
 
-  static const unassigned = WebhookSecretScanningAlertUnassignedAction._('unassigned');
+  static const unassigned =
+      WebhookSecretScanningAlertUnassignedAction._('unassigned');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertUnassignedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertUnassignedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningAlertValidatedAction {
-
   final String value;
 
   const WebhookSecretScanningAlertValidatedAction._(this.value);
 
   factory WebhookSecretScanningAlertValidatedAction.fromJson(String value) =>
-    WebhookSecretScanningAlertValidatedAction._(value);
+      WebhookSecretScanningAlertValidatedAction._(value);
 
-  static const validated = WebhookSecretScanningAlertValidatedAction._('validated');
+  static const validated =
+      WebhookSecretScanningAlertValidatedAction._('validated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookSecretScanningAlertValidatedAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningAlertValidatedAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookSecretScanningScanCompletedAction {
-
   final String value;
 
   const WebhookSecretScanningScanCompletedAction._(this.value);
 
   factory WebhookSecretScanningScanCompletedAction.fromJson(String value) =>
-    WebhookSecretScanningScanCompletedAction._(value);
+      WebhookSecretScanningScanCompletedAction._(value);
 
-  static const completed = WebhookSecretScanningScanCompletedAction._('completed');
+  static const completed =
+      WebhookSecretScanningScanCompletedAction._('completed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSecretScanningScanCompletedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSecretScanningScanCompletedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

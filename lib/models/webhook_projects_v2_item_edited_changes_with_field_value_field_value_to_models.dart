@@ -3,50 +3,70 @@
 
 part of 'webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.dart';
 
-sealed class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo extends SdkUnion {
+sealed class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+    extends SdkUnion {
   const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo();
-  factory WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo.fromJson(Object? json) {
-    if (json is String) { return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToString(json); }
-    if (json is num) { return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToInt(json.toInt()); }
-    if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>(json, [
-        () => WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToSingleSelectOption(
-          ProjectsV2SingleSelectOption.fromJson(json)
-        ),
-        () => WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToIterationSetting(
-          ProjectsV2IterationSetting.fromJson(json)
-        ),
-      ]);
-      if (closest != null) { return closest; }
+  factory WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToString(
+          json);
     }
-    throw FormatException("No variant matched for WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo");
+    if (json is num) {
+      return WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToInt(
+          json.toInt());
+    }
+    if (json is Map<String, dynamic>) {
+      final closest = sdkClosestMember<
+          WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo>(json, [
+        () =>
+            WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToSingleSelectOption(
+                ProjectsV2SingleSelectOption.fromJson(json)),
+        () =>
+            WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToIterationSetting(
+                ProjectsV2IterationSetting.fromJson(json)),
+      ]);
+      if (closest != null) {
+        return closest;
+      }
+    }
+    throw FormatException(
+        "No variant matched for WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo");
   }
 }
 
 final class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToString
-  extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
+    extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
   final String value;
-  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToString(this.value);
-  @override Object? toJson() => value;
+  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToInt
-  extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
+    extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
   final int value;
-  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToSingleSelectOption
-  extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
+    extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
   final ProjectsV2SingleSelectOption value;
-  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToSingleSelectOption(this.value);
-  @override Object? toJson() => value.toJson();
+  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToSingleSelectOption(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToIterationSetting
-  extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
+    extends WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
   final ProjectsV2IterationSetting value;
-  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToIterationSetting(this.value);
-  @override Object? toJson() => value.toJson();
+  const WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueToIterationSetting(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

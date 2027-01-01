@@ -96,87 +96,126 @@ class WebhooksAlertDismisser implements SdkJsonModel {
     Object? subscriptionsUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksAlertDismisser(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhooksAlertDismisserType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhooksAlertDismisser(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhooksAlertDismisserType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhooksAlertDismisser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksAlertDismisser(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null ? WebhooksAlertDismisserType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-  ), json);
+  factory WebhooksAlertDismisser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksAlertDismisser(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhooksAlertDismisserType.fromJson(json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// The security alert of the vulnerable dependency.
@@ -257,78 +296,117 @@ class WebhooksAlert implements SdkJsonModel {
     Object? number = sdkOmittedValue,
     Object? severity = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => WebhooksAlert(
-    affectedPackageName: identical(
-      affectedPackageName,
-      sdkOmittedValue,
-    ) ? this.affectedPackageName : affectedPackageName as String,
-    affectedRange: identical(affectedRange, sdkOmittedValue) ? this.affectedRange : affectedRange as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    dismissReason: identical(dismissReason, sdkOmittedValue) ? this.dismissReason : dismissReason as String?,
-    dismissedAt: identical(dismissedAt, sdkOmittedValue) ? this.dismissedAt : dismissedAt as String?,
-    dismisser: identical(dismisser, sdkOmittedValue) ? this.dismisser : dismisser as WebhooksAlertDismisser?,
-    externalIdentifier: identical(
-      externalIdentifier,
-      sdkOmittedValue,
-    ) ? this.externalIdentifier : externalIdentifier as String,
-    externalReference: identical(
-      externalReference,
-      sdkOmittedValue,
-    ) ? this.externalReference : externalReference as String?,
-    fixReason: identical(fixReason, sdkOmittedValue) ? this.fixReason : fixReason as String?,
-    fixedAt: identical(fixedAt, sdkOmittedValue) ? this.fixedAt : fixedAt as String?,
-    fixedIn: identical(fixedIn, sdkOmittedValue) ? this.fixedIn : fixedIn as String?,
-    ghsaId: identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhooksAlertState,
-  );
+  }) =>
+      WebhooksAlert(
+        affectedPackageName: identical(
+          affectedPackageName,
+          sdkOmittedValue,
+        )
+            ? this.affectedPackageName
+            : affectedPackageName as String,
+        affectedRange: identical(affectedRange, sdkOmittedValue)
+            ? this.affectedRange
+            : affectedRange as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        dismissReason: identical(dismissReason, sdkOmittedValue)
+            ? this.dismissReason
+            : dismissReason as String?,
+        dismissedAt: identical(dismissedAt, sdkOmittedValue)
+            ? this.dismissedAt
+            : dismissedAt as String?,
+        dismisser: identical(dismisser, sdkOmittedValue)
+            ? this.dismisser
+            : dismisser as WebhooksAlertDismisser?,
+        externalIdentifier: identical(
+          externalIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.externalIdentifier
+            : externalIdentifier as String,
+        externalReference: identical(
+          externalReference,
+          sdkOmittedValue,
+        )
+            ? this.externalReference
+            : externalReference as String?,
+        fixReason: identical(fixReason, sdkOmittedValue)
+            ? this.fixReason
+            : fixReason as String?,
+        fixedAt: identical(fixedAt, sdkOmittedValue)
+            ? this.fixedAt
+            : fixedAt as String?,
+        fixedIn: identical(fixedIn, sdkOmittedValue)
+            ? this.fixedIn
+            : fixedIn as String?,
+        ghsaId:
+            identical(ghsaId, sdkOmittedValue) ? this.ghsaId : ghsaId as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhooksAlertState,
+      );
 
-  factory WebhooksAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksAlert(
-    affectedPackageName: sdkRequired<String>(json['affected_package_name'] as String?, 'affected_package_name'),
-    affectedRange: sdkRequired<String>(json['affected_range'] as String?, 'affected_range'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    dismissReason: json['dismiss_reason'] as String?,
-    dismissedAt: json['dismissed_at'] as String?,
-    dismisser: json['dismisser'] != null ? WebhooksAlertDismisser.fromJson(
-      json['dismisser'] as Map<String, dynamic>
-    ) : null,
-    externalIdentifier: sdkRequired<String>(json['external_identifier'] as String?, 'external_identifier'),
-    externalReference: json['external_reference'] as String?,
-    fixReason: json['fix_reason'] as String?,
-    fixedAt: json['fixed_at'] as String?,
-    fixedIn: json['fixed_in'] as String?,
-    ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    severity: sdkRequired<String>(json['severity'] as String?, 'severity'),
-    state: sdkRequired<WebhooksAlertState>(
-      json['state'] != null ? WebhooksAlertState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-  ), json);
+  factory WebhooksAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhooksAlert(
+        affectedPackageName: sdkRequired<String>(
+            json['affected_package_name'] as String?, 'affected_package_name'),
+        affectedRange: sdkRequired<String>(
+            json['affected_range'] as String?, 'affected_range'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        dismissReason: json['dismiss_reason'] as String?,
+        dismissedAt: json['dismissed_at'] as String?,
+        dismisser: json['dismisser'] != null
+            ? WebhooksAlertDismisser.fromJson(
+                json['dismisser'] as Map<String, dynamic>)
+            : null,
+        externalIdentifier: sdkRequired<String>(
+            json['external_identifier'] as String?, 'external_identifier'),
+        externalReference: json['external_reference'] as String?,
+        fixReason: json['fix_reason'] as String?,
+        fixedAt: json['fixed_at'] as String?,
+        fixedIn: json['fixed_in'] as String?,
+        ghsaId: sdkRequired<String>(json['ghsa_id'] as String?, 'ghsa_id'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        severity: sdkRequired<String>(json['severity'] as String?, 'severity'),
+        state: sdkRequired<WebhooksAlertState>(
+          json['state'] != null
+              ? WebhooksAlertState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'affected_package_name': affectedPackageName,
-    'affected_range': affectedRange,
-    'created_at': createdAt,
-    if (dismissReason case final value?) 'dismiss_reason': value,
-    if (dismissedAt case final value?) 'dismissed_at': value,
-    if (dismisser case final value?) 'dismisser': value.toJson(),
-    'external_identifier': externalIdentifier,
-    'external_reference': externalReference,
-    if (fixReason case final value?) 'fix_reason': value,
-    if (fixedAt case final value?) 'fixed_at': value,
-    if (fixedIn case final value?) 'fixed_in': value,
-    'ghsa_id': ghsaId,
-    'id': id,
-    'node_id': nodeId,
-    'number': number,
-    'severity': severity,
-    'state': state.toJson(),
-  };
+        'affected_package_name': affectedPackageName,
+        'affected_range': affectedRange,
+        'created_at': createdAt,
+        if (dismissReason case final value?) 'dismiss_reason': value,
+        if (dismissedAt case final value?) 'dismissed_at': value,
+        if (dismisser case final value?) 'dismisser': value.toJson(),
+        'external_identifier': externalIdentifier,
+        'external_reference': externalReference,
+        if (fixReason case final value?) 'fix_reason': value,
+        if (fixedAt case final value?) 'fixed_at': value,
+        if (fixedIn case final value?) 'fixed_in': value,
+        'ghsa_id': ghsaId,
+        'id': id,
+        'node_id': nodeId,
+        'number': number,
+        'severity': severity,
+        'state': state.toJson(),
+      };
 }

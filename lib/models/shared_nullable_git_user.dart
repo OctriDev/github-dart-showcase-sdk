@@ -11,28 +11,33 @@ class NullableGitUser implements SdkJsonModel {
 
   const NullableGitUser({this.name, this.email, this.date});
 
-  NullableGitUser Function({String? name, String? email, String? date}) get copyWith => _copyWith;
+  NullableGitUser Function({String? name, String? email, String? date})
+      get copyWith => _copyWith;
 
   NullableGitUser _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => NullableGitUser(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      NullableGitUser(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory NullableGitUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableGitUser(
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-    date: json['date'] as String?,
-  ), json);
+  factory NullableGitUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NullableGitUser(
+        name: json['name'] as String?,
+        email: json['email'] as String?,
+        date: json['date'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-    if (date case final value?) 'date': value,
-  };
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+        if (date case final value?) 'date': value,
+      };
 }

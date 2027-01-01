@@ -6,10 +6,12 @@ part of '../git_hub.dart';
 class GitignoreNamespace {
   final ClientConfig _config;
   GitignoreNamespace(ClientConfig config) : _config = config;
+
   /// List all templates available to pass as an option when [creating a
   /// repository](https://docs.github.com/rest/repos/repos#create-a-repository-for-the-authenticated-user).
   Future<List<String>> listTemplates({RequestOptions? requestOptions}) async {
-    return gitignore_methods.listTemplates(_config, requestOptions: requestOptions);
+    return gitignore_methods.listTemplates(_config,
+        requestOptions: requestOptions);
   }
 
   /// Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json` media type returns
@@ -21,7 +23,7 @@ class GitignoreNamespace {
   /// **`application/vnd.github.raw+json`**: Returns the raw .gitignore contents.
   Future<GitignoreTemplate> getTemplate(
       {required String name, RequestOptions? requestOptions}) async {
-    return gitignore_methods.gitignoreGetTemplate(_config, name: name, requestOptions: requestOptions);
+    return gitignore_methods.gitignoreGetTemplate(_config,
+        name: name, requestOptions: requestOptions);
   }
-
 }

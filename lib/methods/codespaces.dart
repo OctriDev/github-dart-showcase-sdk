@@ -17,24 +17,29 @@ import '../types.dart';
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<CodespacesListInOrganizationResponse>
-    codespacesListInOrganization(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<CodespacesListInOrganizationResponse> codespacesListInOrganization(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListInOrganizationResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListInOrganization',
-          fromJsonRaw: (value) => CodespacesListInOrganizationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodespacesListInOrganizationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -52,7 +57,8 @@ Future<CodespacesListInOrganizationResponse>
 ///   value.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesSetCodespacesAccess(ClientConfig config,
     {required String org,
     required CodespacesSetCodespacesAccessRequestBodyVisibility visibility,
@@ -73,9 +79,12 @@ Future<void> codespacesSetCodespacesAccess(ClientConfig config,
           operationId: 'codespacesSetCodespacesAccess',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -91,14 +100,16 @@ Future<void> codespacesSetCodespacesAccess(ClientConfig config,
 ///   collaborators whose codespaces should be billed to the organization.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
     {required String org,
     required List<String> selectedUsernames,
     RequestOptions? requestOptions}) async {
   validateItems('selected_usernames', selectedUsernames, max: 100);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/access'
               '/selected_users',
           config: config,
@@ -107,9 +118,12 @@ Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
           operationId: 'codespacesSetCodespacesAccessUsers',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -125,14 +139,16 @@ Future<void> codespacesSetCodespacesAccessUsers(ClientConfig config,
 ///   collaborators whose codespaces should not be billed to the organization.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
     {required String org,
     required List<String> selectedUsernames,
     RequestOptions? requestOptions}) async {
   validateItems('selected_usernames', selectedUsernames, max: 100);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/access'
               '/selected_users',
           config: config,
@@ -141,9 +157,12 @@ Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
           operationId: 'codespacesDeleteCodespacesAccessUsers',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -159,18 +178,19 @@ Future<void> codespacesDeleteCodespacesAccessUsers(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<CodespacesListOrgSecretsResponse>
-    codespacesListOrgSecrets(ClientConfig config,
-        {required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<CodespacesListOrgSecretsResponse> codespacesListOrgSecrets(
+    ClientConfig config,
+    {required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListOrgSecretsResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListOrgSecrets',
-          fromJsonRaw: (value) => CodespacesListOrgSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodespacesListOrgSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -182,12 +202,14 @@ Future<CodespacesListOrgSecretsResponse>
 /// [org] The organization name. The name is not case sensitive.
 Future<CodespacesPublicKey> codespacesGetOrgPublicKey(ClientConfig config,
     {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesPublicKey>('GET',
+  return (await sdkRequest<CodespacesPublicKey>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/public-key',
           config: config,
           operationId: 'codespacesGetOrgPublicKey',
-          fromJsonRaw: (value) => CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -201,12 +223,14 @@ Future<CodespacesOrgSecret> codespacesGetOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesOrgSecret>('GET',
+  return (await sdkRequest<CodespacesOrgSecret>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetOrgSecret',
-          fromJsonRaw: (value) => CodespacesOrgSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesOrgSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -237,15 +261,15 @@ Future<CodespacesOrgSecret> codespacesGetOrgSecret(ClientConfig config,
 ///   and [Remove selected repository from an organization
 ///   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-selected-repository-from-an-organization-secret)
 ///   endpoints.
-Future<Map<String, dynamic>>
-    codespacesCreateOrUpdateOrgSecret(ClientConfig config,
-        {required String org,
-        required String secretName,
-        required CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
-        String? encryptedValue,
-        String? keyId,
-        List<int>? selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> codespacesCreateOrUpdateOrgSecret(
+    ClientConfig config,
+    {required String org,
+    required String secretName,
+    required CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility visibility,
+    String? encryptedValue,
+    String? keyId,
+    List<int>? selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
   if (encryptedValue != null) {
     sdkValidatePattern(
       'encrypted_value',
@@ -254,7 +278,8 @@ Future<Map<String, dynamic>>
     );
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -268,8 +293,10 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -283,14 +310,17 @@ Future<void> codespacesDeleteOrgSecret(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesDeleteOrgSecret',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -312,15 +342,20 @@ Future<CodespacesListSelectedReposForOrgSecretResponse>
         int? page,
         int? perPage,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesListSelectedReposForOrgSecretResponse>('GET',
+  return (await sdkRequest<CodespacesListSelectedReposForOrgSecretResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'codespacesListSelectedReposForOrgSecret',
-          fromJsonRaw: (value) => CodespacesListSelectedReposForOrgSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesListSelectedReposForOrgSecretResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -344,7 +379,8 @@ Future<void> codespacesSetSelectedReposForOrgSecret(ClientConfig config,
     required String secretName,
     required List<int> selectedRepositoryIds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
@@ -352,7 +388,9 @@ Future<void> codespacesSetSelectedReposForOrgSecret(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'codespacesSetSelectedReposForOrgSecret',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -372,7 +410,8 @@ Future<void> codespacesAddSelectedRepoToOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -381,9 +420,10 @@ Future<void> codespacesAddSelectedRepoToOrgSecret(ClientConfig config,
           operationId: 'codespacesAddSelectedRepoToOrgSecret',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -403,7 +443,8 @@ Future<void> codespacesRemoveSelectedRepoFromOrgSecret(ClientConfig config,
     required String secretName,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -412,9 +453,10 @@ Future<void> codespacesRemoveSelectedRepoFromOrgSecret(ClientConfig config,
           operationId: 'codespacesRemoveSelectedRepoFromOrgSecret',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -436,19 +478,26 @@ Future<CodespacesGetCodespacesForUserInOrgResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesGetCodespacesForUserInOrgResponse>('GET',
+  return (await sdkRequest<CodespacesGetCodespacesForUserInOrgResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
               '/${SdkUtils.pathSegment('username', username)}/codespaces',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesGetCodespacesForUserInOrg',
-          fromJsonRaw: (value) => CodespacesGetCodespacesForUserInOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesGetCodespacesForUserInOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -459,13 +508,14 @@ Future<CodespacesGetCodespacesForUserInOrgResponse>
 /// [org] The organization name. The name is not case sensitive.
 /// [username] The handle for the GitHub user account.
 /// [codespaceName] The name of the codespace.
-Future<Map<String, dynamic>>
-    codespacesDeleteFromOrganization(ClientConfig config,
-        {required String org,
-        required String username,
-        required String codespaceName,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+Future<Map<String, dynamic>> codespacesDeleteFromOrganization(
+    ClientConfig config,
+    {required String org,
+    required String username,
+    required String codespaceName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
               '/${SdkUtils.pathSegment('username', username)}/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
@@ -474,11 +524,11 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -493,20 +543,22 @@ Future<Codespace> codespacesStopInOrganization(ClientConfig config,
     required String username,
     required String codespaceName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('POST',
+  return (await sdkRequest<Codespace>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/members'
               '/${SdkUtils.pathSegment('username', username)}/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
           config: config,
           operationId: 'codespacesStopInOrganization',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -529,19 +581,27 @@ Future<CodespacesListInRepositoryForAuthenticatedUserResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesListInRepositoryForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<
+              CodespacesListInRepositoryForAuthenticatedUserResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListInRepositoryForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesListInRepositoryForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesListInRepositoryForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -569,23 +629,24 @@ Future<CodespacesListInRepositoryForAuthenticatedUserResponse>
 /// [retentionPeriodMinutes] Duration in minutes after codespace has gone idle
 ///   in which it will be deleted. Must be integer minutes between 0 and 43200 (30
 ///   days).
-Future<Codespace>
-    codespacesCreateWithRepoForAuthenticatedUser(ClientConfig config,
-        {required String owner,
-        required String repo,
-        String? ref,
-        String? location,
-        CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo? geo,
-        String? clientIp,
-        String? machine,
-        String? devcontainerPath,
-        bool? multiRepoPermissionsOptOut,
-        String? workingDirectory,
-        int? idleTimeoutMinutes,
-        String? displayName,
-        int? retentionPeriodMinutes,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('POST',
+Future<Codespace> codespacesCreateWithRepoForAuthenticatedUser(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    String? ref,
+    String? location,
+    CodespacesCreateWithRepoForAuthenticatedUserRequestBodyGeo? geo,
+    String? clientIp,
+    String? machine,
+    String? devcontainerPath,
+    bool? multiRepoPermissionsOptOut,
+    String? workingDirectory,
+    int? idleTimeoutMinutes,
+    String? displayName,
+    int? retentionPeriodMinutes,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Codespace>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces',
           config: config,
@@ -596,21 +657,29 @@ Future<Codespace>
             'client_ip': SdkUtils.optional(clientIp),
             'machine': SdkUtils.optional(machine),
             'devcontainer_path': SdkUtils.optional(devcontainerPath),
-            'multi_repo_permissions_opt_out': SdkUtils.optional(multiRepoPermissionsOptOut),
+            'multi_repo_permissions_opt_out':
+                SdkUtils.optional(multiRepoPermissionsOptOut),
             'working_directory': SdkUtils.optional(workingDirectory),
             'idle_timeout_minutes': SdkUtils.optional(idleTimeoutMinutes),
             'display_name': SdkUtils.optional(displayName),
-            'retention_period_minutes': SdkUtils.optional(retentionPeriodMinutes)
+            'retention_period_minutes':
+                SdkUtils.optional(retentionPeriodMinutes)
           },
           operationId: 'codespacesCreateWithRepoForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -629,26 +698,37 @@ Future<Codespace>
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 Future<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>
-    codespacesListDevcontainersInRepositoryForAuthenticatedUser(ClientConfig config,
+    codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+        ClientConfig config,
         {required String owner,
         required String repo,
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<
+              CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/devcontainers',
           config: config,
           query: {'per_page': perPage, 'page': page},
-          operationId: 'codespacesListDevcontainersInRepositoryForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'codespacesListDevcontainersInRepositoryForAuthenticatedUser',
+          fromJsonRaw: (value) =>
+              CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse
+                  .fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -672,19 +752,26 @@ Future<CodespacesRepoMachinesForAuthenticatedUserResponse>
         String? clientIp,
         String? ref,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesRepoMachinesForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<CodespacesRepoMachinesForAuthenticatedUserResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/machines',
           config: config,
           query: {'location': location, 'client_ip': clientIp, 'ref': ref},
           operationId: 'codespacesRepoMachinesForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesRepoMachinesForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesRepoMachinesForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -706,18 +793,25 @@ Future<CodespacesPreFlightWithRepoForAuthenticatedUserResponse>
         String? ref,
         String? clientIp,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesPreFlightWithRepoForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<
+              CodespacesPreFlightWithRepoForAuthenticatedUserResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/new',
           config: config,
           query: {'ref': ref, 'client_ip': clientIp},
           operationId: 'codespacesPreFlightWithRepoForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesPreFlightWithRepoForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesPreFlightWithRepoForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -743,20 +837,28 @@ Future<CodespacesPermissionsCheckForDevcontainer>
         required String ref,
         required String devcontainerPath,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesPermissionsCheckForDevcontainer>('GET',
+  return (await sdkRequest<CodespacesPermissionsCheckForDevcontainer>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/permissions_check',
           config: config,
           query: {'ref': ref, 'devcontainer_path': devcontainerPath},
           operationId: 'codespacesCheckPermissionsForDevcontainer',
-          fromJsonRaw: (value) => CodespacesPermissionsCheckForDevcontainer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesPermissionsCheckForDevcontainer.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -773,20 +875,22 @@ Future<CodespacesPermissionsCheckForDevcontainer>
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<CodespacesListRepoSecretsResponse>
-    codespacesListRepoSecrets(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesListRepoSecretsResponse>('GET',
+Future<CodespacesListRepoSecretsResponse> codespacesListRepoSecrets(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodespacesListRepoSecretsResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListRepoSecrets',
-          fromJsonRaw: (value) => CodespacesListRepoSecretsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodespacesListRepoSecretsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -802,12 +906,14 @@ Future<CodespacesPublicKey> codespacesGetRepoPublicKey(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesPublicKey>('GET',
+  return (await sdkRequest<CodespacesPublicKey>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets/public-key',
           config: config,
           operationId: 'codespacesGetRepoPublicKey',
-          fromJsonRaw: (value) => CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -824,13 +930,15 @@ Future<RepoCodespacesSecret> codespacesGetRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepoCodespacesSecret>('GET',
+  return (await sdkRequest<RepoCodespacesSecret>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetRepoSecret',
-          fromJsonRaw: (value) => RepoCodespacesSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepoCodespacesSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -851,14 +959,14 @@ Future<RepoCodespacesSecret> codespacesGetRepoSecret(ClientConfig config,
 ///   key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-repository-public-key)
 ///   endpoint.
 /// [keyId] ID of the key you used to encrypt the secret.
-Future<Map<String, dynamic>>
-    codespacesCreateOrUpdateRepoSecret(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String secretName,
-        String? encryptedValue,
-        String? keyId,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> codespacesCreateOrUpdateRepoSecret(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String secretName,
+    String? encryptedValue,
+    String? keyId,
+    RequestOptions? requestOptions}) async {
   if (encryptedValue != null) {
     sdkValidatePattern(
       'encrypted_value',
@@ -867,7 +975,8 @@ Future<Map<String, dynamic>>
     );
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -894,7 +1003,8 @@ Future<void> codespacesDeleteRepoSecret(ClientConfig config,
     required String repo,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
@@ -928,23 +1038,24 @@ Future<void> codespacesDeleteRepoSecret(ClientConfig config,
 /// [retentionPeriodMinutes] Duration in minutes after codespace has gone idle
 ///   in which it will be deleted. Must be integer minutes between 0 and 43200 (30
 ///   days).
-Future<Codespace>
-    codespacesCreateWithPrForAuthenticatedUser(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required int pullNumber,
-        String? location,
-        CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo? geo,
-        String? clientIp,
-        String? machine,
-        String? devcontainerPath,
-        bool? multiRepoPermissionsOptOut,
-        String? workingDirectory,
-        int? idleTimeoutMinutes,
-        String? displayName,
-        int? retentionPeriodMinutes,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('POST',
+Future<Codespace> codespacesCreateWithPrForAuthenticatedUser(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required int pullNumber,
+    String? location,
+    CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo? geo,
+    String? clientIp,
+    String? machine,
+    String? devcontainerPath,
+    bool? multiRepoPermissionsOptOut,
+    String? workingDirectory,
+    int? idleTimeoutMinutes,
+    String? displayName,
+    int? retentionPeriodMinutes,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Codespace>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/pulls'
               '/${SdkUtils.pathSegment('pull_number', pullNumber)}/codespaces',
@@ -955,20 +1066,27 @@ Future<Codespace>
             'client_ip': SdkUtils.optional(clientIp),
             'machine': SdkUtils.optional(machine),
             'devcontainer_path': SdkUtils.optional(devcontainerPath),
-            'multi_repo_permissions_opt_out': SdkUtils.optional(multiRepoPermissionsOptOut),
+            'multi_repo_permissions_opt_out':
+                SdkUtils.optional(multiRepoPermissionsOptOut),
             'working_directory': SdkUtils.optional(workingDirectory),
             'idle_timeout_minutes': SdkUtils.optional(idleTimeoutMinutes),
             'display_name': SdkUtils.optional(displayName),
-            'retention_period_minutes': SdkUtils.optional(retentionPeriodMinutes)
+            'retention_period_minutes':
+                SdkUtils.optional(retentionPeriodMinutes)
           },
           operationId: 'codespacesCreateWithPrForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -998,13 +1116,19 @@ Future<CodespacesListForAuthenticatedUserResponse>
             'repository_id': repositoryId
           },
           operationId: 'codespacesListForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesListForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesListForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1023,14 +1147,16 @@ Future<Codespace> codespacesCreateForAuthenticatedUser(ClientConfig config,
           config: config,
           body: body,
           operationId: 'codespacesCreateForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1044,14 +1170,17 @@ Future<Codespace> codespacesCreateForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<CodespacesListSecretsForAuthenticatedUserResponse> codespacesListSecretsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<CodespacesListSecretsForAuthenticatedUserResponse>
+    codespacesListSecretsForAuthenticatedUser(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesListSecretsForAuthenticatedUserResponse>(
           'GET', '/user/codespaces/secrets',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'codespacesListSecretsForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesListSecretsForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesListSecretsForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1059,13 +1188,15 @@ Future<CodespacesListSecretsForAuthenticatedUserResponse> codespacesListSecretsF
 /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
 /// update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
 /// personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-Future<CodespacesUserPublicKey> codespacesGetPublicKeyForAuthenticatedUser(ClientConfig config,
+Future<CodespacesUserPublicKey> codespacesGetPublicKeyForAuthenticatedUser(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<CodespacesUserPublicKey>(
           'GET', '/user/codespaces/secrets/public-key',
           config: config,
           operationId: 'codespacesGetPublicKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesUserPublicKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesUserPublicKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1075,14 +1206,18 @@ Future<CodespacesUserPublicKey> codespacesGetPublicKeyForAuthenticatedUser(Clien
 /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
 ///
 /// [secretName] The name of the secret.
-Future<CodespacesSecret> codespacesGetSecretForAuthenticatedUser(ClientConfig config,
-    {required String secretName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespacesSecret>('GET',
+Future<CodespacesSecret> codespacesGetSecretForAuthenticatedUser(
+    ClientConfig config,
+    {required String secretName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodespacesSecret>(
+          'GET',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'codespacesGetSecretForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespacesSecret.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespacesSecret.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1110,13 +1245,14 @@ Future<CodespacesSecret> codespacesGetSecretForAuthenticatedUser(ClientConfig co
 ///   and [Remove a selected repository from a user
 ///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
 ///   endpoints.
-Future<Map<String, dynamic>>
-    codespacesCreateOrUpdateSecretForAuthenticatedUser(ClientConfig config,
-        {required String secretName,
-        required String keyId,
-        String? encryptedValue,
-        List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
+Future<Map<String, dynamic>> codespacesCreateOrUpdateSecretForAuthenticatedUser(
+    ClientConfig config,
+    {required String secretName,
+    required String keyId,
+    String? encryptedValue,
+    List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?
+        selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
   if (encryptedValue != null) {
     sdkValidatePattern(
       'encrypted_value',
@@ -1125,7 +1261,8 @@ Future<Map<String, dynamic>>
     );
   }
 
-  return (await sdkRequest<Map<String, dynamic>>('PUT',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'PUT',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -1138,8 +1275,10 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1152,7 +1291,8 @@ Future<Map<String, dynamic>>
 /// [secretName] The name of the secret.
 Future<void> codespacesDeleteSecretForAuthenticatedUser(ClientConfig config,
     {required String secretName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -1167,24 +1307,29 @@ Future<void> codespacesDeleteSecretForAuthenticatedUser(ClientConfig config,
 /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
 ///
 /// [secretName] The name of the secret.
-Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> codespacesListRepositoriesForSecretForAuthenticatedUser(
-  ClientConfig config,
-      {required String secretName, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>('GET',
-            '/user/codespaces/secrets'
-                '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
-            config: config,
-            operationId: 'codespacesListRepositoriesForSecretForAuthenticatedUser',
-            fromJsonRaw: (value) => CodespacesListRepositoriesForSecretForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>
+    codespacesListRepositoriesForSecretForAuthenticatedUser(ClientConfig config,
+        {required String secretName, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              CodespacesListRepositoriesForSecretForAuthenticatedUserResponse>(
+          'GET',
+          '/user/codespaces/secrets'
+              '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
+          config: config,
+          operationId:
+              'codespacesListRepositoriesForSecretForAuthenticatedUser',
+          fromJsonRaw: (value) =>
+              CodespacesListRepositoriesForSecretForAuthenticatedUserResponse
+                  .fromJson(value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Select the repositories that will use a user's development environment secret. The authenticated user must have
 /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace`
@@ -1200,12 +1345,13 @@ Future<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> codespac
 ///   and [Remove a selected repository from a user
 ///   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
 ///   endpoints.
-Future<void>
-    codespacesSetRepositoriesForSecretForAuthenticatedUser(ClientConfig config,
-        {required String secretName,
-        required List<int> selectedRepositoryIds,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> codespacesSetRepositoriesForSecretForAuthenticatedUser(
+    ClientConfig config,
+    {required String secretName,
+    required List<int> selectedRepositoryIds,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories',
           config: config,
@@ -1214,10 +1360,14 @@ Future<void>
           operationId: 'codespacesSetRepositoriesForSecretForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1231,12 +1381,13 @@ Future<void>
 /// `codespace` or `codespace:secrets` scope to use this endpoint.
 ///
 /// [secretName] The name of the secret.
-Future<void>
-    codespacesAddRepositoryForSecretForAuthenticatedUser(ClientConfig config,
-        {required String secretName,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+Future<void> codespacesAddRepositoryForSecretForAuthenticatedUser(
+    ClientConfig config,
+    {required String secretName,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -1245,11 +1396,11 @@ Future<void>
           operationId: 'codespacesAddRepositoryForSecretForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1263,25 +1414,27 @@ Future<void>
 /// the `codespace` or `codespace:secrets` scope to use this endpoint.
 ///
 /// [secretName] The name of the secret.
-Future<void>
-    codespacesRemoveRepositoryForSecretForAuthenticatedUser(ClientConfig config,
-        {required String secretName,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+    ClientConfig config,
+    {required String secretName,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/codespaces/secrets'
               '/${SdkUtils.pathSegment('secret_name', secretName)}/repositories'
               '/${SdkUtils.pathSegment('repository_id', repositoryId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          operationId: 'codespacesRemoveRepositoryForSecretForAuthenticatedUser',
+          operationId:
+              'codespacesRemoveRepositoryForSecretForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1291,19 +1444,21 @@ Future<void>
 /// [codespaceName] The name of the codespace.
 Future<Codespace> codespacesGetForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('GET',
+  return (await sdkRequest<Codespace>(
+          'GET',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
           operationId: 'codespacesGetForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1324,7 +1479,8 @@ Future<Codespace> codespacesUpdateForAuthenticatedUser(ClientConfig config,
     String? displayName,
     List<String>? recentFolders,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('PATCH',
+  return (await sdkRequest<Codespace>(
+          'PATCH',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
@@ -1334,12 +1490,16 @@ Future<Codespace> codespacesUpdateForAuthenticatedUser(ClientConfig config,
             'recent_folders': SdkUtils.optional(recentFolders)
           },
           operationId: 'codespacesUpdateForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1348,9 +1508,12 @@ Future<Codespace> codespacesUpdateForAuthenticatedUser(ClientConfig config,
 /// this endpoint.
 ///
 /// [codespaceName] The name of the codespace.
-Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(ClientConfig config,
-    {required String codespaceName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(
+    ClientConfig config,
+    {required String codespaceName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}',
           config: config,
@@ -1358,11 +1521,11 @@ Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(ClientConfig c
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1372,22 +1535,27 @@ Future<Map<String, dynamic>> codespacesDeleteForAuthenticatedUser(ClientConfig c
 /// to use this endpoint.
 ///
 /// [codespaceName] The name of the codespace.
-Future<CodespaceExportDetails> codespacesExportForAuthenticatedUser(ClientConfig config,
-    {required String codespaceName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespaceExportDetails>('POST',
+Future<CodespaceExportDetails> codespacesExportForAuthenticatedUser(
+    ClientConfig config,
+    {required String codespaceName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodespaceExportDetails>(
+          'POST',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports',
           config: config,
           operationId: 'codespacesExportForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1397,20 +1565,24 @@ Future<CodespaceExportDetails> codespacesExportForAuthenticatedUser(ClientConfig
 /// [codespaceName] The name of the codespace.
 /// [exportId] The ID of the export operation, or `latest`. Currently only
 ///   `latest` is currently supported.
-Future<CodespaceExportDetails>
-    codespacesGetExportDetailsForAuthenticatedUser(ClientConfig config,
-        {required String codespaceName,
-        required String exportId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespaceExportDetails>('GET',
+Future<CodespaceExportDetails> codespacesGetExportDetailsForAuthenticatedUser(
+    ClientConfig config,
+    {required String codespaceName,
+    required String exportId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodespaceExportDetails>(
+          'GET',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/exports'
               '/${SdkUtils.pathSegment('export_id', exportId)}',
           config: config,
           operationId: 'codespacesGetExportDetailsForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CodespaceExportDetails.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -1418,24 +1590,28 @@ Future<CodespaceExportDetails>
 /// the `codespace` scope to use this endpoint.
 ///
 /// [codespaceName] The name of the codespace.
-Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse> codespacesCodespaceMachinesForAuthenticatedUser(
-  ClientConfig config,
-      {required String codespaceName, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<CodespacesCodespaceMachinesForAuthenticatedUserResponse>('GET',
-            '/user/codespaces'
-                '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/machines',
-            config: config,
-            operationId: 'codespacesCodespaceMachinesForAuthenticatedUser',
-            fromJsonRaw: (value) => CodespacesCodespaceMachinesForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse>
+    codespacesCodespaceMachinesForAuthenticatedUser(ClientConfig config,
+        {required String codespaceName, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              CodespacesCodespaceMachinesForAuthenticatedUserResponse>(
+          'GET',
+          '/user/codespaces'
+              '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/machines',
+          config: config,
+          operationId: 'codespacesCodespaceMachinesForAuthenticatedUser',
+          fromJsonRaw: (value) =>
+              CodespacesCodespaceMachinesForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
 /// token is granted write permissions to the repository, allowing the user to push their changes. This will fail for a
@@ -1445,13 +1621,14 @@ Future<CodespacesCodespaceMachinesForAuthenticatedUserResponse> codespacesCodesp
 /// [codespaceName] The name of the codespace.
 /// [name] A name for the new repository.
 /// [private] Whether the new repository should be private.
-Future<CodespaceWithFullRepository>
-    codespacesPublishForAuthenticatedUser(ClientConfig config,
-        {required String codespaceName,
-        String? name,
-        bool? private,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CodespaceWithFullRepository>('POST',
+Future<CodespaceWithFullRepository> codespacesPublishForAuthenticatedUser(
+    ClientConfig config,
+    {required String codespaceName,
+    String? name,
+    bool? private,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CodespaceWithFullRepository>(
+          'POST',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/publish',
           config: config,
@@ -1460,13 +1637,18 @@ Future<CodespaceWithFullRepository>
             'private': SdkUtils.optional(private)
           },
           operationId: 'codespacesPublishForAuthenticatedUser',
-          fromJsonRaw: (value) => CodespaceWithFullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CodespaceWithFullRepository.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1477,22 +1659,24 @@ Future<CodespaceWithFullRepository>
 /// [codespaceName] The name of the codespace.
 Future<Codespace> codespacesStartForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('POST',
+  return (await sdkRequest<Codespace>(
+          'POST',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/start',
           config: config,
           operationId: 'codespacesStartForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '402': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1502,18 +1686,20 @@ Future<Codespace> codespacesStartForAuthenticatedUser(ClientConfig config,
 /// [codespaceName] The name of the codespace.
 Future<Codespace> codespacesStopForAuthenticatedUser(ClientConfig config,
     {required String codespaceName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Codespace>('POST',
+  return (await sdkRequest<Codespace>(
+          'POST',
           '/user/codespaces'
               '/${SdkUtils.pathSegment('codespace_name', codespaceName)}/stop',
           config: config,
           operationId: 'codespacesStopForAuthenticatedUser',
-          fromJsonRaw: (value) => Codespace.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Codespace.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -6,20 +6,29 @@ part of 'webhook_push_repository_pushed_at.dart';
 sealed class WebhookPushRepositoryPushedAt extends SdkUnion {
   const WebhookPushRepositoryPushedAt();
   factory WebhookPushRepositoryPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPushRepositoryPushedAtString(json); }
-    if (json is num) { return WebhookPushRepositoryPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPushRepositoryPushedAt");
+    if (json is String) {
+      return WebhookPushRepositoryPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPushRepositoryPushedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPushRepositoryPushedAt");
   }
 }
 
-final class WebhookPushRepositoryPushedAtInt extends WebhookPushRepositoryPushedAt {
+final class WebhookPushRepositoryPushedAtInt
+    extends WebhookPushRepositoryPushedAt {
   final int value;
   const WebhookPushRepositoryPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhookPushRepositoryPushedAtString extends WebhookPushRepositoryPushedAt {
+final class WebhookPushRepositoryPushedAtString
+    extends WebhookPushRepositoryPushedAt {
   final String value;
   const WebhookPushRepositoryPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -21,10 +21,12 @@ class PullRequestSimple implements SdkJsonModel {
   final String state;
   final bool locked;
   final String title;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
   final String? body;
   final List<PullRequestSimpleLabelsItem> labels;
+
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
   final String? activeLockReason;
@@ -33,6 +35,7 @@ class PullRequestSimple implements SdkJsonModel {
   final String? closedAt;
   final String? mergedAt;
   final String? mergeCommitSha;
+
   /// A GitHub user.
   final NullableSimpleUser? assignee;
   final List<SimpleUser>? assignees;
@@ -41,12 +44,16 @@ class PullRequestSimple implements SdkJsonModel {
   final PullRequestSimpleHead head;
   final PullRequestSimpleBase base;
   final PullRequestSimpleLinks links;
+
   /// How the author is associated with the repository.
   final AuthorAssociation authorAssociation;
+
   /// The status of auto merging a pull request.
   final AutoMerge? autoMerge;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
+
   /// Indicates whether or not the pull request is a draft.
   final bool? draft;
 
@@ -168,153 +175,264 @@ class PullRequestSimple implements SdkJsonModel {
     Object? autoMerge = sdkOmittedValue,
     Object? stack = sdkOmittedValue,
     Object? draft = sdkOmittedValue,
-  }) => PullRequestSimple(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<PullRequestSimpleLabelsItem>,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as NullableMilestone?,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as NullableSimpleUser?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    ) ? this.requestedReviewers : requestedReviewers as List<SimpleUser>?,
-    requestedTeams: identical(requestedTeams, sdkOmittedValue) ? this.requestedTeams : requestedTeams as List<Team>?,
-    head: identical(head, sdkOmittedValue) ? this.head : head as PullRequestSimpleHead,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestSimpleBase,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PullRequestSimpleLinks,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation,
-    autoMerge: identical(autoMerge, sdkOmittedValue) ? this.autoMerge : autoMerge as AutoMerge?,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-  );
+  }) =>
+      PullRequestSimple(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        reviewCommentsUrl: identical(
+          reviewCommentsUrl,
+          sdkOmittedValue,
+        )
+            ? this.reviewCommentsUrl
+            : reviewCommentsUrl as String,
+        reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+            ? this.reviewCommentUrl
+            : reviewCommentUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<PullRequestSimpleLabelsItem>,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as NullableMilestone?,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+            ? this.mergeCommitSha
+            : mergeCommitSha as String?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as NullableSimpleUser?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        requestedReviewers: identical(
+          requestedReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewers
+            : requestedReviewers as List<SimpleUser>?,
+        requestedTeams: identical(requestedTeams, sdkOmittedValue)
+            ? this.requestedTeams
+            : requestedTeams as List<Team>?,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as PullRequestSimpleHead,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestSimpleBase,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PullRequestSimpleLinks,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation,
+        autoMerge: identical(autoMerge, sdkOmittedValue)
+            ? this.autoMerge
+            : autoMerge as AutoMerge?,
+        stack: identical(stack, sdkOmittedValue)
+            ? this.stack
+            : stack as PullRequestStack?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+      );
 
-  factory PullRequestSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestSimple(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-    labels: sdkRequired<List<PullRequestSimpleLabelsItem>>(
-      (json['labels'] as List?)?.map((e) => PullRequestSimpleLabelsItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-    milestone: json['milestone'] != null ? NullableMilestone.fromJson(json['milestone'] as Map<String, dynamic>) : null,
-    activeLockReason: json['active_lock_reason'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    closedAt: json['closed_at'] as String?,
-    mergedAt: json['merged_at'] as String?,
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    assignee: json['assignee'] != null ? NullableSimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    requestedReviewers: (json['requested_reviewers'] as List?)?.map(
-      (e) => SimpleUser.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    requestedTeams: (json['requested_teams'] as List?)?.map((e) => Team.fromJson(e as Map<String, dynamic>)).toList(),
-    head: sdkRequired<PullRequestSimpleHead>(
-      json['head'] != null ? PullRequestSimpleHead.fromJson(json['head'] as Map<String, dynamic>) : null,
-      'head',
-    ),
-    base: sdkRequired<PullRequestSimpleBase>(
-      json['base'] != null ? PullRequestSimpleBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    links: sdkRequired<PullRequestSimpleLinks>(
-      json['_links'] != null ? PullRequestSimpleLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    authorAssociation: sdkRequired<AuthorAssociation>(
-      json['author_association'] != null ? AuthorAssociation.fromJson(json['author_association'] as String) : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null ? AutoMerge.fromJson(json['auto_merge'] as Map<String, dynamic>) : null,
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    draft: json['draft'] as bool?,
-  ), json);
+  factory PullRequestSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestSimple(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            body: json['body'] as String?,
+            labels: sdkRequired<List<PullRequestSimpleLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) => PullRequestSimpleLabelsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            milestone: json['milestone'] != null
+                ? NullableMilestone.fromJson(
+                    json['milestone'] as Map<String, dynamic>)
+                : null,
+            activeLockReason: json['active_lock_reason'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            closedAt: json['closed_at'] as String?,
+            mergedAt: json['merged_at'] as String?,
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            assignee: json['assignee'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            requestedReviewers: (json['requested_reviewers'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            requestedTeams: (json['requested_teams'] as List?)
+                ?.map((e) => Team.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            head: sdkRequired<PullRequestSimpleHead>(
+              json['head'] != null
+                  ? PullRequestSimpleHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            base: sdkRequired<PullRequestSimpleBase>(
+              json['base'] != null
+                  ? PullRequestSimpleBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            links: sdkRequired<PullRequestSimpleLinks>(
+              json['_links'] != null
+                  ? PullRequestSimpleLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            authorAssociation: sdkRequired<AuthorAssociation>(
+              json['author_association'] != null
+                  ? AuthorAssociation.fromJson(
+                      json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? AutoMerge.fromJson(json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            draft: json['draft'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'node_id': nodeId,
-    'html_url': htmlUrl,
-    'diff_url': diffUrl,
-    'patch_url': patchUrl,
-    'issue_url': issueUrl,
-    'commits_url': commitsUrl,
-    'review_comments_url': reviewCommentsUrl,
-    'review_comment_url': reviewCommentUrl,
-    'comments_url': commentsUrl,
-    'statuses_url': statusesUrl,
-    'number': number,
-    'state': state,
-    'locked': locked,
-    'title': title,
-    'user': user?.toJson(),
-    'body': body,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'milestone': milestone?.toJson(),
-    if (activeLockReason case final value?) 'active_lock_reason': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'closed_at': closedAt,
-    'merged_at': mergedAt,
-    'merge_commit_sha': mergeCommitSha,
-    'assignee': assignee?.toJson(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    if (requestedReviewers case final value?) 'requested_reviewers': value.map((item) => item.toJson()).toList(),
-    if (requestedTeams case final value?) 'requested_teams': value.map((item) => item.toJson()).toList(),
-    'head': head.toJson(),
-    'base': base.toJson(),
-    '_links': links.toJson(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    if (stack case final value?) 'stack': value.toJson(),
-    if (draft case final value?) 'draft': value,
-  };
+        'url': url,
+        'id': id,
+        'node_id': nodeId,
+        'html_url': htmlUrl,
+        'diff_url': diffUrl,
+        'patch_url': patchUrl,
+        'issue_url': issueUrl,
+        'commits_url': commitsUrl,
+        'review_comments_url': reviewCommentsUrl,
+        'review_comment_url': reviewCommentUrl,
+        'comments_url': commentsUrl,
+        'statuses_url': statusesUrl,
+        'number': number,
+        'state': state,
+        'locked': locked,
+        'title': title,
+        'user': user?.toJson(),
+        'body': body,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'milestone': milestone?.toJson(),
+        if (activeLockReason case final value?) 'active_lock_reason': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'closed_at': closedAt,
+        'merged_at': mergedAt,
+        'merge_commit_sha': mergeCommitSha,
+        'assignee': assignee?.toJson(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        if (requestedReviewers case final value?)
+          'requested_reviewers': value.map((item) => item.toJson()).toList(),
+        if (requestedTeams case final value?)
+          'requested_teams': value.map((item) => item.toJson()).toList(),
+        'head': head.toJson(),
+        'base': base.toJson(),
+        '_links': links.toJson(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        if (stack case final value?) 'stack': value.toJson(),
+        if (draft case final value?) 'draft': value,
+      };
 }

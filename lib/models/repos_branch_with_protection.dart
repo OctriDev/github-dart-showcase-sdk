@@ -9,35 +9,42 @@ class BranchWithProtectionLinks implements SdkJsonModel {
 
   const BranchWithProtectionLinks({required this.html, required this.self});
 
-  BranchWithProtectionLinks Function({String html, String self}) get copyWith => _copyWith;
+  BranchWithProtectionLinks Function({String html, String self}) get copyWith =>
+      _copyWith;
 
   BranchWithProtectionLinks _copyWith({
     Object? html = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => BranchWithProtectionLinks(
-    html: identical(html, sdkOmittedValue) ? this.html : html as String,
-    self: identical(self, sdkOmittedValue) ? this.self : self as String,
-  );
+  }) =>
+      BranchWithProtectionLinks(
+        html: identical(html, sdkOmittedValue) ? this.html : html as String,
+        self: identical(self, sdkOmittedValue) ? this.self : self as String,
+      );
 
-  factory BranchWithProtectionLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BranchWithProtectionLinks(
-    html: sdkRequired<String>(json['html'] as String?, 'html'),
-    self: sdkRequired<String>(json['self'] as String?, 'self'),
-  ), json);
+  factory BranchWithProtectionLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchWithProtectionLinks(
+            html: sdkRequired<String>(json['html'] as String?, 'html'),
+            self: sdkRequired<String>(json['self'] as String?, 'self'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'html': html,
-    'self': self,
-  };
+        'html': html,
+        'self': self,
+      };
 }
 
 /// Branch With Protection
 class BranchWithProtection implements SdkJsonModel {
   final String name;
+
   /// Commit
   final Commit commit;
   final BranchWithProtectionLinks links;
   final bool protected;
+
   /// Branch Protection
   final BranchProtection protection;
   final String protectionUrl;
@@ -75,49 +82,78 @@ class BranchWithProtection implements SdkJsonModel {
     Object? protectionUrl = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
     Object? requiredApprovingReviewCount = sdkOmittedValue,
-  }) => BranchWithProtection(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as Commit,
-    links: identical(links, sdkOmittedValue) ? this.links : links as BranchWithProtectionLinks,
-    protected: identical(protected, sdkOmittedValue) ? this.protected : protected as bool,
-    protection: identical(protection, sdkOmittedValue) ? this.protection : protection as BranchProtection,
-    protectionUrl: identical(protectionUrl, sdkOmittedValue) ? this.protectionUrl : protectionUrl as String,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String?,
-    requiredApprovingReviewCount: identical(
-      requiredApprovingReviewCount,
-      sdkOmittedValue,
-    ) ? this.requiredApprovingReviewCount : requiredApprovingReviewCount as int?,
-  );
+  }) =>
+      BranchWithProtection(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        commit:
+            identical(commit, sdkOmittedValue) ? this.commit : commit as Commit,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as BranchWithProtectionLinks,
+        protected: identical(protected, sdkOmittedValue)
+            ? this.protected
+            : protected as bool,
+        protection: identical(protection, sdkOmittedValue)
+            ? this.protection
+            : protection as BranchProtection,
+        protectionUrl: identical(protectionUrl, sdkOmittedValue)
+            ? this.protectionUrl
+            : protectionUrl as String,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String?,
+        requiredApprovingReviewCount: identical(
+          requiredApprovingReviewCount,
+          sdkOmittedValue,
+        )
+            ? this.requiredApprovingReviewCount
+            : requiredApprovingReviewCount as int?,
+      );
 
-  factory BranchWithProtection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BranchWithProtection(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    commit: sdkRequired<Commit>(
-      json['commit'] != null ? Commit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    links: sdkRequired<BranchWithProtectionLinks>(
-      json['_links'] != null ? BranchWithProtectionLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
-    protection: sdkRequired<BranchProtection>(
-      json['protection'] != null ? BranchProtection.fromJson(json['protection'] as Map<String, dynamic>) : null,
-      'protection',
-    ),
-    protectionUrl: sdkRequired<String>(json['protection_url'] as String?, 'protection_url'),
-    pattern: json['pattern'] as String?,
-    requiredApprovingReviewCount: (json['required_approving_review_count'] as num?)?.toInt(),
-  ), json);
+  factory BranchWithProtection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BranchWithProtection(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            commit: sdkRequired<Commit>(
+              json['commit'] != null
+                  ? Commit.fromJson(json['commit'] as Map<String, dynamic>)
+                  : null,
+              'commit',
+            ),
+            links: sdkRequired<BranchWithProtectionLinks>(
+              json['_links'] != null
+                  ? BranchWithProtectionLinks.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            protected:
+                sdkRequired<bool>(json['protected'] as bool?, 'protected'),
+            protection: sdkRequired<BranchProtection>(
+              json['protection'] != null
+                  ? BranchProtection.fromJson(
+                      json['protection'] as Map<String, dynamic>)
+                  : null,
+              'protection',
+            ),
+            protectionUrl: sdkRequired<String>(
+                json['protection_url'] as String?, 'protection_url'),
+            pattern: json['pattern'] as String?,
+            requiredApprovingReviewCount:
+                (json['required_approving_review_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'commit': commit.toJson(),
-    '_links': links.toJson(),
-    'protected': protected,
-    'protection': protection.toJson(),
-    'protection_url': protectionUrl,
-    if (pattern case final value?) 'pattern': value,
-    if (requiredApprovingReviewCount case final value?) 'required_approving_review_count': value,
-  };
+        'name': name,
+        'commit': commit.toJson(),
+        '_links': links.toJson(),
+        'protected': protected,
+        'protection': protection.toJson(),
+        'protection_url': protectionUrl,
+        if (pattern case final value?) 'pattern': value,
+        if (requiredApprovingReviewCount case final value?)
+          'required_approving_review_count': value,
+      };
 }

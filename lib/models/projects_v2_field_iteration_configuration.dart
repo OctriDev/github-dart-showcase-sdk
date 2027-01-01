@@ -3,11 +3,14 @@
 
 part of 'projects.dart';
 
-class ProjectsV2FieldIterationConfigurationIterationsItem implements SdkJsonModel {
+class ProjectsV2FieldIterationConfigurationIterationsItem
+    implements SdkJsonModel {
   /// The title of the iteration.
   final String title;
+
   /// The start date of the iteration.
   final String startDate;
+
   /// The duration of the iteration in days.
   final int duration;
 
@@ -27,37 +30,50 @@ class ProjectsV2FieldIterationConfigurationIterationsItem implements SdkJsonMode
     Object? title = sdkOmittedValue,
     Object? startDate = sdkOmittedValue,
     Object? duration = sdkOmittedValue,
-  }) => ProjectsV2FieldIterationConfigurationIterationsItem(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as int,
-  );
+  }) =>
+      ProjectsV2FieldIterationConfigurationIterationsItem(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as int,
+      );
 
-  factory ProjectsV2FieldIterationConfigurationIterationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2FieldIterationConfigurationIterationsItem(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    startDate: sdkRequired<String>(json['start_date'] as String?, 'start_date'),
-    duration: sdkRequired<int>((json['duration'] as num?)?.toInt(), 'duration'),
-  ), json);
+  factory ProjectsV2FieldIterationConfigurationIterationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2FieldIterationConfigurationIterationsItem(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            startDate: sdkRequired<String>(
+                json['start_date'] as String?, 'start_date'),
+            duration: sdkRequired<int>(
+                (json['duration'] as num?)?.toInt(), 'duration'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    'start_date': startDate,
-    'duration': duration,
-  };
+        'title': title,
+        'start_date': startDate,
+        'duration': duration,
+      };
 }
 
 /// The configuration for iteration fields.
 class ProjectsV2FieldIterationConfiguration implements SdkJsonModel {
   /// The start date of the first iteration.
   final String startDate;
+
   /// The default duration for iterations in days. Individual iterations can override this value.
   final int duration;
+
   /// Zero or more iterations for the field.
   final List<ProjectsV2FieldIterationConfigurationIterationsItem>? iterations;
 
-  const ProjectsV2FieldIterationConfiguration({required this.startDate, required this.duration, this.iterations});
+  const ProjectsV2FieldIterationConfiguration(
+      {required this.startDate, required this.duration, this.iterations});
 
   ProjectsV2FieldIterationConfiguration Function({
     String startDate,
@@ -69,28 +85,43 @@ class ProjectsV2FieldIterationConfiguration implements SdkJsonModel {
     Object? startDate = sdkOmittedValue,
     Object? duration = sdkOmittedValue,
     Object? iterations = sdkOmittedValue,
-  }) => ProjectsV2FieldIterationConfiguration(
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as int,
-    iterations: identical(
-      iterations,
-      sdkOmittedValue,
-    ) ? this.iterations : iterations as List<ProjectsV2FieldIterationConfigurationIterationsItem>?,
-  );
+  }) =>
+      ProjectsV2FieldIterationConfiguration(
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as int,
+        iterations: identical(
+          iterations,
+          sdkOmittedValue,
+        )
+            ? this.iterations
+            : iterations
+                as List<ProjectsV2FieldIterationConfigurationIterationsItem>?,
+      );
 
-  factory ProjectsV2FieldIterationConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2FieldIterationConfiguration(
-    startDate: sdkRequired<String>(json['start_date'] as String?, 'start_date'),
-    duration: sdkRequired<int>((json['duration'] as num?)?.toInt(), 'duration'),
-    iterations: (json['iterations'] as List?)?.map(
-      (e) => ProjectsV2FieldIterationConfigurationIterationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ProjectsV2FieldIterationConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2FieldIterationConfiguration(
+            startDate: sdkRequired<String>(
+                json['start_date'] as String?, 'start_date'),
+            duration: sdkRequired<int>(
+                (json['duration'] as num?)?.toInt(), 'duration'),
+            iterations: (json['iterations'] as List?)
+                ?.map((e) => ProjectsV2FieldIterationConfigurationIterationsItem
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'start_date': startDate,
-    'duration': duration,
-    if (iterations case final value?) 'iterations': value.map((item) => item.toJson()).toList(),
-  };
+        'start_date': startDate,
+        'duration': duration,
+        if (iterations case final value?)
+          'iterations': value.map((item) => item.toJson()).toList(),
+      };
 }

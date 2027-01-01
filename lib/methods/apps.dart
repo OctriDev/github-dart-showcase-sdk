@@ -18,7 +18,8 @@ Future<Integration> appsGetAuthenticated(ClientConfig config,
   return (await sdkRequest<Integration>('GET', '/app',
           config: config,
           operationId: 'appsGetAuthenticated',
-          fromJsonRaw: (value) => Integration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Integration.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -30,18 +31,22 @@ Future<Integration> appsGetAuthenticated(ClientConfig config,
 /// flow](https://docs.github.com/apps/building-github-apps/creating-github-apps-from-a-manifest/). When you create a
 /// GitHub App with the manifest flow, you receive a temporary `code` used to retrieve the GitHub App's `id`, `pem`
 /// (private key), and `webhook_secret`.
-Future<AppsCreateFromManifestResponse> appsCreateFromManifest(ClientConfig config,
-    {required String code, RequestOptions? requestOptions}) async {
+Future<AppsCreateFromManifestResponse> appsCreateFromManifest(
+    ClientConfig config,
+    {required String code,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsCreateFromManifestResponse>('POST',
           '/app-manifests/${SdkUtils.pathSegment('code', code)}/conversions',
           config: config,
           operationId: 'appsCreateFromManifest',
-          fromJsonRaw: (value) => AppsCreateFromManifestResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AppsCreateFromManifestResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -54,7 +59,8 @@ Future<WebhookConfig> appsGetWebhookConfigForApp(ClientConfig config,
   return (await sdkRequest<WebhookConfig>('GET', '/app/hook/config',
           config: config,
           operationId: 'appsGetWebhookConfigForApp',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -93,7 +99,8 @@ Future<WebhookConfig> appsUpdateWebhookConfigForApp(ClientConfig config,
             'insecure_ssl': SdkUtils.optional(insecureSsl)
           },
           operationId: 'appsUpdateWebhookConfigForApp',
-          fromJsonRaw: (value) => WebhookConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookConfig.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -123,13 +130,16 @@ Future<List<HookDeliveryItem>> appsListWebhookDeliveries(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'cursor': cursor, 'status': status},
           operationId: 'appsListWebhookDeliveries',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => HookDeliveryItem.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  HookDeliveryItem.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -143,17 +153,20 @@ Future<List<HookDeliveryItem>> appsListWebhookDeliveries(ClientConfig config,
 /// to access this endpoint.
 Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HookDelivery>('GET',
+  return (await sdkRequest<HookDelivery>(
+          'GET',
           '/app/hook/deliveries'
               '/${SdkUtils.pathSegment('delivery_id', deliveryId)}',
           config: config,
           operationId: 'appsGetWebhookDelivery',
-          fromJsonRaw: (value) => HookDelivery.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HookDelivery.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -165,7 +178,8 @@ Future<HookDelivery> appsGetWebhookDelivery(ClientConfig config,
 /// to access this endpoint.
 Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
     {required int deliveryId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/app/hook/deliveries'
               '/${SdkUtils.pathSegment('delivery_id', deliveryId)}/attempts',
           config: config,
@@ -173,9 +187,10 @@ Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -187,18 +202,22 @@ Future<Map<String, dynamic>> appsRedeliverWebhookDelivery(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<IntegrationInstallationRequest>> appsListInstallationRequestsForAuthenticatedApp(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<IntegrationInstallationRequest>>
+    appsListInstallationRequestsForAuthenticatedApp(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<IntegrationInstallationRequest>>(
           'GET', '/app/installation-requests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationRequestsForAuthenticatedApp',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => IntegrationInstallationRequest.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => IntegrationInstallationRequest.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -238,9 +257,10 @@ Future<List<Installation>> appsListInstallations(ClientConfig config,
             'outdated': outdated
           },
           operationId: 'appsListInstallations',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Installation.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map(
+                  (item) => Installation.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -252,14 +272,18 @@ Future<List<Installation>> appsListInstallations(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<Installation> appsGetInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Installation>('GET',
+  return (await sdkRequest<Installation>(
+          'GET',
           '/app/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           operationId: 'appsGetInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -272,14 +296,17 @@ Future<Installation> appsGetInstallation(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsDeleteInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/app/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -313,7 +340,8 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
     List<int>? repositoryIds,
     AppPermissions? permissions,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InstallationToken>('POST',
+  return (await sdkRequest<InstallationToken>(
+          'POST',
           '/app/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/access_tokens',
@@ -324,13 +352,18 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
             'permissions': SdkUtils.optional(permissions)
           },
           operationId: 'appsCreateInstallationAccessToken',
-          fromJsonRaw: (value) => InstallationToken.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InstallationToken.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -344,7 +377,8 @@ Future<InstallationToken> appsCreateInstallationAccessToken(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsSuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/app/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/suspended',
@@ -352,7 +386,9 @@ Future<void> appsSuspendInstallation(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsSuspendInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -363,7 +399,8 @@ Future<void> appsSuspendInstallation(ClientConfig config,
 /// [installationId] The unique identifier of the installation.
 Future<void> appsUnsuspendInstallation(ClientConfig config,
     {required int installationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/app/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/suspended',
@@ -371,7 +408,9 @@ Future<void> appsUnsuspendInstallation(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsUnsuspendInstallation',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -394,7 +433,10 @@ Future<void> appsDeleteAuthorization(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteAuthorization',
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -413,11 +455,14 @@ Future<Authorization> appsCheckToken(ClientConfig config,
           config: config,
           body: {'access_token': accessToken},
           operationId: 'appsCheckToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -437,9 +482,13 @@ Future<Authorization> appsResetToken(ClientConfig config,
           config: config,
           body: {'access_token': accessToken},
           operationId: 'appsResetToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -459,7 +508,10 @@ Future<void> appsDeleteToken(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'appsDeleteToken',
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -487,7 +539,8 @@ Future<Authorization> appsScopeToken(ClientConfig config,
     List<int>? repositoryIds,
     AppPermissions? permissions,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Authorization>('POST',
+  return (await sdkRequest<Authorization>(
+          'POST',
           '/applications/${SdkUtils.pathSegment('client_id', clientId)}/token'
               '/scoped',
           config: config,
@@ -500,13 +553,18 @@ Future<Authorization> appsScopeToken(ClientConfig config,
             'permissions': SdkUtils.optional(permissions)
           },
           operationId: 'appsScopeToken',
-          fromJsonRaw: (value) => Authorization.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Authorization.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -522,12 +580,13 @@ Future<Integration> appsGetBySlug(ClientConfig config,
           'GET', '/apps/${SdkUtils.pathSegment('app_slug', appSlug)}',
           config: config,
           operationId: 'appsGetBySlug',
-          fromJsonRaw: (value) => Integration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Integration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -539,18 +598,23 @@ Future<Integration> appsGetBySlug(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<AppsListReposAccessibleToInstallationResponse> appsListReposAccessibleToInstallation(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<AppsListReposAccessibleToInstallationResponse>
+    appsListReposAccessibleToInstallation(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListReposAccessibleToInstallationResponse>(
           'GET', '/installation/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListReposAccessibleToInstallation',
-          fromJsonRaw: (value) => AppsListReposAccessibleToInstallationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListReposAccessibleToInstallationResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -579,19 +643,23 @@ Future<void> appsRevokeInstallationAccessToken(ClientConfig config,
 /// with their client ID and client secret to access this endpoint.
 ///
 /// [accountId] account_id parameter
-Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(ClientConfig config,
-    {required int accountId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MarketplacePurchase>('GET',
+Future<MarketplacePurchase> appsGetSubscriptionPlanForAccount(
+    ClientConfig config,
+    {required int accountId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<MarketplacePurchase>(
+          'GET',
           '/marketplace_listing/accounts'
               '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccount',
-          fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MarketplacePurchase.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -614,13 +682,16 @@ Future<List<MarketplaceListingPlan>> appsListPlans(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListPlans',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplaceListingPlan.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplaceListingPlan.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -651,7 +722,8 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MarketplacePurchase>>('GET',
+  return (await sdkRequest<List<MarketplacePurchase>>(
+          'GET',
           '/marketplace_listing/plans'
               '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
@@ -662,14 +734,18 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
             'page': page
           },
           operationId: 'appsListAccountsForPlan',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplacePurchase.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -683,16 +759,22 @@ Future<List<MarketplacePurchase>> appsListAccountsForPlan(ClientConfig config,
 /// with their client ID and client secret to access this endpoint.
 ///
 /// [accountId] account_id parameter
-Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(ClientConfig config,
-    {required int accountId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<MarketplacePurchase>('GET',
+Future<MarketplacePurchase> appsGetSubscriptionPlanForAccountStubbed(
+    ClientConfig config,
+    {required int accountId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<MarketplacePurchase>(
+          'GET',
           '/marketplace_listing/stubbed/accounts'
               '/${SdkUtils.pathSegment('account_id', accountId)}',
           config: config,
           operationId: 'appsGetSubscriptionPlanForAccountStubbed',
-          fromJsonRaw: (value) => MarketplacePurchase.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MarketplacePurchase.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -715,11 +797,14 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListPlansStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplaceListingPlan.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplaceListingPlan.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -742,15 +827,16 @@ Future<List<MarketplaceListingPlan>> appsListPlansStubbed(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<MarketplacePurchase>>
-    appsListAccountsForPlanStubbed(ClientConfig config,
-        {required int planId,
-        AppsListAccountsForPlanSort? sort,
-        AppsListAccountsForPlanStubbedDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<MarketplacePurchase>>('GET',
+Future<List<MarketplacePurchase>> appsListAccountsForPlanStubbed(
+    ClientConfig config,
+    {required int planId,
+    AppsListAccountsForPlanSort? sort,
+    AppsListAccountsForPlanStubbedDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<MarketplacePurchase>>(
+          'GET',
           '/marketplace_listing/stubbed/plans'
               '/${SdkUtils.pathSegment('plan_id', planId)}/accounts',
           config: config,
@@ -761,11 +847,14 @@ Future<List<MarketplacePurchase>>
             'page': page
           },
           operationId: 'appsListAccountsForPlanStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MarketplacePurchase.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -780,7 +869,8 @@ Future<Installation> appsGetOrgInstallation(ClientConfig config,
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/installation',
           config: config,
           operationId: 'appsGetOrgInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -798,17 +888,19 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Installation>('GET',
+  return (await sdkRequest<Installation>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/installation',
           config: config,
           operationId: 'appsGetRepoInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -823,18 +915,23 @@ Future<Installation> appsGetRepoInstallation(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<AppsListInstallationsForAuthenticatedUserResponse> appsListInstallationsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<AppsListInstallationsForAuthenticatedUserResponse>
+    appsListInstallationsForAuthenticatedUser(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsListInstallationsForAuthenticatedUserResponse>(
           'GET', '/user/installations',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationsForAuthenticatedUser',
-          fromJsonRaw: (value) => AppsListInstallationsForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListInstallationsForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -857,18 +954,24 @@ Future<AppsListInstallationReposForAuthenticatedUserResponse>
         int? perPage,
         int? page,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsListInstallationReposForAuthenticatedUserResponse>('GET',
+  return (await sdkRequest<
+              AppsListInstallationReposForAuthenticatedUserResponse>(
+          'GET',
           '/user/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListInstallationReposForAuthenticatedUser',
-          fromJsonRaw: (value) => AppsListInstallationReposForAuthenticatedUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListInstallationReposForAuthenticatedUserResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -881,7 +984,8 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
     {required int installationId,
     required int repositoryId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -890,9 +994,9 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
           operationId: 'appsAddRepoToInstallationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -902,12 +1006,13 @@ Future<void> appsAddRepoToInstallationForAuthenticatedUser(ClientConfig config,
 ///
 /// [installationId] The unique identifier of the installation.
 /// [repositoryId] The unique identifier of the repository.
-Future<void>
-    appsRemoveRepoFromInstallationForAuthenticatedUser(ClientConfig config,
-        {required int installationId,
-        required int repositoryId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> appsRemoveRepoFromInstallationForAuthenticatedUser(
+    ClientConfig config,
+    {required int installationId,
+    required int repositoryId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/installations'
               '/${SdkUtils.pathSegment('installation_id', installationId)}'
               '/repositories/${SdkUtils.pathSegment('repository_id', repositoryId)}',
@@ -916,9 +1021,9 @@ Future<void>
           operationId: 'appsRemoveRepoFromInstallationForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -930,20 +1035,26 @@ Future<void>
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
           'GET', '/user/marketplace_purchases',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListSubscriptionsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => UserMarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => UserMarketplacePurchase.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -956,18 +1067,22 @@ Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUser(
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<UserMarketplacePurchase>> appsListSubscriptionsForAuthenticatedUserStubbed(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<UserMarketplacePurchase>>
+    appsListSubscriptionsForAuthenticatedUserStubbed(ClientConfig config,
+        {int? perPage, int? page, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<UserMarketplacePurchase>>(
           'GET', '/user/marketplace_purchases/stubbed',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'appsListSubscriptionsForAuthenticatedUserStubbed',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => UserMarketplacePurchase.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => UserMarketplacePurchase.fromJson(
+                  item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'401': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -982,7 +1097,8 @@ Future<Installation> appsGetUserInstallation(ClientConfig config,
           '/users/${SdkUtils.pathSegment('username', username)}/installation',
           config: config,
           operationId: 'appsGetUserInstallation',
-          fromJsonRaw: (value) => Installation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Installation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

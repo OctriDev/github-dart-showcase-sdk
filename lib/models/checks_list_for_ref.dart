@@ -4,22 +4,25 @@
 part of 'checks.dart';
 
 final class ChecksListForRefFilter {
-
   final String value;
 
   const ChecksListForRefFilter._(this.value);
 
-  factory ChecksListForRefFilter.fromJson(String value) => ChecksListForRefFilter._(value);
+  factory ChecksListForRefFilter.fromJson(String value) =>
+      ChecksListForRefFilter._(value);
 
   static const latest = ChecksListForRefFilter._('latest');
   static const all = ChecksListForRefFilter._('all');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChecksListForRefFilter && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChecksListForRefFilter && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

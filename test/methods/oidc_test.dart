@@ -3,13 +3,16 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/oidc.dart' as oidc_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('oidc', (config) {
-    test('oidcCreateOidcCustomPropertyInclusionForEnterprise refuses a body that breaks its schema', () async {
+    test(
+        'oidcCreateOidcCustomPropertyInclusionForEnterprise refuses a body that breaks its schema',
+        () async {
       await expectLater(
         oidc_methods.oidcCreateOidcCustomPropertyInclusionForEnterprise(
           config,
@@ -20,8 +23,11 @@ void main() {
       );
     });
 
-    test('oidcCreateOidcCustomPropertyInclusionForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcCreateOidcCustomPropertyInclusionForEnterprise', '403');
+    test(
+        'oidcCreateOidcCustomPropertyInclusionForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'oidcCreateOidcCustomPropertyInclusionForEnterprise', '403');
       await example.expectError(
         403,
         () => oidc_methods.oidcCreateOidcCustomPropertyInclusionForEnterprise(
@@ -32,15 +38,21 @@ void main() {
       );
     });
 
-    test('oidcCreateOidcCustomPropertyInclusionForOrg refuses a body that breaks its schema', () async {
+    test(
+        'oidcCreateOidcCustomPropertyInclusionForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        oidc_methods.oidcCreateOidcCustomPropertyInclusionForOrg(config, org: 'org', customPropertyName: 'environment'),
+        oidc_methods.oidcCreateOidcCustomPropertyInclusionForOrg(config,
+            org: 'org', customPropertyName: 'environment'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('oidcCreateOidcCustomPropertyInclusionForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcCreateOidcCustomPropertyInclusionForOrg', '403');
+    test(
+        'oidcCreateOidcCustomPropertyInclusionForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('oidcCreateOidcCustomPropertyInclusionForOrg', '403');
       await example.expectError(
         403,
         () => oidc_methods.oidcCreateOidcCustomPropertyInclusionForOrg(
@@ -59,8 +71,11 @@ void main() {
       );
     });
 
-    test('oidcDeleteOidcCustomPropertyInclusionForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcDeleteOidcCustomPropertyInclusionForEnterprise', '403');
+    test(
+        'oidcDeleteOidcCustomPropertyInclusionForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'oidcDeleteOidcCustomPropertyInclusionForEnterprise', '403');
       await example.expectError(
         403,
         () => oidc_methods.oidcDeleteOidcCustomPropertyInclusionForEnterprise(
@@ -79,8 +94,11 @@ void main() {
       );
     });
 
-    test('oidcDeleteOidcCustomPropertyInclusionForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcDeleteOidcCustomPropertyInclusionForOrg', '403');
+    test(
+        'oidcDeleteOidcCustomPropertyInclusionForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('oidcDeleteOidcCustomPropertyInclusionForOrg', '403');
       await example.expectError(
         403,
         () => oidc_methods.oidcDeleteOidcCustomPropertyInclusionForOrg(
@@ -93,37 +111,54 @@ void main() {
 
     test('oidcGetOidcCustomSubTemplateForOrg', () async {
       final example = MethodExample('oidcGetOidcCustomSubTemplateForOrg');
-      final actual = await oidc_methods.oidcGetOidcCustomSubTemplateForOrg(config, org: 'org');
+      final actual = await oidc_methods
+          .oidcGetOidcCustomSubTemplateForOrg(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('oidcListOidcCustomPropertyInclusionsForEnterprise', () async {
-      final example = MethodExample('oidcListOidcCustomPropertyInclusionsForEnterprise');
-      final actual = await oidc_methods.oidcListOidcCustomPropertyInclusionsForEnterprise(
+      final example =
+          MethodExample('oidcListOidcCustomPropertyInclusionsForEnterprise');
+      final actual =
+          await oidc_methods.oidcListOidcCustomPropertyInclusionsForEnterprise(
         config,
         enterprise: 'enterprise',
       );
       example.expectAnswer(actual);
     });
 
-    test('oidcListOidcCustomPropertyInclusionsForEnterprise answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcListOidcCustomPropertyInclusionsForEnterprise', '403');
+    test(
+        'oidcListOidcCustomPropertyInclusionsForEnterprise answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'oidcListOidcCustomPropertyInclusionsForEnterprise', '403');
       await example.expectError(
         403,
-        () => oidc_methods.oidcListOidcCustomPropertyInclusionsForEnterprise(config, enterprise: 'enterprise'),
+        () => oidc_methods.oidcListOidcCustomPropertyInclusionsForEnterprise(
+            config,
+            enterprise: 'enterprise'),
       );
     });
 
-    test('oidcListOidcCustomPropertyInclusionsForOrg refuses a body that breaks its schema', () async {
+    test(
+        'oidcListOidcCustomPropertyInclusionsForOrg refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(config, org: 'org'),
+        oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(config,
+            org: 'org'),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('oidcListOidcCustomPropertyInclusionsForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcListOidcCustomPropertyInclusionsForOrg', '403');
-      await example.expectError(403, () => oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(config, org: 'org'));
+    test(
+        'oidcListOidcCustomPropertyInclusionsForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('oidcListOidcCustomPropertyInclusionsForOrg', '403');
+      await example.expectError(
+          403,
+          () => oidc_methods.oidcListOidcCustomPropertyInclusionsForOrg(config,
+              org: 'org'));
     });
 
     test('oidcUpdateOidcCustomSubTemplateForOrg', () async {
@@ -137,8 +172,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('oidcUpdateOidcCustomSubTemplateForOrg answers 403 with its declared error body', () async {
-      final example = MethodExample('oidcUpdateOidcCustomSubTemplateForOrg', '403');
+    test(
+        'oidcUpdateOidcCustomSubTemplateForOrg answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('oidcUpdateOidcCustomSubTemplateForOrg', '403');
       await example.expectError(
         403,
         () => oidc_methods.oidcUpdateOidcCustomSubTemplateForOrg(

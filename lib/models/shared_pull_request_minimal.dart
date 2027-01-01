@@ -8,32 +8,38 @@ class PullRequestMinimalHeadRepo implements SdkJsonModel {
   final String url;
   final String name;
 
-  const PullRequestMinimalHeadRepo({required this.id, required this.url, required this.name});
+  const PullRequestMinimalHeadRepo(
+      {required this.id, required this.url, required this.name});
 
-  PullRequestMinimalHeadRepo Function({int id, String url, String name}) get copyWith => _copyWith;
+  PullRequestMinimalHeadRepo Function({int id, String url, String name})
+      get copyWith => _copyWith;
 
   PullRequestMinimalHeadRepo _copyWith({
     Object? id = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => PullRequestMinimalHeadRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      PullRequestMinimalHeadRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory PullRequestMinimalHeadRepo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMinimalHeadRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory PullRequestMinimalHeadRepo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMinimalHeadRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'url': url,
-    'name': name,
-  };
+        'id': id,
+        'url': url,
+        'name': name,
+      };
 }
 
 class PullRequestMinimalHead implements SdkJsonModel {
@@ -41,35 +47,48 @@ class PullRequestMinimalHead implements SdkJsonModel {
   final String sha;
   final PullRequestMinimalHeadRepo repo;
 
-  const PullRequestMinimalHead({required this.ref, required this.sha, required this.repo});
+  const PullRequestMinimalHead(
+      {required this.ref, required this.sha, required this.repo});
 
-  PullRequestMinimalHead Function({String ref, String sha, PullRequestMinimalHeadRepo repo}) get copyWith => _copyWith;
+  PullRequestMinimalHead Function(
+      {String ref,
+      String sha,
+      PullRequestMinimalHeadRepo repo}) get copyWith => _copyWith;
 
   PullRequestMinimalHead _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
-  }) => PullRequestMinimalHead(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as PullRequestMinimalHeadRepo,
-  );
+  }) =>
+      PullRequestMinimalHead(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        repo: identical(repo, sdkOmittedValue)
+            ? this.repo
+            : repo as PullRequestMinimalHeadRepo,
+      );
 
-  factory PullRequestMinimalHead.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMinimalHead(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    repo: sdkRequired<PullRequestMinimalHeadRepo>(
-      json['repo'] != null ? PullRequestMinimalHeadRepo.fromJson(json['repo'] as Map<String, dynamic>) : null,
-      'repo',
-    ),
-  ), json);
+  factory PullRequestMinimalHead.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMinimalHead(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            repo: sdkRequired<PullRequestMinimalHeadRepo>(
+              json['repo'] != null
+                  ? PullRequestMinimalHeadRepo.fromJson(
+                      json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'sha': sha,
-    'repo': repo.toJson(),
-  };
+        'ref': ref,
+        'sha': sha,
+        'repo': repo.toJson(),
+      };
 }
 
 class PullRequestMinimalBaseRepo implements SdkJsonModel {
@@ -77,32 +96,38 @@ class PullRequestMinimalBaseRepo implements SdkJsonModel {
   final String url;
   final String name;
 
-  const PullRequestMinimalBaseRepo({required this.id, required this.url, required this.name});
+  const PullRequestMinimalBaseRepo(
+      {required this.id, required this.url, required this.name});
 
-  PullRequestMinimalBaseRepo Function({int id, String url, String name}) get copyWith => _copyWith;
+  PullRequestMinimalBaseRepo Function({int id, String url, String name})
+      get copyWith => _copyWith;
 
   PullRequestMinimalBaseRepo _copyWith({
     Object? id = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => PullRequestMinimalBaseRepo(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      PullRequestMinimalBaseRepo(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory PullRequestMinimalBaseRepo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMinimalBaseRepo(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory PullRequestMinimalBaseRepo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMinimalBaseRepo(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'url': url,
-    'name': name,
-  };
+        'id': id,
+        'url': url,
+        'name': name,
+      };
 }
 
 class PullRequestMinimalBase implements SdkJsonModel {
@@ -110,35 +135,48 @@ class PullRequestMinimalBase implements SdkJsonModel {
   final String sha;
   final PullRequestMinimalBaseRepo repo;
 
-  const PullRequestMinimalBase({required this.ref, required this.sha, required this.repo});
+  const PullRequestMinimalBase(
+      {required this.ref, required this.sha, required this.repo});
 
-  PullRequestMinimalBase Function({String ref, String sha, PullRequestMinimalBaseRepo repo}) get copyWith => _copyWith;
+  PullRequestMinimalBase Function(
+      {String ref,
+      String sha,
+      PullRequestMinimalBaseRepo repo}) get copyWith => _copyWith;
 
   PullRequestMinimalBase _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
-  }) => PullRequestMinimalBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as PullRequestMinimalBaseRepo,
-  );
+  }) =>
+      PullRequestMinimalBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        repo: identical(repo, sdkOmittedValue)
+            ? this.repo
+            : repo as PullRequestMinimalBaseRepo,
+      );
 
-  factory PullRequestMinimalBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMinimalBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    repo: sdkRequired<PullRequestMinimalBaseRepo>(
-      json['repo'] != null ? PullRequestMinimalBaseRepo.fromJson(json['repo'] as Map<String, dynamic>) : null,
-      'repo',
-    ),
-  ), json);
+  factory PullRequestMinimalBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMinimalBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            repo: sdkRequired<PullRequestMinimalBaseRepo>(
+              json['repo'] != null
+                  ? PullRequestMinimalBaseRepo.fromJson(
+                      json['repo'] as Map<String, dynamic>)
+                  : null,
+              'repo',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'sha': sha,
-    'repo': repo.toJson(),
-  };
+        'ref': ref,
+        'sha': sha,
+        'repo': repo.toJson(),
+      };
 }
 
 class PullRequestMinimal implements SdkJsonModel {
@@ -170,34 +208,50 @@ class PullRequestMinimal implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? head = sdkOmittedValue,
     Object? base = sdkOmittedValue,
-  }) => PullRequestMinimal(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    head: identical(head, sdkOmittedValue) ? this.head : head as PullRequestMinimalHead,
-    base: identical(base, sdkOmittedValue) ? this.base : base as PullRequestMinimalBase,
-  );
+  }) =>
+      PullRequestMinimal(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as PullRequestMinimalHead,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as PullRequestMinimalBase,
+      );
 
-  factory PullRequestMinimal.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullRequestMinimal(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    head: sdkRequired<PullRequestMinimalHead>(
-      json['head'] != null ? PullRequestMinimalHead.fromJson(json['head'] as Map<String, dynamic>) : null,
-      'head',
-    ),
-    base: sdkRequired<PullRequestMinimalBase>(
-      json['base'] != null ? PullRequestMinimalBase.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-  ), json);
+  factory PullRequestMinimal.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestMinimal(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            head: sdkRequired<PullRequestMinimalHead>(
+              json['head'] != null
+                  ? PullRequestMinimalHead.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            base: sdkRequired<PullRequestMinimalBase>(
+              json['base'] != null
+                  ? PullRequestMinimalBase.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'number': number,
-    'url': url,
-    'head': head.toJson(),
-    'base': base.toJson(),
-  };
+        'id': id,
+        'number': number,
+        'url': url,
+        'head': head.toJson(),
+        'base': base.toJson(),
+      };
 }

@@ -9,42 +9,76 @@ sealed class TimelineIssueEvents extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<TimelineIssueEvents>(json, [
         () => TimelineIssueEventsLabeledEvent(LabeledIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsUnlabeledEvent(UnlabeledIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsMilestonedEvent(MilestonedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsDemilestonedEvent(DemilestonedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsUnlabeledEvent(
+            UnlabeledIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsMilestonedEvent(
+            MilestonedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsDemilestonedEvent(
+            DemilestonedIssueEvent.fromJson(json)),
         () => TimelineIssueEventsRenamedEvent(RenamedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsReviewRequestedEvent(ReviewRequestedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsReviewRequestRemovedEvent(ReviewRequestRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsReviewDismissedEvent(ReviewDismissedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewRequestedEvent(
+            ReviewRequestedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewRequestRemovedEvent(
+            ReviewRequestRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewDismissedEvent(
+            ReviewDismissedIssueEvent.fromJson(json)),
         () => TimelineIssueEventsLockedEvent(LockedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsAddedToProjectEvent(AddedToProjectIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsMovedColumnInProjectEvent(MovedColumnInProjectIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsRemovedFromProjectEvent(RemovedFromProjectIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsConvertedNoteToEvent(ConvertedNoteToIssueIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsCommentEvent(TimelineCommentEvent.fromJson(json)),
-        () => TimelineIssueEventsCrossReferencedEvent(TimelineCrossReferencedEvent.fromJson(json)),
-        () => TimelineIssueEventsCommittedEvent(TimelineCommittedEvent.fromJson(json)),
-        () => TimelineIssueEventsReviewedEvent(TimelineReviewedEvent.fromJson(json)),
-        () => TimelineIssueEventsLineCommentedEvent(TimelineLineCommentedEvent.fromJson(json)),
-        () => TimelineIssueEventsCommitCommentedEvent(TimelineCommitCommentedEvent.fromJson(json)),
-        () => TimelineIssueEventsAssignedEvent(TimelineAssignedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsUnassignedEvent(TimelineUnassignedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsStateChangeEvent(StateChangeIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsTypeAddedEvent(IssueTypeAddedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsTypeRemovedEvent(IssueTypeRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsTypeChangedEvent(IssueTypeChangedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsSubAddedEvent(SubIssueAddedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsSubRemovedEvent(SubIssueRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsParentAddedEvent(ParentIssueAddedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsParentRemovedEvent(ParentIssueRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsBlockedByAddedEvent(BlockedByAddedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsBlockedByRemovedEvent(BlockedByRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsBlockingAddedEvent(BlockingAddedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsBlockingRemovedEvent(BlockingRemovedIssueEvent.fromJson(json)),
-        () => TimelineIssueEventsConnectedEvent(TimelineConnectedEvent.fromJson(json)),
-        () => TimelineIssueEventsDisconnectedEvent(TimelineDisconnectedEvent.fromJson(json)),
+        () => TimelineIssueEventsAddedToProjectEvent(
+            AddedToProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsMovedColumnInProjectEvent(
+            MovedColumnInProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsRemovedFromProjectEvent(
+            RemovedFromProjectIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsConvertedNoteToEvent(
+            ConvertedNoteToIssueIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsCommentEvent(
+            TimelineCommentEvent.fromJson(json)),
+        () => TimelineIssueEventsCrossReferencedEvent(
+            TimelineCrossReferencedEvent.fromJson(json)),
+        () => TimelineIssueEventsCommittedEvent(
+            TimelineCommittedEvent.fromJson(json)),
+        () => TimelineIssueEventsReviewedEvent(
+            TimelineReviewedEvent.fromJson(json)),
+        () => TimelineIssueEventsLineCommentedEvent(
+            TimelineLineCommentedEvent.fromJson(json)),
+        () => TimelineIssueEventsCommitCommentedEvent(
+            TimelineCommitCommentedEvent.fromJson(json)),
+        () => TimelineIssueEventsAssignedEvent(
+            TimelineAssignedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsUnassignedEvent(
+            TimelineUnassignedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsStateChangeEvent(
+            StateChangeIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeAddedEvent(
+            IssueTypeAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeRemovedEvent(
+            IssueTypeRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsTypeChangedEvent(
+            IssueTypeChangedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsSubAddedEvent(
+            SubIssueAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsSubRemovedEvent(
+            SubIssueRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsParentAddedEvent(
+            ParentIssueAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsParentRemovedEvent(
+            ParentIssueRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockedByAddedEvent(
+            BlockedByAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockedByRemovedEvent(
+            BlockedByRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockingAddedEvent(
+            BlockingAddedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsBlockingRemovedEvent(
+            BlockingRemovedIssueEvent.fromJson(json)),
+        () => TimelineIssueEventsConnectedEvent(
+            TimelineConnectedEvent.fromJson(json)),
+        () => TimelineIssueEventsDisconnectedEvent(
+            TimelineDisconnectedEvent.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for TimelineIssueEvents");
   }
@@ -53,209 +87,254 @@ sealed class TimelineIssueEvents extends SdkUnion {
 final class TimelineIssueEventsLabeledEvent extends TimelineIssueEvents {
   final LabeledIssueEvent value;
   const TimelineIssueEventsLabeledEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsUnlabeledEvent extends TimelineIssueEvents {
   final UnlabeledIssueEvent value;
   const TimelineIssueEventsUnlabeledEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsMilestonedEvent extends TimelineIssueEvents {
   final MilestonedIssueEvent value;
   const TimelineIssueEventsMilestonedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsDemilestonedEvent extends TimelineIssueEvents {
   final DemilestonedIssueEvent value;
   const TimelineIssueEventsDemilestonedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsRenamedEvent extends TimelineIssueEvents {
   final RenamedIssueEvent value;
   const TimelineIssueEventsRenamedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsReviewRequestedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsReviewRequestedEvent
+    extends TimelineIssueEvents {
   final ReviewRequestedIssueEvent value;
   const TimelineIssueEventsReviewRequestedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsReviewRequestRemovedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsReviewRequestRemovedEvent
+    extends TimelineIssueEvents {
   final ReviewRequestRemovedIssueEvent value;
   const TimelineIssueEventsReviewRequestRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsReviewDismissedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsReviewDismissedEvent
+    extends TimelineIssueEvents {
   final ReviewDismissedIssueEvent value;
   const TimelineIssueEventsReviewDismissedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsLockedEvent extends TimelineIssueEvents {
   final LockedIssueEvent value;
   const TimelineIssueEventsLockedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsAddedToProjectEvent extends TimelineIssueEvents {
   final AddedToProjectIssueEvent value;
   const TimelineIssueEventsAddedToProjectEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsMovedColumnInProjectEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsMovedColumnInProjectEvent
+    extends TimelineIssueEvents {
   final MovedColumnInProjectIssueEvent value;
   const TimelineIssueEventsMovedColumnInProjectEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsRemovedFromProjectEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsRemovedFromProjectEvent
+    extends TimelineIssueEvents {
   final RemovedFromProjectIssueEvent value;
   const TimelineIssueEventsRemovedFromProjectEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsConvertedNoteToEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsConvertedNoteToEvent
+    extends TimelineIssueEvents {
   final ConvertedNoteToIssueIssueEvent value;
   const TimelineIssueEventsConvertedNoteToEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsCommentEvent extends TimelineIssueEvents {
   final TimelineCommentEvent value;
   const TimelineIssueEventsCommentEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsCrossReferencedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsCrossReferencedEvent
+    extends TimelineIssueEvents {
   final TimelineCrossReferencedEvent value;
   const TimelineIssueEventsCrossReferencedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsCommittedEvent extends TimelineIssueEvents {
   final TimelineCommittedEvent value;
   const TimelineIssueEventsCommittedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsReviewedEvent extends TimelineIssueEvents {
   final TimelineReviewedEvent value;
   const TimelineIssueEventsReviewedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsLineCommentedEvent extends TimelineIssueEvents {
   final TimelineLineCommentedEvent value;
   const TimelineIssueEventsLineCommentedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsCommitCommentedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsCommitCommentedEvent
+    extends TimelineIssueEvents {
   final TimelineCommitCommentedEvent value;
   const TimelineIssueEventsCommitCommentedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsAssignedEvent extends TimelineIssueEvents {
   final TimelineAssignedIssueEvent value;
   const TimelineIssueEventsAssignedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsUnassignedEvent extends TimelineIssueEvents {
   final TimelineUnassignedIssueEvent value;
   const TimelineIssueEventsUnassignedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsStateChangeEvent extends TimelineIssueEvents {
   final StateChangeIssueEvent value;
   const TimelineIssueEventsStateChangeEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsTypeAddedEvent extends TimelineIssueEvents {
   final IssueTypeAddedIssueEvent value;
   const TimelineIssueEventsTypeAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsTypeRemovedEvent extends TimelineIssueEvents {
   final IssueTypeRemovedIssueEvent value;
   const TimelineIssueEventsTypeRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsTypeChangedEvent extends TimelineIssueEvents {
   final IssueTypeChangedIssueEvent value;
   const TimelineIssueEventsTypeChangedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsSubAddedEvent extends TimelineIssueEvents {
   final SubIssueAddedIssueEvent value;
   const TimelineIssueEventsSubAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsSubRemovedEvent extends TimelineIssueEvents {
   final SubIssueRemovedIssueEvent value;
   const TimelineIssueEventsSubRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsParentAddedEvent extends TimelineIssueEvents {
   final ParentIssueAddedIssueEvent value;
   const TimelineIssueEventsParentAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsParentRemovedEvent extends TimelineIssueEvents {
   final ParentIssueRemovedIssueEvent value;
   const TimelineIssueEventsParentRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsBlockedByAddedEvent extends TimelineIssueEvents {
   final BlockedByAddedIssueEvent value;
   const TimelineIssueEventsBlockedByAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsBlockedByRemovedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsBlockedByRemovedEvent
+    extends TimelineIssueEvents {
   final BlockedByRemovedIssueEvent value;
   const TimelineIssueEventsBlockedByRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsBlockingAddedEvent extends TimelineIssueEvents {
   final BlockingAddedIssueEvent value;
   const TimelineIssueEventsBlockingAddedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class TimelineIssueEventsBlockingRemovedEvent extends TimelineIssueEvents {
+final class TimelineIssueEventsBlockingRemovedEvent
+    extends TimelineIssueEvents {
   final BlockingRemovedIssueEvent value;
   const TimelineIssueEventsBlockingRemovedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsConnectedEvent extends TimelineIssueEvents {
   final TimelineConnectedEvent value;
   const TimelineIssueEventsConnectedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TimelineIssueEventsDisconnectedEvent extends TimelineIssueEvents {
   final TimelineDisconnectedEvent value;
   const TimelineIssueEventsDisconnectedEvent(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

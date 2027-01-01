@@ -11,13 +11,15 @@ import '../types.dart';
 /// restrictions, you will see an empty response.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<InteractionsGetRestrictionsForOrgResponse> interactionsGetRestrictionsForOrg(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<InteractionsGetRestrictionsForOrgResponse>
+    interactionsGetRestrictionsForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
   return (await sdkRequest<InteractionsGetRestrictionsForOrgResponse>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits',
           config: config,
           operationId: 'interactionsGetRestrictionsForOrg',
-          fromJsonRaw: (value) => InteractionsGetRestrictionsForOrgResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              InteractionsGetRestrictionsForOrgResponse.fromJson(value),
           options: requestOptions))
       .data;
 }
@@ -31,20 +33,24 @@ Future<InteractionsGetRestrictionsForOrgResponse> interactionsGetRestrictionsFor
 /// [limit] The type of GitHub user that can comment, open issues, or create
 ///   pull requests while the interaction limit is in effect.
 /// [expiry] The duration of the interaction restriction. Default: `one_day`.
-Future<InteractionLimitResponse>
-    interactionsSetRestrictionsForOrg(ClientConfig config,
-        {required String org,
-        required InteractionGroup limit,
-        InteractionExpiry? expiry,
-        RequestOptions? requestOptions}) async {
+Future<InteractionLimitResponse> interactionsSetRestrictionsForOrg(
+    ClientConfig config,
+    {required String org,
+    required InteractionGroup limit,
+    InteractionExpiry? expiry,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<InteractionLimitResponse>(
           'PUT', '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits',
           config: config,
           body: {'limit': limit, 'expiry': SdkUtils.optional(expiry)},
           operationId: 'interactionsSetRestrictionsForOrg',
-          fromJsonRaw: (value) => InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -68,23 +74,26 @@ Future<void> interactionsRemoveRestrictionsForOrg(ClientConfig config,
 /// access to the organization can view the cap configuration.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<InteractionsGetPullRequestCreationCapForOrgResponse> interactionsGetPullRequestCreationCapForOrg(
-  ClientConfig config,
-      {required String org, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<InteractionsGetPullRequestCreationCapForOrgResponse>('GET',
-            '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits/pulls'
-                '/creation-cap',
-            config: config,
-            operationId: 'interactionsGetPullRequestCreationCapForOrg',
-            fromJsonRaw: (value) => InteractionsGetPullRequestCreationCapForOrgResponse.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-              '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<InteractionsGetPullRequestCreationCapForOrgResponse>
+    interactionsGetPullRequestCreationCapForOrg(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<InteractionsGetPullRequestCreationCapForOrgResponse>(
+          'GET',
+          '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits/pulls'
+              '/creation-cap',
+          config: config,
+          operationId: 'interactionsGetPullRequestCreationCapForOrg',
+          fromJsonRaw: (value) =>
+              InteractionsGetPullRequestCreationCapForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// Updates the pull request creation cap for an organization. The cap limits the total number of open pull requests a
 /// user can have across all public repositories in the organization at one time. Only users with admin access to the
@@ -104,10 +113,13 @@ Future<InteractionsUpdatePullRequestCreationCapForOrgResponse>
         bool? includeDrafts,
         RequestOptions? requestOptions}) async {
   if (maxOpenPullRequests != null) {
-    validateRange('max_open_pull_requests', maxOpenPullRequests, min: 1, max: 1000);
+    validateRange('max_open_pull_requests', maxOpenPullRequests,
+        min: 1, max: 1000);
   }
 
-  return (await sdkRequest<InteractionsUpdatePullRequestCreationCapForOrgResponse>('PATCH',
+  return (await sdkRequest<
+              InteractionsUpdatePullRequestCreationCapForOrgResponse>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/interaction-limits/pulls'
               '/creation-cap',
           config: config,
@@ -117,13 +129,19 @@ Future<InteractionsUpdatePullRequestCreationCapForOrgResponse>
             'include_drafts': SdkUtils.optional(includeDrafts)
           },
           operationId: 'interactionsUpdatePullRequestCreationCapForOrg',
-          fromJsonRaw: (value) => InteractionsUpdatePullRequestCreationCapForOrgResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionsUpdatePullRequestCreationCapForOrgResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '405': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -139,12 +157,14 @@ Future<InteractionsGetRestrictionsForRepoResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InteractionsGetRestrictionsForRepoResponse>('GET',
+  return (await sdkRequest<InteractionsGetRestrictionsForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
           operationId: 'interactionsGetRestrictionsForRepo',
-          fromJsonRaw: (value) => InteractionsGetRestrictionsForRepoResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              InteractionsGetRestrictionsForRepoResponse.fromJson(value),
           options: requestOptions))
       .data;
 }
@@ -160,20 +180,22 @@ Future<InteractionsGetRestrictionsForRepoResponse>
 /// [limit] The type of GitHub user that can comment, open issues, or create
 ///   pull requests while the interaction limit is in effect.
 /// [expiry] The duration of the interaction restriction. Default: `one_day`.
-Future<InteractionLimitResponse>
-    interactionsSetRestrictionsForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required InteractionGroup limit,
-        InteractionExpiry? expiry,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InteractionLimitResponse>('PUT',
+Future<InteractionLimitResponse> interactionsSetRestrictionsForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required InteractionGroup limit,
+    InteractionExpiry? expiry,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<InteractionLimitResponse>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
           body: {'limit': limit, 'expiry': SdkUtils.optional(expiry)},
           operationId: 'interactionsSetRestrictionsForRepo',
-          fromJsonRaw: (value) => InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -190,7 +212,8 @@ Future<void> interactionsRemoveRestrictionsForRepo(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits',
           config: config,
@@ -207,25 +230,26 @@ Future<void> interactionsRemoveRestrictionsForRepo(ClientConfig config,
 /// [owner] The account owner of the repository. The name is not case sensitive.
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
-Future<List<SimpleUser>>
-    interactionsGetPullRequestBypassListForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('GET',
+Future<List<SimpleUser>> interactionsGetPullRequestBypassListForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<SimpleUser>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
               '/bypass-list',
           config: config,
           operationId: 'interactionsGetPullRequestBypassListForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -243,7 +267,8 @@ Future<void> interactionsSetPullRequestBypassListForRepo(ClientConfig config,
     required String repo,
     required List<String> users,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
               '/bypass-list',
@@ -253,9 +278,12 @@ Future<void> interactionsSetPullRequestBypassListForRepo(ClientConfig config,
           operationId: 'interactionsSetPullRequestBypassListForRepo',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -273,7 +301,8 @@ Future<void> interactionsRemovePullRequestBypassListForRepo(ClientConfig config,
     required String repo,
     required List<String> users,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
               '/bypass-list',
@@ -283,9 +312,12 @@ Future<void> interactionsRemovePullRequestBypassListForRepo(ClientConfig config,
           operationId: 'interactionsRemovePullRequestBypassListForRepo',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -301,19 +333,23 @@ Future<InteractionsGetPullRequestCreationCapForRepoResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InteractionsGetPullRequestCreationCapForRepoResponse>('GET',
+  return (await sdkRequest<
+              InteractionsGetPullRequestCreationCapForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
               '/creation-cap',
           config: config,
           operationId: 'interactionsGetPullRequestCreationCapForRepo',
-          fromJsonRaw: (value) => InteractionsGetPullRequestCreationCapForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionsGetPullRequestCreationCapForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -337,10 +373,13 @@ Future<InteractionsUpdatePullRequestCreationCapForRepoResponse>
         bool? includeDrafts,
         RequestOptions? requestOptions}) async {
   if (maxOpenPullRequests != null) {
-    validateRange('max_open_pull_requests', maxOpenPullRequests, min: 1, max: 1000);
+    validateRange('max_open_pull_requests', maxOpenPullRequests,
+        min: 1, max: 1000);
   }
 
-  return (await sdkRequest<InteractionsUpdatePullRequestCreationCapForRepoResponse>('PATCH',
+  return (await sdkRequest<
+              InteractionsUpdatePullRequestCreationCapForRepoResponse>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/interaction-limits/pulls'
               '/creation-cap',
@@ -351,29 +390,38 @@ Future<InteractionsUpdatePullRequestCreationCapForRepoResponse>
             'include_drafts': SdkUtils.optional(includeDrafts)
           },
           operationId: 'interactionsUpdatePullRequestCreationCapForRepo',
-          fromJsonRaw: (value) => InteractionsUpdatePullRequestCreationCapForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionsUpdatePullRequestCreationCapForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '405': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '405': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
 
 /// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
-Future<InteractionsGetRestrictionsForAuthenticatedUserResponse> interactionsGetRestrictionsForAuthenticatedUser(
-  ClientConfig config,
-      {RequestOptions? requestOptions}) async {
-    return (await sdkRequest<InteractionsGetRestrictionsForAuthenticatedUserResponse>(
-            'GET', '/user/interaction-limits',
-            config: config,
-            operationId: 'interactionsGetRestrictionsForAuthenticatedUser',
-            fromJsonRaw: (value) => InteractionsGetRestrictionsForAuthenticatedUserResponse.fromJson(value),
-            options: requestOptions))
-        .data;
-  }
+Future<InteractionsGetRestrictionsForAuthenticatedUserResponse>
+    interactionsGetRestrictionsForAuthenticatedUser(ClientConfig config,
+        {RequestOptions? requestOptions}) async {
+  return (await sdkRequest<
+              InteractionsGetRestrictionsForAuthenticatedUserResponse>(
+          'GET', '/user/interaction-limits',
+          config: config,
+          operationId: 'interactionsGetRestrictionsForAuthenticatedUser',
+          fromJsonRaw: (value) =>
+              InteractionsGetRestrictionsForAuthenticatedUserResponse.fromJson(
+                  value),
+          options: requestOptions))
+      .data;
+}
 
 /// Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the interaction
 /// limit at the user level will overwrite any interaction limits that are set for individual repositories owned by the
@@ -392,14 +440,19 @@ Future<InteractionLimitResponse>
           config: config,
           body: {'limit': limit, 'expiry': SdkUtils.optional(expiry)},
           operationId: 'interactionsSetRestrictionsForAuthenticatedUser',
-          fromJsonRaw: (value) => InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InteractionLimitResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
 /// Removes any interaction restrictions from your public repositories.
-Future<void> interactionsRemoveRestrictionsForAuthenticatedUser(ClientConfig config,
+Future<void> interactionsRemoveRestrictionsForAuthenticatedUser(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE', '/user/interaction-limits',
           config: config,

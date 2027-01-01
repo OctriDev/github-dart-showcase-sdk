@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class CredentialsNamespace {
   final ClientConfig _config;
   CredentialsNamespace(ClientConfig config) : _config = config;
+
   /// Submit a list of credentials to be revoked. This endpoint is intended to revoke credentials the caller does not
   /// own and may have found exposed on GitHub.com or elsewhere. It can also be used for credentials associated with an
   /// old user account that you no longer have access to. Credential owners will be notified of the revocation. This
@@ -19,7 +20,7 @@ class CredentialsNamespace {
   Future<Map<String, dynamic>> revoke(
       {required List<String> credentials,
       RequestOptions? requestOptions}) async {
-    return credentials_methods.credentialsRevoke(_config, credentials: credentials, requestOptions: requestOptions);
+    return credentials_methods.credentialsRevoke(_config,
+        credentials: credentials, requestOptions: requestOptions);
   }
-
 }

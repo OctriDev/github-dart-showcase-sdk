@@ -10,13 +10,17 @@ class NullableMilestone implements SdkJsonModel {
   final String labelsUrl;
   final int id;
   final String nodeId;
+
   /// The number of the milestone.
   final int number;
+
   /// The state of the milestone.
   final NullableMilestoneState state;
+
   /// The title of the milestone.
   final String title;
   final String? description;
+
   /// A GitHub user.
   final NullableSimpleUser? creator;
   final int openIssues;
@@ -81,64 +85,103 @@ class NullableMilestone implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? closedAt = sdkOmittedValue,
     Object? dueOn = sdkOmittedValue,
-  }) => NullableMilestone(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as NullableMilestoneState,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as NullableSimpleUser?,
-    openIssues: identical(openIssues, sdkOmittedValue) ? this.openIssues : openIssues as int,
-    closedIssues: identical(closedIssues, sdkOmittedValue) ? this.closedIssues : closedIssues as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    dueOn: identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
-  );
+  }) =>
+      NullableMilestone(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        labelsUrl: identical(labelsUrl, sdkOmittedValue)
+            ? this.labelsUrl
+            : labelsUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as NullableMilestoneState,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as NullableSimpleUser?,
+        openIssues: identical(openIssues, sdkOmittedValue)
+            ? this.openIssues
+            : openIssues as int,
+        closedIssues: identical(closedIssues, sdkOmittedValue)
+            ? this.closedIssues
+            : closedIssues as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        dueOn:
+            identical(dueOn, sdkOmittedValue) ? this.dueOn : dueOn as String?,
+      );
 
-  factory NullableMilestone.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableMilestone(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    labelsUrl: sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<NullableMilestoneState>(
-      json['state'] != null ? NullableMilestoneState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    description: json['description'] as String?,
-    creator: json['creator'] != null ? NullableSimpleUser.fromJson(json['creator'] as Map<String, dynamic>) : null,
-    openIssues: sdkRequired<int>((json['open_issues'] as num?)?.toInt(), 'open_issues'),
-    closedIssues: sdkRequired<int>((json['closed_issues'] as num?)?.toInt(), 'closed_issues'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    closedAt: json['closed_at'] as String?,
-    dueOn: json['due_on'] as String?,
-  ), json);
+  factory NullableMilestone.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableMilestone(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            labelsUrl: sdkRequired<String>(
+                json['labels_url'] as String?, 'labels_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<NullableMilestoneState>(
+              json['state'] != null
+                  ? NullableMilestoneState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            description: json['description'] as String?,
+            creator: json['creator'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['creator'] as Map<String, dynamic>)
+                : null,
+            openIssues: sdkRequired<int>(
+                (json['open_issues'] as num?)?.toInt(), 'open_issues'),
+            closedIssues: sdkRequired<int>(
+                (json['closed_issues'] as num?)?.toInt(), 'closed_issues'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            closedAt: json['closed_at'] as String?,
+            dueOn: json['due_on'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'html_url': htmlUrl,
-    'labels_url': labelsUrl,
-    'id': id,
-    'node_id': nodeId,
-    'number': number,
-    'state': state.toJson(),
-    'title': title,
-    'description': description,
-    'creator': creator?.toJson(),
-    'open_issues': openIssues,
-    'closed_issues': closedIssues,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'closed_at': closedAt,
-    'due_on': dueOn,
-  };
+        'url': url,
+        'html_url': htmlUrl,
+        'labels_url': labelsUrl,
+        'id': id,
+        'node_id': nodeId,
+        'number': number,
+        'state': state.toJson(),
+        'title': title,
+        'description': description,
+        'creator': creator?.toJson(),
+        'open_issues': openIssues,
+        'closed_issues': closedIssues,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'closed_at': closedAt,
+        'due_on': dueOn,
+      };
 }

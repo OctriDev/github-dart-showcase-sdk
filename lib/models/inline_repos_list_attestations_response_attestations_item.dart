@@ -14,7 +14,8 @@ class ReposListAttestationsResponseAttestationsItem implements SdkJsonModel {
   final String? bundleUrl;
   final String? initiator;
 
-  const ReposListAttestationsResponseAttestationsItem({this.bundle, this.repositoryId, this.bundleUrl, this.initiator});
+  const ReposListAttestationsResponseAttestationsItem(
+      {this.bundle, this.repositoryId, this.bundleUrl, this.initiator});
 
   ReposListAttestationsResponseAttestationsItem Function({
     ReposListAttestationsResponseAttestationsItemBundle? bundle,
@@ -28,33 +29,46 @@ class ReposListAttestationsResponseAttestationsItem implements SdkJsonModel {
     Object? repositoryId = sdkOmittedValue,
     Object? bundleUrl = sdkOmittedValue,
     Object? initiator = sdkOmittedValue,
-  }) => ReposListAttestationsResponseAttestationsItem(
-    bundle: identical(
-      bundle,
-      sdkOmittedValue,
-    ) ? this.bundle : bundle as ReposListAttestationsResponseAttestationsItemBundle?,
-    repositoryId: identical(repositoryId, sdkOmittedValue) ? this.repositoryId : repositoryId as int?,
-    bundleUrl: identical(bundleUrl, sdkOmittedValue) ? this.bundleUrl : bundleUrl as String?,
-    initiator: identical(initiator, sdkOmittedValue) ? this.initiator : initiator as String?,
-  );
+  }) =>
+      ReposListAttestationsResponseAttestationsItem(
+        bundle: identical(
+          bundle,
+          sdkOmittedValue,
+        )
+            ? this.bundle
+            : bundle as ReposListAttestationsResponseAttestationsItemBundle?,
+        repositoryId: identical(repositoryId, sdkOmittedValue)
+            ? this.repositoryId
+            : repositoryId as int?,
+        bundleUrl: identical(bundleUrl, sdkOmittedValue)
+            ? this.bundleUrl
+            : bundleUrl as String?,
+        initiator: identical(initiator, sdkOmittedValue)
+            ? this.initiator
+            : initiator as String?,
+      );
 
-  factory ReposListAttestationsResponseAttestationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposListAttestationsResponseAttestationsItem(
-    bundle: json['bundle'] != null
-      ? ReposListAttestationsResponseAttestationsItemBundle.fromJson(json['bundle'] as Map<String, dynamic>)
-      : null,
-    repositoryId: (json['repository_id'] as num?)?.toInt(),
-    bundleUrl: json['bundle_url'] as String?,
-    initiator: json['initiator'] as String?,
-  ), json);
+  factory ReposListAttestationsResponseAttestationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposListAttestationsResponseAttestationsItem(
+            bundle: json['bundle'] != null
+                ? ReposListAttestationsResponseAttestationsItemBundle.fromJson(
+                    json['bundle'] as Map<String, dynamic>)
+                : null,
+            repositoryId: (json['repository_id'] as num?)?.toInt(),
+            bundleUrl: json['bundle_url'] as String?,
+            initiator: json['initiator'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bundle case final value?) 'bundle': value.toJson(),
-    if (repositoryId case final value?) 'repository_id': value,
-    if (bundleUrl case final value?) 'bundle_url': value,
-    if (initiator case final value?) 'initiator': value,
-  };
+        if (bundle case final value?) 'bundle': value.toJson(),
+        if (repositoryId case final value?) 'repository_id': value,
+        if (bundleUrl case final value?) 'bundle_url': value,
+        if (initiator case final value?) 'initiator': value,
+      };
 }
 
 class ReposListAttestationsResponse implements SdkJsonModel {
@@ -62,43 +76,58 @@ class ReposListAttestationsResponse implements SdkJsonModel {
 
   const ReposListAttestationsResponse({this.attestations});
 
-  ReposListAttestationsResponse Function({
-    List<ReposListAttestationsResponseAttestationsItem>? attestations
-  }) get copyWith => _copyWith;
+  ReposListAttestationsResponse Function(
+          {List<ReposListAttestationsResponseAttestationsItem>? attestations})
+      get copyWith => _copyWith;
 
-  ReposListAttestationsResponse _copyWith({Object? attestations = sdkOmittedValue}) => ReposListAttestationsResponse(
-    attestations: identical(
-      attestations,
-      sdkOmittedValue,
-    ) ? this.attestations : attestations as List<ReposListAttestationsResponseAttestationsItem>?,
-  );
+  ReposListAttestationsResponse _copyWith(
+          {Object? attestations = sdkOmittedValue}) =>
+      ReposListAttestationsResponse(
+        attestations: identical(
+          attestations,
+          sdkOmittedValue,
+        )
+            ? this.attestations
+            : attestations
+                as List<ReposListAttestationsResponseAttestationsItem>?,
+      );
 
   factory ReposListAttestationsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposListAttestationsResponse(
-    attestations: (json['attestations'] as List?)?.map(
-      (e) => ReposListAttestationsResponseAttestationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ReposListAttestationsResponse(
+            attestations: (json['attestations'] as List?)
+                ?.map((e) =>
+                    ReposListAttestationsResponseAttestationsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attestations case final value?) 'attestations': value.map((item) => item.toJson()).toList(),
-  };
+        if (attestations case final value?)
+          'attestations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposCreateAutolinkRequestBody implements SdkJsonModel {
   /// This prefix appended by certain characters will generate a link any time it is found in an issue, pull request, or
   /// commit.
   final String keyPrefix;
+
   /// The URL must contain `&lt;num&gt;` for the reference number. `&lt;num&gt;` matches different characters depending
   /// on the value of `is_alphanumeric`.
   final String urlTemplate;
+
   /// Whether this autolink reference matches alphanumeric characters. If true, the `&lt;num&gt;` parameter of the
   /// `url_template` matches alphanumeric characters `A-Z` (case insensitive), `0-9`, and `-`. If false, this autolink
   /// reference only matches numeric characters.
   final bool? isAlphanumeric;
 
-  const ReposCreateAutolinkRequestBody({required this.keyPrefix, required this.urlTemplate, this.isAlphanumeric});
+  const ReposCreateAutolinkRequestBody(
+      {required this.keyPrefix,
+      required this.urlTemplate,
+      this.isAlphanumeric});
 
   ReposCreateAutolinkRequestBody Function({
     String keyPrefix,
@@ -110,73 +139,101 @@ class ReposCreateAutolinkRequestBody implements SdkJsonModel {
     Object? keyPrefix = sdkOmittedValue,
     Object? urlTemplate = sdkOmittedValue,
     Object? isAlphanumeric = sdkOmittedValue,
-  }) => ReposCreateAutolinkRequestBody(
-    keyPrefix: identical(keyPrefix, sdkOmittedValue) ? this.keyPrefix : keyPrefix as String,
-    urlTemplate: identical(urlTemplate, sdkOmittedValue) ? this.urlTemplate : urlTemplate as String,
-    isAlphanumeric: identical(isAlphanumeric, sdkOmittedValue) ? this.isAlphanumeric : isAlphanumeric as bool?,
-  );
+  }) =>
+      ReposCreateAutolinkRequestBody(
+        keyPrefix: identical(keyPrefix, sdkOmittedValue)
+            ? this.keyPrefix
+            : keyPrefix as String,
+        urlTemplate: identical(urlTemplate, sdkOmittedValue)
+            ? this.urlTemplate
+            : urlTemplate as String,
+        isAlphanumeric: identical(isAlphanumeric, sdkOmittedValue)
+            ? this.isAlphanumeric
+            : isAlphanumeric as bool?,
+      );
 
   factory ReposCreateAutolinkRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateAutolinkRequestBody(
-    keyPrefix: sdkRequired<String>(json['key_prefix'] as String?, 'key_prefix'),
-    urlTemplate: sdkRequired<String>(json['url_template'] as String?, 'url_template'),
-    isAlphanumeric: json['is_alphanumeric'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          ReposCreateAutolinkRequestBody(
+            keyPrefix: sdkRequired<String>(
+                json['key_prefix'] as String?, 'key_prefix'),
+            urlTemplate: sdkRequired<String>(
+                json['url_template'] as String?, 'url_template'),
+            isAlphanumeric: json['is_alphanumeric'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key_prefix': keyPrefix,
-    'url_template': urlTemplate,
-    if (isAlphanumeric case final value?) 'is_alphanumeric': value,
-  };
+        'key_prefix': keyPrefix,
+        'url_template': urlTemplate,
+        if (isAlphanumeric case final value?) 'is_alphanumeric': value,
+      };
 }
 
-class ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem implements SdkJsonModel {
+class ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem
+    implements SdkJsonModel {
   /// The name of the required check
   final String context;
+
   /// The ID of the GitHub App that must provide this check. Omit this field to automatically select the GitHub App that
   /// has recently provided this check, or any app if it was not set by a GitHub App. Pass -1 to explicitly allow any
   /// app to set the status.
   final int? appId;
 
-  const ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem({required this.context, this.appId});
+  const ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem(
+      {required this.context, this.appId});
 
-  ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem Function({
+  ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem
+      Function({
     String context,
     int? appId,
   }) get copyWith => _copyWith;
 
-  ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem _copyWith({
+  ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem
+      _copyWith({
     Object? context = sdkOmittedValue,
     Object? appId = sdkOmittedValue,
-  }) => ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem(
-    context: identical(context, sdkOmittedValue) ? this.context : context as String,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
-  );
+  }) =>
+          ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem(
+            context: identical(context, sdkOmittedValue)
+                ? this.context
+                : context as String,
+            appId:
+                identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
+          );
 
-  factory ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem(
-    context: sdkRequired<String>(json['context'] as String?, 'context'),
-    appId: (json['app_id'] as num?)?.toInt(),
-  ), json);
+  factory ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem(
+            context: sdkRequired<String>(json['context'] as String?, 'context'),
+            appId: (json['app_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'context': context,
-    if (appId case final value?) 'app_id': value,
-  };
+        'context': context,
+        if (appId case final value?) 'app_id': value,
+      };
 }
 
 /// Require status checks to pass before merging. Set to `null` to disable.
-class ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks implements SdkJsonModel {
+class ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks
+    implements SdkJsonModel {
   /// Require branches to be up to date before merging.
   final bool strict;
+
   /// **Closing down notice**: The list of status checks to require in order to merge into this branch. If any of these
   /// checks have recently been set by a particular GitHub App, they will be required to come from that app in future
   /// for the branch to merge. Use `checks` instead of `contexts` for more fine-grained control.
   final List<String> contexts;
+
   /// The list of status checks to require in order to merge into this branch.
-  final List<ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>? checks;
+  final List<
+          ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>?
+      checks;
 
   const ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks({
     required this.strict,
@@ -187,47 +244,66 @@ class ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks implements SdkJ
   ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks Function({
     bool strict,
     List<String> contexts,
-    List<ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>? checks,
+    List<ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>?
+        checks,
   }) get copyWith => _copyWith;
 
   ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks _copyWith({
     Object? strict = sdkOmittedValue,
     Object? contexts = sdkOmittedValue,
     Object? checks = sdkOmittedValue,
-  }) => ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks(
-    strict: identical(strict, sdkOmittedValue) ? this.strict : strict as bool,
-    contexts: identical(contexts, sdkOmittedValue) ? this.contexts : contexts as List<String>,
-    checks: identical(
-      checks,
-      sdkOmittedValue,
-    ) ? this.checks : checks as List<ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>?,
-  );
+  }) =>
+      ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks(
+        strict:
+            identical(strict, sdkOmittedValue) ? this.strict : strict as bool,
+        contexts: identical(contexts, sdkOmittedValue)
+            ? this.contexts
+            : contexts as List<String>,
+        checks: identical(
+          checks,
+          sdkOmittedValue,
+        )
+            ? this.checks
+            : checks as List<
+                ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem>?,
+      );
 
-  factory ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks(
-    strict: sdkRequired<bool>(json['strict'] as bool?, 'strict'),
-    contexts: sdkRequired<List<String>>((json['contexts'] as List?)?.map((e) => e as String).toList(), 'contexts'),
-    checks: (json['checks'] as List?)?.map(
-      (e) => ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks(
+            strict: sdkRequired<bool>(json['strict'] as bool?, 'strict'),
+            contexts: sdkRequired<List<String>>(
+                (json['contexts'] as List?)?.map((e) => e as String).toList(),
+                'contexts'),
+            checks: (json['checks'] as List?)
+                ?.map((e) =>
+                    ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'strict': strict,
-    'contexts': contexts,
-    if (checks case final value?) 'checks': value.map((item) => item.toJson()).toList(),
-  };
+        'strict': strict,
+        'contexts': contexts,
+        if (checks case final value?)
+          'checks': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty `dismissal_restrictions` object
 /// to disable. User and team `dismissal_restrictions` are only available for organization-owned repositories. Omit this
 /// parameter for personal repositories.
-class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions implements SdkJsonModel {
+class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions
+    implements SdkJsonModel {
   /// The list of user `login`s with dismissal access
   final List<String>? users;
+
   /// The list of team `slug`s with dismissal access
   final List<String>? teams;
+
   /// The list of app `slug`s with dismissal access
   final List<String>? apps;
 
@@ -237,44 +313,58 @@ class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalR
     this.apps,
   });
 
-  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions Function({
+  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions
+      Function({
     List<String>? users,
     List<String>? teams,
     List<String>? apps,
   }) get copyWith => _copyWith;
 
-  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions _copyWith({
+  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions
+      _copyWith({
     Object? users = sdkOmittedValue,
     Object? teams = sdkOmittedValue,
     Object? apps = sdkOmittedValue,
-  }) => ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>?,
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<String>?,
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>?,
-  );
+  }) =>
+          ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions(
+            users: identical(users, sdkOmittedValue)
+                ? this.users
+                : users as List<String>?,
+            teams: identical(teams, sdkOmittedValue)
+                ? this.teams
+                : teams as List<String>?,
+            apps: identical(apps, sdkOmittedValue)
+                ? this.apps
+                : apps as List<String>?,
+          );
 
-  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions(
-    users: (json['users'] as List?)?.map((e) => e as String).toList(),
-    teams: (json['teams'] as List?)?.map((e) => e as String).toList(),
-    apps: (json['apps'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions(
+            users: (json['users'] as List?)?.map((e) => e as String).toList(),
+            teams: (json['teams'] as List?)?.map((e) => e as String).toList(),
+            apps: (json['apps'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (users case final value?) 'users': value,
-    if (teams case final value?) 'teams': value,
-    if (apps case final value?) 'apps': value,
-  };
+        if (users case final value?) 'users': value,
+        if (teams case final value?) 'teams': value,
+        if (apps case final value?) 'apps': value,
+      };
 }
 
 /// Allow specific users, teams, or apps to bypass pull request requirements.
 class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The list of user `login`s allowed to bypass pull request requirements.
   final List<String>? users;
+
   /// The list of team `slug`s allowed to bypass pull request requirements.
   final List<String>? teams;
+
   /// The list of app `slug`s allowed to bypass pull request requirements.
   final List<String>? apps;
 
@@ -284,54 +374,74 @@ class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPull
     this.apps,
   });
 
-  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances Function({
+  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances
+      Function({
     List<String>? users,
     List<String>? teams,
     List<String>? apps,
   }) get copyWith => _copyWith;
 
-  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances _copyWith({
+  ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances
+      _copyWith({
     Object? users = sdkOmittedValue,
     Object? teams = sdkOmittedValue,
     Object? apps = sdkOmittedValue,
-  }) => ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<String>?,
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<String>?,
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<String>?,
-  );
+  }) =>
+          ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances(
+            users: identical(users, sdkOmittedValue)
+                ? this.users
+                : users as List<String>?,
+            teams: identical(teams, sdkOmittedValue)
+                ? this.teams
+                : teams as List<String>?,
+            apps: identical(apps, sdkOmittedValue)
+                ? this.apps
+                : apps as List<String>?,
+          );
 
-  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances(
-    users: (json['users'] as List?)?.map((e) => e as String).toList(),
-    teams: (json['teams'] as List?)?.map((e) => e as String).toList(),
-    apps: (json['apps'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances(
+            users: (json['users'] as List?)?.map((e) => e as String).toList(),
+            teams: (json['teams'] as List?)?.map((e) => e as String).toList(),
+            apps: (json['apps'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (users case final value?) 'users': value,
-    if (teams case final value?) 'teams': value,
-    if (apps case final value?) 'apps': value,
-  };
+        if (users case final value?) 'users': value,
+        if (teams case final value?) 'teams': value,
+        if (apps case final value?) 'apps': value,
+      };
 }
 
 /// Require at least one approving review on a pull request, before merging. Set to `null` to disable.
-class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews implements SdkJsonModel {
+class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews
+    implements SdkJsonModel {
   /// Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty `dismissal_restrictions`
   /// object to disable. User and team `dismissal_restrictions` are only available for organization-owned repositories.
   /// Omit this parameter for personal repositories.
-  final ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions? dismissalRestrictions;
+  final ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions?
+      dismissalRestrictions;
+
   /// Set to `true` if you want to automatically dismiss approving reviews when someone pushes a new commit.
   final bool? dismissStaleReviews;
+
   /// Blocks merging pull requests until [code owners](https://docs.github.com/articles/about-code-owners/) review them.
   final bool? requireCodeOwnerReviews;
+
   /// Specify the number of reviewers required to approve pull requests. Use a number between 1 and 6 or 0 to not
   /// require reviewers.
   final int? requiredApprovingReviewCount;
+
   /// Whether the most recent push must be approved by someone other than the person who pushed it. Default: `false`.
   final bool? requireLastPushApproval;
+
   /// Allow specific users, teams, or apps to bypass pull request requirements.
-  final ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances? bypassPullRequestAllowances;
+  final ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances?
+      bypassPullRequestAllowances;
 
   const ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews({
     this.dismissalRestrictions,
@@ -343,12 +453,14 @@ class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews implement
   });
 
   ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews Function({
-    ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions? dismissalRestrictions,
+    ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions?
+        dismissalRestrictions,
     bool? dismissStaleReviews,
     bool? requireCodeOwnerReviews,
     int? requiredApprovingReviewCount,
     bool? requireLastPushApproval,
-    ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances? bypassPullRequestAllowances,
+    ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances?
+        bypassPullRequestAllowances,
   }) get copyWith => _copyWith;
 
   ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews _copyWith({
@@ -358,60 +470,87 @@ class ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews implement
     Object? requiredApprovingReviewCount = sdkOmittedValue,
     Object? requireLastPushApproval = sdkOmittedValue,
     Object? bypassPullRequestAllowances = sdkOmittedValue,
-  }) => ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews(
-    dismissalRestrictions: identical(
-      dismissalRestrictions,
-      sdkOmittedValue,
-    )
-      ? this.dismissalRestrictions
-      : dismissalRestrictions as ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions?,
-    dismissStaleReviews: identical(
-      dismissStaleReviews,
-      sdkOmittedValue,
-    ) ? this.dismissStaleReviews : dismissStaleReviews as bool?,
-    requireCodeOwnerReviews: identical(
-      requireCodeOwnerReviews,
-      sdkOmittedValue,
-    ) ? this.requireCodeOwnerReviews : requireCodeOwnerReviews as bool?,
-    requiredApprovingReviewCount: identical(
-      requiredApprovingReviewCount,
-      sdkOmittedValue,
-    ) ? this.requiredApprovingReviewCount : requiredApprovingReviewCount as int?,
-    requireLastPushApproval: identical(
-      requireLastPushApproval,
-      sdkOmittedValue,
-    ) ? this.requireLastPushApproval : requireLastPushApproval as bool?,
-    bypassPullRequestAllowances: identical(
-      bypassPullRequestAllowances,
-      sdkOmittedValue,
-    )
-      ? this.bypassPullRequestAllowances
-      : bypassPullRequestAllowances as ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances?,
-  );
+  }) =>
+      ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews(
+        dismissalRestrictions: identical(
+          dismissalRestrictions,
+          sdkOmittedValue,
+        )
+            ? this.dismissalRestrictions
+            : dismissalRestrictions
+                as ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions?,
+        dismissStaleReviews: identical(
+          dismissStaleReviews,
+          sdkOmittedValue,
+        )
+            ? this.dismissStaleReviews
+            : dismissStaleReviews as bool?,
+        requireCodeOwnerReviews: identical(
+          requireCodeOwnerReviews,
+          sdkOmittedValue,
+        )
+            ? this.requireCodeOwnerReviews
+            : requireCodeOwnerReviews as bool?,
+        requiredApprovingReviewCount: identical(
+          requiredApprovingReviewCount,
+          sdkOmittedValue,
+        )
+            ? this.requiredApprovingReviewCount
+            : requiredApprovingReviewCount as int?,
+        requireLastPushApproval: identical(
+          requireLastPushApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireLastPushApproval
+            : requireLastPushApproval as bool?,
+        bypassPullRequestAllowances: identical(
+          bypassPullRequestAllowances,
+          sdkOmittedValue,
+        )
+            ? this.bypassPullRequestAllowances
+            : bypassPullRequestAllowances
+                as ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances?,
+      );
 
-  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews(
-    dismissalRestrictions: json['dismissal_restrictions'] != null
-      ? ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions.fromJson(
-      json['dismissal_restrictions'] as Map<String, dynamic>
-    ) : null,
-    dismissStaleReviews: json['dismiss_stale_reviews'] as bool?,
-    requireCodeOwnerReviews: json['require_code_owner_reviews'] as bool?,
-    requiredApprovingReviewCount: (json['required_approving_review_count'] as num?)?.toInt(),
-    requireLastPushApproval: json['require_last_push_approval'] as bool?,
-    bypassPullRequestAllowances: json['bypass_pull_request_allowances'] != null
-      ? ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances.fromJson(
-      json['bypass_pull_request_allowances'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews(
+            dismissalRestrictions: json['dismissal_restrictions'] != null
+                ? ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions
+                    .fromJson(
+                        json['dismissal_restrictions'] as Map<String, dynamic>)
+                : null,
+            dismissStaleReviews: json['dismiss_stale_reviews'] as bool?,
+            requireCodeOwnerReviews:
+                json['require_code_owner_reviews'] as bool?,
+            requiredApprovingReviewCount:
+                (json['required_approving_review_count'] as num?)?.toInt(),
+            requireLastPushApproval:
+                json['require_last_push_approval'] as bool?,
+            bypassPullRequestAllowances: json[
+                        'bypass_pull_request_allowances'] !=
+                    null
+                ? ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances
+                    .fromJson(json['bypass_pull_request_allowances']
+                        as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dismissalRestrictions case final value?) 'dismissal_restrictions': value.toJson(),
-    if (dismissStaleReviews case final value?) 'dismiss_stale_reviews': value,
-    if (requireCodeOwnerReviews case final value?) 'require_code_owner_reviews': value,
-    if (requiredApprovingReviewCount case final value?) 'required_approving_review_count': value,
-    if (requireLastPushApproval case final value?) 'require_last_push_approval': value,
-    if (bypassPullRequestAllowances case final value?) 'bypass_pull_request_allowances': value.toJson(),
-  };
+        if (dismissalRestrictions case final value?)
+          'dismissal_restrictions': value.toJson(),
+        if (dismissStaleReviews case final value?)
+          'dismiss_stale_reviews': value,
+        if (requireCodeOwnerReviews case final value?)
+          'require_code_owner_reviews': value,
+        if (requiredApprovingReviewCount case final value?)
+          'required_approving_review_count': value,
+        if (requireLastPushApproval case final value?)
+          'require_last_push_approval': value,
+        if (bypassPullRequestAllowances case final value?)
+          'bypass_pull_request_allowances': value.toJson(),
+      };
 }

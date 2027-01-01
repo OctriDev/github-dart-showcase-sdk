@@ -7,55 +7,76 @@ class GetBudgetBudgetAlerting implements SdkJsonModel {
   /// Whether alerts are enabled for this budget. Present but not applicable for user-scope as alerting is always
   /// disabled for them.
   final bool? willAlert;
+
   /// Array of user login names who will receive alerts. Present but not applicable for user-scope as alerting is always
   /// disabled for them.
   final List<String>? alertRecipients;
 
   const GetBudgetBudgetAlerting({this.willAlert, this.alertRecipients});
 
-  GetBudgetBudgetAlerting Function({bool? willAlert, List<String>? alertRecipients}) get copyWith => _copyWith;
+  GetBudgetBudgetAlerting Function(
+      {bool? willAlert,
+      List<String>? alertRecipients}) get copyWith => _copyWith;
 
   GetBudgetBudgetAlerting _copyWith({
     Object? willAlert = sdkOmittedValue,
     Object? alertRecipients = sdkOmittedValue,
-  }) => GetBudgetBudgetAlerting(
-    willAlert: identical(willAlert, sdkOmittedValue) ? this.willAlert : willAlert as bool?,
-    alertRecipients: identical(
-      alertRecipients,
-      sdkOmittedValue,
-    ) ? this.alertRecipients : alertRecipients as List<String>?,
-  );
+  }) =>
+      GetBudgetBudgetAlerting(
+        willAlert: identical(willAlert, sdkOmittedValue)
+            ? this.willAlert
+            : willAlert as bool?,
+        alertRecipients: identical(
+          alertRecipients,
+          sdkOmittedValue,
+        )
+            ? this.alertRecipients
+            : alertRecipients as List<String>?,
+      );
 
-  factory GetBudgetBudgetAlerting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetBudgetBudgetAlerting(
-    willAlert: json['will_alert'] as bool?,
-    alertRecipients: (json['alert_recipients'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory GetBudgetBudgetAlerting.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetBudgetBudgetAlerting(
+            willAlert: json['will_alert'] as bool?,
+            alertRecipients: (json['alert_recipients'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (willAlert case final value?) 'will_alert': value,
-    if (alertRecipients case final value?) 'alert_recipients': value,
-  };
+        if (willAlert case final value?) 'will_alert': value,
+        if (alertRecipients case final value?) 'alert_recipients': value,
+      };
 }
 
 class GetBudget implements SdkJsonModel {
   /// ID of the budget.
   final String id;
+
   /// The type of scope for the budget
   final GetBudgetBudgetScope budgetScope;
+
   /// The name of the entity to apply the budget to
   final String budgetEntityName;
+
   /// The user login when the budget is scoped to a single user (`user` scope).
   final String? user;
+
   /// The budget amount in whole dollars. For license-based products, this represents the number of licenses.
   final int budgetAmount;
+
   /// Whether to prevent additional spending once the budget is exceeded
   final bool preventFurtherUsage;
+
   /// A single product or sku to apply the budget to.
   final String budgetProductSku;
+
   /// The type of pricing for the budget
   final GetBudgetBudgetType budgetType;
   final GetBudgetBudgetAlerting budgetAlerting;
+
   /// The current usage amount counted toward the budget. How usage is calculated may vary by budget type.
   final double? consumedAmount;
 
@@ -96,60 +117,88 @@ class GetBudget implements SdkJsonModel {
     Object? budgetType = sdkOmittedValue,
     Object? budgetAlerting = sdkOmittedValue,
     Object? consumedAmount = sdkOmittedValue,
-  }) => GetBudget(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    budgetScope: identical(budgetScope, sdkOmittedValue) ? this.budgetScope : budgetScope as GetBudgetBudgetScope,
-    budgetEntityName: identical(budgetEntityName, sdkOmittedValue) ? this.budgetEntityName : budgetEntityName as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    budgetAmount: identical(budgetAmount, sdkOmittedValue) ? this.budgetAmount : budgetAmount as int,
-    preventFurtherUsage: identical(
-      preventFurtherUsage,
-      sdkOmittedValue,
-    ) ? this.preventFurtherUsage : preventFurtherUsage as bool,
-    budgetProductSku: identical(budgetProductSku, sdkOmittedValue) ? this.budgetProductSku : budgetProductSku as String,
-    budgetType: identical(budgetType, sdkOmittedValue) ? this.budgetType : budgetType as GetBudgetBudgetType,
-    budgetAlerting: identical(
-      budgetAlerting,
-      sdkOmittedValue,
-    ) ? this.budgetAlerting : budgetAlerting as GetBudgetBudgetAlerting,
-    consumedAmount: identical(consumedAmount, sdkOmittedValue) ? this.consumedAmount : consumedAmount as double?,
-  );
+  }) =>
+      GetBudget(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        budgetScope: identical(budgetScope, sdkOmittedValue)
+            ? this.budgetScope
+            : budgetScope as GetBudgetBudgetScope,
+        budgetEntityName: identical(budgetEntityName, sdkOmittedValue)
+            ? this.budgetEntityName
+            : budgetEntityName as String,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        budgetAmount: identical(budgetAmount, sdkOmittedValue)
+            ? this.budgetAmount
+            : budgetAmount as int,
+        preventFurtherUsage: identical(
+          preventFurtherUsage,
+          sdkOmittedValue,
+        )
+            ? this.preventFurtherUsage
+            : preventFurtherUsage as bool,
+        budgetProductSku: identical(budgetProductSku, sdkOmittedValue)
+            ? this.budgetProductSku
+            : budgetProductSku as String,
+        budgetType: identical(budgetType, sdkOmittedValue)
+            ? this.budgetType
+            : budgetType as GetBudgetBudgetType,
+        budgetAlerting: identical(
+          budgetAlerting,
+          sdkOmittedValue,
+        )
+            ? this.budgetAlerting
+            : budgetAlerting as GetBudgetBudgetAlerting,
+        consumedAmount: identical(consumedAmount, sdkOmittedValue)
+            ? this.consumedAmount
+            : consumedAmount as double?,
+      );
 
-  factory GetBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetBudget(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    budgetScope: sdkRequired<GetBudgetBudgetScope>(
-      json['budget_scope'] != null ? GetBudgetBudgetScope.fromJson(json['budget_scope'] as String) : null,
-      'budget_scope',
-    ),
-    budgetEntityName: sdkRequired<String>(json['budget_entity_name'] as String?, 'budget_entity_name'),
-    user: json['user'] as String?,
-    budgetAmount: sdkRequired<int>((json['budget_amount'] as num?)?.toInt(), 'budget_amount'),
-    preventFurtherUsage: sdkRequired<bool>(json['prevent_further_usage'] as bool?, 'prevent_further_usage'),
-    budgetProductSku: sdkRequired<String>(json['budget_product_sku'] as String?, 'budget_product_sku'),
-    budgetType: sdkRequired<GetBudgetBudgetType>(
-      json['budget_type'] != null ? GetBudgetBudgetType.fromJson(json['budget_type'] as String) : null,
-      'budget_type',
-    ),
-    budgetAlerting: sdkRequired<GetBudgetBudgetAlerting>(
-      json['budget_alerting'] != null ? GetBudgetBudgetAlerting.fromJson(
-        json['budget_alerting'] as Map<String, dynamic>
-      ) : null,
-      'budget_alerting',
-    ),
-    consumedAmount: (json['consumed_amount'] as num?)?.toDouble(),
-  ), json);
+  factory GetBudget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GetBudget(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        budgetScope: sdkRequired<GetBudgetBudgetScope>(
+          json['budget_scope'] != null
+              ? GetBudgetBudgetScope.fromJson(json['budget_scope'] as String)
+              : null,
+          'budget_scope',
+        ),
+        budgetEntityName: sdkRequired<String>(
+            json['budget_entity_name'] as String?, 'budget_entity_name'),
+        user: json['user'] as String?,
+        budgetAmount: sdkRequired<int>(
+            (json['budget_amount'] as num?)?.toInt(), 'budget_amount'),
+        preventFurtherUsage: sdkRequired<bool>(
+            json['prevent_further_usage'] as bool?, 'prevent_further_usage'),
+        budgetProductSku: sdkRequired<String>(
+            json['budget_product_sku'] as String?, 'budget_product_sku'),
+        budgetType: sdkRequired<GetBudgetBudgetType>(
+          json['budget_type'] != null
+              ? GetBudgetBudgetType.fromJson(json['budget_type'] as String)
+              : null,
+          'budget_type',
+        ),
+        budgetAlerting: sdkRequired<GetBudgetBudgetAlerting>(
+          json['budget_alerting'] != null
+              ? GetBudgetBudgetAlerting.fromJson(
+                  json['budget_alerting'] as Map<String, dynamic>)
+              : null,
+          'budget_alerting',
+        ),
+        consumedAmount: (json['consumed_amount'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'budget_scope': budgetScope.toJson(),
-    'budget_entity_name': budgetEntityName,
-    if (user case final value?) 'user': value,
-    'budget_amount': budgetAmount,
-    'prevent_further_usage': preventFurtherUsage,
-    'budget_product_sku': budgetProductSku,
-    'budget_type': budgetType.toJson(),
-    'budget_alerting': budgetAlerting.toJson(),
-    if (consumedAmount case final value?) 'consumed_amount': value,
-  };
+        'id': id,
+        'budget_scope': budgetScope.toJson(),
+        'budget_entity_name': budgetEntityName,
+        if (user case final value?) 'user': value,
+        'budget_amount': budgetAmount,
+        'prevent_further_usage': preventFurtherUsage,
+        'budget_product_sku': budgetProductSku,
+        'budget_type': budgetType.toJson(),
+        'budget_alerting': budgetAlerting.toJson(),
+        if (consumedAmount case final value?) 'consumed_amount': value,
+      };
 }

@@ -9,7 +9,8 @@ class PersonalAccessTokenRequestPermissionsAdded implements SdkJsonModel {
   final Map<String, String>? repository;
   final Map<String, String>? other;
 
-  const PersonalAccessTokenRequestPermissionsAdded({this.organization, this.repository, this.other});
+  const PersonalAccessTokenRequestPermissionsAdded(
+      {this.organization, this.repository, this.other});
 
   PersonalAccessTokenRequestPermissionsAdded Function({
     Map<String, String>? organization,
@@ -21,31 +22,44 @@ class PersonalAccessTokenRequestPermissionsAdded implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? other = sdkOmittedValue,
-  }) => PersonalAccessTokenRequestPermissionsAdded(
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as Map<String, String>?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Map<String, String>?,
-    other: identical(other, sdkOmittedValue) ? this.other : other as Map<String, String>?,
-  );
+  }) =>
+      PersonalAccessTokenRequestPermissionsAdded(
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as Map<String, String>?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Map<String, String>?,
+        other: identical(other, sdkOmittedValue)
+            ? this.other
+            : other as Map<String, String>?,
+      );
 
-  factory PersonalAccessTokenRequestPermissionsAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersonalAccessTokenRequestPermissionsAdded(
-    organization: json['organization'] == null ? null : Map<String, dynamic>.from(json['organization'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    repository: json['repository'] == null ? null : Map<String, dynamic>.from(json['repository'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    other: json['other'] == null ? null : Map<String, dynamic>.from(json['other'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory PersonalAccessTokenRequestPermissionsAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersonalAccessTokenRequestPermissionsAdded(
+            organization: json['organization'] == null
+                ? null
+                : Map<String, dynamic>.from(json['organization'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            repository: json['repository'] == null
+                ? null
+                : Map<String, dynamic>.from(json['repository'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            other: json['other'] == null
+                ? null
+                : Map<String, dynamic>.from(json['other'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organization case final value?) 'organization': value,
-    if (repository case final value?) 'repository': value,
-    if (other case final value?) 'other': value,
-  };
+        if (organization case final value?) 'organization': value,
+        if (repository case final value?) 'repository': value,
+        if (other case final value?) 'other': value,
+      };
 }
 
 /// Requested permissions that elevate access for a previously approved request for access, categorized by type of
@@ -55,7 +69,8 @@ class PersonalAccessTokenRequestPermissionsUpgraded implements SdkJsonModel {
   final Map<String, String>? repository;
   final Map<String, String>? other;
 
-  const PersonalAccessTokenRequestPermissionsUpgraded({this.organization, this.repository, this.other});
+  const PersonalAccessTokenRequestPermissionsUpgraded(
+      {this.organization, this.repository, this.other});
 
   PersonalAccessTokenRequestPermissionsUpgraded Function({
     Map<String, String>? organization,
@@ -67,31 +82,44 @@ class PersonalAccessTokenRequestPermissionsUpgraded implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? other = sdkOmittedValue,
-  }) => PersonalAccessTokenRequestPermissionsUpgraded(
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as Map<String, String>?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Map<String, String>?,
-    other: identical(other, sdkOmittedValue) ? this.other : other as Map<String, String>?,
-  );
+  }) =>
+      PersonalAccessTokenRequestPermissionsUpgraded(
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as Map<String, String>?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Map<String, String>?,
+        other: identical(other, sdkOmittedValue)
+            ? this.other
+            : other as Map<String, String>?,
+      );
 
-  factory PersonalAccessTokenRequestPermissionsUpgraded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersonalAccessTokenRequestPermissionsUpgraded(
-    organization: json['organization'] == null ? null : Map<String, dynamic>.from(json['organization'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    repository: json['repository'] == null ? null : Map<String, dynamic>.from(json['repository'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    other: json['other'] == null ? null : Map<String, dynamic>.from(json['other'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory PersonalAccessTokenRequestPermissionsUpgraded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersonalAccessTokenRequestPermissionsUpgraded(
+            organization: json['organization'] == null
+                ? null
+                : Map<String, dynamic>.from(json['organization'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            repository: json['repository'] == null
+                ? null
+                : Map<String, dynamic>.from(json['repository'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            other: json['other'] == null
+                ? null
+                : Map<String, dynamic>.from(json['other'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organization case final value?) 'organization': value,
-    if (repository case final value?) 'repository': value,
-    if (other case final value?) 'other': value,
-  };
+        if (organization case final value?) 'organization': value,
+        if (repository case final value?) 'repository': value,
+        if (other case final value?) 'other': value,
+      };
 }
 
 /// Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
@@ -101,7 +129,8 @@ class PersonalAccessTokenRequestPermissionsResult implements SdkJsonModel {
   final Map<String, String>? repository;
   final Map<String, String>? other;
 
-  const PersonalAccessTokenRequestPermissionsResult({this.organization, this.repository, this.other});
+  const PersonalAccessTokenRequestPermissionsResult(
+      {this.organization, this.repository, this.other});
 
   PersonalAccessTokenRequestPermissionsResult Function({
     Map<String, String>? organization,
@@ -113,40 +142,56 @@ class PersonalAccessTokenRequestPermissionsResult implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? other = sdkOmittedValue,
-  }) => PersonalAccessTokenRequestPermissionsResult(
-    organization: identical(organization, sdkOmittedValue) ? this.organization : organization as Map<String, String>?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Map<String, String>?,
-    other: identical(other, sdkOmittedValue) ? this.other : other as Map<String, String>?,
-  );
+  }) =>
+      PersonalAccessTokenRequestPermissionsResult(
+        organization: identical(organization, sdkOmittedValue)
+            ? this.organization
+            : organization as Map<String, String>?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Map<String, String>?,
+        other: identical(other, sdkOmittedValue)
+            ? this.other
+            : other as Map<String, String>?,
+      );
 
-  factory PersonalAccessTokenRequestPermissionsResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersonalAccessTokenRequestPermissionsResult(
-    organization: json['organization'] == null ? null : Map<String, dynamic>.from(json['organization'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    repository: json['repository'] == null ? null : Map<String, dynamic>.from(json['repository'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    other: json['other'] == null ? null : Map<String, dynamic>.from(json['other'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory PersonalAccessTokenRequestPermissionsResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersonalAccessTokenRequestPermissionsResult(
+            organization: json['organization'] == null
+                ? null
+                : Map<String, dynamic>.from(json['organization'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            repository: json['repository'] == null
+                ? null
+                : Map<String, dynamic>.from(json['repository'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            other: json['other'] == null
+                ? null
+                : Map<String, dynamic>.from(json['other'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organization case final value?) 'organization': value,
-    if (repository case final value?) 'repository': value,
-    if (other case final value?) 'other': value,
-  };
+        if (organization case final value?) 'organization': value,
+        if (repository case final value?) 'repository': value,
+        if (other case final value?) 'other': value,
+      };
 }
 
 class PersonalAccessTokenRequestRepositoriesItem implements SdkJsonModel {
   final String fullName;
+
   /// Unique identifier of the repository
   final int id;
+
   /// The name of the repository.
   final String name;
   final String nodeId;
+
   /// Whether the repository is private or public.
   final bool private;
 
@@ -172,31 +217,41 @@ class PersonalAccessTokenRequestRepositoriesItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
     Object? private = sdkOmittedValue,
-  }) => PersonalAccessTokenRequestRepositoriesItem(
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    private: identical(private, sdkOmittedValue) ? this.private : private as bool,
-  );
+  }) =>
+      PersonalAccessTokenRequestRepositoriesItem(
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        private: identical(private, sdkOmittedValue)
+            ? this.private
+            : private as bool,
+      );
 
-  factory PersonalAccessTokenRequestRepositoriesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PersonalAccessTokenRequestRepositoriesItem(
-    fullName: sdkRequired<String>(json['full_name'] as String?, 'full_name'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    private: sdkRequired<bool>(json['private'] as bool?, 'private'),
-  ), json);
+  factory PersonalAccessTokenRequestRepositoriesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersonalAccessTokenRequestRepositoriesItem(
+            fullName:
+                sdkRequired<String>(json['full_name'] as String?, 'full_name'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            private: sdkRequired<bool>(json['private'] as bool?, 'private'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'full_name': fullName,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'private': private,
-  };
+        'full_name': fullName,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'private': private,
+      };
 }
 
 /// Details of a Personal Access Token Request.
@@ -204,36 +259,49 @@ class PersonalAccessTokenRequest implements SdkJsonModel {
   /// Unique identifier of the request for access via fine-grained personal access token. Used as the `pat_request_id`
   /// parameter in the list and review API calls.
   final int id;
+
   /// A GitHub user.
   final SimpleUser owner;
+
   /// New requested permissions, categorized by type of permission.
   final PersonalAccessTokenRequestPermissionsAdded permissionsAdded;
+
   /// Requested permissions that elevate access for a previously approved request for access, categorized by type of
   /// permission.
   final PersonalAccessTokenRequestPermissionsUpgraded permissionsUpgraded;
+
   /// Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
   /// `permissions_upgraded`.
   final PersonalAccessTokenRequestPermissionsResult permissionsResult;
+
   /// Type of repository selection requested.
   final PersonalAccessTokenRequestRepositorySelection repositorySelection;
+
   /// The number of repositories the token is requesting access to. This field is only populated when
   /// `repository_selection` is `subset`.
   final int? repositoryCount;
+
   /// An array of repository objects the token is requesting access to. This field is only populated when
   /// `repository_selection` is `subset`.
   final List<PersonalAccessTokenRequestRepositoriesItem>? repositories;
+
   /// Date and time when the request for access was created.
   final String createdAt;
+
   /// Unique identifier of the user's token. This field can also be found in audit log events and the organization's
   /// settings for their PAT grants.
   final int tokenId;
+
   /// The name given to the user's token. This field can also be found in an organization's settings page for Active
   /// Tokens.
   final String tokenName;
+
   /// Whether the associated fine-grained personal access token has expired.
   final bool tokenExpired;
+
   /// Date and time when the associated fine-grained personal access token expires.
   final String? tokenExpiresAt;
+
   /// Date and time when the associated fine-grained personal access token was last used for authentication.
   final String? tokenLastUsedAt;
 
@@ -286,95 +354,142 @@ class PersonalAccessTokenRequest implements SdkJsonModel {
     Object? tokenExpired = sdkOmittedValue,
     Object? tokenExpiresAt = sdkOmittedValue,
     Object? tokenLastUsedAt = sdkOmittedValue,
-  }) => PersonalAccessTokenRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as SimpleUser,
-    permissionsAdded: identical(
-      permissionsAdded,
-      sdkOmittedValue,
-    ) ? this.permissionsAdded : permissionsAdded as PersonalAccessTokenRequestPermissionsAdded,
-    permissionsUpgraded: identical(
-      permissionsUpgraded,
-      sdkOmittedValue,
-    ) ? this.permissionsUpgraded : permissionsUpgraded as PersonalAccessTokenRequestPermissionsUpgraded,
-    permissionsResult: identical(
-      permissionsResult,
-      sdkOmittedValue,
-    ) ? this.permissionsResult : permissionsResult as PersonalAccessTokenRequestPermissionsResult,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as PersonalAccessTokenRequestRepositorySelection,
-    repositoryCount: identical(repositoryCount, sdkOmittedValue) ? this.repositoryCount : repositoryCount as int?,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<PersonalAccessTokenRequestRepositoriesItem>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    tokenId: identical(tokenId, sdkOmittedValue) ? this.tokenId : tokenId as int,
-    tokenName: identical(tokenName, sdkOmittedValue) ? this.tokenName : tokenName as String,
-    tokenExpired: identical(tokenExpired, sdkOmittedValue) ? this.tokenExpired : tokenExpired as bool,
-    tokenExpiresAt: identical(tokenExpiresAt, sdkOmittedValue) ? this.tokenExpiresAt : tokenExpiresAt as String?,
-    tokenLastUsedAt: identical(tokenLastUsedAt, sdkOmittedValue) ? this.tokenLastUsedAt : tokenLastUsedAt as String?,
-  );
+  }) =>
+      PersonalAccessTokenRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as SimpleUser,
+        permissionsAdded: identical(
+          permissionsAdded,
+          sdkOmittedValue,
+        )
+            ? this.permissionsAdded
+            : permissionsAdded as PersonalAccessTokenRequestPermissionsAdded,
+        permissionsUpgraded: identical(
+          permissionsUpgraded,
+          sdkOmittedValue,
+        )
+            ? this.permissionsUpgraded
+            : permissionsUpgraded
+                as PersonalAccessTokenRequestPermissionsUpgraded,
+        permissionsResult: identical(
+          permissionsResult,
+          sdkOmittedValue,
+        )
+            ? this.permissionsResult
+            : permissionsResult as PersonalAccessTokenRequestPermissionsResult,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection
+                as PersonalAccessTokenRequestRepositorySelection,
+        repositoryCount: identical(repositoryCount, sdkOmittedValue)
+            ? this.repositoryCount
+            : repositoryCount as int?,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<PersonalAccessTokenRequestRepositoriesItem>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        tokenId:
+            identical(tokenId, sdkOmittedValue) ? this.tokenId : tokenId as int,
+        tokenName: identical(tokenName, sdkOmittedValue)
+            ? this.tokenName
+            : tokenName as String,
+        tokenExpired: identical(tokenExpired, sdkOmittedValue)
+            ? this.tokenExpired
+            : tokenExpired as bool,
+        tokenExpiresAt: identical(tokenExpiresAt, sdkOmittedValue)
+            ? this.tokenExpiresAt
+            : tokenExpiresAt as String?,
+        tokenLastUsedAt: identical(tokenLastUsedAt, sdkOmittedValue)
+            ? this.tokenLastUsedAt
+            : tokenLastUsedAt as String?,
+      );
 
-  factory PersonalAccessTokenRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PersonalAccessTokenRequest(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    owner: sdkRequired<SimpleUser>(
-      json['owner'] != null ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>) : null,
-      'owner',
-    ),
-    permissionsAdded: sdkRequired<PersonalAccessTokenRequestPermissionsAdded>(
-      json['permissions_added'] != null ? PersonalAccessTokenRequestPermissionsAdded.fromJson(
-        json['permissions_added'] as Map<String, dynamic>
-      ) : null,
-      'permissions_added',
-    ),
-    permissionsUpgraded: sdkRequired<PersonalAccessTokenRequestPermissionsUpgraded>(
-      json['permissions_upgraded'] != null ? PersonalAccessTokenRequestPermissionsUpgraded.fromJson(
-        json['permissions_upgraded'] as Map<String, dynamic>
-      ) : null,
-      'permissions_upgraded',
-    ),
-    permissionsResult: sdkRequired<PersonalAccessTokenRequestPermissionsResult>(
-      json['permissions_result'] != null ? PersonalAccessTokenRequestPermissionsResult.fromJson(
-        json['permissions_result'] as Map<String, dynamic>
-      ) : null,
-      'permissions_result',
-    ),
-    repositorySelection: sdkRequired<PersonalAccessTokenRequestRepositorySelection>(
-      json['repository_selection'] != null
-        ? PersonalAccessTokenRequestRepositorySelection.fromJson(json['repository_selection'] as String)
-        : null,
-      'repository_selection',
-    ),
-    repositoryCount: (json['repository_count'] as num?)?.toInt(),
-    repositories: (json['repositories'] as List?)?.map(
-      (e) => PersonalAccessTokenRequestRepositoriesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    tokenId: sdkRequired<int>((json['token_id'] as num?)?.toInt(), 'token_id'),
-    tokenName: sdkRequired<String>(json['token_name'] as String?, 'token_name'),
-    tokenExpired: sdkRequired<bool>(json['token_expired'] as bool?, 'token_expired'),
-    tokenExpiresAt: json['token_expires_at'] as String?,
-    tokenLastUsedAt: json['token_last_used_at'] as String?,
-  ), json);
+  factory PersonalAccessTokenRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PersonalAccessTokenRequest(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            owner: sdkRequired<SimpleUser>(
+              json['owner'] != null
+                  ? SimpleUser.fromJson(json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+            permissionsAdded:
+                sdkRequired<PersonalAccessTokenRequestPermissionsAdded>(
+              json['permissions_added'] != null
+                  ? PersonalAccessTokenRequestPermissionsAdded.fromJson(
+                      json['permissions_added'] as Map<String, dynamic>)
+                  : null,
+              'permissions_added',
+            ),
+            permissionsUpgraded:
+                sdkRequired<PersonalAccessTokenRequestPermissionsUpgraded>(
+              json['permissions_upgraded'] != null
+                  ? PersonalAccessTokenRequestPermissionsUpgraded.fromJson(
+                      json['permissions_upgraded'] as Map<String, dynamic>)
+                  : null,
+              'permissions_upgraded',
+            ),
+            permissionsResult:
+                sdkRequired<PersonalAccessTokenRequestPermissionsResult>(
+              json['permissions_result'] != null
+                  ? PersonalAccessTokenRequestPermissionsResult.fromJson(
+                      json['permissions_result'] as Map<String, dynamic>)
+                  : null,
+              'permissions_result',
+            ),
+            repositorySelection:
+                sdkRequired<PersonalAccessTokenRequestRepositorySelection>(
+              json['repository_selection'] != null
+                  ? PersonalAccessTokenRequestRepositorySelection.fromJson(
+                      json['repository_selection'] as String)
+                  : null,
+              'repository_selection',
+            ),
+            repositoryCount: (json['repository_count'] as num?)?.toInt(),
+            repositories: (json['repositories'] as List?)
+                ?.map((e) =>
+                    PersonalAccessTokenRequestRepositoriesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            tokenId: sdkRequired<int>(
+                (json['token_id'] as num?)?.toInt(), 'token_id'),
+            tokenName: sdkRequired<String>(
+                json['token_name'] as String?, 'token_name'),
+            tokenExpired: sdkRequired<bool>(
+                json['token_expired'] as bool?, 'token_expired'),
+            tokenExpiresAt: json['token_expires_at'] as String?,
+            tokenLastUsedAt: json['token_last_used_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'owner': owner.toJson(),
-    'permissions_added': permissionsAdded.toJson(),
-    'permissions_upgraded': permissionsUpgraded.toJson(),
-    'permissions_result': permissionsResult.toJson(),
-    'repository_selection': repositorySelection.toJson(),
-    'repository_count': repositoryCount,
-    'repositories': repositories?.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'token_id': tokenId,
-    'token_name': tokenName,
-    'token_expired': tokenExpired,
-    'token_expires_at': tokenExpiresAt,
-    'token_last_used_at': tokenLastUsedAt,
-  };
+        'id': id,
+        'owner': owner.toJson(),
+        'permissions_added': permissionsAdded.toJson(),
+        'permissions_upgraded': permissionsUpgraded.toJson(),
+        'permissions_result': permissionsResult.toJson(),
+        'repository_selection': repositorySelection.toJson(),
+        'repository_count': repositoryCount,
+        'repositories': repositories?.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'token_id': tokenId,
+        'token_name': tokenName,
+        'token_expired': tokenExpired,
+        'token_expires_at': tokenExpiresAt,
+        'token_last_used_at': tokenLastUsedAt,
+      };
 }

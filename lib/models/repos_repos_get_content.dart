@@ -7,9 +7,10 @@ sealed class ReposGetContentResponse extends SdkUnion {
   const ReposGetContentResponse();
   factory ReposGetContentResponse.fromJson(Object? json) {
     if (json is List) {
-      return ReposGetContentResponseList(
-        json.map((item) => ContentDirectoryItem.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return ReposGetContentResponseList(json
+          .map((item) =>
+              ContentDirectoryItem.fromJson(item as Map<String, dynamic>))
+          .toList());
     }
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ReposGetContentResponse>(json, [
@@ -17,16 +18,18 @@ sealed class ReposGetContentResponse extends SdkUnion {
         () => ReposGetContentResponseSymlink(ContentSymlink.fromJson(json)),
         () => ReposGetContentResponseSubmodule(ContentSubmodule.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "array",
-        "file",
-        "symlink",
-        "submodule",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "array",
+          "file",
+          "symlink",
+          "submodule",
+        }.contains(json["type"])) {
       return UnknownReposGetContentResponse(json);
     }
     throw FormatException("No variant matched for ReposGetContentResponse");
@@ -36,31 +39,37 @@ sealed class ReposGetContentResponse extends SdkUnion {
 final class ReposGetContentResponseList extends ReposGetContentResponse {
   final List<ContentDirectoryItem> value;
   const ReposGetContentResponseList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 final class ReposGetContentResponseFile extends ReposGetContentResponse {
   final ContentFile value;
   const ReposGetContentResponseFile(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReposGetContentResponseSymlink extends ReposGetContentResponse {
   final ContentSymlink value;
   const ReposGetContentResponseSymlink(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReposGetContentResponseSubmodule extends ReposGetContentResponse {
   final ContentSubmodule value;
   const ReposGetContentResponseSubmodule(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ReposGetContentResponse] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownReposGetContentResponse extends ReposGetContentResponse {
   final Map<String, dynamic> raw;
   const UnknownReposGetContentResponse(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

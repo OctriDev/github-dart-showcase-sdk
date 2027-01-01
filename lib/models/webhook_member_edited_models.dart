@@ -9,23 +9,27 @@ class WebhookMemberEditedChangesOldPermission implements SdkJsonModel {
 
   const WebhookMemberEditedChangesOldPermission({required this.from});
 
-  WebhookMemberEditedChangesOldPermission Function({String from}) get copyWith => _copyWith;
+  WebhookMemberEditedChangesOldPermission Function({String from})
+      get copyWith => _copyWith;
 
   WebhookMemberEditedChangesOldPermission _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookMemberEditedChangesOldPermission(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookMemberEditedChangesOldPermission(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookMemberEditedChangesOldPermission.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMemberEditedChangesOldPermission(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookMemberEditedChangesOldPermission.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMemberEditedChangesOldPermission(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookMemberEditedChangesPermission implements SdkJsonModel {
@@ -34,27 +38,32 @@ class WebhookMemberEditedChangesPermission implements SdkJsonModel {
 
   const WebhookMemberEditedChangesPermission({this.from, this.to});
 
-  WebhookMemberEditedChangesPermission Function({String? from, String? to}) get copyWith => _copyWith;
+  WebhookMemberEditedChangesPermission Function({String? from, String? to})
+      get copyWith => _copyWith;
 
   WebhookMemberEditedChangesPermission _copyWith({
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
-  }) => WebhookMemberEditedChangesPermission(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-  );
+  }) =>
+      WebhookMemberEditedChangesPermission(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+      );
 
-  factory WebhookMemberEditedChangesPermission.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookMemberEditedChangesPermission(
-    from: json['from'] as String?,
-    to: json['to'] as String?,
-  ), json);
+  factory WebhookMemberEditedChangesPermission.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMemberEditedChangesPermission(
+            from: json['from'] as String?,
+            to: json['to'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-  };
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+      };
 }
 
 /// The changes to the collaborator permissions
@@ -72,53 +81,69 @@ class WebhookMemberEditedChanges implements SdkJsonModel {
   WebhookMemberEditedChanges _copyWith({
     Object? oldPermission = sdkOmittedValue,
     Object? permission = sdkOmittedValue,
-  }) => WebhookMemberEditedChanges(
-    oldPermission: identical(
-      oldPermission,
-      sdkOmittedValue,
-    ) ? this.oldPermission : oldPermission as WebhookMemberEditedChangesOldPermission?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as WebhookMemberEditedChangesPermission?,
-  );
+  }) =>
+      WebhookMemberEditedChanges(
+        oldPermission: identical(
+          oldPermission,
+          sdkOmittedValue,
+        )
+            ? this.oldPermission
+            : oldPermission as WebhookMemberEditedChangesOldPermission?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as WebhookMemberEditedChangesPermission?,
+      );
 
-  factory WebhookMemberEditedChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookMemberEditedChanges(
-    oldPermission: json['old_permission'] != null ? WebhookMemberEditedChangesOldPermission.fromJson(
-      json['old_permission'] as Map<String, dynamic>
-    ) : null,
-    permission: json['permission'] != null ? WebhookMemberEditedChangesPermission.fromJson(
-      json['permission'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookMemberEditedChanges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMemberEditedChanges(
+            oldPermission: json['old_permission'] != null
+                ? WebhookMemberEditedChangesOldPermission.fromJson(
+                    json['old_permission'] as Map<String, dynamic>)
+                : null,
+            permission: json['permission'] != null
+                ? WebhookMemberEditedChangesPermission.fromJson(
+                    json['permission'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (oldPermission case final value?) 'old_permission': value.toJson(),
-    if (permission case final value?) 'permission': value.toJson(),
-  };
+        if (oldPermission case final value?) 'old_permission': value.toJson(),
+        if (permission case final value?) 'permission': value.toJson(),
+      };
 }
 
 class WebhookMemberEdited implements SdkJsonModel {
   final WebhookMemberEditedAction action;
+
   /// The changes to the collaborator permissions
   final WebhookMemberEditedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
   final WebhooksUser? member;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -153,58 +178,93 @@ class WebhookMemberEdited implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookMemberEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookMemberEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookMemberEditedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    member: identical(member, sdkOmittedValue) ? this.member : member as WebhooksUser?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookMemberEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookMemberEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookMemberEditedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        member: identical(member, sdkOmittedValue)
+            ? this.member
+            : member as WebhooksUser?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookMemberEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookMemberEdited(
-    action: sdkRequired<WebhookMemberEditedAction>(
-      json['action'] != null ? WebhookMemberEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookMemberEditedChanges>(
-      json['changes'] != null ? WebhookMemberEditedChanges.fromJson(json['changes'] as Map<String, dynamic>) : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    member: json['member'] != null ? WebhooksUser.fromJson(json['member'] as Map<String, dynamic>) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookMemberEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookMemberEdited(
+            action: sdkRequired<WebhookMemberEditedAction>(
+              json['action'] != null
+                  ? WebhookMemberEditedAction.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookMemberEditedChanges>(
+              json['changes'] != null
+                  ? WebhookMemberEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            member: json['member'] != null
+                ? WebhooksUser.fromJson(json['member'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'member': member?.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'member': member?.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

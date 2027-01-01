@@ -11,20 +11,24 @@ import '../types.dart';
 /// scope to use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<List<Package>> packagesListDockerMigrationConflictingPackagesForOrganization(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
+Future<List<Package>>
+    packagesListDockerMigrationConflictingPackagesForOrganization(
+        ClientConfig config,
+        {required String org,
+        RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Package>>(
           'GET', '/orgs/${SdkUtils.pathSegment('org', org)}/docker/conflicts',
           config: config,
-          operationId: 'packagesListDockerMigrationConflictingPackagesForOrganization',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          operationId:
+              'packagesListDockerMigrationConflictingPackagesForOrganization',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -69,13 +73,15 @@ Future<List<Package>> packagesListPackagesForOrganization(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'packagesListPackagesForOrganization',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -97,13 +103,15 @@ Future<Package> packagesGetPackageForOrganization(ClientConfig config,
     required String packageName,
     required String org,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Package>('GET',
+  return (await sdkRequest<Package>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForOrganization',
-          fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -131,7 +139,8 @@ Future<void> packagesDeletePackageForOrg(ClientConfig config,
     required String packageName,
     required String org,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
@@ -140,10 +149,10 @@ Future<void> packagesDeletePackageForOrg(ClientConfig config,
           operationId: 'packagesDeletePackageForOrg',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -175,7 +184,8 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
     required String org,
     String? token,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
@@ -185,9 +195,12 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
           operationId: 'packagesRestorePackageForOrg',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -211,30 +224,35 @@ Future<void> packagesRestorePackageForOrg(ClientConfig config,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] The state of the package, either active or deleted.
-Future<List<PackageVersion>>
-    packagesGetAllPackageVersionsForPackageOwnedByOrg(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required String org,
-        int? page,
-        int? perPage,
-        PackagesGetAllPackageVersionsForPackageOwnedByOrgState? state,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PackageVersion>>('GET',
+Future<List<PackageVersion>> packagesGetAllPackageVersionsForPackageOwnedByOrg(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required String org,
+    int? page,
+    int? perPage,
+    PackagesGetAllPackageVersionsForPackageOwnedByOrgState? state,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<PackageVersion>>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           query: {'page': page, 'per_page': perPage, 'state': state},
           operationId: 'packagesGetAllPackageVersionsForPackageOwnedByOrg',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PackageVersion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PackageVersion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -252,21 +270,23 @@ Future<List<PackageVersion>>
 /// [packageName] The name of the package.
 /// [org] The organization name. The name is not case sensitive.
 /// [packageVersionId] Unique identifier of the package version.
-Future<PackageVersion>
-    packagesGetPackageVersionForOrganization(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required String org,
-        required int packageVersionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PackageVersion>('GET',
+Future<PackageVersion> packagesGetPackageVersionForOrganization(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required String org,
+    required int packageVersionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PackageVersion>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
               '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForOrganization',
-          fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -296,7 +316,8 @@ Future<void> packagesDeletePackageVersionForOrg(ClientConfig config,
     required String org,
     required int packageVersionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
@@ -306,10 +327,10 @@ Future<void> packagesDeletePackageVersionForOrg(ClientConfig config,
           operationId: 'packagesDeletePackageVersionForOrg',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -341,7 +362,8 @@ Future<void> packagesRestorePackageVersionForOrg(ClientConfig config,
     required String org,
     required int packageVersionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
@@ -352,24 +374,27 @@ Future<void> packagesRestorePackageVersionForOrg(ClientConfig config,
           operationId: 'packagesRestorePackageVersionForOrg',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
 /// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the `read:packages`
 /// scope to use this endpoint.
-Future<List<Package>> packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(ClientConfig config,
-    {RequestOptions? requestOptions}) async {
+Future<List<Package>>
+    packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+        ClientConfig config,
+        {RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Package>>('GET', '/user/docker/conflicts',
           config: config,
-          operationId: 'packagesListDockerMigrationConflictingPackagesForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          operationId:
+              'packagesListDockerMigrationConflictingPackagesForAuthenticatedUser',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -398,13 +423,13 @@ Future<List<Package>> packagesListDockerMigrationConflictingPackagesForAuthentic
 /// [perPage] The number of results per page (max 100). For more information,
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Package>>
-    packagesListPackagesForAuthenticatedUser(ClientConfig config,
-        {required PackagesListPackagesForAuthenticatedUserPackageType packageType,
-        PackagesListPackagesForOrganizationVisibility? visibility,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<List<Package>> packagesListPackagesForAuthenticatedUser(
+    ClientConfig config,
+    {required PackagesListPackagesForAuthenticatedUserPackageType packageType,
+    PackagesListPackagesForOrganizationVisibility? visibility,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Package>>('GET', '/user/packages',
           config: config,
           query: {
@@ -414,9 +439,9 @@ Future<List<Package>>
             'per_page': perPage
           },
           operationId: 'packagesListPackagesForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -437,12 +462,14 @@ Future<Package> packagesGetPackageForAuthenticatedUser(ClientConfig config,
     {required PackagesGetPackageForOrganizationPackageType packageType,
     required String packageName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Package>('GET',
+  return (await sdkRequest<Package>(
+          'GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForAuthenticatedUser',
-          fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -464,7 +491,8 @@ Future<void> packagesDeletePackageForAuthenticatedUser(ClientConfig config,
     {required PackagesGetPackageForOrganizationPackageType packageType,
     required String packageName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
@@ -472,10 +500,10 @@ Future<void> packagesDeletePackageForAuthenticatedUser(ClientConfig config,
           operationId: 'packagesDeletePackageForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -501,7 +529,8 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
     required String packageName,
     String? token,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
           config: config,
@@ -510,9 +539,12 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
           operationId: 'packagesRestorePackageForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -537,27 +569,35 @@ Future<void> packagesRestorePackageForAuthenticatedUser(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] The state of the package, either active or deleted.
 Future<List<PackageVersion>>
-    packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(ClientConfig config,
+    packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+        ClientConfig config,
         {required PackagesGetPackageForOrganizationPackageType packageType,
         required String packageName,
         int? page,
         int? perPage,
-        PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? state,
+        PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState?
+            state,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PackageVersion>>('GET',
+  return (await sdkRequest<List<PackageVersion>>(
+          'GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           query: {'page': page, 'per_page': perPage, 'state': state},
-          operationId: 'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PackageVersion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          operationId:
+              'packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser',
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PackageVersion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -575,19 +615,21 @@ Future<List<PackageVersion>>
 ///   Container registry.
 /// [packageName] The name of the package.
 /// [packageVersionId] Unique identifier of the package version.
-Future<PackageVersion>
-    packagesGetPackageVersionForAuthenticatedUser(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required int packageVersionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PackageVersion>('GET',
+Future<PackageVersion> packagesGetPackageVersionForAuthenticatedUser(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required int packageVersionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PackageVersion>(
+          'GET',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
               '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForAuthenticatedUser',
-          fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -607,13 +649,14 @@ Future<PackageVersion>
 ///   Container registry.
 /// [packageName] The name of the package.
 /// [packageVersionId] Unique identifier of the package version.
-Future<void>
-    packagesDeletePackageVersionForAuthenticatedUser(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required int packageVersionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+Future<void> packagesDeletePackageVersionForAuthenticatedUser(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required int packageVersionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
               '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
@@ -622,10 +665,10 @@ Future<void>
           operationId: 'packagesDeletePackageVersionForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -646,13 +689,14 @@ Future<void>
 ///   Container registry.
 /// [packageName] The name of the package.
 /// [packageVersionId] Unique identifier of the package version.
-Future<void>
-    packagesRestorePackageVersionForAuthenticatedUser(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required int packageVersionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+Future<void> packagesRestorePackageVersionForAuthenticatedUser(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required int packageVersionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<void>(
+          'POST',
           '/user/packages/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
               '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}'
@@ -662,10 +706,10 @@ Future<void>
           operationId: 'packagesRestorePackageVersionForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -674,21 +718,24 @@ Future<void>
 /// `read:packages` scope to use this endpoint.
 ///
 /// [username] The handle for the GitHub user account.
-Future<List<Package>> packagesListDockerMigrationConflictingPackagesForUser(ClientConfig config,
-    {required String username, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Package>>('GET',
+Future<List<Package>> packagesListDockerMigrationConflictingPackagesForUser(
+    ClientConfig config,
+    {required String username,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Package>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/docker'
               '/conflicts',
           config: config,
           operationId: 'packagesListDockerMigrationConflictingPackagesForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -734,13 +781,15 @@ Future<List<Package>> packagesListPackagesForUser(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'packagesListPackagesForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Package.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Package.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -763,13 +812,15 @@ Future<Package> packagesGetPackageForUser(ClientConfig config,
     required String packageName,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Package>('GET',
+  return (await sdkRequest<Package>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
           config: config,
           operationId: 'packagesGetPackageForUser',
-          fromJsonRaw: (value) => Package.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Package.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -796,7 +847,8 @@ Future<void> packagesDeletePackageForUser(ClientConfig config,
     required String packageName,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}',
@@ -805,10 +857,10 @@ Future<void> packagesDeletePackageForUser(ClientConfig config,
           operationId: 'packagesDeletePackageForUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -839,7 +891,8 @@ Future<void> packagesRestorePackageForUser(ClientConfig config,
     required String username,
     String? token,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/restore',
@@ -849,9 +902,12 @@ Future<void> packagesRestorePackageForUser(ClientConfig config,
           operationId: 'packagesRestorePackageForUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -869,27 +925,29 @@ Future<void> packagesRestorePackageForUser(ClientConfig config,
 ///   Container registry.
 /// [packageName] The name of the package.
 /// [username] The handle for the GitHub user account.
-Future<List<PackageVersion>>
-    packagesGetAllPackageVersionsForPackageOwnedByUser(ClientConfig config,
-        {required PackagesGetPackageForOrganizationPackageType packageType,
-        required String packageName,
-        required String username,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<PackageVersion>>('GET',
+Future<List<PackageVersion>> packagesGetAllPackageVersionsForPackageOwnedByUser(
+    ClientConfig config,
+    {required PackagesGetPackageForOrganizationPackageType packageType,
+    required String packageName,
+    required String username,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<PackageVersion>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions',
           config: config,
           operationId: 'packagesGetAllPackageVersionsForPackageOwnedByUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => PackageVersion.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  PackageVersion.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -913,14 +971,16 @@ Future<PackageVersion> packagesGetPackageVersionForUser(ClientConfig config,
     required int packageVersionId,
     required String username,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PackageVersion>('GET',
+  return (await sdkRequest<PackageVersion>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
               '/${SdkUtils.pathSegment('package_version_id', packageVersionId)}',
           config: config,
           operationId: 'packagesGetPackageVersionForUser',
-          fromJsonRaw: (value) => PackageVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PackageVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -950,7 +1010,8 @@ Future<void> packagesDeletePackageVersionForUser(ClientConfig config,
     required String username,
     required int packageVersionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
@@ -960,10 +1021,10 @@ Future<void> packagesDeletePackageVersionForUser(ClientConfig config,
           operationId: 'packagesDeletePackageVersionForUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -994,7 +1055,8 @@ Future<void> packagesRestorePackageVersionForUser(ClientConfig config,
     required String username,
     required int packageVersionId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/packages'
               '/${SdkUtils.pathSegment('package_type', packageType)}'
               '/${SdkUtils.pathSegment('package_name', packageName)}/versions'
@@ -1005,9 +1067,9 @@ Future<void> packagesRestorePackageVersionForUser(ClientConfig config,
           operationId: 'packagesRestorePackageVersionForUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

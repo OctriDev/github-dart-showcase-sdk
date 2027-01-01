@@ -7,12 +7,14 @@ class PendingDeploymentEnvironment implements SdkJsonModel {
   /// The id of the environment.
   final int? id;
   final String? nodeId;
+
   /// The name of the environment.
   final String? name;
   final String? url;
   final String? htmlUrl;
 
-  const PendingDeploymentEnvironment({this.id, this.nodeId, this.name, this.url, this.htmlUrl});
+  const PendingDeploymentEnvironment(
+      {this.id, this.nodeId, this.name, this.url, this.htmlUrl});
 
   PendingDeploymentEnvironment Function({
     int? id,
@@ -28,31 +30,38 @@ class PendingDeploymentEnvironment implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => PendingDeploymentEnvironment(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      PendingDeploymentEnvironment(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
   factory PendingDeploymentEnvironment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PendingDeploymentEnvironment(
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          PendingDeploymentEnvironment(
+            id: (json['id'] as num?)?.toInt(),
+            nodeId: json['node_id'] as String?,
+            name: json['name'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }
 
 class PendingDeploymentReviewersItem implements SdkJsonModel {
@@ -70,36 +79,52 @@ class PendingDeploymentReviewersItem implements SdkJsonModel {
   PendingDeploymentReviewersItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? reviewer = sdkOmittedValue,
-  }) => PendingDeploymentReviewersItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeploymentReviewerType?,
-    reviewer: identical(
-      reviewer,
-      sdkOmittedValue,
-    ) ? this.reviewer : reviewer as PendingDeploymentReviewersItemReviewer?,
-  );
+  }) =>
+      PendingDeploymentReviewersItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeploymentReviewerType?,
+        reviewer: identical(
+          reviewer,
+          sdkOmittedValue,
+        )
+            ? this.reviewer
+            : reviewer as PendingDeploymentReviewersItemReviewer?,
+      );
 
   factory PendingDeploymentReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PendingDeploymentReviewersItem(
-    type: json['type'] != null ? DeploymentReviewerType.fromJson(json['type'] as String) : null,
-    reviewer: json['reviewer'] != null ? PendingDeploymentReviewersItemReviewer.fromJson(json['reviewer']) : null,
-  ), json);
+      sdkKeepRawJson(
+          PendingDeploymentReviewersItem(
+            type: json['type'] != null
+                ? DeploymentReviewerType.fromJson(json['type'] as String)
+                : null,
+            reviewer: json['reviewer'] != null
+                ? PendingDeploymentReviewersItemReviewer.fromJson(
+                    json['reviewer'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (reviewer case final value?) 'reviewer': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (reviewer case final value?) 'reviewer': value.toJson(),
+      };
 }
 
 /// Details of a deployment that is waiting for protection rules to pass
 class PendingDeployment implements SdkJsonModel {
   final PendingDeploymentEnvironment environment;
+
   /// The set duration of the wait timer
   final int waitTimer;
+
   /// The time that the wait timer began.
   final String? waitTimerStartedAt;
+
   /// Whether the currently authenticated user can approve the deployment
   final bool currentUserCanApprove;
+
   /// The people or teams that may approve jobs that reference the environment. You can list up to six users or teams as
   /// reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers
   /// needs to approve the job for it to proceed.
@@ -127,76 +152,104 @@ class PendingDeployment implements SdkJsonModel {
     Object? waitTimerStartedAt = sdkOmittedValue,
     Object? currentUserCanApprove = sdkOmittedValue,
     Object? reviewers = sdkOmittedValue,
-  }) => PendingDeployment(
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as PendingDeploymentEnvironment,
-    waitTimer: identical(waitTimer, sdkOmittedValue) ? this.waitTimer : waitTimer as int,
-    waitTimerStartedAt: identical(
-      waitTimerStartedAt,
-      sdkOmittedValue,
-    ) ? this.waitTimerStartedAt : waitTimerStartedAt as String?,
-    currentUserCanApprove: identical(
-      currentUserCanApprove,
-      sdkOmittedValue,
-    ) ? this.currentUserCanApprove : currentUserCanApprove as bool,
-    reviewers: identical(
-      reviewers,
-      sdkOmittedValue,
-    ) ? this.reviewers : reviewers as List<PendingDeploymentReviewersItem>,
-  );
+  }) =>
+      PendingDeployment(
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as PendingDeploymentEnvironment,
+        waitTimer: identical(waitTimer, sdkOmittedValue)
+            ? this.waitTimer
+            : waitTimer as int,
+        waitTimerStartedAt: identical(
+          waitTimerStartedAt,
+          sdkOmittedValue,
+        )
+            ? this.waitTimerStartedAt
+            : waitTimerStartedAt as String?,
+        currentUserCanApprove: identical(
+          currentUserCanApprove,
+          sdkOmittedValue,
+        )
+            ? this.currentUserCanApprove
+            : currentUserCanApprove as bool,
+        reviewers: identical(
+          reviewers,
+          sdkOmittedValue,
+        )
+            ? this.reviewers
+            : reviewers as List<PendingDeploymentReviewersItem>,
+      );
 
-  factory PendingDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PendingDeployment(
-    environment: sdkRequired<PendingDeploymentEnvironment>(
-      json['environment'] != null ? PendingDeploymentEnvironment.fromJson(
-        json['environment'] as Map<String, dynamic>
-      ) : null,
-      'environment',
-    ),
-    waitTimer: sdkRequired<int>((json['wait_timer'] as num?)?.toInt(), 'wait_timer'),
-    waitTimerStartedAt: json['wait_timer_started_at'] as String?,
-    currentUserCanApprove: sdkRequired<bool>(json['current_user_can_approve'] as bool?, 'current_user_can_approve'),
-    reviewers: sdkRequired<List<PendingDeploymentReviewersItem>>(
-      (json['reviewers'] as List?)?.map(
-        (e) => PendingDeploymentReviewersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'reviewers',
-    ),
-  ), json);
+  factory PendingDeployment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PendingDeployment(
+            environment: sdkRequired<PendingDeploymentEnvironment>(
+              json['environment'] != null
+                  ? PendingDeploymentEnvironment.fromJson(
+                      json['environment'] as Map<String, dynamic>)
+                  : null,
+              'environment',
+            ),
+            waitTimer: sdkRequired<int>(
+                (json['wait_timer'] as num?)?.toInt(), 'wait_timer'),
+            waitTimerStartedAt: json['wait_timer_started_at'] as String?,
+            currentUserCanApprove: sdkRequired<bool>(
+                json['current_user_can_approve'] as bool?,
+                'current_user_can_approve'),
+            reviewers: sdkRequired<List<PendingDeploymentReviewersItem>>(
+              (json['reviewers'] as List?)
+                  ?.map((e) => PendingDeploymentReviewersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'reviewers',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'environment': environment.toJson(),
-    'wait_timer': waitTimer,
-    'wait_timer_started_at': waitTimerStartedAt,
-    'current_user_can_approve': currentUserCanApprove,
-    'reviewers': reviewers.map((item) => item.toJson()).toList(),
-  };
+        'environment': environment.toJson(),
+        'wait_timer': waitTimer,
+        'wait_timer_started_at': waitTimerStartedAt,
+        'current_user_can_approve': currentUserCanApprove,
+        'reviewers': reviewers.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class PendingDeploymentReviewersItemReviewer extends SdkUnion {
   const PendingDeploymentReviewersItemReviewer();
   factory PendingDeploymentReviewersItemReviewer.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<PendingDeploymentReviewersItemReviewer>(json, [
-        () => PendingDeploymentReviewersItemReviewerSimpleUser(SimpleUser.fromJson(json)),
+      final closest =
+          sdkClosestMember<PendingDeploymentReviewersItemReviewer>(json, [
+        () => PendingDeploymentReviewersItemReviewerSimpleUser(
+            SimpleUser.fromJson(json)),
         () => PendingDeploymentReviewersItemReviewerTeam(Team.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for PendingDeploymentReviewersItemReviewer");
+    throw FormatException(
+        "No variant matched for PendingDeploymentReviewersItemReviewer");
   }
 }
 
-final class PendingDeploymentReviewersItemReviewerSimpleUser extends PendingDeploymentReviewersItemReviewer {
+final class PendingDeploymentReviewersItemReviewerSimpleUser
+    extends PendingDeploymentReviewersItemReviewer {
   final SimpleUser value;
   const PendingDeploymentReviewersItemReviewerSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PendingDeploymentReviewersItemReviewerTeam extends PendingDeploymentReviewersItemReviewer {
+final class PendingDeploymentReviewersItemReviewerTeam
+    extends PendingDeploymentReviewersItemReviewer {
   final Team value;
   const PendingDeploymentReviewersItemReviewerTeam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

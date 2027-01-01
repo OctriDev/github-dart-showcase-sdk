@@ -28,11 +28,15 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'privateRegistriesListOrgPrivateRegistries',
-          fromJsonRaw: (value) => PrivateRegistriesListOrgPrivateRegistriesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrivateRegistriesListOrgPrivateRegistriesResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -114,9 +118,11 @@ Future<PrivateRegistriesListOrgPrivateRegistriesResponse>
 Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
     privateRegistriesCreateOrgPrivateRegistry(ClientConfig config,
         {required String org,
-        required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType registryType,
+        required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
+            registryType,
         required String url,
-        required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility visibility,
+        required PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility
+            visibility,
         String? username,
         bool? replacesBase,
         String? encryptedValue,
@@ -148,7 +154,8 @@ Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
     );
   }
 
-  return (await sdkRequest<OrgPrivateRegistryConfigurationWithSelectedRepositories>('POST',
+  return (await sdkRequest<
+              OrgPrivateRegistryConfigurationWithSelectedRepositories>('POST',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries',
           config: config,
           body: {
@@ -168,21 +175,27 @@ Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
             'role_name': SdkUtils.optional(roleName),
             'domain': SdkUtils.optional(domain),
             'domain_owner': SdkUtils.optional(domainOwner),
-            'jfrog_oidc_provider_name': SdkUtils.optional(jfrogOidcProviderName),
+            'jfrog_oidc_provider_name':
+                SdkUtils.optional(jfrogOidcProviderName),
             'audience': SdkUtils.optional(audience),
             'identity_mapping_name': SdkUtils.optional(identityMappingName),
             'namespace': SdkUtils.optional(namespace),
             'service_slug': SdkUtils.optional(serviceSlug),
             'api_host': SdkUtils.optional(apiHost),
-            'workload_identity_provider': SdkUtils.optional(workloadIdentityProvider),
+            'workload_identity_provider':
+                SdkUtils.optional(workloadIdentityProvider),
             'service_account': SdkUtils.optional(serviceAccount)
           },
           operationId: 'privateRegistriesCreateOrgPrivateRegistry',
-          fromJsonRaw: (value) => OrgPrivateRegistryConfigurationWithSelectedRepositories.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OrgPrivateRegistryConfigurationWithSelectedRepositories.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -192,16 +205,22 @@ Future<OrgPrivateRegistryConfigurationWithSelectedRepositories>
 /// use this endpoint.
 ///
 /// [org] The organization name. The name is not case sensitive.
-Future<PrivateRegistriesGetOrgPublicKeyResponse> privateRegistriesGetOrgPublicKey(ClientConfig config,
-    {required String org, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PrivateRegistriesGetOrgPublicKeyResponse>('GET',
+Future<PrivateRegistriesGetOrgPublicKeyResponse>
+    privateRegistriesGetOrgPublicKey(ClientConfig config,
+        {required String org, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<PrivateRegistriesGetOrgPublicKeyResponse>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
               '/public-key',
           config: config,
           operationId: 'privateRegistriesGetOrgPublicKey',
-          fromJsonRaw: (value) => PrivateRegistriesGetOrgPublicKeyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrivateRegistriesGetOrgPublicKeyResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -210,19 +229,23 @@ Future<PrivateRegistriesGetOrgPublicKeyResponse> privateRegistriesGetOrgPublicKe
 ///
 /// [org] The organization name. The name is not case sensitive.
 /// [secretName] The name of the secret.
-Future<OrgPrivateRegistryConfiguration>
-    privateRegistriesGetOrgPrivateRegistry(ClientConfig config,
-        {required String org,
-        required String secretName,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OrgPrivateRegistryConfiguration>('GET',
+Future<OrgPrivateRegistryConfiguration> privateRegistriesGetOrgPrivateRegistry(
+    ClientConfig config,
+    {required String org,
+    required String secretName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<OrgPrivateRegistryConfiguration>(
+          'GET',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
           operationId: 'privateRegistriesGetOrgPrivateRegistry',
-          fromJsonRaw: (value) => OrgPrivateRegistryConfiguration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => OrgPrivateRegistryConfiguration.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -297,7 +320,8 @@ Future<OrgPrivateRegistryConfiguration>
 Future<void> privateRegistriesUpdateOrgPrivateRegistry(ClientConfig config,
     {required String org,
     required String secretName,
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType? registryType,
+    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType?
+        registryType,
     String? url,
     String? username,
     bool? replacesBase,
@@ -333,7 +357,8 @@ Future<void> privateRegistriesUpdateOrgPrivateRegistry(ClientConfig config,
     );
   }
 
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -354,21 +379,25 @@ Future<void> privateRegistriesUpdateOrgPrivateRegistry(ClientConfig config,
             'role_name': SdkUtils.optional(roleName),
             'domain': SdkUtils.optional(domain),
             'domain_owner': SdkUtils.optional(domainOwner),
-            'jfrog_oidc_provider_name': SdkUtils.optional(jfrogOidcProviderName),
+            'jfrog_oidc_provider_name':
+                SdkUtils.optional(jfrogOidcProviderName),
             'audience': SdkUtils.optional(audience),
             'identity_mapping_name': SdkUtils.optional(identityMappingName),
             'namespace': SdkUtils.optional(namespace),
             'service_slug': SdkUtils.optional(serviceSlug),
             'api_host': SdkUtils.optional(apiHost),
-            'workload_identity_provider': SdkUtils.optional(workloadIdentityProvider),
+            'workload_identity_provider':
+                SdkUtils.optional(workloadIdentityProvider),
             'service_account': SdkUtils.optional(serviceAccount)
           },
           decoder: SdkResponseDecoder.empty,
           operationId: 'privateRegistriesUpdateOrgPrivateRegistry',
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -382,7 +411,8 @@ Future<void> privateRegistriesDeleteOrgPrivateRegistry(ClientConfig config,
     {required String org,
     required String secretName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/orgs/${SdkUtils.pathSegment('org', org)}/private-registries'
               '/${SdkUtils.pathSegment('secret_name', secretName)}',
           config: config,
@@ -390,8 +420,8 @@ Future<void> privateRegistriesDeleteOrgPrivateRegistry(ClientConfig config,
           operationId: 'privateRegistriesDeleteOrgPrivateRegistry',
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

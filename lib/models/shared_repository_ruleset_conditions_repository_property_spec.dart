@@ -4,11 +4,14 @@
 part of 'shared_repository.dart';
 
 /// Parameters for a targeting a repository property
-class RepositoryRulesetConditionsRepositoryPropertySpec implements SdkJsonModel {
+class RepositoryRulesetConditionsRepositoryPropertySpec
+    implements SdkJsonModel {
   /// The name of the repository property to target
   final String name;
+
   /// The values to match for the repository property
   final List<String> propertyValues;
+
   /// The source of the repository property. Defaults to 'custom' if not specified.
   final RepositoryRulesetConditionsRepositoryPropertySpecSource? source;
 
@@ -28,31 +31,43 @@ class RepositoryRulesetConditionsRepositoryPropertySpec implements SdkJsonModel 
     Object? name = sdkOmittedValue,
     Object? propertyValues = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => RepositoryRulesetConditionsRepositoryPropertySpec(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    propertyValues: identical(propertyValues, sdkOmittedValue) ? this.propertyValues : propertyValues as List<String>,
-    source: identical(
-      source,
-      sdkOmittedValue,
-    ) ? this.source : source as RepositoryRulesetConditionsRepositoryPropertySpecSource?,
-  );
+  }) =>
+      RepositoryRulesetConditionsRepositoryPropertySpec(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        propertyValues: identical(propertyValues, sdkOmittedValue)
+            ? this.propertyValues
+            : propertyValues as List<String>,
+        source: identical(
+          source,
+          sdkOmittedValue,
+        )
+            ? this.source
+            : source
+                as RepositoryRulesetConditionsRepositoryPropertySpecSource?,
+      );
 
-  factory RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRepositoryPropertySpec(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    propertyValues: sdkRequired<List<String>>(
-      (json['property_values'] as List?)?.map((e) => e as String).toList(),
-      'property_values',
-    ),
-    source: json['source'] != null
-      ? RepositoryRulesetConditionsRepositoryPropertySpecSource.fromJson(json['source'] as String)
-      : null,
-  ), json);
+  factory RepositoryRulesetConditionsRepositoryPropertySpec.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRepositoryPropertySpec(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            propertyValues: sdkRequired<List<String>>(
+              (json['property_values'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'property_values',
+            ),
+            source: json['source'] != null
+                ? RepositoryRulesetConditionsRepositoryPropertySpecSource
+                    .fromJson(json['source'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'property_values': propertyValues,
-    if (source case final value?) 'source': value.toJson(),
-  };
+        'name': name,
+        'property_values': propertyValues,
+        if (source case final value?) 'source': value.toJson(),
+      };
 }

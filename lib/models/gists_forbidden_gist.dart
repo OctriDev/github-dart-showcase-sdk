@@ -10,30 +10,43 @@ class ForbiddenGistBlock implements SdkJsonModel {
 
   const ForbiddenGistBlock({this.reason, this.createdAt, this.htmlUrl});
 
-  ForbiddenGistBlock Function({String? reason, String? createdAt, String? htmlUrl}) get copyWith => _copyWith;
+  ForbiddenGistBlock Function(
+      {String? reason,
+      String? createdAt,
+      String? htmlUrl}) get copyWith => _copyWith;
 
   ForbiddenGistBlock _copyWith({
     Object? reason = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => ForbiddenGistBlock(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-  );
+  }) =>
+      ForbiddenGistBlock(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+      );
 
-  factory ForbiddenGistBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForbiddenGistBlock(
-    reason: json['reason'] as String?,
-    createdAt: json['created_at'] as String?,
-    htmlUrl: json['html_url'] as String?,
-  ), json);
+  factory ForbiddenGistBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ForbiddenGistBlock(
+            reason: json['reason'] as String?,
+            createdAt: json['created_at'] as String?,
+            htmlUrl: json['html_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (htmlUrl case final value?) 'html_url': value,
-  };
+        if (reason case final value?) 'reason': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (htmlUrl case final value?) 'html_url': value,
+      };
 }
 
 class ForbiddenGist implements SdkJsonModel {
@@ -53,25 +66,36 @@ class ForbiddenGist implements SdkJsonModel {
     Object? block = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => ForbiddenGist(
-    block: identical(block, sdkOmittedValue) ? this.block : block as ForbiddenGistBlock?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      ForbiddenGist(
+        block: identical(block, sdkOmittedValue)
+            ? this.block
+            : block as ForbiddenGistBlock?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory ForbiddenGist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForbiddenGist(
-    block: json['block'] != null ? ForbiddenGistBlock.fromJson(json['block'] as Map<String, dynamic>) : null,
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory ForbiddenGist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ForbiddenGist(
+        block: json['block'] != null
+            ? ForbiddenGistBlock.fromJson(json['block'] as Map<String, dynamic>)
+            : null,
+        message: json['message'] as String?,
+        documentationUrl: json['documentation_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (block case final value?) 'block': value.toJson(),
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (block case final value?) 'block': value.toJson(),
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }

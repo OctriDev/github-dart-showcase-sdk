@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class PullsNamespace {
   final ClientConfig _config;
   PullsNamespace(ClientConfig config) : _config = config;
+
   /// Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
   /// GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public
   /// and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see [GitHub's
@@ -1006,5 +1007,4 @@ class PullsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

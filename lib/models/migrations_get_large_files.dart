@@ -10,34 +10,44 @@ class PorterLargeFile implements SdkJsonModel {
   final String oid;
   final int size;
 
-  const PorterLargeFile({required this.refName, required this.path, required this.oid, required this.size});
+  const PorterLargeFile(
+      {required this.refName,
+      required this.path,
+      required this.oid,
+      required this.size});
 
-  PorterLargeFile Function({String refName, String path, String oid, int size}) get copyWith => _copyWith;
+  PorterLargeFile Function({String refName, String path, String oid, int size})
+      get copyWith => _copyWith;
 
   PorterLargeFile _copyWith({
     Object? refName = sdkOmittedValue,
     Object? path = sdkOmittedValue,
     Object? oid = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => PorterLargeFile(
-    refName: identical(refName, sdkOmittedValue) ? this.refName : refName as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    oid: identical(oid, sdkOmittedValue) ? this.oid : oid as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-  );
+  }) =>
+      PorterLargeFile(
+        refName: identical(refName, sdkOmittedValue)
+            ? this.refName
+            : refName as String,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        oid: identical(oid, sdkOmittedValue) ? this.oid : oid as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+      );
 
-  factory PorterLargeFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PorterLargeFile(
-    refName: sdkRequired<String>(json['ref_name'] as String?, 'ref_name'),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    oid: sdkRequired<String>(json['oid'] as String?, 'oid'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-  ), json);
+  factory PorterLargeFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PorterLargeFile(
+        refName: sdkRequired<String>(json['ref_name'] as String?, 'ref_name'),
+        path: sdkRequired<String>(json['path'] as String?, 'path'),
+        oid: sdkRequired<String>(json['oid'] as String?, 'oid'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref_name': refName,
-    'path': path,
-    'oid': oid,
-    'size': size,
-  };
+        'ref_name': refName,
+        'path': path,
+        'oid': oid,
+        'size': size,
+      };
 }

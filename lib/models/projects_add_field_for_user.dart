@@ -6,10 +6,12 @@ part of 'projects.dart';
 class ProjectsAddFieldForUserBodyWithDataTypeText implements SdkJsonModel {
   /// The name of the field.
   final String name;
+
   /// The field's data type.
   final ProjectsAddFieldForUserBodyWithDataTypeTextDataType dataType;
 
-  const ProjectsAddFieldForUserBodyWithDataTypeText({required this.name, required this.dataType});
+  const ProjectsAddFieldForUserBodyWithDataTypeText(
+      {required this.name, required this.dataType});
 
   ProjectsAddFieldForUserBodyWithDataTypeText Function({
     String name,
@@ -19,37 +21,47 @@ class ProjectsAddFieldForUserBodyWithDataTypeText implements SdkJsonModel {
   ProjectsAddFieldForUserBodyWithDataTypeText _copyWith({
     Object? name = sdkOmittedValue,
     Object? dataType = sdkOmittedValue,
-  }) => ProjectsAddFieldForUserBodyWithDataTypeText(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as ProjectsAddFieldForUserBodyWithDataTypeTextDataType,
-  );
+  }) =>
+      ProjectsAddFieldForUserBodyWithDataTypeText(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as ProjectsAddFieldForUserBodyWithDataTypeTextDataType,
+      );
 
-  factory ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsAddFieldForUserBodyWithDataTypeText(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataType: sdkRequired<ProjectsAddFieldForUserBodyWithDataTypeTextDataType>(
-      json['data_type'] != null
-        ? ProjectsAddFieldForUserBodyWithDataTypeTextDataType.fromJson(json['data_type'] as String)
-        : null,
-      'data_type',
-    ),
-  ), json);
+  factory ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsAddFieldForUserBodyWithDataTypeText(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            dataType: sdkRequired<
+                ProjectsAddFieldForUserBodyWithDataTypeTextDataType>(
+              json['data_type'] != null
+                  ? ProjectsAddFieldForUserBodyWithDataTypeTextDataType
+                      .fromJson(json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'data_type': dataType.toJson(),
-  };
+        'name': name,
+        'data_type': dataType.toJson(),
+      };
 }
 
 class ProjectsAddFieldForUserBodySingleSelect implements SdkJsonModel {
   /// The name of the field.
   final String name;
+
   /// The field's data type.
   final ProjectsAddFieldForUserBodySingleSelectDataType dataType;
+
   /// The options available for single select fields. At least one option must be provided when creating a single select
   /// field.
   final List<ProjectsV2FieldSingleSelectOption> singleSelectOptions;
@@ -70,48 +82,63 @@ class ProjectsAddFieldForUserBodySingleSelect implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? dataType = sdkOmittedValue,
     Object? singleSelectOptions = sdkOmittedValue,
-  }) => ProjectsAddFieldForUserBodySingleSelect(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as ProjectsAddFieldForUserBodySingleSelectDataType,
-    singleSelectOptions: identical(
-      singleSelectOptions,
-      sdkOmittedValue,
-    ) ? this.singleSelectOptions : singleSelectOptions as List<ProjectsV2FieldSingleSelectOption>,
-  );
+  }) =>
+      ProjectsAddFieldForUserBodySingleSelect(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as ProjectsAddFieldForUserBodySingleSelectDataType,
+        singleSelectOptions: identical(
+          singleSelectOptions,
+          sdkOmittedValue,
+        )
+            ? this.singleSelectOptions
+            : singleSelectOptions as List<ProjectsV2FieldSingleSelectOption>,
+      );
 
-  factory ProjectsAddFieldForUserBodySingleSelect.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsAddFieldForUserBodySingleSelect(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataType: sdkRequired<ProjectsAddFieldForUserBodySingleSelectDataType>(
-      json['data_type'] != null
-        ? ProjectsAddFieldForUserBodySingleSelectDataType.fromJson(json['data_type'] as String)
-        : null,
-      'data_type',
-    ),
-    singleSelectOptions: sdkRequired<List<ProjectsV2FieldSingleSelectOption>>(
-      (json['single_select_options'] as List?)?.map(
-        (e) => ProjectsV2FieldSingleSelectOption.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'single_select_options',
-    ),
-  ), json);
+  factory ProjectsAddFieldForUserBodySingleSelect.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsAddFieldForUserBodySingleSelect(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            dataType:
+                sdkRequired<ProjectsAddFieldForUserBodySingleSelectDataType>(
+              json['data_type'] != null
+                  ? ProjectsAddFieldForUserBodySingleSelectDataType.fromJson(
+                      json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+            singleSelectOptions:
+                sdkRequired<List<ProjectsV2FieldSingleSelectOption>>(
+              (json['single_select_options'] as List?)
+                  ?.map((e) => ProjectsV2FieldSingleSelectOption.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'single_select_options',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'data_type': dataType.toJson(),
-    'single_select_options': singleSelectOptions.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'data_type': dataType.toJson(),
+        'single_select_options':
+            singleSelectOptions.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ProjectsAddFieldForUserBodyIteration implements SdkJsonModel {
   /// The name of the field.
   final String name;
+
   /// The field's data type.
   final ProjectsAddFieldForUserBodyIterationDataType dataType;
+
   /// The configuration for iteration fields.
   final ProjectsV2FieldIterationConfiguration iterationConfiguration;
 
@@ -131,41 +158,52 @@ class ProjectsAddFieldForUserBodyIteration implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? dataType = sdkOmittedValue,
     Object? iterationConfiguration = sdkOmittedValue,
-  }) => ProjectsAddFieldForUserBodyIteration(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as ProjectsAddFieldForUserBodyIterationDataType,
-    iterationConfiguration: identical(
-      iterationConfiguration,
-      sdkOmittedValue,
-    ) ? this.iterationConfiguration : iterationConfiguration as ProjectsV2FieldIterationConfiguration,
-  );
+  }) =>
+      ProjectsAddFieldForUserBodyIteration(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as ProjectsAddFieldForUserBodyIterationDataType,
+        iterationConfiguration: identical(
+          iterationConfiguration,
+          sdkOmittedValue,
+        )
+            ? this.iterationConfiguration
+            : iterationConfiguration as ProjectsV2FieldIterationConfiguration,
+      );
 
-  factory ProjectsAddFieldForUserBodyIteration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsAddFieldForUserBodyIteration(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataType: sdkRequired<ProjectsAddFieldForUserBodyIterationDataType>(
-      json['data_type'] != null
-        ? ProjectsAddFieldForUserBodyIterationDataType.fromJson(json['data_type'] as String)
-        : null,
-      'data_type',
-    ),
-    iterationConfiguration: sdkRequired<ProjectsV2FieldIterationConfiguration>(
-      json['iteration_configuration'] != null ? ProjectsV2FieldIterationConfiguration.fromJson(
-        json['iteration_configuration'] as Map<String, dynamic>
-      ) : null,
-      'iteration_configuration',
-    ),
-  ), json);
+  factory ProjectsAddFieldForUserBodyIteration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsAddFieldForUserBodyIteration(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            dataType: sdkRequired<ProjectsAddFieldForUserBodyIterationDataType>(
+              json['data_type'] != null
+                  ? ProjectsAddFieldForUserBodyIterationDataType.fromJson(
+                      json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+            iterationConfiguration:
+                sdkRequired<ProjectsV2FieldIterationConfiguration>(
+              json['iteration_configuration'] != null
+                  ? ProjectsV2FieldIterationConfiguration.fromJson(
+                      json['iteration_configuration'] as Map<String, dynamic>)
+                  : null,
+              'iteration_configuration',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'data_type': dataType.toJson(),
-    'iteration_configuration': iterationConfiguration.toJson(),
-  };
+        'name': name,
+        'data_type': dataType.toJson(),
+        'iteration_configuration': iterationConfiguration.toJson(),
+      };
 }
 
 sealed class ProjectsAddFieldForUserBody extends SdkUnion {
@@ -174,31 +212,40 @@ sealed class ProjectsAddFieldForUserBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ProjectsAddFieldForUserBody>(json, [
         () => ProjectsAddFieldForUserBodyWithDataTypeTextModel(
-          ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(json)
-        ),
-        () => ProjectsAddFieldForUserBodySingleSelectModel(ProjectsAddFieldForUserBodySingleSelect.fromJson(json)),
-        () => ProjectsAddFieldForUserBodyIterationModel(ProjectsAddFieldForUserBodyIteration.fromJson(json)),
+            ProjectsAddFieldForUserBodyWithDataTypeText.fromJson(json)),
+        () => ProjectsAddFieldForUserBodySingleSelectModel(
+            ProjectsAddFieldForUserBodySingleSelect.fromJson(json)),
+        () => ProjectsAddFieldForUserBodyIterationModel(
+            ProjectsAddFieldForUserBodyIteration.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for ProjectsAddFieldForUserBody");
   }
 }
 
-final class ProjectsAddFieldForUserBodyWithDataTypeTextModel extends ProjectsAddFieldForUserBody {
+final class ProjectsAddFieldForUserBodyWithDataTypeTextModel
+    extends ProjectsAddFieldForUserBody {
   final ProjectsAddFieldForUserBodyWithDataTypeText value;
   const ProjectsAddFieldForUserBodyWithDataTypeTextModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsAddFieldForUserBodySingleSelectModel extends ProjectsAddFieldForUserBody {
+final class ProjectsAddFieldForUserBodySingleSelectModel
+    extends ProjectsAddFieldForUserBody {
   final ProjectsAddFieldForUserBodySingleSelect value;
   const ProjectsAddFieldForUserBodySingleSelectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsAddFieldForUserBodyIterationModel extends ProjectsAddFieldForUserBody {
+final class ProjectsAddFieldForUserBodyIterationModel
+    extends ProjectsAddFieldForUserBody {
   final ProjectsAddFieldForUserBodyIteration value;
   const ProjectsAddFieldForUserBodyIterationModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

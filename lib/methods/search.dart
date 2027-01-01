@@ -59,12 +59,16 @@ Future<SearchCodeResponse> searchCode(ClientConfig config,
             'page': page
           },
           operationId: 'searchCode',
-          fromJsonRaw: (value) => SearchCodeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchCodeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -114,7 +118,8 @@ Future<SearchCommitsResponse> searchCommits(ClientConfig config,
             'page': page
           },
           operationId: 'searchCommits',
-          fromJsonRaw: (value) => SearchCommitsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchCommitsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -166,16 +171,16 @@ Future<SearchCommitsResponse> searchCommits(ClientConfig config,
 ///   semantic search with lexical search for best results. Semantic and hybrid
 ///   search require authentication and are rate limited to 10 requests per
 ///   minute. Only applies to issue searches (`/search/issues`).
-Future<SearchIssuesAndPullRequestsResponse>
-    searchIssuesAndPullRequests(ClientConfig config,
-        {required String q,
-        SearchIssuesAndPullRequestsSort? sort,
-        SearchCommitsOrder? order,
-        int? perPage,
-        int? page,
-        String? advancedSearch,
-        SearchIssuesAndPullRequestsSearchType? searchType,
-        RequestOptions? requestOptions}) async {
+Future<SearchIssuesAndPullRequestsResponse> searchIssuesAndPullRequests(
+    ClientConfig config,
+    {required String q,
+    SearchIssuesAndPullRequestsSort? sort,
+    SearchCommitsOrder? order,
+    int? perPage,
+    int? page,
+    String? advancedSearch,
+    SearchIssuesAndPullRequestsSearchType? searchType,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<SearchIssuesAndPullRequestsResponse>(
           'GET', '/search/issues',
           config: config,
@@ -189,13 +194,18 @@ Future<SearchIssuesAndPullRequestsResponse>
             'search_type': searchType
           },
           operationId: 'searchIssuesAndPullRequests',
-          fromJsonRaw: (value) => SearchIssuesAndPullRequestsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SearchIssuesAndPullRequestsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -245,12 +255,16 @@ Future<SearchLabelsResponse> searchLabels(ClientConfig config,
             'page': page
           },
           operationId: 'searchLabels',
-          fromJsonRaw: (value) => SearchLabelsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchLabelsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -304,11 +318,14 @@ Future<SearchReposResponse> searchRepos(ClientConfig config,
             'page': page
           },
           operationId: 'searchRepos',
-          fromJsonRaw: (value) => SearchReposResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchReposResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -344,7 +361,8 @@ Future<SearchTopicsResponse> searchTopics(ClientConfig config,
           config: config,
           query: {'q': q, 'per_page': perPage, 'page': page},
           operationId: 'searchTopics',
-          fromJsonRaw: (value) => SearchTopicsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchTopicsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -400,11 +418,14 @@ Future<SearchUsersResponse> searchUsers(ClientConfig config,
             'page': page
           },
           operationId: 'searchUsers',
-          fromJsonRaw: (value) => SearchUsersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchUsersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

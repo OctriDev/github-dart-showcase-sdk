@@ -6,12 +6,15 @@ part of 'checks.dart';
 /// A deployment created as the result of an Actions check run from a workflow that references an environment
 class DeploymentSimple implements SdkJsonModel {
   final String url;
+
   /// Unique identifier of the deployment
   final int id;
   final String nodeId;
+
   /// Parameter to specify a task to execute
   final String task;
   final String? originalEnvironment;
+
   /// Name for the target deployment environment.
   final String environment;
   final String? description;
@@ -19,10 +22,13 @@ class DeploymentSimple implements SdkJsonModel {
   final String updatedAt;
   final String statusesUrl;
   final String repositoryUrl;
+
   /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.
   final bool? transientEnvironment;
+
   /// Specifies if the given environment is one that end-users directly interact with. Default: false.
   final bool? productionEnvironment;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -77,69 +83,104 @@ class DeploymentSimple implements SdkJsonModel {
     Object? transientEnvironment = sdkOmittedValue,
     Object? productionEnvironment = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
-  }) => DeploymentSimple(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    task: identical(task, sdkOmittedValue) ? this.task : task as String,
-    originalEnvironment: identical(
-      originalEnvironment,
-      sdkOmittedValue,
-    ) ? this.originalEnvironment : originalEnvironment as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    transientEnvironment: identical(
-      transientEnvironment,
-      sdkOmittedValue,
-    ) ? this.transientEnvironment : transientEnvironment as bool?,
-    productionEnvironment: identical(
-      productionEnvironment,
-      sdkOmittedValue,
-    ) ? this.productionEnvironment : productionEnvironment as bool?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-  );
+  }) =>
+      DeploymentSimple(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        task: identical(task, sdkOmittedValue) ? this.task : task as String,
+        originalEnvironment: identical(
+          originalEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.originalEnvironment
+            : originalEnvironment as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        transientEnvironment: identical(
+          transientEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.transientEnvironment
+            : transientEnvironment as bool?,
+        productionEnvironment: identical(
+          productionEnvironment,
+          sdkOmittedValue,
+        )
+            ? this.productionEnvironment
+            : productionEnvironment as bool?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+      );
 
-  factory DeploymentSimple.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeploymentSimple(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    task: sdkRequired<String>(json['task'] as String?, 'task'),
-    originalEnvironment: json['original_environment'] as String?,
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    description: json['description'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    transientEnvironment: json['transient_environment'] as bool?,
-    productionEnvironment: json['production_environment'] as bool?,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DeploymentSimple.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeploymentSimple(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            task: sdkRequired<String>(json['task'] as String?, 'task'),
+            originalEnvironment: json['original_environment'] as String?,
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            description: json['description'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+            transientEnvironment: json['transient_environment'] as bool?,
+            productionEnvironment: json['production_environment'] as bool?,
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'id': id,
-    'node_id': nodeId,
-    'task': task,
-    if (originalEnvironment case final value?) 'original_environment': value,
-    'environment': environment,
-    'description': description,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'statuses_url': statusesUrl,
-    'repository_url': repositoryUrl,
-    if (transientEnvironment case final value?) 'transient_environment': value,
-    if (productionEnvironment case final value?) 'production_environment': value,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-  };
+        'url': url,
+        'id': id,
+        'node_id': nodeId,
+        'task': task,
+        if (originalEnvironment case final value?)
+          'original_environment': value,
+        'environment': environment,
+        'description': description,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'statuses_url': statusesUrl,
+        'repository_url': repositoryUrl,
+        if (transientEnvironment case final value?)
+          'transient_environment': value,
+        if (productionEnvironment case final value?)
+          'production_environment': value,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+      };
 }

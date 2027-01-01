@@ -5,217 +5,257 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhookRepositoryUnarchivedAction {
-
   final String value;
 
   const WebhookRepositoryUnarchivedAction._(this.value);
 
-  factory WebhookRepositoryUnarchivedAction.fromJson(String value) => WebhookRepositoryUnarchivedAction._(value);
+  factory WebhookRepositoryUnarchivedAction.fromJson(String value) =>
+      WebhookRepositoryUnarchivedAction._(value);
 
   static const unarchived = WebhookRepositoryUnarchivedAction._('unarchived');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookRepositoryUnarchivedAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryUnarchivedAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertCreateAction {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertCreateAction._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertCreateAction.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertCreateAction._(value);
+  factory WebhookRepositoryVulnerabilityAlertCreateAction.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertCreateAction._(value);
 
-  static const create = WebhookRepositoryVulnerabilityAlertCreateAction._('create');
+  static const create =
+      WebhookRepositoryVulnerabilityAlertCreateAction._('create');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookRepositoryVulnerabilityAlertCreateAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryVulnerabilityAlertCreateAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertDismissAction {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertDismissAction._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertDismissAction.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertDismissAction._(value);
+  factory WebhookRepositoryVulnerabilityAlertDismissAction.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertDismissAction._(value);
 
-  static const dismiss = WebhookRepositoryVulnerabilityAlertDismissAction._('dismiss');
+  static const dismiss =
+      WebhookRepositoryVulnerabilityAlertDismissAction._('dismiss');
 
   String toJson() => value;
-
-  @override String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookRepositoryVulnerabilityAlertDismissAction && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType {
-
-  final String value;
-
-  const WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._(this.value);
-
-  factory WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._(value);
-
-  static const bot = WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._('Bot');
-  static const user = WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._('User');
-  static const organization = WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._('Organization');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType && other.value == value;
+      other is WebhookRepositoryVulnerabilityAlertDismissAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType {
+  final String value;
+
+  const WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._(
+      this.value);
+
+  factory WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._(value);
+
+  static const bot =
+      WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._('Bot');
+  static const user =
+      WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._('User');
+  static const organization =
+      WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType._(
+          'Organization');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryVulnerabilityAlertDismissAlertDismisserType &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertDismissAlertState {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertDismissAlertState._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertDismissAlertState.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertDismissAlertState._(value);
+  factory WebhookRepositoryVulnerabilityAlertDismissAlertState.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertDismissAlertState._(value);
 
-  static const dismissed = WebhookRepositoryVulnerabilityAlertDismissAlertState._('dismissed');
+  static const dismissed =
+      WebhookRepositoryVulnerabilityAlertDismissAlertState._('dismissed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookRepositoryVulnerabilityAlertDismissAlertState && other.value == value;
+      other is WebhookRepositoryVulnerabilityAlertDismissAlertState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertReopenAction {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertReopenAction._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertReopenAction.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertReopenAction._(value);
+  factory WebhookRepositoryVulnerabilityAlertReopenAction.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertReopenAction._(value);
 
-  static const reopen = WebhookRepositoryVulnerabilityAlertReopenAction._('reopen');
+  static const reopen =
+      WebhookRepositoryVulnerabilityAlertReopenAction._('reopen');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookRepositoryVulnerabilityAlertReopenAction && other.value == value;
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryVulnerabilityAlertReopenAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertResolveAction {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertResolveAction._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertResolveAction.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertResolveAction._(value);
+  factory WebhookRepositoryVulnerabilityAlertResolveAction.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertResolveAction._(value);
 
-  static const resolve = WebhookRepositoryVulnerabilityAlertResolveAction._('resolve');
+  static const resolve =
+      WebhookRepositoryVulnerabilityAlertResolveAction._('resolve');
 
   String toJson() => value;
-
-  @override String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is WebhookRepositoryVulnerabilityAlertResolveAction && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType {
-
-  final String value;
-
-  const WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._(this.value);
-
-  factory WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._(value);
-
-  static const bot = WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._('Bot');
-  static const user = WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._('User');
-  static const organization = WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._('Organization');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType && other.value == value;
+      other is WebhookRepositoryVulnerabilityAlertResolveAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType {
+  final String value;
+
+  const WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._(
+      this.value);
+
+  factory WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._(value);
+
+  static const bot =
+      WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._('Bot');
+  static const user =
+      WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._('User');
+  static const organization =
+      WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType._(
+          'Organization');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookRepositoryVulnerabilityAlertResolveAlertDismisserType &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookRepositoryVulnerabilityAlertResolveAlertState {
-
   final String value;
 
   const WebhookRepositoryVulnerabilityAlertResolveAlertState._(this.value);
 
-  factory WebhookRepositoryVulnerabilityAlertResolveAlertState.fromJson(String value) =>
-    WebhookRepositoryVulnerabilityAlertResolveAlertState._(value);
+  factory WebhookRepositoryVulnerabilityAlertResolveAlertState.fromJson(
+          String value) =>
+      WebhookRepositoryVulnerabilityAlertResolveAlertState._(value);
 
-  static const fixed = WebhookRepositoryVulnerabilityAlertResolveAlertState._('fixed');
-  static const open = WebhookRepositoryVulnerabilityAlertResolveAlertState._('open');
+  static const fixed =
+      WebhookRepositoryVulnerabilityAlertResolveAlertState._('fixed');
+  static const open =
+      WebhookRepositoryVulnerabilityAlertResolveAlertState._('open');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookRepositoryVulnerabilityAlertResolveAlertState && other.value == value;
+      other is WebhookRepositoryVulnerabilityAlertResolveAlertState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksAlertDismisserType {
-
   final String value;
 
   const WebhooksAlertDismisserType._(this.value);
 
-  factory WebhooksAlertDismisserType.fromJson(String value) => WebhooksAlertDismisserType._(value);
+  factory WebhooksAlertDismisserType.fromJson(String value) =>
+      WebhooksAlertDismisserType._(value);
 
   static const bot = WebhooksAlertDismisserType._('Bot');
   static const user = WebhooksAlertDismisserType._('User');
@@ -223,48 +263,55 @@ final class WebhooksAlertDismisserType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksAlertDismisserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksAlertDismisserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksAlertState {
-
   final String value;
 
   const WebhooksAlertState._(this.value);
 
-  factory WebhooksAlertState.fromJson(String value) => WebhooksAlertState._(value);
+  factory WebhooksAlertState.fromJson(String value) =>
+      WebhooksAlertState._(value);
 
   static const autoDismissed = WebhooksAlertState._('auto_dismissed');
   static const open = WebhooksAlertState._('open');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksAlertState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksAlertState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the author is associated with the repository.
 final class WebhooksAnswerAuthorAssociation {
-
   final String value;
 
   const WebhooksAnswerAuthorAssociation._(this.value);
 
-  factory WebhooksAnswerAuthorAssociation.fromJson(String value) => WebhooksAnswerAuthorAssociation._(value);
+  factory WebhooksAnswerAuthorAssociation.fromJson(String value) =>
+      WebhooksAnswerAuthorAssociation._(value);
 
   static const collaborator = WebhooksAnswerAuthorAssociation._('COLLABORATOR');
   static const contributor = WebhooksAnswerAuthorAssociation._('CONTRIBUTOR');
   static const firstTimer = WebhooksAnswerAuthorAssociation._('FIRST_TIMER');
-  static const firstTimeContributor = WebhooksAnswerAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
+  static const firstTimeContributor =
+      WebhooksAnswerAuthorAssociation._('FIRST_TIME_CONTRIBUTOR');
   static const mannequin = WebhooksAnswerAuthorAssociation._('MANNEQUIN');
   static const member = WebhooksAnswerAuthorAssociation._('MEMBER');
   static const none = WebhooksAnswerAuthorAssociation._('NONE');
@@ -272,21 +319,24 @@ final class WebhooksAnswerAuthorAssociation {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksAnswerAuthorAssociation && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksAnswerAuthorAssociation && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhooksAnswerUserType {
-
   final String value;
 
   const WebhooksAnswerUserType._(this.value);
 
-  factory WebhooksAnswerUserType.fromJson(String value) => WebhooksAnswerUserType._(value);
+  factory WebhooksAnswerUserType.fromJson(String value) =>
+      WebhooksAnswerUserType._(value);
 
   static const bot = WebhooksAnswerUserType._('Bot');
   static const user = WebhooksAnswerUserType._('User');
@@ -294,10 +344,13 @@ final class WebhooksAnswerUserType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhooksAnswerUserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhooksAnswerUserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

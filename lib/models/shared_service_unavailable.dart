@@ -10,31 +10,42 @@ class ServiceUnavailable implements SdkJsonModel {
 
   const ServiceUnavailable({this.code, this.message, this.documentationUrl});
 
-  ServiceUnavailable Function({String? code, String? message, String? documentationUrl}) get copyWith => _copyWith;
+  ServiceUnavailable Function(
+      {String? code,
+      String? message,
+      String? documentationUrl}) get copyWith => _copyWith;
 
   ServiceUnavailable _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? documentationUrl = sdkOmittedValue,
-  }) => ServiceUnavailable(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    documentationUrl: identical(
-      documentationUrl,
-      sdkOmittedValue,
-    ) ? this.documentationUrl : documentationUrl as String?,
-  );
+  }) =>
+      ServiceUnavailable(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        documentationUrl: identical(
+          documentationUrl,
+          sdkOmittedValue,
+        )
+            ? this.documentationUrl
+            : documentationUrl as String?,
+      );
 
-  factory ServiceUnavailable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ServiceUnavailable(
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-    documentationUrl: json['documentation_url'] as String?,
-  ), json);
+  factory ServiceUnavailable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ServiceUnavailable(
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+            documentationUrl: json['documentation_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-    if (documentationUrl case final value?) 'documentation_url': value,
-  };
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+        if (documentationUrl case final value?) 'documentation_url': value,
+      };
 }

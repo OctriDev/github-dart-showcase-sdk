@@ -9,40 +9,51 @@ class WebhookCustomPropertyDeletedDefinition implements SdkJsonModel {
 
   const WebhookCustomPropertyDeletedDefinition({required this.propertyName});
 
-  WebhookCustomPropertyDeletedDefinition Function({String propertyName}) get copyWith => _copyWith;
+  WebhookCustomPropertyDeletedDefinition Function({String propertyName})
+      get copyWith => _copyWith;
 
   WebhookCustomPropertyDeletedDefinition _copyWith(
-    {Object? propertyName = sdkOmittedValue}
-  ) => WebhookCustomPropertyDeletedDefinition(
-    propertyName: identical(propertyName, sdkOmittedValue) ? this.propertyName : propertyName as String,
-  );
+          {Object? propertyName = sdkOmittedValue}) =>
+      WebhookCustomPropertyDeletedDefinition(
+        propertyName: identical(propertyName, sdkOmittedValue)
+            ? this.propertyName
+            : propertyName as String,
+      );
 
-  factory WebhookCustomPropertyDeletedDefinition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCustomPropertyDeletedDefinition(
-    propertyName: sdkRequired<String>(json['property_name'] as String?, 'property_name'),
-  ), json);
+  factory WebhookCustomPropertyDeletedDefinition.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookCustomPropertyDeletedDefinition(
+            propertyName: sdkRequired<String>(
+                json['property_name'] as String?, 'property_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'property_name': propertyName,
-  };
+        'property_name': propertyName,
+      };
 }
 
 class WebhookCustomPropertyDeleted implements SdkJsonModel {
   final WebhookCustomPropertyDeletedAction action;
   final WebhookCustomPropertyDeletedDefinition definition;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// A GitHub user.
   final SimpleUser? sender;
 
@@ -71,52 +82,76 @@ class WebhookCustomPropertyDeleted implements SdkJsonModel {
     Object? installation = sdkOmittedValue,
     Object? organization = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookCustomPropertyDeleted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookCustomPropertyDeletedAction,
-    definition: identical(
-      definition,
-      sdkOmittedValue,
-    ) ? this.definition : definition as WebhookCustomPropertyDeletedDefinition,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-  );
+  }) =>
+      WebhookCustomPropertyDeleted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookCustomPropertyDeletedAction,
+        definition: identical(
+          definition,
+          sdkOmittedValue,
+        )
+            ? this.definition
+            : definition as WebhookCustomPropertyDeletedDefinition,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+      );
 
   factory WebhookCustomPropertyDeleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookCustomPropertyDeleted(
-    action: sdkRequired<WebhookCustomPropertyDeletedAction>(
-      json['action'] != null ? WebhookCustomPropertyDeletedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    definition: sdkRequired<WebhookCustomPropertyDeletedDefinition>(
-      json['definition'] != null ? WebhookCustomPropertyDeletedDefinition.fromJson(
-        json['definition'] as Map<String, dynamic>
-      ) : null,
-      'definition',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          WebhookCustomPropertyDeleted(
+            action: sdkRequired<WebhookCustomPropertyDeletedAction>(
+              json['action'] != null
+                  ? WebhookCustomPropertyDeletedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            definition: sdkRequired<WebhookCustomPropertyDeletedDefinition>(
+              json['definition'] != null
+                  ? WebhookCustomPropertyDeletedDefinition.fromJson(
+                      json['definition'] as Map<String, dynamic>)
+                  : null,
+              'definition',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'definition': definition.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-  };
+        'action': action.toJson(),
+        'definition': definition.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+      };
 }

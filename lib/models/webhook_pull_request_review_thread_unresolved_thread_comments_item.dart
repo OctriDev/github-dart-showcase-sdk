@@ -4,53 +4,80 @@
 part of 'webhook_pull_request_review_thread_unresolved.dart';
 
 /// The [comment](https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request) itself.
-class WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem implements SdkJsonModel {
+class WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem
+    implements SdkJsonModel {
   final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks links;
+
   /// How the author is associated with the repository.
-  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation authorAssociation;
+  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation
+      authorAssociation;
+
   /// The text of the comment.
   final String body;
+
   /// The SHA of the commit to which the comment applies.
   final String commitId;
   final String createdAt;
+
   /// The diff of the line that the comment refers to.
   final String diffHunk;
+
   /// HTML URL for the pull request review comment.
   final String htmlUrl;
+
   /// The ID of the pull request review comment.
   final int id;
+
   /// The comment ID to reply to.
   final int? inReplyToId;
+
   /// The line of the blob to which the comment applies. The last line of the range for a multi-line comment
   final int? line;
+
   /// The node ID of the pull request review comment.
   final String nodeId;
+
   /// The SHA of the original commit to which the comment applies.
   final String originalCommitId;
+
   /// The line of the blob to which the comment applies. The last line of the range for a multi-line comment
   final int originalLine;
+
   /// The index of the original line in the diff to which the comment applies.
   final int originalPosition;
+
   /// The first line of the range for a multi-line comment.
   final int? originalStartLine;
+
   /// The relative path of the file to which the comment applies.
   final String path;
+
   /// The line index in the diff to which the comment applies.
   final int? position;
+
   /// The ID of the pull request review to which the comment belongs.
   final int? pullRequestReviewId;
+
   /// URL for the pull request that the review comment belongs to.
   final String pullRequestUrl;
-  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions reactions;
+  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions
+      reactions;
+
   /// The side of the first line of the range for a multi-line comment.
   final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide side;
+
   /// The first line of the range for a multi-line comment.
   final int? startLine;
+
   /// The side of the first line of the range for a multi-line comment.
-  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide? startSide;
+  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide?
+      startSide;
+
   /// The level at which the comment is targeted, can be a diff line or a file.
-  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType? subjectType;
+  final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType?
+      subjectType;
   final String updatedAt;
+
   /// URL for the pull request review comment
   final String url;
   final WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser? user;
@@ -87,7 +114,8 @@ class WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem implements SdkJ
 
   WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem Function({
     WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks links,
-    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation authorAssociation,
+    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation
+        authorAssociation,
     String body,
     String commitId,
     String createdAt,
@@ -105,11 +133,14 @@ class WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem implements SdkJ
     int? position,
     int? pullRequestReviewId,
     String pullRequestUrl,
-    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions reactions,
+    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions
+        reactions,
     WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide side,
     int? startLine,
-    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide? startSide,
-    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType? subjectType,
+    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide?
+        startSide,
+    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType?
+        subjectType,
     String updatedAt,
     String url,
     WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser? user,
@@ -143,159 +174,235 @@ class WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem implements SdkJ
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem(
-    links: identical(
-      links,
-      sdkOmittedValue,
-    ) ? this.links : links as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    )
-      ? this.authorAssociation
-      : authorAssociation as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    diffHunk: identical(diffHunk, sdkOmittedValue) ? this.diffHunk : diffHunk as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    inReplyToId: identical(inReplyToId, sdkOmittedValue) ? this.inReplyToId : inReplyToId as int?,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    originalCommitId: identical(originalCommitId, sdkOmittedValue) ? this.originalCommitId : originalCommitId as String,
-    originalLine: identical(originalLine, sdkOmittedValue) ? this.originalLine : originalLine as int,
-    originalPosition: identical(originalPosition, sdkOmittedValue) ? this.originalPosition : originalPosition as int,
-    originalStartLine: identical(
-      originalStartLine,
-      sdkOmittedValue,
-    ) ? this.originalStartLine : originalStartLine as int?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    pullRequestReviewId: identical(
-      pullRequestReviewId,
-      sdkOmittedValue,
-    ) ? this.pullRequestReviewId : pullRequestReviewId as int?,
-    pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue) ? this.pullRequestUrl : pullRequestUrl as String,
-    reactions: identical(
-      reactions,
-      sdkOmittedValue,
-    ) ? this.reactions : reactions as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions,
-    side: identical(
-      side,
-      sdkOmittedValue,
-    ) ? this.side : side as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    startSide: identical(
-      startSide,
-      sdkOmittedValue,
-    ) ? this.startSide : startSide as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide?,
-    subjectType: identical(
-      subjectType,
-      sdkOmittedValue,
-    ) ? this.subjectType : subjectType as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(
-      user,
-      sdkOmittedValue,
-    ) ? this.user : user as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser?,
-  );
+  }) =>
+      WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem(
+        links: identical(
+          links,
+          sdkOmittedValue,
+        )
+            ? this.links
+            : links
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        diffHunk: identical(diffHunk, sdkOmittedValue)
+            ? this.diffHunk
+            : diffHunk as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        inReplyToId: identical(inReplyToId, sdkOmittedValue)
+            ? this.inReplyToId
+            : inReplyToId as int?,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        originalCommitId: identical(originalCommitId, sdkOmittedValue)
+            ? this.originalCommitId
+            : originalCommitId as String,
+        originalLine: identical(originalLine, sdkOmittedValue)
+            ? this.originalLine
+            : originalLine as int,
+        originalPosition: identical(originalPosition, sdkOmittedValue)
+            ? this.originalPosition
+            : originalPosition as int,
+        originalStartLine: identical(
+          originalStartLine,
+          sdkOmittedValue,
+        )
+            ? this.originalStartLine
+            : originalStartLine as int?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        pullRequestReviewId: identical(
+          pullRequestReviewId,
+          sdkOmittedValue,
+        )
+            ? this.pullRequestReviewId
+            : pullRequestReviewId as int?,
+        pullRequestUrl: identical(pullRequestUrl, sdkOmittedValue)
+            ? this.pullRequestUrl
+            : pullRequestUrl as String,
+        reactions: identical(
+          reactions,
+          sdkOmittedValue,
+        )
+            ? this.reactions
+            : reactions
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions,
+        side: identical(
+          side,
+          sdkOmittedValue,
+        )
+            ? this.side
+            : side
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        startSide: identical(
+          startSide,
+          sdkOmittedValue,
+        )
+            ? this.startSide
+            : startSide
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide?,
+        subjectType: identical(
+          subjectType,
+          sdkOmittedValue,
+        )
+            ? this.subjectType
+            : subjectType
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        user: identical(
+          user,
+          sdkOmittedValue,
+        )
+            ? this.user
+            : user
+                as WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser?,
+      );
 
-  factory WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem(
-    links: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks>(
-      json['_links'] != null
-        ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks.fromJson(json['_links'] as Map<String, dynamic>)
-        : null,
-      '_links',
-    ),
-    authorAssociation: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation>(
-      json['author_association'] != null
-        ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    commitId: sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    diffHunk: sdkRequired<String>(json['diff_hunk'] as String?, 'diff_hunk'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    inReplyToId: (json['in_reply_to_id'] as num?)?.toInt(),
-    line: (json['line'] as num?)?.toInt(),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    originalCommitId: sdkRequired<String>(json['original_commit_id'] as String?, 'original_commit_id'),
-    originalLine: sdkRequired<int>((json['original_line'] as num?)?.toInt(), 'original_line'),
-    originalPosition: sdkRequired<int>((json['original_position'] as num?)?.toInt(), 'original_position'),
-    originalStartLine: (json['original_start_line'] as num?)?.toInt(),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    position: (json['position'] as num?)?.toInt(),
-    pullRequestReviewId: (json['pull_request_review_id'] as num?)?.toInt(),
-    pullRequestUrl: sdkRequired<String>(json['pull_request_url'] as String?, 'pull_request_url'),
-    reactions: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions>(
-      json['reactions'] != null ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions.fromJson(
-        json['reactions'] as Map<String, dynamic>
-      ) : null,
-      'reactions',
-    ),
-    side: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide>(
-      json['side'] != null
-        ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide.fromJson(json['side'] as String)
-        : null,
-      'side',
-    ),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    startSide: json['start_side'] != null
-      ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide.fromJson(json['start_side'] as String)
-      : null,
-    subjectType: json['subject_type'] != null
-      ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType.fromJson(json['subject_type'] as String)
-      : null,
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null
-      ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem(
+            links: sdkRequired<
+                WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks>(
+              json['_links'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemLinks
+                      .fromJson(json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            authorAssociation: sdkRequired<
+                WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation>(
+              json['author_association'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemAuthorAssociation
+                      .fromJson(json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            commitId:
+                sdkRequired<String>(json['commit_id'] as String?, 'commit_id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            diffHunk:
+                sdkRequired<String>(json['diff_hunk'] as String?, 'diff_hunk'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            inReplyToId: (json['in_reply_to_id'] as num?)?.toInt(),
+            line: (json['line'] as num?)?.toInt(),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            originalCommitId: sdkRequired<String>(
+                json['original_commit_id'] as String?, 'original_commit_id'),
+            originalLine: sdkRequired<int>(
+                (json['original_line'] as num?)?.toInt(), 'original_line'),
+            originalPosition: sdkRequired<int>(
+                (json['original_position'] as num?)?.toInt(),
+                'original_position'),
+            originalStartLine: (json['original_start_line'] as num?)?.toInt(),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            position: (json['position'] as num?)?.toInt(),
+            pullRequestReviewId:
+                (json['pull_request_review_id'] as num?)?.toInt(),
+            pullRequestUrl: sdkRequired<String>(
+                json['pull_request_url'] as String?, 'pull_request_url'),
+            reactions: sdkRequired<
+                WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions>(
+              json['reactions'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemReactions
+                      .fromJson(json['reactions'] as Map<String, dynamic>)
+                  : null,
+              'reactions',
+            ),
+            side: sdkRequired<
+                WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide>(
+              json['side'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSide
+                      .fromJson(json['side'] as String)
+                  : null,
+              'side',
+            ),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            startSide: json['start_side'] != null
+                ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemStartSide
+                    .fromJson(json['start_side'] as String)
+                : null,
+            subjectType: json['subject_type'] != null
+                ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemSubjectType
+                    .fromJson(json['subject_type'] as String)
+                : null,
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            user: json['user'] != null
+                ? WebhookPullRequestReviewThreadUnresolvedThreadCommentsItemUser
+                    .fromJson(json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '_links': links.toJson(),
-    'author_association': authorAssociation.toJson(),
-    'body': body,
-    'commit_id': commitId,
-    'created_at': createdAt,
-    'diff_hunk': diffHunk,
-    'html_url': htmlUrl,
-    'id': id,
-    if (inReplyToId case final value?) 'in_reply_to_id': value,
-    'line': line,
-    'node_id': nodeId,
-    'original_commit_id': originalCommitId,
-    'original_line': originalLine,
-    'original_position': originalPosition,
-    'original_start_line': originalStartLine,
-    'path': path,
-    'position': position,
-    'pull_request_review_id': pullRequestReviewId,
-    'pull_request_url': pullRequestUrl,
-    'reactions': reactions.toJson(),
-    'side': side.toJson(),
-    'start_line': startLine,
-    'start_side': startSide?.toJson(),
-    if (subjectType case final value?) 'subject_type': value.toJson(),
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        '_links': links.toJson(),
+        'author_association': authorAssociation.toJson(),
+        'body': body,
+        'commit_id': commitId,
+        'created_at': createdAt,
+        'diff_hunk': diffHunk,
+        'html_url': htmlUrl,
+        'id': id,
+        if (inReplyToId case final value?) 'in_reply_to_id': value,
+        'line': line,
+        'node_id': nodeId,
+        'original_commit_id': originalCommitId,
+        'original_line': originalLine,
+        'original_position': originalPosition,
+        'original_start_line': originalStartLine,
+        'path': path,
+        'position': position,
+        'pull_request_review_id': pullRequestReviewId,
+        'pull_request_url': pullRequestUrl,
+        'reactions': reactions.toJson(),
+        'side': side.toJson(),
+        'start_line': startLine,
+        'start_side': startSide?.toJson(),
+        if (subjectType case final value?) 'subject_type': value.toJson(),
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }
 
 class WebhookPullRequestReviewThreadUnresolvedThread implements SdkJsonModel {
-  final List<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem> comments;
+  final List<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem>
+      comments;
   final String nodeId;
 
-  const WebhookPullRequestReviewThreadUnresolvedThread({required this.comments, required this.nodeId});
+  const WebhookPullRequestReviewThreadUnresolvedThread(
+      {required this.comments, required this.nodeId});
 
   WebhookPullRequestReviewThreadUnresolvedThread Function({
     List<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem> comments,
@@ -305,50 +412,67 @@ class WebhookPullRequestReviewThreadUnresolvedThread implements SdkJsonModel {
   WebhookPullRequestReviewThreadUnresolvedThread _copyWith({
     Object? comments = sdkOmittedValue,
     Object? nodeId = sdkOmittedValue,
-  }) => WebhookPullRequestReviewThreadUnresolvedThread(
-    comments: identical(
-      comments,
-      sdkOmittedValue,
-    ) ? this.comments : comments as List<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem>,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-  );
+  }) =>
+      WebhookPullRequestReviewThreadUnresolvedThread(
+        comments: identical(
+          comments,
+          sdkOmittedValue,
+        )
+            ? this.comments
+            : comments as List<
+                WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem>,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+      );
 
-  factory WebhookPullRequestReviewThreadUnresolvedThread.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadUnresolvedThread(
-    comments: sdkRequired<List<WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem>>(
-      (json['comments'] as List?)?.map(
-        (e) => WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'comments',
-    ),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-  ), json);
+  factory WebhookPullRequestReviewThreadUnresolvedThread.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadUnresolvedThread(
+            comments: sdkRequired<
+                List<
+                    WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem>>(
+              (json['comments'] as List?)
+                  ?.map((e) =>
+                      WebhookPullRequestReviewThreadUnresolvedThreadCommentsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'comments',
+            ),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.map((item) => item.toJson()).toList(),
-    'node_id': nodeId,
-  };
+        'comments': comments.map((item) => item.toJson()).toList(),
+        'node_id': nodeId,
+      };
 }
 
 class WebhookPullRequestReviewThreadUnresolved implements SdkJsonModel {
   final WebhookPullRequestReviewThreadUnresolvedAction action;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
   final WebhookPullRequestReviewThreadUnresolvedPullRequest pullRequest;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
   final WebhookPullRequestReviewThreadUnresolvedThread thread;
@@ -388,69 +512,106 @@ class WebhookPullRequestReviewThreadUnresolved implements SdkJsonModel {
     Object? sender = sdkOmittedValue,
     Object? thread = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookPullRequestReviewThreadUnresolved(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookPullRequestReviewThreadUnresolvedAction,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as WebhookPullRequestReviewThreadUnresolvedPullRequest,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as WebhookPullRequestReviewThreadUnresolvedThread,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      WebhookPullRequestReviewThreadUnresolved(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookPullRequestReviewThreadUnresolvedAction,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest
+                as WebhookPullRequestReviewThreadUnresolvedPullRequest,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as WebhookPullRequestReviewThreadUnresolvedThread,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory WebhookPullRequestReviewThreadUnresolved.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookPullRequestReviewThreadUnresolved(
-    action: sdkRequired<WebhookPullRequestReviewThreadUnresolvedAction>(
-      json['action'] != null ? WebhookPullRequestReviewThreadUnresolvedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    pullRequest: sdkRequired<WebhookPullRequestReviewThreadUnresolvedPullRequest>(
-      json['pull_request'] != null ? WebhookPullRequestReviewThreadUnresolvedPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-    thread: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThread>(
-      json['thread'] != null
-        ? WebhookPullRequestReviewThreadUnresolvedThread.fromJson(json['thread'] as Map<String, dynamic>)
-        : null,
-      'thread',
-    ),
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookPullRequestReviewThreadUnresolved.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPullRequestReviewThreadUnresolved(
+            action: sdkRequired<WebhookPullRequestReviewThreadUnresolvedAction>(
+              json['action'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: json['organization'] != null
+                ? OrganizationSimpleWebhooks.fromJson(
+                    json['organization'] as Map<String, dynamic>)
+                : null,
+            pullRequest: sdkRequired<
+                WebhookPullRequestReviewThreadUnresolvedPullRequest>(
+              json['pull_request'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedPullRequest
+                      .fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: json['sender'] != null
+                ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                : null,
+            thread: sdkRequired<WebhookPullRequestReviewThreadUnresolvedThread>(
+              json['thread'] != null
+                  ? WebhookPullRequestReviewThreadUnresolvedThread.fromJson(
+                      json['thread'] as Map<String, dynamic>)
+                  : null,
+              'thread',
+            ),
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    if (organization case final value?) 'organization': value.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'repository': repository.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-    'thread': thread.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'action': action.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        if (organization case final value?) 'organization': value.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'repository': repository.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+        'thread': thread.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

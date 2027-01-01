@@ -7,12 +7,14 @@ part of 'inline.dart';
 class PullsCreateReviewRequestBodyCommentsItem implements SdkJsonModel {
   /// The relative path to the file that necessitates a review comment.
   final String path;
+
   /// The position in the diff where you want to add a review comment. Note this value is not the same as the line
   /// number in the file. The `position` value equals the number of lines down from the first "@@" hunk header in the
   /// file you want to add a comment. The line just below the "@@" line is position 1, the next line is position 2, and
   /// so on. The position in the diff continues to increase through lines of whitespace and additional hunks until the
   /// beginning of a new file.
   final int? position;
+
   /// Text of the review comment.
   final String body;
   final int? line;
@@ -48,37 +50,47 @@ class PullsCreateReviewRequestBodyCommentsItem implements SdkJsonModel {
     Object? side = sdkOmittedValue,
     Object? startLine = sdkOmittedValue,
     Object? startSide = sdkOmittedValue,
-  }) => PullsCreateReviewRequestBodyCommentsItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    position: identical(position, sdkOmittedValue) ? this.position : position as int?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    line: identical(line, sdkOmittedValue) ? this.line : line as int?,
-    side: identical(side, sdkOmittedValue) ? this.side : side as String?,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    startSide: identical(startSide, sdkOmittedValue) ? this.startSide : startSide as String?,
-  );
+  }) =>
+      PullsCreateReviewRequestBodyCommentsItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        position: identical(position, sdkOmittedValue)
+            ? this.position
+            : position as int?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        line: identical(line, sdkOmittedValue) ? this.line : line as int?,
+        side: identical(side, sdkOmittedValue) ? this.side : side as String?,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        startSide: identical(startSide, sdkOmittedValue)
+            ? this.startSide
+            : startSide as String?,
+      );
 
-  factory PullsCreateReviewRequestBodyCommentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsCreateReviewRequestBodyCommentsItem(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    position: (json['position'] as num?)?.toInt(),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    line: (json['line'] as num?)?.toInt(),
-    side: json['side'] as String?,
-    startLine: (json['start_line'] as num?)?.toInt(),
-    startSide: json['start_side'] as String?,
-  ), json);
+  factory PullsCreateReviewRequestBodyCommentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsCreateReviewRequestBodyCommentsItem(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            position: (json['position'] as num?)?.toInt(),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            line: (json['line'] as num?)?.toInt(),
+            side: json['side'] as String?,
+            startLine: (json['start_line'] as num?)?.toInt(),
+            startSide: json['start_side'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    if (position case final value?) 'position': value,
-    'body': body,
-    if (line case final value?) 'line': value,
-    if (side case final value?) 'side': value,
-    if (startLine case final value?) 'start_line': value,
-    if (startSide case final value?) 'start_side': value,
-  };
+        'path': path,
+        if (position case final value?) 'position': value,
+        'body': body,
+        if (line case final value?) 'line': value,
+        if (side case final value?) 'side': value,
+        if (startLine case final value?) 'start_line': value,
+        if (startSide case final value?) 'start_side': value,
+      };
 }
 
 class PullsCreateReviewRequestBody implements SdkJsonModel {
@@ -86,17 +98,21 @@ class PullsCreateReviewRequestBody implements SdkJsonModel {
   /// if a subsequent commit modifies the line you specify as the `position`. Defaults to the most recent commit in the
   /// pull request when you do not specify a value.
   final String? commitId;
+
   /// **Required** when using `REQUEST_CHANGES` or `COMMENT` for the `event` parameter. The body text of the pull
   /// request review.
   final String? body;
+
   /// The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. By
   /// leaving this blank, you set the review action state to `PENDING`, which means you will need to [submit the pull
   /// request review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request) when you are ready.
   final PullsCreateReviewRequestBodyEvent? event;
+
   /// Use the following table to specify the location, destination, and contents of the draft review comment.
   final List<PullsCreateReviewRequestBodyCommentsItem>? comments;
 
-  const PullsCreateReviewRequestBody({this.commitId, this.body, this.event, this.comments});
+  const PullsCreateReviewRequestBody(
+      {this.commitId, this.body, this.event, this.comments});
 
   PullsCreateReviewRequestBody Function({
     String? commitId,
@@ -110,33 +126,47 @@ class PullsCreateReviewRequestBody implements SdkJsonModel {
     Object? body = sdkOmittedValue,
     Object? event = sdkOmittedValue,
     Object? comments = sdkOmittedValue,
-  }) => PullsCreateReviewRequestBody(
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as PullsCreateReviewRequestBodyEvent?,
-    comments: identical(
-      comments,
-      sdkOmittedValue,
-    ) ? this.comments : comments as List<PullsCreateReviewRequestBodyCommentsItem>?,
-  );
+  }) =>
+      PullsCreateReviewRequestBody(
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as PullsCreateReviewRequestBodyEvent?,
+        comments: identical(
+          comments,
+          sdkOmittedValue,
+        )
+            ? this.comments
+            : comments as List<PullsCreateReviewRequestBodyCommentsItem>?,
+      );
 
   factory PullsCreateReviewRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsCreateReviewRequestBody(
-    commitId: json['commit_id'] as String?,
-    body: json['body'] as String?,
-    event: json['event'] != null ? PullsCreateReviewRequestBodyEvent.fromJson(json['event'] as String) : null,
-    comments: (json['comments'] as List?)?.map(
-      (e) => PullsCreateReviewRequestBodyCommentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          PullsCreateReviewRequestBody(
+            commitId: json['commit_id'] as String?,
+            body: json['body'] as String?,
+            event: json['event'] != null
+                ? PullsCreateReviewRequestBodyEvent.fromJson(
+                    json['event'] as String)
+                : null,
+            comments: (json['comments'] as List?)
+                ?.map((e) => PullsCreateReviewRequestBodyCommentsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (commitId case final value?) 'commit_id': value,
-    if (body case final value?) 'body': value,
-    if (event case final value?) 'event': value.toJson(),
-    if (comments case final value?) 'comments': value.map((item) => item.toJson()).toList(),
-  };
+        if (commitId case final value?) 'commit_id': value,
+        if (body case final value?) 'body': value,
+        if (event case final value?) 'event': value.toJson(),
+        if (comments case final value?)
+          'comments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class PullsUpdateReviewRequestBody implements SdkJsonModel {
@@ -145,21 +175,25 @@ class PullsUpdateReviewRequestBody implements SdkJsonModel {
 
   const PullsUpdateReviewRequestBody({required this.body});
 
-  PullsUpdateReviewRequestBody Function({String body}) get copyWith => _copyWith;
+  PullsUpdateReviewRequestBody Function({String body}) get copyWith =>
+      _copyWith;
 
-  PullsUpdateReviewRequestBody _copyWith({Object? body = sdkOmittedValue}) => PullsUpdateReviewRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-  );
+  PullsUpdateReviewRequestBody _copyWith({Object? body = sdkOmittedValue}) =>
+      PullsUpdateReviewRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+      );
 
   factory PullsUpdateReviewRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsUpdateReviewRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-  ), json);
+      sdkKeepRawJson(
+          PullsUpdateReviewRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-  };
+        'body': body,
+      };
 }
 
 class PullsDismissReviewRequestBody implements SdkJsonModel {
@@ -177,27 +211,38 @@ class PullsDismissReviewRequestBody implements SdkJsonModel {
   PullsDismissReviewRequestBody _copyWith({
     Object? message = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => PullsDismissReviewRequestBody(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    event: identical(event, sdkOmittedValue) ? this.event : event as PullsDismissReviewRequestBodyEvent?,
-  );
+  }) =>
+      PullsDismissReviewRequestBody(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as PullsDismissReviewRequestBodyEvent?,
+      );
 
   factory PullsDismissReviewRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsDismissReviewRequestBody(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    event: json['event'] != null ? PullsDismissReviewRequestBodyEvent.fromJson(json['event'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          PullsDismissReviewRequestBody(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            event: json['event'] != null
+                ? PullsDismissReviewRequestBodyEvent.fromJson(
+                    json['event'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    if (event case final value?) 'event': value.toJson(),
-  };
+        'message': message,
+        if (event case final value?) 'event': value.toJson(),
+      };
 }
 
 class PullsSubmitReviewRequestBody implements SdkJsonModel {
   /// The body text of the pull request review
   final String? body;
+
   /// The review action you want to perform. The review actions include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`.
   /// When you leave this blank, the API returns _HTTP 422 (Unrecognizable entity)_ and sets the review action state to
   /// `PENDING`, which means you will need to re-submit the pull request review using a review action.
@@ -213,25 +258,33 @@ class PullsSubmitReviewRequestBody implements SdkJsonModel {
   PullsSubmitReviewRequestBody _copyWith({
     Object? body = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => PullsSubmitReviewRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as PullsSubmitReviewRequestBodyEvent,
-  );
+  }) =>
+      PullsSubmitReviewRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as PullsSubmitReviewRequestBodyEvent,
+      );
 
   factory PullsSubmitReviewRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsSubmitReviewRequestBody(
-    body: json['body'] as String?,
-    event: sdkRequired<PullsSubmitReviewRequestBodyEvent>(
-      json['event'] != null ? PullsSubmitReviewRequestBodyEvent.fromJson(json['event'] as String) : null,
-      'event',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          PullsSubmitReviewRequestBody(
+            body: json['body'] as String?,
+            event: sdkRequired<PullsSubmitReviewRequestBodyEvent>(
+              json['event'] != null
+                  ? PullsSubmitReviewRequestBodyEvent.fromJson(
+                      json['event'] as String)
+                  : null,
+              'event',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (body case final value?) 'body': value,
-    'event': event.toJson(),
-  };
+        if (body case final value?) 'body': value,
+        'event': event.toJson(),
+      };
 }
 
 class PullsUpdateBranchRequestBody implements SdkJsonModel {
@@ -243,21 +296,28 @@ class PullsUpdateBranchRequestBody implements SdkJsonModel {
 
   const PullsUpdateBranchRequestBody({this.expectedHeadSha});
 
-  PullsUpdateBranchRequestBody Function({String? expectedHeadSha}) get copyWith => _copyWith;
+  PullsUpdateBranchRequestBody Function({String? expectedHeadSha})
+      get copyWith => _copyWith;
 
-  PullsUpdateBranchRequestBody _copyWith({Object? expectedHeadSha = sdkOmittedValue}) => PullsUpdateBranchRequestBody(
-    expectedHeadSha: identical(expectedHeadSha, sdkOmittedValue) ? this.expectedHeadSha : expectedHeadSha as String?,
-  );
+  PullsUpdateBranchRequestBody _copyWith(
+          {Object? expectedHeadSha = sdkOmittedValue}) =>
+      PullsUpdateBranchRequestBody(
+        expectedHeadSha: identical(expectedHeadSha, sdkOmittedValue)
+            ? this.expectedHeadSha
+            : expectedHeadSha as String?,
+      );
 
   factory PullsUpdateBranchRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullsUpdateBranchRequestBody(
-    expectedHeadSha: json['expected_head_sha'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          PullsUpdateBranchRequestBody(
+            expectedHeadSha: json['expected_head_sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (expectedHeadSha case final value?) 'expected_head_sha': value,
-  };
+        if (expectedHeadSha case final value?) 'expected_head_sha': value,
+      };
 }
 
 class PullsUpdateBranchResponse implements SdkJsonModel {
@@ -266,26 +326,33 @@ class PullsUpdateBranchResponse implements SdkJsonModel {
 
   const PullsUpdateBranchResponse({this.message, this.url});
 
-  PullsUpdateBranchResponse Function({String? message, String? url}) get copyWith => _copyWith;
+  PullsUpdateBranchResponse Function({String? message, String? url})
+      get copyWith => _copyWith;
 
   PullsUpdateBranchResponse _copyWith({
     Object? message = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => PullsUpdateBranchResponse(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      PullsUpdateBranchResponse(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory PullsUpdateBranchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PullsUpdateBranchResponse(
-    message: json['message'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory PullsUpdateBranchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullsUpdateBranchResponse(
+            message: json['message'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (url case final value?) 'url': value,
-  };
+        if (message case final value?) 'message': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 class PullRequestStacksCreateRequestBody implements SdkJsonModel {
@@ -294,26 +361,34 @@ class PullRequestStacksCreateRequestBody implements SdkJsonModel {
 
   const PullRequestStacksCreateRequestBody({required this.pullRequests});
 
-  PullRequestStacksCreateRequestBody Function({List<int> pullRequests}) get copyWith => _copyWith;
+  PullRequestStacksCreateRequestBody Function({List<int> pullRequests})
+      get copyWith => _copyWith;
 
   PullRequestStacksCreateRequestBody _copyWith(
-    {Object? pullRequests = sdkOmittedValue}
-  ) => PullRequestStacksCreateRequestBody(
-    pullRequests: identical(pullRequests, sdkOmittedValue) ? this.pullRequests : pullRequests as List<int>,
-  );
+          {Object? pullRequests = sdkOmittedValue}) =>
+      PullRequestStacksCreateRequestBody(
+        pullRequests: identical(pullRequests, sdkOmittedValue)
+            ? this.pullRequests
+            : pullRequests as List<int>,
+      );
 
-  factory PullRequestStacksCreateRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksCreateRequestBody(
-    pullRequests: sdkRequired<List<int>>(
-      (json['pull_requests'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'pull_requests',
-    ),
-  ), json);
+  factory PullRequestStacksCreateRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksCreateRequestBody(
+            pullRequests: sdkRequired<List<int>>(
+              (json['pull_requests'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'pull_requests',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pull_requests': pullRequests,
-  };
+        'pull_requests': pullRequests,
+      };
 }
 
 class PullRequestStacksCreateResponseBase implements SdkJsonModel {
@@ -321,19 +396,25 @@ class PullRequestStacksCreateResponseBase implements SdkJsonModel {
 
   const PullRequestStacksCreateResponseBase({required this.ref});
 
-  PullRequestStacksCreateResponseBase Function({String ref}) get copyWith => _copyWith;
+  PullRequestStacksCreateResponseBase Function({String ref}) get copyWith =>
+      _copyWith;
 
-  PullRequestStacksCreateResponseBase _copyWith({Object? ref = sdkOmittedValue}) => PullRequestStacksCreateResponseBase(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-  );
+  PullRequestStacksCreateResponseBase _copyWith(
+          {Object? ref = sdkOmittedValue}) =>
+      PullRequestStacksCreateResponseBase(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+      );
 
-  factory PullRequestStacksCreateResponseBase.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestStacksCreateResponseBase(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-  ), json);
+  factory PullRequestStacksCreateResponseBase.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestStacksCreateResponseBase(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-  };
+        'ref': ref,
+      };
 }

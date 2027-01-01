@@ -6,74 +6,107 @@ part of 'secret_scanning.dart';
 class OrganizationSecretScanningAlert implements SdkJsonModel {
   /// The security alert number.
   final int? number;
+
   /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? createdAt;
+
   /// The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? updatedAt;
+
   /// The REST API URL of the alert resource.
   final String? url;
+
   /// The GitHub URL of the alert resource.
   final String? htmlUrl;
+
   /// The REST API URL of the code locations for this alert.
   final String? locationsUrl;
+
   /// Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`.
   final SecretScanningAlertState? state;
+
   /// **Required when the `state` is `resolved`.** The reason for resolving the alert.
   final SecretScanningAlertResolution? resolution;
+
   /// The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? resolvedAt;
+
   /// A GitHub user.
   final NullableSimpleUser? resolvedBy;
+
   /// The type of secret that secret scanning detected.
   final String? secretType;
+
   /// User-friendly name for the detected secret, matching the `secret_type`.
   /// For a list of built-in patterns, see "[Supported secret scanning
   /// patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)."
   final String? secretTypeDisplayName;
+
   /// The provider of the secret that was detected.
   final String? provider;
+
   /// The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider
   /// with the `providers` or `exclude_providers` parameters.
   final String? providerSlug;
+
   /// The secret that was detected.
   final String? secret;
+
   /// A GitHub repository.
   final SimpleRepository? repository;
+
   /// Whether push protection was bypassed for the detected secret.
   final bool? pushProtectionBypassed;
+
   /// A GitHub user.
   final NullableSimpleUser? pushProtectionBypassedBy;
+
   /// The time that push protection was bypassed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? pushProtectionBypassedAt;
+
   /// A GitHub user.
   final NullableSimpleUser? pushProtectionBypassRequestReviewer;
+
   /// An optional comment when reviewing a push protection bypass.
   final String? pushProtectionBypassRequestReviewerComment;
+
   /// An optional comment when requesting a push protection bypass.
   final String? pushProtectionBypassRequestComment;
+
   /// The URL to a push protection bypass request.
   final String? pushProtectionBypassRequestHtmlUrl;
+
   /// The comment that was optionally added when this alert was closed
   final String? resolutionComment;
+
   /// The token status as of the latest validity check.
   final OrganizationSecretScanningAlertValidity? validity;
+
   /// Whether the secret was publicly leaked.
   final bool? publiclyLeaked;
+
   /// Whether the detected secret was found in multiple repositories in the same organization or enterprise.
   final bool? multiRepo;
+
   /// A boolean value representing whether or not alert is base64 encoded
   final bool? isBase64Encoded;
+
   /// Details on the location where the token was initially detected. This can be a commit, wiki commit, issue,
   /// discussion, pull request.
   final NullableSecretScanningFirstDetectedLocation? firstLocationDetected;
+
   /// A boolean value representing whether or not the token in the alert was detected in more than one location.
   final bool? hasMoreLocations;
+
   /// A GitHub user.
   final NullableSimpleUser? assignedTo;
+
   /// An optional comment from the closure request author.
   final String? closureRequestComment;
+
   /// An optional comment from the closure request reviewer.
   final String? closureRequestReviewerComment;
+
   /// A GitHub user.
   final NullableSimpleUser? closureRequestReviewer;
 
@@ -186,182 +219,277 @@ class OrganizationSecretScanningAlert implements SdkJsonModel {
     Object? closureRequestComment = sdkOmittedValue,
     Object? closureRequestReviewerComment = sdkOmittedValue,
     Object? closureRequestReviewer = sdkOmittedValue,
-  }) => OrganizationSecretScanningAlert(
-    number: identical(number, sdkOmittedValue) ? this.number : number as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    locationsUrl: identical(locationsUrl, sdkOmittedValue) ? this.locationsUrl : locationsUrl as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as SecretScanningAlertState?,
-    resolution: identical(resolution, sdkOmittedValue) ? this.resolution : resolution as SecretScanningAlertResolution?,
-    resolvedAt: identical(resolvedAt, sdkOmittedValue) ? this.resolvedAt : resolvedAt as String?,
-    resolvedBy: identical(resolvedBy, sdkOmittedValue) ? this.resolvedBy : resolvedBy as NullableSimpleUser?,
-    secretType: identical(secretType, sdkOmittedValue) ? this.secretType : secretType as String?,
-    secretTypeDisplayName: identical(
-      secretTypeDisplayName,
-      sdkOmittedValue,
-    ) ? this.secretTypeDisplayName : secretTypeDisplayName as String?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    providerSlug: identical(providerSlug, sdkOmittedValue) ? this.providerSlug : providerSlug as String?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as SimpleRepository?,
-    pushProtectionBypassed: identical(
-      pushProtectionBypassed,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassed : pushProtectionBypassed as bool?,
-    pushProtectionBypassedBy: identical(
-      pushProtectionBypassedBy,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassedBy : pushProtectionBypassedBy as NullableSimpleUser?,
-    pushProtectionBypassedAt: identical(
-      pushProtectionBypassedAt,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassedAt : pushProtectionBypassedAt as String?,
-    pushProtectionBypassRequestReviewer: identical(
-      pushProtectionBypassRequestReviewer,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassRequestReviewer : pushProtectionBypassRequestReviewer as NullableSimpleUser?,
-    pushProtectionBypassRequestReviewerComment: identical(
-      pushProtectionBypassRequestReviewerComment,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassRequestReviewerComment : pushProtectionBypassRequestReviewerComment as String?,
-    pushProtectionBypassRequestComment: identical(
-      pushProtectionBypassRequestComment,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassRequestComment : pushProtectionBypassRequestComment as String?,
-    pushProtectionBypassRequestHtmlUrl: identical(
-      pushProtectionBypassRequestHtmlUrl,
-      sdkOmittedValue,
-    ) ? this.pushProtectionBypassRequestHtmlUrl : pushProtectionBypassRequestHtmlUrl as String?,
-    resolutionComment: identical(
-      resolutionComment,
-      sdkOmittedValue,
-    ) ? this.resolutionComment : resolutionComment as String?,
-    validity: identical(
-      validity,
-      sdkOmittedValue,
-    ) ? this.validity : validity as OrganizationSecretScanningAlertValidity?,
-    publiclyLeaked: identical(publiclyLeaked, sdkOmittedValue) ? this.publiclyLeaked : publiclyLeaked as bool?,
-    multiRepo: identical(multiRepo, sdkOmittedValue) ? this.multiRepo : multiRepo as bool?,
-    isBase64Encoded: identical(isBase64Encoded, sdkOmittedValue) ? this.isBase64Encoded : isBase64Encoded as bool?,
-    firstLocationDetected: identical(
-      firstLocationDetected,
-      sdkOmittedValue,
-    ) ? this.firstLocationDetected : firstLocationDetected as NullableSecretScanningFirstDetectedLocation?,
-    hasMoreLocations: identical(hasMoreLocations, sdkOmittedValue) ? this.hasMoreLocations : hasMoreLocations as bool?,
-    assignedTo: identical(assignedTo, sdkOmittedValue) ? this.assignedTo : assignedTo as NullableSimpleUser?,
-    closureRequestComment: identical(
-      closureRequestComment,
-      sdkOmittedValue,
-    ) ? this.closureRequestComment : closureRequestComment as String?,
-    closureRequestReviewerComment: identical(
-      closureRequestReviewerComment,
-      sdkOmittedValue,
-    ) ? this.closureRequestReviewerComment : closureRequestReviewerComment as String?,
-    closureRequestReviewer: identical(
-      closureRequestReviewer,
-      sdkOmittedValue,
-    ) ? this.closureRequestReviewer : closureRequestReviewer as NullableSimpleUser?,
-  );
+  }) =>
+      OrganizationSecretScanningAlert(
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        locationsUrl: identical(locationsUrl, sdkOmittedValue)
+            ? this.locationsUrl
+            : locationsUrl as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as SecretScanningAlertState?,
+        resolution: identical(resolution, sdkOmittedValue)
+            ? this.resolution
+            : resolution as SecretScanningAlertResolution?,
+        resolvedAt: identical(resolvedAt, sdkOmittedValue)
+            ? this.resolvedAt
+            : resolvedAt as String?,
+        resolvedBy: identical(resolvedBy, sdkOmittedValue)
+            ? this.resolvedBy
+            : resolvedBy as NullableSimpleUser?,
+        secretType: identical(secretType, sdkOmittedValue)
+            ? this.secretType
+            : secretType as String?,
+        secretTypeDisplayName: identical(
+          secretTypeDisplayName,
+          sdkOmittedValue,
+        )
+            ? this.secretTypeDisplayName
+            : secretTypeDisplayName as String?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        providerSlug: identical(providerSlug, sdkOmittedValue)
+            ? this.providerSlug
+            : providerSlug as String?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as SimpleRepository?,
+        pushProtectionBypassed: identical(
+          pushProtectionBypassed,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassed
+            : pushProtectionBypassed as bool?,
+        pushProtectionBypassedBy: identical(
+          pushProtectionBypassedBy,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassedBy
+            : pushProtectionBypassedBy as NullableSimpleUser?,
+        pushProtectionBypassedAt: identical(
+          pushProtectionBypassedAt,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassedAt
+            : pushProtectionBypassedAt as String?,
+        pushProtectionBypassRequestReviewer: identical(
+          pushProtectionBypassRequestReviewer,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassRequestReviewer
+            : pushProtectionBypassRequestReviewer as NullableSimpleUser?,
+        pushProtectionBypassRequestReviewerComment: identical(
+          pushProtectionBypassRequestReviewerComment,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassRequestReviewerComment
+            : pushProtectionBypassRequestReviewerComment as String?,
+        pushProtectionBypassRequestComment: identical(
+          pushProtectionBypassRequestComment,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassRequestComment
+            : pushProtectionBypassRequestComment as String?,
+        pushProtectionBypassRequestHtmlUrl: identical(
+          pushProtectionBypassRequestHtmlUrl,
+          sdkOmittedValue,
+        )
+            ? this.pushProtectionBypassRequestHtmlUrl
+            : pushProtectionBypassRequestHtmlUrl as String?,
+        resolutionComment: identical(
+          resolutionComment,
+          sdkOmittedValue,
+        )
+            ? this.resolutionComment
+            : resolutionComment as String?,
+        validity: identical(
+          validity,
+          sdkOmittedValue,
+        )
+            ? this.validity
+            : validity as OrganizationSecretScanningAlertValidity?,
+        publiclyLeaked: identical(publiclyLeaked, sdkOmittedValue)
+            ? this.publiclyLeaked
+            : publiclyLeaked as bool?,
+        multiRepo: identical(multiRepo, sdkOmittedValue)
+            ? this.multiRepo
+            : multiRepo as bool?,
+        isBase64Encoded: identical(isBase64Encoded, sdkOmittedValue)
+            ? this.isBase64Encoded
+            : isBase64Encoded as bool?,
+        firstLocationDetected: identical(
+          firstLocationDetected,
+          sdkOmittedValue,
+        )
+            ? this.firstLocationDetected
+            : firstLocationDetected
+                as NullableSecretScanningFirstDetectedLocation?,
+        hasMoreLocations: identical(hasMoreLocations, sdkOmittedValue)
+            ? this.hasMoreLocations
+            : hasMoreLocations as bool?,
+        assignedTo: identical(assignedTo, sdkOmittedValue)
+            ? this.assignedTo
+            : assignedTo as NullableSimpleUser?,
+        closureRequestComment: identical(
+          closureRequestComment,
+          sdkOmittedValue,
+        )
+            ? this.closureRequestComment
+            : closureRequestComment as String?,
+        closureRequestReviewerComment: identical(
+          closureRequestReviewerComment,
+          sdkOmittedValue,
+        )
+            ? this.closureRequestReviewerComment
+            : closureRequestReviewerComment as String?,
+        closureRequestReviewer: identical(
+          closureRequestReviewer,
+          sdkOmittedValue,
+        )
+            ? this.closureRequestReviewer
+            : closureRequestReviewer as NullableSimpleUser?,
+      );
 
   factory OrganizationSecretScanningAlert.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OrganizationSecretScanningAlert(
-    number: (json['number'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    locationsUrl: json['locations_url'] as String?,
-    state: json['state'] != null ? SecretScanningAlertState.fromJson(json['state'] as String) : null,
-    resolution: json['resolution'] != null
-      ? SecretScanningAlertResolution.fromJson(json['resolution'] as String)
-      : null,
-    resolvedAt: json['resolved_at'] as String?,
-    resolvedBy: json['resolved_by'] != null ? NullableSimpleUser.fromJson(
-      json['resolved_by'] as Map<String, dynamic>
-    ) : null,
-    secretType: json['secret_type'] as String?,
-    secretTypeDisplayName: json['secret_type_display_name'] as String?,
-    provider: json['provider'] as String?,
-    providerSlug: json['provider_slug'] as String?,
-    secret: json['secret'] as String?,
-    repository: json['repository'] != null ? SimpleRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    pushProtectionBypassed: json['push_protection_bypassed'] as bool?,
-    pushProtectionBypassedBy: json['push_protection_bypassed_by'] != null ? NullableSimpleUser.fromJson(
-      json['push_protection_bypassed_by'] as Map<String, dynamic>
-    ) : null,
-    pushProtectionBypassedAt: json['push_protection_bypassed_at'] as String?,
-    pushProtectionBypassRequestReviewer: json[
-      'push_protection_bypass_request_reviewer'
-    ] != null ? NullableSimpleUser.fromJson(
-      json['push_protection_bypass_request_reviewer'] as Map<String, dynamic>
-    ) : null,
-    pushProtectionBypassRequestReviewerComment: json['push_protection_bypass_request_reviewer_comment'] as String?,
-    pushProtectionBypassRequestComment: json['push_protection_bypass_request_comment'] as String?,
-    pushProtectionBypassRequestHtmlUrl: json['push_protection_bypass_request_html_url'] as String?,
-    resolutionComment: json['resolution_comment'] as String?,
-    validity: json['validity'] != null
-      ? OrganizationSecretScanningAlertValidity.fromJson(json['validity'] as String)
-      : null,
-    publiclyLeaked: json['publicly_leaked'] as bool?,
-    multiRepo: json['multi_repo'] as bool?,
-    isBase64Encoded: json['is_base64_encoded'] as bool?,
-    firstLocationDetected: json['first_location_detected'] != null
-      ? NullableSecretScanningFirstDetectedLocation.fromJson(json['first_location_detected'])
-      : null,
-    hasMoreLocations: json['has_more_locations'] as bool?,
-    assignedTo: json['assigned_to'] != null ? NullableSimpleUser.fromJson(
-      json['assigned_to'] as Map<String, dynamic>
-    ) : null,
-    closureRequestComment: json['closure_request_comment'] as String?,
-    closureRequestReviewerComment: json['closure_request_reviewer_comment'] as String?,
-    closureRequestReviewer: json['closure_request_reviewer'] != null ? NullableSimpleUser.fromJson(
-      json['closure_request_reviewer'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          OrganizationSecretScanningAlert(
+            number: (json['number'] as num?)?.toInt(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            url: json['url'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            locationsUrl: json['locations_url'] as String?,
+            state: json['state'] != null
+                ? SecretScanningAlertState.fromJson(json['state'] as String)
+                : null,
+            resolution: json['resolution'] != null
+                ? SecretScanningAlertResolution.fromJson(
+                    json['resolution'] as String)
+                : null,
+            resolvedAt: json['resolved_at'] as String?,
+            resolvedBy: json['resolved_by'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['resolved_by'] as Map<String, dynamic>)
+                : null,
+            secretType: json['secret_type'] as String?,
+            secretTypeDisplayName: json['secret_type_display_name'] as String?,
+            provider: json['provider'] as String?,
+            providerSlug: json['provider_slug'] as String?,
+            secret: json['secret'] as String?,
+            repository: json['repository'] != null
+                ? SimpleRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            pushProtectionBypassed: json['push_protection_bypassed'] as bool?,
+            pushProtectionBypassedBy: json['push_protection_bypassed_by'] !=
+                    null
+                ? NullableSimpleUser.fromJson(
+                    json['push_protection_bypassed_by'] as Map<String, dynamic>)
+                : null,
+            pushProtectionBypassedAt:
+                json['push_protection_bypassed_at'] as String?,
+            pushProtectionBypassRequestReviewer:
+                json['push_protection_bypass_request_reviewer'] != null
+                    ? NullableSimpleUser.fromJson(
+                        json['push_protection_bypass_request_reviewer']
+                            as Map<String, dynamic>)
+                    : null,
+            pushProtectionBypassRequestReviewerComment:
+                json['push_protection_bypass_request_reviewer_comment']
+                    as String?,
+            pushProtectionBypassRequestComment:
+                json['push_protection_bypass_request_comment'] as String?,
+            pushProtectionBypassRequestHtmlUrl:
+                json['push_protection_bypass_request_html_url'] as String?,
+            resolutionComment: json['resolution_comment'] as String?,
+            validity: json['validity'] != null
+                ? OrganizationSecretScanningAlertValidity.fromJson(
+                    json['validity'] as String)
+                : null,
+            publiclyLeaked: json['publicly_leaked'] as bool?,
+            multiRepo: json['multi_repo'] as bool?,
+            isBase64Encoded: json['is_base64_encoded'] as bool?,
+            firstLocationDetected: json['first_location_detected'] != null
+                ? NullableSecretScanningFirstDetectedLocation.fromJson(
+                    json['first_location_detected'])
+                : null,
+            hasMoreLocations: json['has_more_locations'] as bool?,
+            assignedTo: json['assigned_to'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['assigned_to'] as Map<String, dynamic>)
+                : null,
+            closureRequestComment: json['closure_request_comment'] as String?,
+            closureRequestReviewerComment:
+                json['closure_request_reviewer_comment'] as String?,
+            closureRequestReviewer: json['closure_request_reviewer'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['closure_request_reviewer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (number case final value?) 'number': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (locationsUrl case final value?) 'locations_url': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (resolution case final value?) 'resolution': value.toJson(),
-    if (resolvedAt case final value?) 'resolved_at': value,
-    if (resolvedBy case final value?) 'resolved_by': value.toJson(),
-    if (secretType case final value?) 'secret_type': value,
-    if (secretTypeDisplayName case final value?) 'secret_type_display_name': value,
-    if (provider case final value?) 'provider': value,
-    if (providerSlug case final value?) 'provider_slug': value,
-    if (secret case final value?) 'secret': value,
-    if (repository case final value?) 'repository': value.toJson(),
-    if (pushProtectionBypassed case final value?) 'push_protection_bypassed': value,
-    if (pushProtectionBypassedBy case final value?) 'push_protection_bypassed_by': value.toJson(),
-    if (pushProtectionBypassedAt case final value?) 'push_protection_bypassed_at': value,
-    if (
-      pushProtectionBypassRequestReviewer case final value?
-    ) 'push_protection_bypass_request_reviewer': value.toJson(),
-    if (
-      pushProtectionBypassRequestReviewerComment case final value?
-    ) 'push_protection_bypass_request_reviewer_comment': value,
-    if (pushProtectionBypassRequestComment case final value?) 'push_protection_bypass_request_comment': value,
-    if (pushProtectionBypassRequestHtmlUrl case final value?) 'push_protection_bypass_request_html_url': value,
-    if (resolutionComment case final value?) 'resolution_comment': value,
-    if (validity case final value?) 'validity': value.toJson(),
-    if (publiclyLeaked case final value?) 'publicly_leaked': value,
-    if (multiRepo case final value?) 'multi_repo': value,
-    if (isBase64Encoded case final value?) 'is_base64_encoded': value,
-    if (firstLocationDetected case final value?) 'first_location_detected': value.toJson(),
-    if (hasMoreLocations case final value?) 'has_more_locations': value,
-    if (assignedTo case final value?) 'assigned_to': value.toJson(),
-    if (closureRequestComment case final value?) 'closure_request_comment': value,
-    if (closureRequestReviewerComment case final value?) 'closure_request_reviewer_comment': value,
-    if (closureRequestReviewer case final value?) 'closure_request_reviewer': value.toJson(),
-  };
+        if (number case final value?) 'number': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (locationsUrl case final value?) 'locations_url': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (resolution case final value?) 'resolution': value.toJson(),
+        if (resolvedAt case final value?) 'resolved_at': value,
+        if (resolvedBy case final value?) 'resolved_by': value.toJson(),
+        if (secretType case final value?) 'secret_type': value,
+        if (secretTypeDisplayName case final value?)
+          'secret_type_display_name': value,
+        if (provider case final value?) 'provider': value,
+        if (providerSlug case final value?) 'provider_slug': value,
+        if (secret case final value?) 'secret': value,
+        if (repository case final value?) 'repository': value.toJson(),
+        if (pushProtectionBypassed case final value?)
+          'push_protection_bypassed': value,
+        if (pushProtectionBypassedBy case final value?)
+          'push_protection_bypassed_by': value.toJson(),
+        if (pushProtectionBypassedAt case final value?)
+          'push_protection_bypassed_at': value,
+        if (pushProtectionBypassRequestReviewer case final value?)
+          'push_protection_bypass_request_reviewer': value.toJson(),
+        if (pushProtectionBypassRequestReviewerComment case final value?)
+          'push_protection_bypass_request_reviewer_comment': value,
+        if (pushProtectionBypassRequestComment case final value?)
+          'push_protection_bypass_request_comment': value,
+        if (pushProtectionBypassRequestHtmlUrl case final value?)
+          'push_protection_bypass_request_html_url': value,
+        if (resolutionComment case final value?) 'resolution_comment': value,
+        if (validity case final value?) 'validity': value.toJson(),
+        if (publiclyLeaked case final value?) 'publicly_leaked': value,
+        if (multiRepo case final value?) 'multi_repo': value,
+        if (isBase64Encoded case final value?) 'is_base64_encoded': value,
+        if (firstLocationDetected case final value?)
+          'first_location_detected': value.toJson(),
+        if (hasMoreLocations case final value?) 'has_more_locations': value,
+        if (assignedTo case final value?) 'assigned_to': value.toJson(),
+        if (closureRequestComment case final value?)
+          'closure_request_comment': value,
+        if (closureRequestReviewerComment case final value?)
+          'closure_request_reviewer_comment': value,
+        if (closureRequestReviewer case final value?)
+          'closure_request_reviewer': value.toJson(),
+      };
 }

@@ -7,10 +7,12 @@ part of 'oidc.dart';
 class OidcCustomPropertyInclusion implements SdkJsonModel {
   /// The name of the custom property that is included in the OIDC token
   final String customPropertyName;
+
   /// Whether the inclusion was defined at the organization or enterprise level
   final OidcCustomPropertyInclusionInclusionSource inclusionSource;
 
-  const OidcCustomPropertyInclusion({required this.customPropertyName, required this.inclusionSource});
+  const OidcCustomPropertyInclusion(
+      {required this.customPropertyName, required this.inclusionSource});
 
   OidcCustomPropertyInclusion Function({
     String customPropertyName,
@@ -20,32 +22,44 @@ class OidcCustomPropertyInclusion implements SdkJsonModel {
   OidcCustomPropertyInclusion _copyWith({
     Object? customPropertyName = sdkOmittedValue,
     Object? inclusionSource = sdkOmittedValue,
-  }) => OidcCustomPropertyInclusion(
-    customPropertyName: identical(
-      customPropertyName,
-      sdkOmittedValue,
-    ) ? this.customPropertyName : customPropertyName as String,
-    inclusionSource: identical(
-      inclusionSource,
-      sdkOmittedValue,
-    ) ? this.inclusionSource : inclusionSource as OidcCustomPropertyInclusionInclusionSource,
-  );
+  }) =>
+      OidcCustomPropertyInclusion(
+        customPropertyName: identical(
+          customPropertyName,
+          sdkOmittedValue,
+        )
+            ? this.customPropertyName
+            : customPropertyName as String,
+        inclusionSource: identical(
+          inclusionSource,
+          sdkOmittedValue,
+        )
+            ? this.inclusionSource
+            : inclusionSource as OidcCustomPropertyInclusionInclusionSource,
+      );
 
-  factory OidcCustomPropertyInclusion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OidcCustomPropertyInclusion(
-    customPropertyName: sdkRequired<String>(json['custom_property_name'] as String?, 'custom_property_name'),
-    inclusionSource: sdkRequired<OidcCustomPropertyInclusionInclusionSource>(
-      json['inclusion_source'] != null
-        ? OidcCustomPropertyInclusionInclusionSource.fromJson(json['inclusion_source'] as String)
-        : null,
-      'inclusion_source',
-    ),
-  ), json);
+  factory OidcCustomPropertyInclusion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OidcCustomPropertyInclusion(
+            customPropertyName: sdkRequired<String>(
+                json['custom_property_name'] as String?,
+                'custom_property_name'),
+            inclusionSource:
+                sdkRequired<OidcCustomPropertyInclusionInclusionSource>(
+              json['inclusion_source'] != null
+                  ? OidcCustomPropertyInclusionInclusionSource.fromJson(
+                      json['inclusion_source'] as String)
+                  : null,
+              'inclusion_source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_property_name': customPropertyName,
-    'inclusion_source': inclusionSource.toJson(),
-  };
+        'custom_property_name': customPropertyName,
+        'inclusion_source': inclusionSource.toJson(),
+      };
 }
 
 /// Input for creating an OIDC custom property inclusion
@@ -55,65 +69,87 @@ class OidcCustomPropertyInclusionInput implements SdkJsonModel {
 
   const OidcCustomPropertyInclusionInput({required this.customPropertyName});
 
-  OidcCustomPropertyInclusionInput Function({String customPropertyName}) get copyWith => _copyWith;
+  OidcCustomPropertyInclusionInput Function({String customPropertyName})
+      get copyWith => _copyWith;
 
-  OidcCustomPropertyInclusionInput _copyWith({
-    Object? customPropertyName = sdkOmittedValue
-  }) => OidcCustomPropertyInclusionInput(
-    customPropertyName: identical(
-      customPropertyName,
-      sdkOmittedValue,
-    ) ? this.customPropertyName : customPropertyName as String,
-  );
+  OidcCustomPropertyInclusionInput _copyWith(
+          {Object? customPropertyName = sdkOmittedValue}) =>
+      OidcCustomPropertyInclusionInput(
+        customPropertyName: identical(
+          customPropertyName,
+          sdkOmittedValue,
+        )
+            ? this.customPropertyName
+            : customPropertyName as String,
+      );
 
-  factory OidcCustomPropertyInclusionInput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OidcCustomPropertyInclusionInput(
-    customPropertyName: sdkRequired<String>(json['custom_property_name'] as String?, 'custom_property_name'),
-  ), json);
+  factory OidcCustomPropertyInclusionInput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OidcCustomPropertyInclusionInput(
+            customPropertyName: sdkRequired<String>(
+                json['custom_property_name'] as String?,
+                'custom_property_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'custom_property_name': customPropertyName,
-  };
+        'custom_property_name': customPropertyName,
+      };
 }
 
 /// Actions OIDC Subject customization
 class OidcCustomSub implements SdkJsonModel {
   /// Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.
   final List<String> includeClaimKeys;
+
   /// Whether to opt in to the immutable OIDC subject claim format for the organization. When `true`, new OIDC tokens
   /// will use a stable, repository-ID-based `sub` claim instead of the name-based format.
   final bool? useImmutableSubject;
 
-  const OidcCustomSub({required this.includeClaimKeys, this.useImmutableSubject});
+  const OidcCustomSub(
+      {required this.includeClaimKeys, this.useImmutableSubject});
 
-  OidcCustomSub Function({List<String> includeClaimKeys, bool? useImmutableSubject}) get copyWith => _copyWith;
+  OidcCustomSub Function(
+      {List<String> includeClaimKeys,
+      bool? useImmutableSubject}) get copyWith => _copyWith;
 
   OidcCustomSub _copyWith({
     Object? includeClaimKeys = sdkOmittedValue,
     Object? useImmutableSubject = sdkOmittedValue,
-  }) => OidcCustomSub(
-    includeClaimKeys: identical(
-      includeClaimKeys,
-      sdkOmittedValue,
-    ) ? this.includeClaimKeys : includeClaimKeys as List<String>,
-    useImmutableSubject: identical(
-      useImmutableSubject,
-      sdkOmittedValue,
-    ) ? this.useImmutableSubject : useImmutableSubject as bool?,
-  );
+  }) =>
+      OidcCustomSub(
+        includeClaimKeys: identical(
+          includeClaimKeys,
+          sdkOmittedValue,
+        )
+            ? this.includeClaimKeys
+            : includeClaimKeys as List<String>,
+        useImmutableSubject: identical(
+          useImmutableSubject,
+          sdkOmittedValue,
+        )
+            ? this.useImmutableSubject
+            : useImmutableSubject as bool?,
+      );
 
-  factory OidcCustomSub.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OidcCustomSub(
-    includeClaimKeys: sdkRequired<List<String>>(
-      (json['include_claim_keys'] as List?)?.map((e) => e as String).toList(),
-      'include_claim_keys',
-    ),
-    useImmutableSubject: json['use_immutable_subject'] as bool?,
-  ), json);
+  factory OidcCustomSub.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OidcCustomSub(
+        includeClaimKeys: sdkRequired<List<String>>(
+          (json['include_claim_keys'] as List?)
+              ?.map((e) => e as String)
+              .toList(),
+          'include_claim_keys',
+        ),
+        useImmutableSubject: json['use_immutable_subject'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'include_claim_keys': includeClaimKeys,
-    if (useImmutableSubject case final value?) 'use_immutable_subject': value,
-  };
+        'include_claim_keys': includeClaimKeys,
+        if (useImmutableSubject case final value?)
+          'use_immutable_subject': value,
+      };
 }

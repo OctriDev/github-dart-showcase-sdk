@@ -3,21 +3,27 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/apps.dart' as apps_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('apps', (config) {
     test('appsAddRepoToInstallationForAuthenticatedUser', () async {
-      await apps_methods.appsAddRepoToInstallationForAuthenticatedUser(config, installationId: 1, repositoryId: 1);
+      await apps_methods.appsAddRepoToInstallationForAuthenticatedUser(config,
+          installationId: 1, repositoryId: 1);
     });
 
-    test('appsAddRepoToInstallationForAuthenticatedUser answers 403 with its declared error body', () async {
-      final example = MethodExample('appsAddRepoToInstallationForAuthenticatedUser', '403');
+    test(
+        'appsAddRepoToInstallationForAuthenticatedUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsAddRepoToInstallationForAuthenticatedUser', '403');
       await example.expectError(
         403,
-        () => apps_methods.appsAddRepoToInstallationForAuthenticatedUser(config, installationId: 1, repositoryId: 1),
+        () => apps_methods.appsAddRepoToInstallationForAuthenticatedUser(config,
+            installationId: 1, repositoryId: 1),
       );
     });
 
@@ -45,13 +51,16 @@ void main() {
 
     test('appsCreateFromManifest', () async {
       final example = MethodExample('appsCreateFromManifest');
-      final actual = await apps_methods.appsCreateFromManifest(config, code: 'code');
+      final actual =
+          await apps_methods.appsCreateFromManifest(config, code: 'code');
       example.expectAnswer(actual);
     });
 
-    test('appsCreateFromManifest answers 404 with its declared error body', () async {
+    test('appsCreateFromManifest answers 404 with its declared error body',
+        () async {
       final example = MethodExample('appsCreateFromManifest', '404');
-      await example.expectError(404, () => apps_methods.appsCreateFromManifest(config, code: 'code'));
+      await example.expectError(
+          404, () => apps_methods.appsCreateFromManifest(config, code: 'code'));
     });
 
     test('appsCreateInstallationAccessToken', () async {
@@ -61,12 +70,15 @@ void main() {
         installationId: 1,
         repositories: ['Hello-World'],
         repositoryIds: null,
-        permissions: AppPermissions.fromJson({'issues': 'write', 'contents': 'read'}),
+        permissions:
+            AppPermissions.fromJson({'issues': 'write', 'contents': 'read'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('appsCreateInstallationAccessToken answers 401 with its declared error body', () async {
+    test(
+        'appsCreateInstallationAccessToken answers 401 with its declared error body',
+        () async {
       final example = MethodExample('appsCreateInstallationAccessToken', '401');
       await example.expectError(
         401,
@@ -75,7 +87,8 @@ void main() {
           installationId: 1,
           repositories: ['Hello-World'],
           repositoryIds: null,
-          permissions: AppPermissions.fromJson({'issues': 'write', 'contents': 'read'}),
+          permissions:
+              AppPermissions.fromJson({'issues': 'write', 'contents': 'read'}),
         ),
       );
     });
@@ -88,7 +101,8 @@ void main() {
       );
     });
 
-    test('appsDeleteAuthorization answers 422 with its declared error body', () async {
+    test('appsDeleteAuthorization answers 422 with its declared error body',
+        () async {
       final example = MethodExample('appsDeleteAuthorization', '422');
       await example.expectError(
         422,
@@ -104,9 +118,11 @@ void main() {
       await apps_methods.appsDeleteInstallation(config, installationId: 1);
     });
 
-    test('appsDeleteInstallation answers 404 with its declared error body', () async {
+    test('appsDeleteInstallation answers 404 with its declared error body',
+        () async {
       final example = MethodExample('appsDeleteInstallation', '404');
-      await example.expectError(404, () => apps_methods.appsDeleteInstallation(config, installationId: 1));
+      await example.expectError(404,
+          () => apps_methods.appsDeleteInstallation(config, installationId: 1));
     });
 
     test('appsDeleteToken', () async {
@@ -137,71 +153,94 @@ void main() {
 
     test('appsGetBySlug', () async {
       final example = MethodExample('appsGetBySlug');
-      final actual = await apps_methods.appsGetBySlug(config, appSlug: 'app_slug');
+      final actual =
+          await apps_methods.appsGetBySlug(config, appSlug: 'app_slug');
       example.expectAnswer(actual);
     });
 
     test('appsGetBySlug answers 403 with its declared error body', () async {
       final example = MethodExample('appsGetBySlug', '403');
-      await example.expectError(403, () => apps_methods.appsGetBySlug(config, appSlug: 'app_slug'));
+      await example.expectError(
+          403, () => apps_methods.appsGetBySlug(config, appSlug: 'app_slug'));
     });
 
     test('appsGetInstallation', () async {
       final example = MethodExample('appsGetInstallation');
-      final actual = await apps_methods.appsGetInstallation(config, installationId: 1);
+      final actual =
+          await apps_methods.appsGetInstallation(config, installationId: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsGetInstallation answers 404 with its declared error body', () async {
+    test('appsGetInstallation answers 404 with its declared error body',
+        () async {
       final example = MethodExample('appsGetInstallation', '404');
-      await example.expectError(404, () => apps_methods.appsGetInstallation(config, installationId: 1));
+      await example.expectError(404,
+          () => apps_methods.appsGetInstallation(config, installationId: 1));
     });
 
     test('appsGetOrgInstallation', () async {
       final example = MethodExample('appsGetOrgInstallation');
-      final actual = await apps_methods.appsGetOrgInstallation(config, org: 'org');
+      final actual =
+          await apps_methods.appsGetOrgInstallation(config, org: 'org');
       example.expectAnswer(actual);
     });
 
     test('appsGetRepoInstallation', () async {
       final example = MethodExample('appsGetRepoInstallation');
-      final actual = await apps_methods.appsGetRepoInstallation(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await apps_methods.appsGetRepoInstallation(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('appsGetRepoInstallation answers 301 with its declared error body', () async {
+    test('appsGetRepoInstallation answers 301 with its declared error body',
+        () async {
       final example = MethodExample('appsGetRepoInstallation', '301');
       await example.expectError(
         301,
-        () => apps_methods.appsGetRepoInstallation(config, owner: 'octocat', repo: 'Hello-World'),
+        () => apps_methods.appsGetRepoInstallation(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
     test('appsGetSubscriptionPlanForAccount', () async {
       final example = MethodExample('appsGetSubscriptionPlanForAccount');
-      final actual = await apps_methods.appsGetSubscriptionPlanForAccount(config, accountId: 1);
+      final actual = await apps_methods
+          .appsGetSubscriptionPlanForAccount(config, accountId: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsGetSubscriptionPlanForAccount answers 401 with its declared error body', () async {
+    test(
+        'appsGetSubscriptionPlanForAccount answers 401 with its declared error body',
+        () async {
       final example = MethodExample('appsGetSubscriptionPlanForAccount', '401');
-      await example.expectError(401, () => apps_methods.appsGetSubscriptionPlanForAccount(config, accountId: 1));
+      await example.expectError(
+          401,
+          () => apps_methods.appsGetSubscriptionPlanForAccount(config,
+              accountId: 1));
     });
 
     test('appsGetSubscriptionPlanForAccountStubbed', () async {
       final example = MethodExample('appsGetSubscriptionPlanForAccountStubbed');
-      final actual = await apps_methods.appsGetSubscriptionPlanForAccountStubbed(config, accountId: 1);
+      final actual = await apps_methods
+          .appsGetSubscriptionPlanForAccountStubbed(config, accountId: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsGetSubscriptionPlanForAccountStubbed answers 401 with its declared error body', () async {
-      final example = MethodExample('appsGetSubscriptionPlanForAccountStubbed', '401');
-      await example.expectError(401, () => apps_methods.appsGetSubscriptionPlanForAccountStubbed(config, accountId: 1));
+    test(
+        'appsGetSubscriptionPlanForAccountStubbed answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsGetSubscriptionPlanForAccountStubbed', '401');
+      await example.expectError(
+          401,
+          () => apps_methods.appsGetSubscriptionPlanForAccountStubbed(config,
+              accountId: 1));
     });
 
     test('appsGetUserInstallation', () async {
       final example = MethodExample('appsGetUserInstallation');
-      final actual = await apps_methods.appsGetUserInstallation(config, username: 'Example Name');
+      final actual = await apps_methods.appsGetUserInstallation(config,
+          username: 'Example Name');
       example.expectAnswer(actual);
     });
 
@@ -213,13 +252,16 @@ void main() {
 
     test('appsGetWebhookDelivery', () async {
       final example = MethodExample('appsGetWebhookDelivery');
-      final actual = await apps_methods.appsGetWebhookDelivery(config, deliveryId: 1);
+      final actual =
+          await apps_methods.appsGetWebhookDelivery(config, deliveryId: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsGetWebhookDelivery answers 400 with its declared error body', () async {
+    test('appsGetWebhookDelivery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('appsGetWebhookDelivery', '400');
-      await example.expectError(400, () => apps_methods.appsGetWebhookDelivery(config, deliveryId: 1));
+      await example.expectError(400,
+          () => apps_methods.appsGetWebhookDelivery(config, deliveryId: 1));
     });
 
     test('appsListAccountsForPlan', () async {
@@ -235,7 +277,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListAccountsForPlan answers 401 with its declared error body', () async {
+    test('appsListAccountsForPlan answers 401 with its declared error body',
+        () async {
       final example = MethodExample('appsListAccountsForPlan', '401');
       await example.expectError(
         401,
@@ -263,7 +306,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListAccountsForPlanStubbed answers 401 with its declared error body', () async {
+    test(
+        'appsListAccountsForPlanStubbed answers 401 with its declared error body',
+        () async {
       final example = MethodExample('appsListAccountsForPlanStubbed', '401');
       await example.expectError(
         401,
@@ -279,8 +324,10 @@ void main() {
     });
 
     test('appsListInstallationReposForAuthenticatedUser', () async {
-      final example = MethodExample('appsListInstallationReposForAuthenticatedUser');
-      final actual = await apps_methods.appsListInstallationReposForAuthenticatedUser(
+      final example =
+          MethodExample('appsListInstallationReposForAuthenticatedUser');
+      final actual =
+          await apps_methods.appsListInstallationReposForAuthenticatedUser(
         config,
         installationId: 1,
         perPage: 30,
@@ -289,8 +336,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListInstallationReposForAuthenticatedUser answers 403 with its declared error body', () async {
-      final example = MethodExample('appsListInstallationReposForAuthenticatedUser', '403');
+    test(
+        'appsListInstallationReposForAuthenticatedUser answers 403 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsListInstallationReposForAuthenticatedUser', '403');
       await example.expectError(
         403,
         () => apps_methods.appsListInstallationReposForAuthenticatedUser(
@@ -302,18 +352,27 @@ void main() {
       );
     });
 
-    test('appsListInstallationRequestsForAuthenticatedApp refuses a body that breaks its schema', () async {
+    test(
+        'appsListInstallationRequestsForAuthenticatedApp refuses a body that breaks its schema',
+        () async {
       await expectLater(
-        apps_methods.appsListInstallationRequestsForAuthenticatedApp(config, perPage: 30, page: 1),
+        apps_methods.appsListInstallationRequestsForAuthenticatedApp(config,
+            perPage: 30, page: 1),
         throwsA(isA<SdkResponseDecodeError>()),
       );
     });
 
-    test('appsListInstallationRequestsForAuthenticatedApp answers 401 with its declared error body', () async {
-      final example = MethodExample('appsListInstallationRequestsForAuthenticatedApp', '401');
+    test(
+        'appsListInstallationRequestsForAuthenticatedApp answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'appsListInstallationRequestsForAuthenticatedApp', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListInstallationRequestsForAuthenticatedApp(config, perPage: 30, page: 1),
+        () => apps_methods.appsListInstallationRequestsForAuthenticatedApp(
+            config,
+            perPage: 30,
+            page: 1),
       );
     });
 
@@ -330,80 +389,115 @@ void main() {
     });
 
     test('appsListInstallationsForAuthenticatedUser', () async {
-      final example = MethodExample('appsListInstallationsForAuthenticatedUser');
-      final actual = await apps_methods.appsListInstallationsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('appsListInstallationsForAuthenticatedUser');
+      final actual =
+          await apps_methods.appsListInstallationsForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsListInstallationsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('appsListInstallationsForAuthenticatedUser', '401');
+    test(
+        'appsListInstallationsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsListInstallationsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListInstallationsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => apps_methods.appsListInstallationsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('appsListPlans', () async {
       final example = MethodExample('appsListPlans');
-      final actual = await apps_methods.appsListPlans(config, perPage: 30, page: 1);
+      final actual =
+          await apps_methods.appsListPlans(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
     test('appsListPlans answers 401 with its declared error body', () async {
       final example = MethodExample('appsListPlans', '401');
-      await example.expectError(401, () => apps_methods.appsListPlans(config, perPage: 30, page: 1));
+      await example.expectError(
+          401, () => apps_methods.appsListPlans(config, perPage: 30, page: 1));
     });
 
     test('appsListPlansStubbed', () async {
       final example = MethodExample('appsListPlansStubbed');
-      final actual = await apps_methods.appsListPlansStubbed(config, perPage: 30, page: 1);
+      final actual =
+          await apps_methods.appsListPlansStubbed(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsListPlansStubbed answers 401 with its declared error body', () async {
+    test('appsListPlansStubbed answers 401 with its declared error body',
+        () async {
       final example = MethodExample('appsListPlansStubbed', '401');
-      await example.expectError(401, () => apps_methods.appsListPlansStubbed(config, perPage: 30, page: 1));
+      await example.expectError(
+          401,
+          () =>
+              apps_methods.appsListPlansStubbed(config, perPage: 30, page: 1));
     });
 
     test('appsListReposAccessibleToInstallation', () async {
       final example = MethodExample('appsListReposAccessibleToInstallation');
-      final actual = await apps_methods.appsListReposAccessibleToInstallation(config, perPage: 30, page: 1);
+      final actual = await apps_methods
+          .appsListReposAccessibleToInstallation(config, perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsListReposAccessibleToInstallation answers 401 with its declared error body', () async {
-      final example = MethodExample('appsListReposAccessibleToInstallation', '401');
+    test(
+        'appsListReposAccessibleToInstallation answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsListReposAccessibleToInstallation', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListReposAccessibleToInstallation(config, perPage: 30, page: 1),
+        () => apps_methods.appsListReposAccessibleToInstallation(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('appsListSubscriptionsForAuthenticatedUser', () async {
-      final example = MethodExample('appsListSubscriptionsForAuthenticatedUser');
-      final actual = await apps_methods.appsListSubscriptionsForAuthenticatedUser(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('appsListSubscriptionsForAuthenticatedUser');
+      final actual =
+          await apps_methods.appsListSubscriptionsForAuthenticatedUser(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsListSubscriptionsForAuthenticatedUser answers 401 with its declared error body', () async {
-      final example = MethodExample('appsListSubscriptionsForAuthenticatedUser', '401');
+    test(
+        'appsListSubscriptionsForAuthenticatedUser answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('appsListSubscriptionsForAuthenticatedUser', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListSubscriptionsForAuthenticatedUser(config, perPage: 30, page: 1),
+        () => apps_methods.appsListSubscriptionsForAuthenticatedUser(config,
+            perPage: 30, page: 1),
       );
     });
 
     test('appsListSubscriptionsForAuthenticatedUserStubbed', () async {
-      final example = MethodExample('appsListSubscriptionsForAuthenticatedUserStubbed');
-      final actual = await apps_methods.appsListSubscriptionsForAuthenticatedUserStubbed(config, perPage: 30, page: 1);
+      final example =
+          MethodExample('appsListSubscriptionsForAuthenticatedUserStubbed');
+      final actual = await apps_methods
+          .appsListSubscriptionsForAuthenticatedUserStubbed(config,
+              perPage: 30, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsListSubscriptionsForAuthenticatedUserStubbed answers 401 with its declared error body', () async {
-      final example = MethodExample('appsListSubscriptionsForAuthenticatedUserStubbed', '401');
+    test(
+        'appsListSubscriptionsForAuthenticatedUserStubbed answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'appsListSubscriptionsForAuthenticatedUserStubbed', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListSubscriptionsForAuthenticatedUserStubbed(config, perPage: 30, page: 1),
+        () => apps_methods.appsListSubscriptionsForAuthenticatedUserStubbed(
+            config,
+            perPage: 30,
+            page: 1),
       );
     });
 
@@ -418,7 +512,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListWebhookDeliveries answers 400 with its declared error body', () async {
+    test('appsListWebhookDeliveries answers 400 with its declared error body',
+        () async {
       final example = MethodExample('appsListWebhookDeliveries', '400');
       await example.expectError(
         400,
@@ -433,21 +528,33 @@ void main() {
 
     test('appsRedeliverWebhookDelivery', () async {
       final example = MethodExample('appsRedeliverWebhookDelivery');
-      final actual = await apps_methods.appsRedeliverWebhookDelivery(config, deliveryId: 1);
+      final actual = await apps_methods.appsRedeliverWebhookDelivery(config,
+          deliveryId: 1);
       example.expectAnswer(actual);
     });
 
-    test('appsRedeliverWebhookDelivery answers 400 with its declared error body', () async {
+    test(
+        'appsRedeliverWebhookDelivery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('appsRedeliverWebhookDelivery', '400');
-      await example.expectError(400, () => apps_methods.appsRedeliverWebhookDelivery(config, deliveryId: 1));
+      await example.expectError(
+          400,
+          () =>
+              apps_methods.appsRedeliverWebhookDelivery(config, deliveryId: 1));
     });
 
     test('appsRemoveRepoFromInstallationForAuthenticatedUser', () async {
-      await apps_methods.appsRemoveRepoFromInstallationForAuthenticatedUser(config, installationId: 1, repositoryId: 1);
+      await apps_methods.appsRemoveRepoFromInstallationForAuthenticatedUser(
+          config,
+          installationId: 1,
+          repositoryId: 1);
     });
 
-    test('appsRemoveRepoFromInstallationForAuthenticatedUser answers 403 with its declared error body', () async {
-      final example = MethodExample('appsRemoveRepoFromInstallationForAuthenticatedUser', '403');
+    test(
+        'appsRemoveRepoFromInstallationForAuthenticatedUser answers 403 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'appsRemoveRepoFromInstallationForAuthenticatedUser', '403');
       await example.expectError(
         403,
         () => apps_methods.appsRemoveRepoFromInstallationForAuthenticatedUser(
@@ -494,7 +601,8 @@ void main() {
         targetId: null,
         repositories: null,
         repositoryIds: null,
-        permissions: AppPermissions.fromJson({'metadata': 'read', 'issues': 'write', 'contents': 'read'}),
+        permissions: AppPermissions.fromJson(
+            {'metadata': 'read', 'issues': 'write', 'contents': 'read'}),
       );
       example.expectAnswer(actual);
     });
@@ -511,7 +619,8 @@ void main() {
           targetId: null,
           repositories: null,
           repositoryIds: null,
-          permissions: AppPermissions.fromJson({'metadata': 'read', 'issues': 'write', 'contents': 'read'}),
+          permissions: AppPermissions.fromJson(
+              {'metadata': 'read', 'issues': 'write', 'contents': 'read'}),
         ),
       );
     });
@@ -520,18 +629,26 @@ void main() {
       await apps_methods.appsSuspendInstallation(config, installationId: 1);
     });
 
-    test('appsSuspendInstallation answers 404 with its declared error body', () async {
+    test('appsSuspendInstallation answers 404 with its declared error body',
+        () async {
       final example = MethodExample('appsSuspendInstallation', '404');
-      await example.expectError(404, () => apps_methods.appsSuspendInstallation(config, installationId: 1));
+      await example.expectError(
+          404,
+          () =>
+              apps_methods.appsSuspendInstallation(config, installationId: 1));
     });
 
     test('appsUnsuspendInstallation', () async {
       await apps_methods.appsUnsuspendInstallation(config, installationId: 1);
     });
 
-    test('appsUnsuspendInstallation answers 404 with its declared error body', () async {
+    test('appsUnsuspendInstallation answers 404 with its declared error body',
+        () async {
       final example = MethodExample('appsUnsuspendInstallation', '404');
-      await example.expectError(404, () => apps_methods.appsUnsuspendInstallation(config, installationId: 1));
+      await example.expectError(
+          404,
+          () => apps_methods.appsUnsuspendInstallation(config,
+              installationId: 1));
     });
 
     test('appsUpdateWebhookConfigForApp', () async {

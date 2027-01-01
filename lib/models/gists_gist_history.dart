@@ -10,30 +10,39 @@ class GistHistoryChangeStatus implements SdkJsonModel {
 
   const GistHistoryChangeStatus({this.total, this.additions, this.deletions});
 
-  GistHistoryChangeStatus Function({int? total, int? additions, int? deletions}) get copyWith => _copyWith;
+  GistHistoryChangeStatus Function({int? total, int? additions, int? deletions})
+      get copyWith => _copyWith;
 
   GistHistoryChangeStatus _copyWith({
     Object? total = sdkOmittedValue,
     Object? additions = sdkOmittedValue,
     Object? deletions = sdkOmittedValue,
-  }) => GistHistoryChangeStatus(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-  );
+  }) =>
+      GistHistoryChangeStatus(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int?,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int?,
+      );
 
-  factory GistHistoryChangeStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistHistoryChangeStatus(
-    total: (json['total'] as num?)?.toInt(),
-    additions: (json['additions'] as num?)?.toInt(),
-    deletions: (json['deletions'] as num?)?.toInt(),
-  ), json);
+  factory GistHistoryChangeStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GistHistoryChangeStatus(
+            total: (json['total'] as num?)?.toInt(),
+            additions: (json['additions'] as num?)?.toInt(),
+            deletions: (json['deletions'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (total case final value?) 'total': value,
-    if (additions case final value?) 'additions': value,
-    if (deletions case final value?) 'deletions': value,
-  };
+        if (total case final value?) 'total': value,
+        if (additions case final value?) 'additions': value,
+        if (deletions case final value?) 'deletions': value,
+      };
 }
 
 /// Gist History
@@ -45,7 +54,8 @@ class GistHistory implements SdkJsonModel {
   final GistHistoryChangeStatus? changeStatus;
   final String? url;
 
-  const GistHistory({this.user, this.version, this.committedAt, this.changeStatus, this.url});
+  const GistHistory(
+      {this.user, this.version, this.committedAt, this.changeStatus, this.url});
 
   GistHistory Function({
     NullableSimpleUser? user,
@@ -61,33 +71,47 @@ class GistHistory implements SdkJsonModel {
     Object? committedAt = sdkOmittedValue,
     Object? changeStatus = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => GistHistory(
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    committedAt: identical(committedAt, sdkOmittedValue) ? this.committedAt : committedAt as String?,
-    changeStatus: identical(
-      changeStatus,
-      sdkOmittedValue,
-    ) ? this.changeStatus : changeStatus as GistHistoryChangeStatus?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      GistHistory(
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        committedAt: identical(committedAt, sdkOmittedValue)
+            ? this.committedAt
+            : committedAt as String?,
+        changeStatus: identical(
+          changeStatus,
+          sdkOmittedValue,
+        )
+            ? this.changeStatus
+            : changeStatus as GistHistoryChangeStatus?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory GistHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GistHistory(
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    version: json['version'] as String?,
-    committedAt: json['committed_at'] as String?,
-    changeStatus: json['change_status'] != null ? GistHistoryChangeStatus.fromJson(
-      json['change_status'] as Map<String, dynamic>
-    ) : null,
-    url: json['url'] as String?,
-  ), json);
+  factory GistHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GistHistory(
+        user: json['user'] != null
+            ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        version: json['version'] as String?,
+        committedAt: json['committed_at'] as String?,
+        changeStatus: json['change_status'] != null
+            ? GistHistoryChangeStatus.fromJson(
+                json['change_status'] as Map<String, dynamic>)
+            : null,
+        url: json['url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value.toJson(),
-    if (version case final value?) 'version': value,
-    if (committedAt case final value?) 'committed_at': value,
-    if (changeStatus case final value?) 'change_status': value.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        if (user case final value?) 'user': value.toJson(),
+        if (version case final value?) 'version': value,
+        if (committedAt case final value?) 'committed_at': value,
+        if (changeStatus case final value?) 'change_status': value.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }

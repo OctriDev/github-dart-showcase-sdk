@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The state if the domain is verified
 final class PageProtectedDomainState {
-
   final String value;
 
   const PageProtectedDomainState._(this.value);
 
-  factory PageProtectedDomainState.fromJson(String value) => PageProtectedDomainState._(value);
+  factory PageProtectedDomainState.fromJson(String value) =>
+      PageProtectedDomainState._(value);
 
   static const pending = PageProtectedDomainState._('pending');
   static const verified = PageProtectedDomainState._('verified');
@@ -19,17 +19,19 @@ final class PageProtectedDomainState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PageProtectedDomainState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PageProtectedDomainState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the most recent build of the Page.
 final class PageStatus {
-
   final String value;
 
   const PageStatus._(this.value);
@@ -42,58 +44,73 @@ final class PageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) => other is PageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the deployment.
 final class PagesDeploymentStatusStatus {
-
   final String value;
 
   const PagesDeploymentStatusStatus._(this.value);
 
-  factory PagesDeploymentStatusStatus.fromJson(String value) => PagesDeploymentStatusStatus._(value);
+  factory PagesDeploymentStatusStatus.fromJson(String value) =>
+      PagesDeploymentStatusStatus._(value);
 
-  static const deploymentInProgress = PagesDeploymentStatusStatus._('deployment_in_progress');
+  static const deploymentInProgress =
+      PagesDeploymentStatusStatus._('deployment_in_progress');
   static const syncingFiles = PagesDeploymentStatusStatus._('syncing_files');
-  static const finishedFileSync = PagesDeploymentStatusStatus._('finished_file_sync');
+  static const finishedFileSync =
+      PagesDeploymentStatusStatus._('finished_file_sync');
   static const updatingPages = PagesDeploymentStatusStatus._('updating_pages');
   static const purgingCdn = PagesDeploymentStatusStatus._('purging_cdn');
-  static const deploymentCancelled = PagesDeploymentStatusStatus._('deployment_cancelled');
-  static const deploymentFailed = PagesDeploymentStatusStatus._('deployment_failed');
-  static const deploymentContentFailed = PagesDeploymentStatusStatus._('deployment_content_failed');
-  static const deploymentAttemptError = PagesDeploymentStatusStatus._('deployment_attempt_error');
-  static const deploymentLost = PagesDeploymentStatusStatus._('deployment_lost');
+  static const deploymentCancelled =
+      PagesDeploymentStatusStatus._('deployment_cancelled');
+  static const deploymentFailed =
+      PagesDeploymentStatusStatus._('deployment_failed');
+  static const deploymentContentFailed =
+      PagesDeploymentStatusStatus._('deployment_content_failed');
+  static const deploymentAttemptError =
+      PagesDeploymentStatusStatus._('deployment_attempt_error');
+  static const deploymentLost =
+      PagesDeploymentStatusStatus._('deployment_lost');
   static const succeed = PagesDeploymentStatusStatus._('succeed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PagesDeploymentStatusStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PagesDeploymentStatusStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PagesHttpsCertificateState {
-
   final String value;
 
   const PagesHttpsCertificateState._(this.value);
 
-  factory PagesHttpsCertificateState.fromJson(String value) => PagesHttpsCertificateState._(value);
+  factory PagesHttpsCertificateState.fromJson(String value) =>
+      PagesHttpsCertificateState._(value);
 
   static const new_ = PagesHttpsCertificateState._('new');
-  static const authorizationCreated = PagesHttpsCertificateState._('authorization_created');
-  static const authorizationPending = PagesHttpsCertificateState._('authorization_pending');
+  static const authorizationCreated =
+      PagesHttpsCertificateState._('authorization_created');
+  static const authorizationPending =
+      PagesHttpsCertificateState._('authorization_pending');
   static const authorized = PagesHttpsCertificateState._('authorized');
-  static const authorizationRevoked = PagesHttpsCertificateState._('authorization_revoked');
+  static const authorizationRevoked =
+      PagesHttpsCertificateState._('authorization_revoked');
   static const issued = PagesHttpsCertificateState._('issued');
   static const uploaded = PagesHttpsCertificateState._('uploaded');
   static const approved = PagesHttpsCertificateState._('approved');
@@ -104,203 +121,238 @@ final class PagesHttpsCertificateState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PagesHttpsCertificateState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PagesHttpsCertificateState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of repository selection requested.
 final class PersonalAccessTokenRequestRepositorySelection {
-
   final String value;
 
   const PersonalAccessTokenRequestRepositorySelection._(this.value);
 
-  factory PersonalAccessTokenRequestRepositorySelection.fromJson(String value) =>
-    PersonalAccessTokenRequestRepositorySelection._(value);
+  factory PersonalAccessTokenRequestRepositorySelection.fromJson(
+          String value) =>
+      PersonalAccessTokenRequestRepositorySelection._(value);
 
   static const none = PersonalAccessTokenRequestRepositorySelection._('none');
   static const all = PersonalAccessTokenRequestRepositorySelection._('all');
-  static const subset = PersonalAccessTokenRequestRepositorySelection._('subset');
+  static const subset =
+      PersonalAccessTokenRequestRepositorySelection._('subset');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PersonalAccessTokenRequestRepositorySelection && other.value == value;
+  bool operator ==(Object other) =>
+      other is PersonalAccessTokenRequestRepositorySelection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The severity of the advisory. You must choose between setting this field or `cvss_vector_string`.
 final class PrivateVulnerabilityReportCreateSeverity {
-
   final String value;
 
   const PrivateVulnerabilityReportCreateSeverity._(this.value);
 
   factory PrivateVulnerabilityReportCreateSeverity.fromJson(String value) =>
-    PrivateVulnerabilityReportCreateSeverity._(value);
+      PrivateVulnerabilityReportCreateSeverity._(value);
 
-  static const critical = PrivateVulnerabilityReportCreateSeverity._('critical');
+  static const critical =
+      PrivateVulnerabilityReportCreateSeverity._('critical');
   static const high = PrivateVulnerabilityReportCreateSeverity._('high');
   static const medium = PrivateVulnerabilityReportCreateSeverity._('medium');
   static const low = PrivateVulnerabilityReportCreateSeverity._('low');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PrivateVulnerabilityReportCreateSeverity && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PrivateVulnerabilityReportCreateSeverity && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForOrgBodyWithDataTypeTextDataType {
-
   final String value;
 
   const ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._(this.value);
 
-  factory ProjectsAddFieldForOrgBodyWithDataTypeTextDataType.fromJson(String value) =>
-    ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._(value);
+  factory ProjectsAddFieldForOrgBodyWithDataTypeTextDataType.fromJson(
+          String value) =>
+      ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._(value);
 
-  static const text = ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('text');
-  static const number = ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('number');
-  static const date = ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('date');
+  static const text =
+      ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('text');
+  static const number =
+      ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('number');
+  static const date =
+      ProjectsAddFieldForOrgBodyWithDataTypeTextDataType._('date');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsAddFieldForOrgBodyWithDataTypeTextDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsAddFieldForOrgBodyWithDataTypeTextDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForOrgBodySingleSelectDataType {
-
   final String value;
 
   const ProjectsAddFieldForOrgBodySingleSelectDataType._(this.value);
 
-  factory ProjectsAddFieldForOrgBodySingleSelectDataType.fromJson(String value) =>
-    ProjectsAddFieldForOrgBodySingleSelectDataType._(value);
+  factory ProjectsAddFieldForOrgBodySingleSelectDataType.fromJson(
+          String value) =>
+      ProjectsAddFieldForOrgBodySingleSelectDataType._(value);
 
-  static const singleSelect = ProjectsAddFieldForOrgBodySingleSelectDataType._('single_select');
+  static const singleSelect =
+      ProjectsAddFieldForOrgBodySingleSelectDataType._('single_select');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsAddFieldForOrgBodySingleSelectDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsAddFieldForOrgBodySingleSelectDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForOrgBodyIterationDataType {
-
   final String value;
 
   const ProjectsAddFieldForOrgBodyIterationDataType._(this.value);
 
   factory ProjectsAddFieldForOrgBodyIterationDataType.fromJson(String value) =>
-    ProjectsAddFieldForOrgBodyIterationDataType._(value);
+      ProjectsAddFieldForOrgBodyIterationDataType._(value);
 
-  static const iteration = ProjectsAddFieldForOrgBodyIterationDataType._('iteration');
+  static const iteration =
+      ProjectsAddFieldForOrgBodyIterationDataType._('iteration');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsAddFieldForOrgBodyIterationDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsAddFieldForOrgBodyIterationDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForUserBodyWithDataTypeTextDataType {
-
   final String value;
 
   const ProjectsAddFieldForUserBodyWithDataTypeTextDataType._(this.value);
 
-  factory ProjectsAddFieldForUserBodyWithDataTypeTextDataType.fromJson(String value) =>
-    ProjectsAddFieldForUserBodyWithDataTypeTextDataType._(value);
+  factory ProjectsAddFieldForUserBodyWithDataTypeTextDataType.fromJson(
+          String value) =>
+      ProjectsAddFieldForUserBodyWithDataTypeTextDataType._(value);
 
-  static const text = ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('text');
-  static const number = ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('number');
-  static const date = ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('date');
+  static const text =
+      ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('text');
+  static const number =
+      ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('number');
+  static const date =
+      ProjectsAddFieldForUserBodyWithDataTypeTextDataType._('date');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ProjectsAddFieldForUserBodyWithDataTypeTextDataType && other.value == value;
+      other is ProjectsAddFieldForUserBodyWithDataTypeTextDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForUserBodySingleSelectDataType {
-
   final String value;
 
   const ProjectsAddFieldForUserBodySingleSelectDataType._(this.value);
 
-  factory ProjectsAddFieldForUserBodySingleSelectDataType.fromJson(String value) =>
-    ProjectsAddFieldForUserBodySingleSelectDataType._(value);
+  factory ProjectsAddFieldForUserBodySingleSelectDataType.fromJson(
+          String value) =>
+      ProjectsAddFieldForUserBodySingleSelectDataType._(value);
 
-  static const singleSelect = ProjectsAddFieldForUserBodySingleSelectDataType._('single_select');
+  static const singleSelect =
+      ProjectsAddFieldForUserBodySingleSelectDataType._('single_select');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsAddFieldForUserBodySingleSelectDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsAddFieldForUserBodySingleSelectDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsAddFieldForUserBodyIterationDataType {
-
   final String value;
 
   const ProjectsAddFieldForUserBodyIterationDataType._(this.value);
 
   factory ProjectsAddFieldForUserBodyIterationDataType.fromJson(String value) =>
-    ProjectsAddFieldForUserBodyIterationDataType._(value);
+      ProjectsAddFieldForUserBodyIterationDataType._(value);
 
-  static const iteration = ProjectsAddFieldForUserBodyIterationDataType._('iteration');
+  static const iteration =
+      ProjectsAddFieldForUserBodyIterationDataType._('iteration');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsAddFieldForUserBodyIterationDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsAddFieldForUserBodyIterationDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

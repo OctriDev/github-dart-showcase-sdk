@@ -9,7 +9,8 @@ class ApiOverviewSshKeyFingerprints implements SdkJsonModel {
   final String? sha256Ecdsa;
   final String? sha256Ed25519;
 
-  const ApiOverviewSshKeyFingerprints({this.sha256Rsa, this.sha256Dsa, this.sha256Ecdsa, this.sha256Ed25519});
+  const ApiOverviewSshKeyFingerprints(
+      {this.sha256Rsa, this.sha256Dsa, this.sha256Ecdsa, this.sha256Ed25519});
 
   ApiOverviewSshKeyFingerprints Function({
     String? sha256Rsa,
@@ -23,35 +24,47 @@ class ApiOverviewSshKeyFingerprints implements SdkJsonModel {
     Object? sha256Dsa = sdkOmittedValue,
     Object? sha256Ecdsa = sdkOmittedValue,
     Object? sha256Ed25519 = sdkOmittedValue,
-  }) => ApiOverviewSshKeyFingerprints(
-    sha256Rsa: identical(sha256Rsa, sdkOmittedValue) ? this.sha256Rsa : sha256Rsa as String?,
-    sha256Dsa: identical(sha256Dsa, sdkOmittedValue) ? this.sha256Dsa : sha256Dsa as String?,
-    sha256Ecdsa: identical(sha256Ecdsa, sdkOmittedValue) ? this.sha256Ecdsa : sha256Ecdsa as String?,
-    sha256Ed25519: identical(sha256Ed25519, sdkOmittedValue) ? this.sha256Ed25519 : sha256Ed25519 as String?,
-  );
+  }) =>
+      ApiOverviewSshKeyFingerprints(
+        sha256Rsa: identical(sha256Rsa, sdkOmittedValue)
+            ? this.sha256Rsa
+            : sha256Rsa as String?,
+        sha256Dsa: identical(sha256Dsa, sdkOmittedValue)
+            ? this.sha256Dsa
+            : sha256Dsa as String?,
+        sha256Ecdsa: identical(sha256Ecdsa, sdkOmittedValue)
+            ? this.sha256Ecdsa
+            : sha256Ecdsa as String?,
+        sha256Ed25519: identical(sha256Ed25519, sdkOmittedValue)
+            ? this.sha256Ed25519
+            : sha256Ed25519 as String?,
+      );
 
   factory ApiOverviewSshKeyFingerprints.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiOverviewSshKeyFingerprints(
-    sha256Rsa: json['SHA256_RSA'] as String?,
-    sha256Dsa: json['SHA256_DSA'] as String?,
-    sha256Ecdsa: json['SHA256_ECDSA'] as String?,
-    sha256Ed25519: json['SHA256_ED25519'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiOverviewSshKeyFingerprints(
+            sha256Rsa: json['SHA256_RSA'] as String?,
+            sha256Dsa: json['SHA256_DSA'] as String?,
+            sha256Ecdsa: json['SHA256_ECDSA'] as String?,
+            sha256Ed25519: json['SHA256_ED25519'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sha256Rsa case final value?) 'SHA256_RSA': value,
-    if (sha256Dsa case final value?) 'SHA256_DSA': value,
-    if (sha256Ecdsa case final value?) 'SHA256_ECDSA': value,
-    if (sha256Ed25519 case final value?) 'SHA256_ED25519': value,
-  };
+        if (sha256Rsa case final value?) 'SHA256_RSA': value,
+        if (sha256Dsa case final value?) 'SHA256_DSA': value,
+        if (sha256Ecdsa case final value?) 'SHA256_ECDSA': value,
+        if (sha256Ed25519 case final value?) 'SHA256_ED25519': value,
+      };
 }
 
 class ApiOverviewDomainsActionsInbound implements SdkJsonModel {
   final List<String>? fullDomains;
   final List<String>? wildcardDomains;
 
-  const ApiOverviewDomainsActionsInbound({this.fullDomains, this.wildcardDomains});
+  const ApiOverviewDomainsActionsInbound(
+      {this.fullDomains, this.wildcardDomains});
 
   ApiOverviewDomainsActionsInbound Function({
     List<String>? fullDomains,
@@ -61,32 +74,45 @@ class ApiOverviewDomainsActionsInbound implements SdkJsonModel {
   ApiOverviewDomainsActionsInbound _copyWith({
     Object? fullDomains = sdkOmittedValue,
     Object? wildcardDomains = sdkOmittedValue,
-  }) => ApiOverviewDomainsActionsInbound(
-    fullDomains: identical(fullDomains, sdkOmittedValue) ? this.fullDomains : fullDomains as List<String>?,
-    wildcardDomains: identical(
-      wildcardDomains,
-      sdkOmittedValue,
-    ) ? this.wildcardDomains : wildcardDomains as List<String>?,
-  );
+  }) =>
+      ApiOverviewDomainsActionsInbound(
+        fullDomains: identical(fullDomains, sdkOmittedValue)
+            ? this.fullDomains
+            : fullDomains as List<String>?,
+        wildcardDomains: identical(
+          wildcardDomains,
+          sdkOmittedValue,
+        )
+            ? this.wildcardDomains
+            : wildcardDomains as List<String>?,
+      );
 
-  factory ApiOverviewDomainsActionsInbound.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiOverviewDomainsActionsInbound(
-    fullDomains: (json['full_domains'] as List?)?.map((e) => e as String).toList(),
-    wildcardDomains: (json['wildcard_domains'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ApiOverviewDomainsActionsInbound.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiOverviewDomainsActionsInbound(
+            fullDomains: (json['full_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            wildcardDomains: (json['wildcard_domains'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fullDomains case final value?) 'full_domains': value,
-    if (wildcardDomains case final value?) 'wildcard_domains': value,
-  };
+        if (fullDomains case final value?) 'full_domains': value,
+        if (wildcardDomains case final value?) 'wildcard_domains': value,
+      };
 }
 
 class ApiOverviewDomainsArtifactAttestations implements SdkJsonModel {
   final String? trustDomain;
   final List<String>? services;
 
-  const ApiOverviewDomainsArtifactAttestations({this.trustDomain, this.services});
+  const ApiOverviewDomainsArtifactAttestations(
+      {this.trustDomain, this.services});
 
   ApiOverviewDomainsArtifactAttestations Function({
     String? trustDomain,
@@ -96,22 +122,31 @@ class ApiOverviewDomainsArtifactAttestations implements SdkJsonModel {
   ApiOverviewDomainsArtifactAttestations _copyWith({
     Object? trustDomain = sdkOmittedValue,
     Object? services = sdkOmittedValue,
-  }) => ApiOverviewDomainsArtifactAttestations(
-    trustDomain: identical(trustDomain, sdkOmittedValue) ? this.trustDomain : trustDomain as String?,
-    services: identical(services, sdkOmittedValue) ? this.services : services as List<String>?,
-  );
+  }) =>
+      ApiOverviewDomainsArtifactAttestations(
+        trustDomain: identical(trustDomain, sdkOmittedValue)
+            ? this.trustDomain
+            : trustDomain as String?,
+        services: identical(services, sdkOmittedValue)
+            ? this.services
+            : services as List<String>?,
+      );
 
-  factory ApiOverviewDomainsArtifactAttestations.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiOverviewDomainsArtifactAttestations(
-    trustDomain: json['trust_domain'] as String?,
-    services: (json['services'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ApiOverviewDomainsArtifactAttestations.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiOverviewDomainsArtifactAttestations(
+            trustDomain: json['trust_domain'] as String?,
+            services:
+                (json['services'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (trustDomain case final value?) 'trust_domain': value,
-    if (services case final value?) 'services': value,
-  };
+        if (trustDomain case final value?) 'trust_domain': value,
+        if (services case final value?) 'services': value,
+      };
 }
 
 class ApiOverviewDomains implements SdkJsonModel {
@@ -155,49 +190,78 @@ class ApiOverviewDomains implements SdkJsonModel {
     Object? actions = sdkOmittedValue,
     Object? actionsInbound = sdkOmittedValue,
     Object? artifactAttestations = sdkOmittedValue,
-  }) => ApiOverviewDomains(
-    website: identical(website, sdkOmittedValue) ? this.website : website as List<String>?,
-    codespaces: identical(codespaces, sdkOmittedValue) ? this.codespaces : codespaces as List<String>?,
-    copilot: identical(copilot, sdkOmittedValue) ? this.copilot : copilot as List<String>?,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as List<String>?,
-    storage: identical(storage, sdkOmittedValue) ? this.storage : storage as List<String>?,
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<String>?,
-    actionsInbound: identical(
-      actionsInbound,
-      sdkOmittedValue,
-    ) ? this.actionsInbound : actionsInbound as ApiOverviewDomainsActionsInbound?,
-    artifactAttestations: identical(
-      artifactAttestations,
-      sdkOmittedValue,
-    ) ? this.artifactAttestations : artifactAttestations as ApiOverviewDomainsArtifactAttestations?,
-  );
+  }) =>
+      ApiOverviewDomains(
+        website: identical(website, sdkOmittedValue)
+            ? this.website
+            : website as List<String>?,
+        codespaces: identical(codespaces, sdkOmittedValue)
+            ? this.codespaces
+            : codespaces as List<String>?,
+        copilot: identical(copilot, sdkOmittedValue)
+            ? this.copilot
+            : copilot as List<String>?,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as List<String>?,
+        storage: identical(storage, sdkOmittedValue)
+            ? this.storage
+            : storage as List<String>?,
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<String>?,
+        actionsInbound: identical(
+          actionsInbound,
+          sdkOmittedValue,
+        )
+            ? this.actionsInbound
+            : actionsInbound as ApiOverviewDomainsActionsInbound?,
+        artifactAttestations: identical(
+          artifactAttestations,
+          sdkOmittedValue,
+        )
+            ? this.artifactAttestations
+            : artifactAttestations as ApiOverviewDomainsArtifactAttestations?,
+      );
 
-  factory ApiOverviewDomains.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiOverviewDomains(
-    website: (json['website'] as List?)?.map((e) => e as String).toList(),
-    codespaces: (json['codespaces'] as List?)?.map((e) => e as String).toList(),
-    copilot: (json['copilot'] as List?)?.map((e) => e as String).toList(),
-    packages: (json['packages'] as List?)?.map((e) => e as String).toList(),
-    storage: (json['storage'] as List?)?.map((e) => e as String).toList(),
-    actions: (json['actions'] as List?)?.map((e) => e as String).toList(),
-    actionsInbound: json['actions_inbound'] != null ? ApiOverviewDomainsActionsInbound.fromJson(
-      json['actions_inbound'] as Map<String, dynamic>
-    ) : null,
-    artifactAttestations: json['artifact_attestations'] != null ? ApiOverviewDomainsArtifactAttestations.fromJson(
-      json['artifact_attestations'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiOverviewDomains.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiOverviewDomains(
+            website:
+                (json['website'] as List?)?.map((e) => e as String).toList(),
+            codespaces:
+                (json['codespaces'] as List?)?.map((e) => e as String).toList(),
+            copilot:
+                (json['copilot'] as List?)?.map((e) => e as String).toList(),
+            packages:
+                (json['packages'] as List?)?.map((e) => e as String).toList(),
+            storage:
+                (json['storage'] as List?)?.map((e) => e as String).toList(),
+            actions:
+                (json['actions'] as List?)?.map((e) => e as String).toList(),
+            actionsInbound: json['actions_inbound'] != null
+                ? ApiOverviewDomainsActionsInbound.fromJson(
+                    json['actions_inbound'] as Map<String, dynamic>)
+                : null,
+            artifactAttestations: json['artifact_attestations'] != null
+                ? ApiOverviewDomainsArtifactAttestations.fromJson(
+                    json['artifact_attestations'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (website case final value?) 'website': value,
-    if (codespaces case final value?) 'codespaces': value,
-    if (copilot case final value?) 'copilot': value,
-    if (packages case final value?) 'packages': value,
-    if (storage case final value?) 'storage': value,
-    if (actions case final value?) 'actions': value,
-    if (actionsInbound case final value?) 'actions_inbound': value.toJson(),
-    if (artifactAttestations case final value?) 'artifact_attestations': value.toJson(),
-  };
+        if (website case final value?) 'website': value,
+        if (codespaces case final value?) 'codespaces': value,
+        if (copilot case final value?) 'copilot': value,
+        if (packages case final value?) 'packages': value,
+        if (storage case final value?) 'storage': value,
+        if (actions case final value?) 'actions': value,
+        if (actionsInbound case final value?) 'actions_inbound': value.toJson(),
+        if (artifactAttestations case final value?)
+          'artifact_attestations': value.toJson(),
+      };
 }
 
 /// Api Overview
@@ -282,84 +346,130 @@ class ApiOverview implements SdkJsonModel {
     Object? copilot = sdkOmittedValue,
     Object? commitSigningKeys = sdkOmittedValue,
     Object? domains = sdkOmittedValue,
-  }) => ApiOverview(
-    verifiablePasswordAuthentication: identical(
-      verifiablePasswordAuthentication,
-      sdkOmittedValue,
-    ) ? this.verifiablePasswordAuthentication : verifiablePasswordAuthentication as bool,
-    sshKeyFingerprints: identical(
-      sshKeyFingerprints,
-      sdkOmittedValue,
-    ) ? this.sshKeyFingerprints : sshKeyFingerprints as ApiOverviewSshKeyFingerprints?,
-    sshKeys: identical(sshKeys, sdkOmittedValue) ? this.sshKeys : sshKeys as List<String>?,
-    hooks: identical(hooks, sdkOmittedValue) ? this.hooks : hooks as List<String>?,
-    githubEnterpriseImporter: identical(
-      githubEnterpriseImporter,
-      sdkOmittedValue,
-    ) ? this.githubEnterpriseImporter : githubEnterpriseImporter as List<String>?,
-    web: identical(web, sdkOmittedValue) ? this.web : web as List<String>?,
-    api: identical(api, sdkOmittedValue) ? this.api : api as List<String>?,
-    git: identical(git, sdkOmittedValue) ? this.git : git as List<String>?,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as List<String>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as List<String>?,
-    importer: identical(importer, sdkOmittedValue) ? this.importer : importer as List<String>?,
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<String>?,
-    actionsMacos: identical(actionsMacos, sdkOmittedValue) ? this.actionsMacos : actionsMacos as List<String>?,
-    codespaces: identical(codespaces, sdkOmittedValue) ? this.codespaces : codespaces as List<String>?,
-    dependabot: identical(dependabot, sdkOmittedValue) ? this.dependabot : dependabot as List<String>?,
-    copilot: identical(copilot, sdkOmittedValue) ? this.copilot : copilot as List<String>?,
-    commitSigningKeys: identical(
-      commitSigningKeys,
-      sdkOmittedValue,
-    ) ? this.commitSigningKeys : commitSigningKeys as List<String>?,
-    domains: identical(domains, sdkOmittedValue) ? this.domains : domains as ApiOverviewDomains?,
-  );
+  }) =>
+      ApiOverview(
+        verifiablePasswordAuthentication: identical(
+          verifiablePasswordAuthentication,
+          sdkOmittedValue,
+        )
+            ? this.verifiablePasswordAuthentication
+            : verifiablePasswordAuthentication as bool,
+        sshKeyFingerprints: identical(
+          sshKeyFingerprints,
+          sdkOmittedValue,
+        )
+            ? this.sshKeyFingerprints
+            : sshKeyFingerprints as ApiOverviewSshKeyFingerprints?,
+        sshKeys: identical(sshKeys, sdkOmittedValue)
+            ? this.sshKeys
+            : sshKeys as List<String>?,
+        hooks: identical(hooks, sdkOmittedValue)
+            ? this.hooks
+            : hooks as List<String>?,
+        githubEnterpriseImporter: identical(
+          githubEnterpriseImporter,
+          sdkOmittedValue,
+        )
+            ? this.githubEnterpriseImporter
+            : githubEnterpriseImporter as List<String>?,
+        web: identical(web, sdkOmittedValue) ? this.web : web as List<String>?,
+        api: identical(api, sdkOmittedValue) ? this.api : api as List<String>?,
+        git: identical(git, sdkOmittedValue) ? this.git : git as List<String>?,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as List<String>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as List<String>?,
+        importer: identical(importer, sdkOmittedValue)
+            ? this.importer
+            : importer as List<String>?,
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<String>?,
+        actionsMacos: identical(actionsMacos, sdkOmittedValue)
+            ? this.actionsMacos
+            : actionsMacos as List<String>?,
+        codespaces: identical(codespaces, sdkOmittedValue)
+            ? this.codespaces
+            : codespaces as List<String>?,
+        dependabot: identical(dependabot, sdkOmittedValue)
+            ? this.dependabot
+            : dependabot as List<String>?,
+        copilot: identical(copilot, sdkOmittedValue)
+            ? this.copilot
+            : copilot as List<String>?,
+        commitSigningKeys: identical(
+          commitSigningKeys,
+          sdkOmittedValue,
+        )
+            ? this.commitSigningKeys
+            : commitSigningKeys as List<String>?,
+        domains: identical(domains, sdkOmittedValue)
+            ? this.domains
+            : domains as ApiOverviewDomains?,
+      );
 
-  factory ApiOverview.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiOverview(
-    verifiablePasswordAuthentication: sdkRequired<bool>(
-      json['verifiable_password_authentication'] as bool?,
-      'verifiable_password_authentication',
-    ),
-    sshKeyFingerprints: json['ssh_key_fingerprints'] != null ? ApiOverviewSshKeyFingerprints.fromJson(
-      json['ssh_key_fingerprints'] as Map<String, dynamic>
-    ) : null,
-    sshKeys: (json['ssh_keys'] as List?)?.map((e) => e as String).toList(),
-    hooks: (json['hooks'] as List?)?.map((e) => e as String).toList(),
-    githubEnterpriseImporter: (json['github_enterprise_importer'] as List?)?.map((e) => e as String).toList(),
-    web: (json['web'] as List?)?.map((e) => e as String).toList(),
-    api: (json['api'] as List?)?.map((e) => e as String).toList(),
-    git: (json['git'] as List?)?.map((e) => e as String).toList(),
-    packages: (json['packages'] as List?)?.map((e) => e as String).toList(),
-    pages: (json['pages'] as List?)?.map((e) => e as String).toList(),
-    importer: (json['importer'] as List?)?.map((e) => e as String).toList(),
-    actions: (json['actions'] as List?)?.map((e) => e as String).toList(),
-    actionsMacos: (json['actions_macos'] as List?)?.map((e) => e as String).toList(),
-    codespaces: (json['codespaces'] as List?)?.map((e) => e as String).toList(),
-    dependabot: (json['dependabot'] as List?)?.map((e) => e as String).toList(),
-    copilot: (json['copilot'] as List?)?.map((e) => e as String).toList(),
-    commitSigningKeys: (json['commit_signing_keys'] as List?)?.map((e) => e as String).toList(),
-    domains: json['domains'] != null ? ApiOverviewDomains.fromJson(json['domains'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiOverview.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiOverview(
+        verifiablePasswordAuthentication: sdkRequired<bool>(
+          json['verifiable_password_authentication'] as bool?,
+          'verifiable_password_authentication',
+        ),
+        sshKeyFingerprints: json['ssh_key_fingerprints'] != null
+            ? ApiOverviewSshKeyFingerprints.fromJson(
+                json['ssh_key_fingerprints'] as Map<String, dynamic>)
+            : null,
+        sshKeys: (json['ssh_keys'] as List?)?.map((e) => e as String).toList(),
+        hooks: (json['hooks'] as List?)?.map((e) => e as String).toList(),
+        githubEnterpriseImporter: (json['github_enterprise_importer'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        web: (json['web'] as List?)?.map((e) => e as String).toList(),
+        api: (json['api'] as List?)?.map((e) => e as String).toList(),
+        git: (json['git'] as List?)?.map((e) => e as String).toList(),
+        packages: (json['packages'] as List?)?.map((e) => e as String).toList(),
+        pages: (json['pages'] as List?)?.map((e) => e as String).toList(),
+        importer: (json['importer'] as List?)?.map((e) => e as String).toList(),
+        actions: (json['actions'] as List?)?.map((e) => e as String).toList(),
+        actionsMacos:
+            (json['actions_macos'] as List?)?.map((e) => e as String).toList(),
+        codespaces:
+            (json['codespaces'] as List?)?.map((e) => e as String).toList(),
+        dependabot:
+            (json['dependabot'] as List?)?.map((e) => e as String).toList(),
+        copilot: (json['copilot'] as List?)?.map((e) => e as String).toList(),
+        commitSigningKeys: (json['commit_signing_keys'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        domains: json['domains'] != null
+            ? ApiOverviewDomains.fromJson(
+                json['domains'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'verifiable_password_authentication': verifiablePasswordAuthentication,
-    if (sshKeyFingerprints case final value?) 'ssh_key_fingerprints': value.toJson(),
-    if (sshKeys case final value?) 'ssh_keys': value,
-    if (hooks case final value?) 'hooks': value,
-    if (githubEnterpriseImporter case final value?) 'github_enterprise_importer': value,
-    if (web case final value?) 'web': value,
-    if (api case final value?) 'api': value,
-    if (git case final value?) 'git': value,
-    if (packages case final value?) 'packages': value,
-    if (pages case final value?) 'pages': value,
-    if (importer case final value?) 'importer': value,
-    if (actions case final value?) 'actions': value,
-    if (actionsMacos case final value?) 'actions_macos': value,
-    if (codespaces case final value?) 'codespaces': value,
-    if (dependabot case final value?) 'dependabot': value,
-    if (copilot case final value?) 'copilot': value,
-    if (commitSigningKeys case final value?) 'commit_signing_keys': value,
-    if (domains case final value?) 'domains': value.toJson(),
-  };
+        'verifiable_password_authentication': verifiablePasswordAuthentication,
+        if (sshKeyFingerprints case final value?)
+          'ssh_key_fingerprints': value.toJson(),
+        if (sshKeys case final value?) 'ssh_keys': value,
+        if (hooks case final value?) 'hooks': value,
+        if (githubEnterpriseImporter case final value?)
+          'github_enterprise_importer': value,
+        if (web case final value?) 'web': value,
+        if (api case final value?) 'api': value,
+        if (git case final value?) 'git': value,
+        if (packages case final value?) 'packages': value,
+        if (pages case final value?) 'pages': value,
+        if (importer case final value?) 'importer': value,
+        if (actions case final value?) 'actions': value,
+        if (actionsMacos case final value?) 'actions_macos': value,
+        if (codespaces case final value?) 'codespaces': value,
+        if (dependabot case final value?) 'dependabot': value,
+        if (copilot case final value?) 'copilot': value,
+        if (commitSigningKeys case final value?) 'commit_signing_keys': value,
+        if (domains case final value?) 'domains': value.toJson(),
+      };
 }

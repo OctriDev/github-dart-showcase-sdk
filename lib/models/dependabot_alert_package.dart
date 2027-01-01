@@ -7,29 +7,38 @@ part of 'dependabot.dart';
 class DependabotAlertPackage implements SdkJsonModel {
   /// The package's language or package management ecosystem.
   final String ecosystem;
+
   /// The unique package name within its ecosystem.
   final String name;
 
   const DependabotAlertPackage({required this.ecosystem, required this.name});
 
-  DependabotAlertPackage Function({String ecosystem, String name}) get copyWith => _copyWith;
+  DependabotAlertPackage Function({String ecosystem, String name})
+      get copyWith => _copyWith;
 
   DependabotAlertPackage _copyWith({
     Object? ecosystem = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => DependabotAlertPackage(
-    ecosystem: identical(ecosystem, sdkOmittedValue) ? this.ecosystem : ecosystem as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      DependabotAlertPackage(
+        ecosystem: identical(ecosystem, sdkOmittedValue)
+            ? this.ecosystem
+            : ecosystem as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory DependabotAlertPackage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DependabotAlertPackage(
-    ecosystem: sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory DependabotAlertPackage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependabotAlertPackage(
+            ecosystem:
+                sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ecosystem': ecosystem,
-    'name': name,
-  };
+        'ecosystem': ecosystem,
+        'name': name,
+      };
 }

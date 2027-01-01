@@ -8,11 +8,13 @@ part of 'inline.dart';
 class ReposCreatePagesSiteRequestBodySource implements SdkJsonModel {
   /// The repository branch used to publish your site's source files.
   final String branch;
+
   /// The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`.
   /// Default: `/`
   final ReposCreatePagesSiteRequestBodySourcePath? path;
 
-  const ReposCreatePagesSiteRequestBodySource({required this.branch, this.path});
+  const ReposCreatePagesSiteRequestBodySource(
+      {required this.branch, this.path});
 
   ReposCreatePagesSiteRequestBodySource Function({
     String branch,
@@ -22,28 +24,39 @@ class ReposCreatePagesSiteRequestBodySource implements SdkJsonModel {
   ReposCreatePagesSiteRequestBodySource _copyWith({
     Object? branch = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => ReposCreatePagesSiteRequestBodySource(
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String,
-    path: identical(path, sdkOmittedValue) ? this.path : path as ReposCreatePagesSiteRequestBodySourcePath?,
-  );
+  }) =>
+      ReposCreatePagesSiteRequestBodySource(
+        branch:
+            identical(branch, sdkOmittedValue) ? this.branch : branch as String,
+        path: identical(path, sdkOmittedValue)
+            ? this.path
+            : path as ReposCreatePagesSiteRequestBodySourcePath?,
+      );
 
-  factory ReposCreatePagesSiteRequestBodySource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreatePagesSiteRequestBodySource(
-    branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
-    path: json['path'] != null ? ReposCreatePagesSiteRequestBodySourcePath.fromJson(json['path'] as String) : null,
-  ), json);
+  factory ReposCreatePagesSiteRequestBodySource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreatePagesSiteRequestBodySource(
+            branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
+            path: json['path'] != null
+                ? ReposCreatePagesSiteRequestBodySourcePath.fromJson(
+                    json['path'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'branch': branch,
-    if (path case final value?) 'path': value.toJson(),
-  };
+        'branch': branch,
+        if (path case final value?) 'path': value.toJson(),
+      };
 }
 
 /// The source branch and directory used to publish your Pages site.
 class ReposCreatePagesSiteRequestBody implements SdkJsonModel {
   /// The process in which the Page will be built. Possible values are `"legacy"` and `"workflow"`.
   final ReposCreatePagesSiteRequestBodyBuildType? buildType;
+
   /// The source branch and directory used to publish your Pages site.
   final ReposCreatePagesSiteRequestBodySource? source;
 
@@ -57,29 +70,38 @@ class ReposCreatePagesSiteRequestBody implements SdkJsonModel {
   ReposCreatePagesSiteRequestBody _copyWith({
     Object? buildType = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => ReposCreatePagesSiteRequestBody(
-    buildType: identical(
-      buildType,
-      sdkOmittedValue,
-    ) ? this.buildType : buildType as ReposCreatePagesSiteRequestBodyBuildType?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as ReposCreatePagesSiteRequestBodySource?,
-  );
+  }) =>
+      ReposCreatePagesSiteRequestBody(
+        buildType: identical(
+          buildType,
+          sdkOmittedValue,
+        )
+            ? this.buildType
+            : buildType as ReposCreatePagesSiteRequestBodyBuildType?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as ReposCreatePagesSiteRequestBodySource?,
+      );
 
   factory ReposCreatePagesSiteRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreatePagesSiteRequestBody(
-    buildType: json['build_type'] != null
-      ? ReposCreatePagesSiteRequestBodyBuildType.fromJson(json['build_type'] as String)
-      : null,
-    source: json['source'] != null
-      ? ReposCreatePagesSiteRequestBodySource.fromJson(json['source'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          ReposCreatePagesSiteRequestBody(
+            buildType: json['build_type'] != null
+                ? ReposCreatePagesSiteRequestBodyBuildType.fromJson(
+                    json['build_type'] as String)
+                : null,
+            source: json['source'] != null
+                ? ReposCreatePagesSiteRequestBodySource.fromJson(
+                    json['source'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (buildType case final value?) 'build_type': value.toJson(),
-    if (source case final value?) 'source': value.toJson(),
-  };
+        if (buildType case final value?) 'build_type': value.toJson(),
+        if (source case final value?) 'source': value.toJson(),
+      };
 }
 
 class ReposUpdateInformationAboutPagesSiteRequestBody implements SdkJsonModel {
@@ -87,13 +109,16 @@ class ReposUpdateInformationAboutPagesSiteRequestBody implements SdkJsonModel {
   /// custom domains, see "[Using a custom domain with GitHub
   /// Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)."
   final String? cname;
+
   /// Specify whether HTTPS should be enforced for the repository.
   final bool? httpsEnforced;
+
   /// The process by which the GitHub Pages site will be built. `workflow` means that the site is built by a custom
   /// GitHub Actions workflow. `legacy` means that the site is built by GitHub when changes are pushed to a specific
   /// branch.
   final ReposUpdateInformationAboutPagesSiteRequestBodyBuildType? buildType;
   final ReposUpdateInformationAboutPagesSiteRequestSource? source;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -117,38 +142,54 @@ class ReposUpdateInformationAboutPagesSiteRequestBody implements SdkJsonModel {
     Object? httpsEnforced = sdkOmittedValue,
     Object? buildType = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => ReposUpdateInformationAboutPagesSiteRequestBody(
-    cname: identical(cname, sdkOmittedValue) ? this.cname : cname as String?,
-    httpsEnforced: identical(httpsEnforced, sdkOmittedValue) ? this.httpsEnforced : httpsEnforced as bool?,
-    buildType: identical(
-      buildType,
-      sdkOmittedValue,
-    ) ? this.buildType : buildType as ReposUpdateInformationAboutPagesSiteRequestBodyBuildType?,
-    source: identical(
-      source,
-      sdkOmittedValue,
-    ) ? this.source : source as ReposUpdateInformationAboutPagesSiteRequestSource?,
-    clear: clear,
-  );
+  }) =>
+      ReposUpdateInformationAboutPagesSiteRequestBody(
+        cname:
+            identical(cname, sdkOmittedValue) ? this.cname : cname as String?,
+        httpsEnforced: identical(httpsEnforced, sdkOmittedValue)
+            ? this.httpsEnforced
+            : httpsEnforced as bool?,
+        buildType: identical(
+          buildType,
+          sdkOmittedValue,
+        )
+            ? this.buildType
+            : buildType
+                as ReposUpdateInformationAboutPagesSiteRequestBodyBuildType?,
+        source: identical(
+          source,
+          sdkOmittedValue,
+        )
+            ? this.source
+            : source as ReposUpdateInformationAboutPagesSiteRequestSource?,
+        clear: clear,
+      );
 
-  factory ReposUpdateInformationAboutPagesSiteRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateInformationAboutPagesSiteRequestBody(
-    cname: json['cname'] as String?,
-    httpsEnforced: json['https_enforced'] as bool?,
-    buildType: json['build_type'] != null
-      ? ReposUpdateInformationAboutPagesSiteRequestBodyBuildType.fromJson(json['build_type'] as String)
-      : null,
-    source: json['source'] != null ? ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(json['source']) : null,
-  ), json);
+  factory ReposUpdateInformationAboutPagesSiteRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateInformationAboutPagesSiteRequestBody(
+            cname: json['cname'] as String?,
+            httpsEnforced: json['https_enforced'] as bool?,
+            buildType: json['build_type'] != null
+                ? ReposUpdateInformationAboutPagesSiteRequestBodyBuildType
+                    .fromJson(json['build_type'] as String)
+                : null,
+            source: json['source'] != null
+                ? ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(
+                    json['source'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'cname'}),
-    if (cname case final value?) 'cname': value,
-    if (httpsEnforced case final value?) 'https_enforced': value,
-    if (buildType case final value?) 'build_type': value.toJson(),
-    if (source case final value?) 'source': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'cname'}),
+        if (cname case final value?) 'cname': value,
+        if (httpsEnforced case final value?) 'https_enforced': value,
+        if (buildType case final value?) 'build_type': value.toJson(),
+        if (source case final value?) 'source': value.toJson(),
+      };
 }
 
 /// The object used to create GitHub Pages deployment
@@ -156,13 +197,17 @@ class ReposCreatePagesDeploymentRequestBody implements SdkJsonModel {
   /// The ID of an artifact that contains the .zip or .tar of static assets to deploy. The artifact belongs to the
   /// repository. Either `artifact_id` or `artifact_url` are required.
   final double? artifactId;
+
   /// The URL of an artifact that contains the .zip or .tar of static assets to deploy. The artifact belongs to the
   /// repository. Either `artifact_id` or `artifact_url` are required.
   final String? artifactUrl;
+
   /// The target environment for this GitHub Pages deployment.
   final String? environment;
+
   /// A unique string that represents the version of the build for this deployment.
   final String pagesBuildVersion;
+
   /// The OIDC token issued by GitHub Actions certifying the origin of the deployment.
   final String oidcToken;
 
@@ -188,114 +233,155 @@ class ReposCreatePagesDeploymentRequestBody implements SdkJsonModel {
     Object? environment = sdkOmittedValue,
     Object? pagesBuildVersion = sdkOmittedValue,
     Object? oidcToken = sdkOmittedValue,
-  }) => ReposCreatePagesDeploymentRequestBody(
-    artifactId: identical(artifactId, sdkOmittedValue) ? this.artifactId : artifactId as double?,
-    artifactUrl: identical(artifactUrl, sdkOmittedValue) ? this.artifactUrl : artifactUrl as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-    pagesBuildVersion: identical(
-      pagesBuildVersion,
-      sdkOmittedValue,
-    ) ? this.pagesBuildVersion : pagesBuildVersion as String,
-    oidcToken: identical(oidcToken, sdkOmittedValue) ? this.oidcToken : oidcToken as String,
-  );
+  }) =>
+      ReposCreatePagesDeploymentRequestBody(
+        artifactId: identical(artifactId, sdkOmittedValue)
+            ? this.artifactId
+            : artifactId as double?,
+        artifactUrl: identical(artifactUrl, sdkOmittedValue)
+            ? this.artifactUrl
+            : artifactUrl as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+        pagesBuildVersion: identical(
+          pagesBuildVersion,
+          sdkOmittedValue,
+        )
+            ? this.pagesBuildVersion
+            : pagesBuildVersion as String,
+        oidcToken: identical(oidcToken, sdkOmittedValue)
+            ? this.oidcToken
+            : oidcToken as String,
+      );
 
-  factory ReposCreatePagesDeploymentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreatePagesDeploymentRequestBody(
-    artifactId: (json['artifact_id'] as num?)?.toDouble(),
-    artifactUrl: json['artifact_url'] as String?,
-    environment: json['environment'] as String?,
-    pagesBuildVersion: sdkRequired<String>(json['pages_build_version'] as String?, 'pages_build_version'),
-    oidcToken: sdkRequired<String>(json['oidc_token'] as String?, 'oidc_token'),
-  ), json);
+  factory ReposCreatePagesDeploymentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCreatePagesDeploymentRequestBody(
+            artifactId: (json['artifact_id'] as num?)?.toDouble(),
+            artifactUrl: json['artifact_url'] as String?,
+            environment: json['environment'] as String?,
+            pagesBuildVersion: sdkRequired<String>(
+                json['pages_build_version'] as String?, 'pages_build_version'),
+            oidcToken: sdkRequired<String>(
+                json['oidc_token'] as String?, 'oidc_token'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (artifactId case final value?) 'artifact_id': value,
-    if (artifactUrl case final value?) 'artifact_url': value,
-    if (environment case final value?) 'environment': value,
-    'pages_build_version': pagesBuildVersion,
-    'oidc_token': oidcToken,
-  };
+        if (artifactId case final value?) 'artifact_id': value,
+        if (artifactUrl case final value?) 'artifact_url': value,
+        if (environment case final value?) 'environment': value,
+        'pages_build_version': pagesBuildVersion,
+        'oidc_token': oidcToken,
+      };
 }
 
 class ReposCheckPrivateVulnerabilityReportingResponse implements SdkJsonModel {
   /// Whether or not private vulnerability reporting is enabled for the repository.
   final bool enabled;
 
-  const ReposCheckPrivateVulnerabilityReportingResponse({required this.enabled});
+  const ReposCheckPrivateVulnerabilityReportingResponse(
+      {required this.enabled});
 
-  ReposCheckPrivateVulnerabilityReportingResponse Function({bool enabled}) get copyWith => _copyWith;
+  ReposCheckPrivateVulnerabilityReportingResponse Function({bool enabled})
+      get copyWith => _copyWith;
 
   ReposCheckPrivateVulnerabilityReportingResponse _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => ReposCheckPrivateVulnerabilityReportingResponse(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      ReposCheckPrivateVulnerabilityReportingResponse(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory ReposCheckPrivateVulnerabilityReportingResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCheckPrivateVulnerabilityReportingResponse(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory ReposCheckPrivateVulnerabilityReportingResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCheckPrivateVulnerabilityReportingResponse(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
-class ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody implements SdkJsonModel {
+class ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody
+    implements SdkJsonModel {
   /// A list of custom property names and associated values to apply to the repositories.
   final List<CustomPropertyValue> properties;
 
-  const ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody({required this.properties});
+  const ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody(
+      {required this.properties});
 
-  ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody Function(
-    {List<CustomPropertyValue> properties}
-  ) get copyWith => _copyWith;
+  ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody
+          Function({List<CustomPropertyValue> properties})
+      get copyWith => _copyWith;
 
-  ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody _copyWith(
-    {Object? properties = sdkOmittedValue}
-  ) => ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody(
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as List<CustomPropertyValue>,
-  );
+  ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody
+      _copyWith({Object? properties = sdkOmittedValue}) =>
+          ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody(
+            properties: identical(properties, sdkOmittedValue)
+                ? this.properties
+                : properties as List<CustomPropertyValue>,
+          );
 
-  factory ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody(
-    properties: sdkRequired<List<CustomPropertyValue>>(
-      (json['properties'] as List?)?.map((e) => CustomPropertyValue.fromJson(e as Map<String, dynamic>)).toList(),
-      'properties',
-    ),
-  ), json);
+  factory ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody(
+            properties: sdkRequired<List<CustomPropertyValue>>(
+              (json['properties'] as List?)
+                  ?.map((e) =>
+                      CustomPropertyValue.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'properties',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'properties': properties.map((item) => item.toJson()).toList(),
-  };
+        'properties': properties.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReposCreateReleaseRequestBody implements SdkJsonModel {
   /// The name of the tag.
   final String tagName;
+
   /// Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA.
   /// Unused if the Git tag already exists. Default: the repository's default branch.
   final String? targetCommitish;
+
   /// The name of the release.
   final String? name;
+
   /// Text describing the contents of the tag.
   final String? body;
+
   /// `true` to create a draft (unpublished) release, `false` to create a published one.
   final bool? draft;
+
   /// `true` to identify the release as a prerelease. `false` to identify the release as a full release.
   final bool? prerelease;
+
   /// If specified, a discussion of the specified category is created and linked to the release. The value must be a
   /// category that already exists in the repository. For more information, see "[Managing categories for discussions in
   /// your
   /// repository](https://docs.github.com/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository)."
   final String? discussionCategoryName;
+
   /// Whether to automatically generate the name and body for this release. If `name` is specified, the specified name
   /// will be used; otherwise, a name will be automatically generated. If `body` is specified, the body will be
   /// pre-pended to the automatically generated notes.
   final bool? generateReleaseNotes;
+
   /// Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases
   /// cannot be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest
   /// release should be determined based on the release creation date and higher semantic version.
@@ -335,88 +421,115 @@ class ReposCreateReleaseRequestBody implements SdkJsonModel {
     Object? discussionCategoryName = sdkOmittedValue,
     Object? generateReleaseNotes = sdkOmittedValue,
     Object? makeLatest = sdkOmittedValue,
-  }) => ReposCreateReleaseRequestBody(
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool?,
-    discussionCategoryName: identical(
-      discussionCategoryName,
-      sdkOmittedValue,
-    ) ? this.discussionCategoryName : discussionCategoryName as String?,
-    generateReleaseNotes: identical(
-      generateReleaseNotes,
-      sdkOmittedValue,
-    ) ? this.generateReleaseNotes : generateReleaseNotes as bool?,
-    makeLatest: identical(
-      makeLatest,
-      sdkOmittedValue,
-    ) ? this.makeLatest : makeLatest as ReposCreateReleaseRequestBodyMakeLatest?,
-  );
+  }) =>
+      ReposCreateReleaseRequestBody(
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool?,
+        discussionCategoryName: identical(
+          discussionCategoryName,
+          sdkOmittedValue,
+        )
+            ? this.discussionCategoryName
+            : discussionCategoryName as String?,
+        generateReleaseNotes: identical(
+          generateReleaseNotes,
+          sdkOmittedValue,
+        )
+            ? this.generateReleaseNotes
+            : generateReleaseNotes as bool?,
+        makeLatest: identical(
+          makeLatest,
+          sdkOmittedValue,
+        )
+            ? this.makeLatest
+            : makeLatest as ReposCreateReleaseRequestBodyMakeLatest?,
+      );
 
   factory ReposCreateReleaseRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposCreateReleaseRequestBody(
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    targetCommitish: json['target_commitish'] as String?,
-    name: json['name'] as String?,
-    body: json['body'] as String?,
-    draft: json['draft'] as bool?,
-    prerelease: json['prerelease'] as bool?,
-    discussionCategoryName: json['discussion_category_name'] as String?,
-    generateReleaseNotes: json['generate_release_notes'] as bool?,
-    makeLatest: json['make_latest'] != null
-      ? ReposCreateReleaseRequestBodyMakeLatest.fromJson(json['make_latest'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          ReposCreateReleaseRequestBody(
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            targetCommitish: json['target_commitish'] as String?,
+            name: json['name'] as String?,
+            body: json['body'] as String?,
+            draft: json['draft'] as bool?,
+            prerelease: json['prerelease'] as bool?,
+            discussionCategoryName: json['discussion_category_name'] as String?,
+            generateReleaseNotes: json['generate_release_notes'] as bool?,
+            makeLatest: json['make_latest'] != null
+                ? ReposCreateReleaseRequestBodyMakeLatest.fromJson(
+                    json['make_latest'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tag_name': tagName,
-    if (targetCommitish case final value?) 'target_commitish': value,
-    if (name case final value?) 'name': value,
-    if (body case final value?) 'body': value,
-    if (draft case final value?) 'draft': value,
-    if (prerelease case final value?) 'prerelease': value,
-    if (discussionCategoryName case final value?) 'discussion_category_name': value,
-    if (generateReleaseNotes case final value?) 'generate_release_notes': value,
-    if (makeLatest case final value?) 'make_latest': value.toJson(),
-  };
+        'tag_name': tagName,
+        if (targetCommitish case final value?) 'target_commitish': value,
+        if (name case final value?) 'name': value,
+        if (body case final value?) 'body': value,
+        if (draft case final value?) 'draft': value,
+        if (prerelease case final value?) 'prerelease': value,
+        if (discussionCategoryName case final value?)
+          'discussion_category_name': value,
+        if (generateReleaseNotes case final value?)
+          'generate_release_notes': value,
+        if (makeLatest case final value?) 'make_latest': value.toJson(),
+      };
 }
 
 class ReposUpdateReleaseAssetRequestBody implements SdkJsonModel {
   /// The file name of the asset.
   final String? name;
+
   /// An alternate short description of the asset. Used in place of the filename.
   final String? label;
   final String? state;
 
   const ReposUpdateReleaseAssetRequestBody({this.name, this.label, this.state});
 
-  ReposUpdateReleaseAssetRequestBody Function({String? name, String? label, String? state}) get copyWith => _copyWith;
+  ReposUpdateReleaseAssetRequestBody Function(
+      {String? name, String? label, String? state}) get copyWith => _copyWith;
 
   ReposUpdateReleaseAssetRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => ReposUpdateReleaseAssetRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-  );
+  }) =>
+      ReposUpdateReleaseAssetRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+      );
 
-  factory ReposUpdateReleaseAssetRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateReleaseAssetRequestBody(
-    name: json['name'] as String?,
-    label: json['label'] as String?,
-    state: json['state'] as String?,
-  ), json);
+  factory ReposUpdateReleaseAssetRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateReleaseAssetRequestBody(
+            name: json['name'] as String?,
+            label: json['label'] as String?,
+            state: json['state'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (label case final value?) 'label': value,
-    if (state case final value?) 'state': value,
-  };
+        if (name case final value?) 'name': value,
+        if (label case final value?) 'label': value,
+        if (state case final value?) 'state': value,
+      };
 }

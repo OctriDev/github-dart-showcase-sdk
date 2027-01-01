@@ -7,6 +7,7 @@ part of 'activity.dart';
 class RepositorySubscription implements SdkJsonModel {
   /// Determines if notifications should be received from this repository.
   final bool subscribed;
+
   /// Determines if all notifications should be blocked from this repository.
   final bool ignored;
   final String? reason;
@@ -39,31 +40,48 @@ class RepositorySubscription implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? repositoryUrl = sdkOmittedValue,
-  }) => RepositorySubscription(
-    subscribed: identical(subscribed, sdkOmittedValue) ? this.subscribed : subscribed as bool,
-    ignored: identical(ignored, sdkOmittedValue) ? this.ignored : ignored as bool,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-  );
+  }) =>
+      RepositorySubscription(
+        subscribed: identical(subscribed, sdkOmittedValue)
+            ? this.subscribed
+            : subscribed as bool,
+        ignored: identical(ignored, sdkOmittedValue)
+            ? this.ignored
+            : ignored as bool,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+      );
 
-  factory RepositorySubscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositorySubscription(
-    subscribed: sdkRequired<bool>(json['subscribed'] as bool?, 'subscribed'),
-    ignored: sdkRequired<bool>(json['ignored'] as bool?, 'ignored'),
-    reason: json['reason'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-  ), json);
+  factory RepositorySubscription.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositorySubscription(
+            subscribed:
+                sdkRequired<bool>(json['subscribed'] as bool?, 'subscribed'),
+            ignored: sdkRequired<bool>(json['ignored'] as bool?, 'ignored'),
+            reason: json['reason'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subscribed': subscribed,
-    'ignored': ignored,
-    'reason': reason,
-    'created_at': createdAt,
-    'url': url,
-    'repository_url': repositoryUrl,
-  };
+        'subscribed': subscribed,
+        'ignored': ignored,
+        'reason': reason,
+        'created_at': createdAt,
+        'url': url,
+        'repository_url': repositoryUrl,
+      };
 }

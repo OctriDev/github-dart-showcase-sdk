@@ -3,25 +3,37 @@
 
 part of 'webhook_pull_request_unassigned_pull_request_head_repo_pushed_at.dart';
 
-sealed class WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt();
-  factory WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt");
+  factory WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtInt
-  extends WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt {
   final int value;
   const WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtString
-  extends WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt {
   final String value;
-  const WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestUnassignedPullRequestHeadRepoPushedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

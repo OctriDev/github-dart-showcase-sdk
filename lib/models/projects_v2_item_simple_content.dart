@@ -9,29 +9,39 @@ sealed class ProjectsV2ItemSimpleContent extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ProjectsV2ItemSimpleContent>(json, [
         () => ProjectsV2ItemSimpleContentIssue(Issue.fromJson(json)),
-        () => ProjectsV2ItemSimpleContentPullRequest(PullRequestSimple.fromJson(json)),
-        () => ProjectsV2ItemSimpleContentDraftIssue(ProjectsV2DraftIssue.fromJson(json)),
+        () => ProjectsV2ItemSimpleContentPullRequest(
+            PullRequestSimple.fromJson(json)),
+        () => ProjectsV2ItemSimpleContentDraftIssue(
+            ProjectsV2DraftIssue.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for ProjectsV2ItemSimpleContent");
   }
 }
 
-final class ProjectsV2ItemSimpleContentIssue extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentIssue
+    extends ProjectsV2ItemSimpleContent {
   final Issue value;
   const ProjectsV2ItemSimpleContentIssue(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsV2ItemSimpleContentPullRequest extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentPullRequest
+    extends ProjectsV2ItemSimpleContent {
   final PullRequestSimple value;
   const ProjectsV2ItemSimpleContentPullRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ProjectsV2ItemSimpleContentDraftIssue extends ProjectsV2ItemSimpleContent {
+final class ProjectsV2ItemSimpleContentDraftIssue
+    extends ProjectsV2ItemSimpleContent {
   final ProjectsV2DraftIssue value;
   const ProjectsV2ItemSimpleContentDraftIssue(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

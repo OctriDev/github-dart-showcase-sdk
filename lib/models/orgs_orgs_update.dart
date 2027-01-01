@@ -7,24 +7,34 @@ sealed class OrgsUpdateUnprocessableEntityError extends SdkUnion {
   const OrgsUpdateUnprocessableEntityError();
   factory OrgsUpdateUnprocessableEntityError.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<OrgsUpdateUnprocessableEntityError>(json, [
-        () => OrgsUpdateUnprocessableEntityErrorValidation(ValidationError.fromJson(json)),
-        () => OrgsUpdateUnprocessableEntityErrorValidationSimple(ValidationErrorSimple.fromJson(json)),
+      final closest =
+          sdkClosestMember<OrgsUpdateUnprocessableEntityError>(json, [
+        () => OrgsUpdateUnprocessableEntityErrorValidation(
+            ValidationError.fromJson(json)),
+        () => OrgsUpdateUnprocessableEntityErrorValidationSimple(
+            ValidationErrorSimple.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for OrgsUpdateUnprocessableEntityError");
+    throw FormatException(
+        "No variant matched for OrgsUpdateUnprocessableEntityError");
   }
 }
 
-final class OrgsUpdateUnprocessableEntityErrorValidation extends OrgsUpdateUnprocessableEntityError {
+final class OrgsUpdateUnprocessableEntityErrorValidation
+    extends OrgsUpdateUnprocessableEntityError {
   final ValidationError value;
   const OrgsUpdateUnprocessableEntityErrorValidation(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class OrgsUpdateUnprocessableEntityErrorValidationSimple extends OrgsUpdateUnprocessableEntityError {
+final class OrgsUpdateUnprocessableEntityErrorValidationSimple
+    extends OrgsUpdateUnprocessableEntityError {
   final ValidationErrorSimple value;
   const OrgsUpdateUnprocessableEntityErrorValidationSimple(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

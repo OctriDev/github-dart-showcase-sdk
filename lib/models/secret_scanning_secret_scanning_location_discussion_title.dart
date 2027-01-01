@@ -9,26 +9,35 @@ class SecretScanningLocationDiscussionTitle implements SdkJsonModel {
   /// The URL to the discussion where the secret was detected.
   final String discussionTitleUrl;
 
-  const SecretScanningLocationDiscussionTitle({required this.discussionTitleUrl});
+  const SecretScanningLocationDiscussionTitle(
+      {required this.discussionTitleUrl});
 
-  SecretScanningLocationDiscussionTitle Function({String discussionTitleUrl}) get copyWith => _copyWith;
+  SecretScanningLocationDiscussionTitle Function({String discussionTitleUrl})
+      get copyWith => _copyWith;
 
-  SecretScanningLocationDiscussionTitle _copyWith({
-    Object? discussionTitleUrl = sdkOmittedValue
-  }) => SecretScanningLocationDiscussionTitle(
-    discussionTitleUrl: identical(
-      discussionTitleUrl,
-      sdkOmittedValue,
-    ) ? this.discussionTitleUrl : discussionTitleUrl as String,
-  );
+  SecretScanningLocationDiscussionTitle _copyWith(
+          {Object? discussionTitleUrl = sdkOmittedValue}) =>
+      SecretScanningLocationDiscussionTitle(
+        discussionTitleUrl: identical(
+          discussionTitleUrl,
+          sdkOmittedValue,
+        )
+            ? this.discussionTitleUrl
+            : discussionTitleUrl as String,
+      );
 
-  factory SecretScanningLocationDiscussionTitle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningLocationDiscussionTitle(
-    discussionTitleUrl: sdkRequired<String>(json['discussion_title_url'] as String?, 'discussion_title_url'),
-  ), json);
+  factory SecretScanningLocationDiscussionTitle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningLocationDiscussionTitle(
+            discussionTitleUrl: sdkRequired<String>(
+                json['discussion_title_url'] as String?,
+                'discussion_title_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'discussion_title_url': discussionTitleUrl,
-  };
+        'discussion_title_url': discussionTitleUrl,
+      };
 }

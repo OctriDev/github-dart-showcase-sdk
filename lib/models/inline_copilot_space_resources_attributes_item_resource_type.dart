@@ -6,31 +6,41 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of resource.
 final class CopilotSpaceResourcesAttributesItemResourceType {
-
   final String value;
 
   const CopilotSpaceResourcesAttributesItemResourceType._(this.value);
 
-  factory CopilotSpaceResourcesAttributesItemResourceType.fromJson(String value) =>
-    CopilotSpaceResourcesAttributesItemResourceType._(value);
+  factory CopilotSpaceResourcesAttributesItemResourceType.fromJson(
+          String value) =>
+      CopilotSpaceResourcesAttributesItemResourceType._(value);
 
-  static const repository = CopilotSpaceResourcesAttributesItemResourceType._('repository');
-  static const githubFile = CopilotSpaceResourcesAttributesItemResourceType._('github_file');
-  static const freeText = CopilotSpaceResourcesAttributesItemResourceType._('free_text');
-  static const githubIssue = CopilotSpaceResourcesAttributesItemResourceType._('github_issue');
-  static const githubPullRequest = CopilotSpaceResourcesAttributesItemResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpaceResourcesAttributesItemResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpaceResourcesAttributesItemResourceType._('uploaded_text_file');
+  static const repository =
+      CopilotSpaceResourcesAttributesItemResourceType._('repository');
+  static const githubFile =
+      CopilotSpaceResourcesAttributesItemResourceType._('github_file');
+  static const freeText =
+      CopilotSpaceResourcesAttributesItemResourceType._('free_text');
+  static const githubIssue =
+      CopilotSpaceResourcesAttributesItemResourceType._('github_issue');
+  static const githubPullRequest =
+      CopilotSpaceResourcesAttributesItemResourceType._('github_pull_request');
+  static const mediaContent =
+      CopilotSpaceResourcesAttributesItemResourceType._('media_content');
+  static const uploadedTextFile =
+      CopilotSpaceResourcesAttributesItemResourceType._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpaceResourcesAttributesItemResourceType && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpaceResourcesAttributesItemResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The collaborator actor type.
@@ -39,14 +49,18 @@ enum CopilotSpaceCollaboratorUserActorType {
 
   static CopilotSpaceCollaboratorUserActorType fromJson(String value) {
     switch (value) {
-      case 'User': return CopilotSpaceCollaboratorUserActorType.user;
-      default: throw ArgumentError('Unknown CopilotSpaceCollaboratorUserActorType: $value');
+      case 'User':
+        return CopilotSpaceCollaboratorUserActorType.user;
+      default:
+        throw ArgumentError(
+            'Unknown CopilotSpaceCollaboratorUserActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CopilotSpaceCollaboratorUserActorType.user: return 'User';
+      case CopilotSpaceCollaboratorUserActorType.user:
+        return 'User';
     }
   }
 
@@ -56,12 +70,12 @@ enum CopilotSpaceCollaboratorUserActorType {
 
 /// The role granted to the collaborator
 final class CopilotSpaceCollaboratorUserRole {
-
   final String value;
 
   const CopilotSpaceCollaboratorUserRole._(this.value);
 
-  factory CopilotSpaceCollaboratorUserRole.fromJson(String value) => CopilotSpaceCollaboratorUserRole._(value);
+  factory CopilotSpaceCollaboratorUserRole.fromJson(String value) =>
+      CopilotSpaceCollaboratorUserRole._(value);
 
   static const reader = CopilotSpaceCollaboratorUserRole._('reader');
   static const writer = CopilotSpaceCollaboratorUserRole._('writer');
@@ -69,12 +83,15 @@ final class CopilotSpaceCollaboratorUserRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CopilotSpaceCollaboratorUserRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CopilotSpaceCollaboratorUserRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The collaborator actor type.
@@ -83,14 +100,18 @@ enum CopilotSpaceCollaboratorTeamActorType {
 
   static CopilotSpaceCollaboratorTeamActorType fromJson(String value) {
     switch (value) {
-      case 'Team': return CopilotSpaceCollaboratorTeamActorType.team;
-      default: throw ArgumentError('Unknown CopilotSpaceCollaboratorTeamActorType: $value');
+      case 'Team':
+        return CopilotSpaceCollaboratorTeamActorType.team;
+      default:
+        throw ArgumentError(
+            'Unknown CopilotSpaceCollaboratorTeamActorType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CopilotSpaceCollaboratorTeamActorType.team: return 'Team';
+      case CopilotSpaceCollaboratorTeamActorType.team:
+        return 'Team';
     }
   }
 
@@ -100,12 +121,12 @@ enum CopilotSpaceCollaboratorTeamActorType {
 
 /// The role granted to the collaborator
 final class CopilotSpaceCollaboratorTeamRole {
-
   final String value;
 
   const CopilotSpaceCollaboratorTeamRole._(this.value);
 
-  factory CopilotSpaceCollaboratorTeamRole.fromJson(String value) => CopilotSpaceCollaboratorTeamRole._(value);
+  factory CopilotSpaceCollaboratorTeamRole.fromJson(String value) =>
+      CopilotSpaceCollaboratorTeamRole._(value);
 
   static const reader = CopilotSpaceCollaboratorTeamRole._('reader');
   static const writer = CopilotSpaceCollaboratorTeamRole._('writer');
@@ -113,140 +134,164 @@ final class CopilotSpaceCollaboratorTeamRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CopilotSpaceCollaboratorTeamRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CopilotSpaceCollaboratorTeamRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CopilotSpaceCollaboratorTeamType {
-
   final String value;
 
   const CopilotSpaceCollaboratorTeamType._(this.value);
 
-  factory CopilotSpaceCollaboratorTeamType.fromJson(String value) => CopilotSpaceCollaboratorTeamType._(value);
+  factory CopilotSpaceCollaboratorTeamType.fromJson(String value) =>
+      CopilotSpaceCollaboratorTeamType._(value);
 
   static const team = CopilotSpaceCollaboratorTeamType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CopilotSpaceCollaboratorTeamType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CopilotSpaceCollaboratorTeamType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the resource.
 final class CopilotSpaceResourceResourceType {
-
   final String value;
 
   const CopilotSpaceResourceResourceType._(this.value);
 
-  factory CopilotSpaceResourceResourceType.fromJson(String value) => CopilotSpaceResourceResourceType._(value);
+  factory CopilotSpaceResourceResourceType.fromJson(String value) =>
+      CopilotSpaceResourceResourceType._(value);
 
   static const repository = CopilotSpaceResourceResourceType._('repository');
   static const githubFile = CopilotSpaceResourceResourceType._('github_file');
   static const freeText = CopilotSpaceResourceResourceType._('free_text');
   static const githubIssue = CopilotSpaceResourceResourceType._('github_issue');
-  static const githubPullRequest = CopilotSpaceResourceResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpaceResourceResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpaceResourceResourceType._('uploaded_text_file');
+  static const githubPullRequest =
+      CopilotSpaceResourceResourceType._('github_pull_request');
+  static const mediaContent =
+      CopilotSpaceResourceResourceType._('media_content');
+  static const uploadedTextFile =
+      CopilotSpaceResourceResourceType._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CopilotSpaceResourceResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CopilotSpaceResourceResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of scope for the budget
 final class CreateBudgetBudgetBudgetScope {
-
   final String value;
 
   const CreateBudgetBudgetBudgetScope._(this.value);
 
-  factory CreateBudgetBudgetBudgetScope.fromJson(String value) => CreateBudgetBudgetBudgetScope._(value);
+  factory CreateBudgetBudgetBudgetScope.fromJson(String value) =>
+      CreateBudgetBudgetBudgetScope._(value);
 
   static const enterprise = CreateBudgetBudgetBudgetScope._('enterprise');
   static const organization = CreateBudgetBudgetBudgetScope._('organization');
   static const repository = CreateBudgetBudgetBudgetScope._('repository');
   static const costCenter = CreateBudgetBudgetBudgetScope._('cost_center');
-  static const multiUserCustomer = CreateBudgetBudgetBudgetScope._('multi_user_customer');
-  static const multiUserCostCenter = CreateBudgetBudgetBudgetScope._('multi_user_cost_center');
+  static const multiUserCustomer =
+      CreateBudgetBudgetBudgetScope._('multi_user_customer');
+  static const multiUserCostCenter =
+      CreateBudgetBudgetBudgetScope._('multi_user_cost_center');
   static const user = CreateBudgetBudgetBudgetScope._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateBudgetBudgetBudgetScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateBudgetBudgetBudgetScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of pricing for the budget
 final class CreateBudgetBudgetBudgetType {
-
   final String value;
 
   const CreateBudgetBudgetBudgetType._(this.value);
 
-  factory CreateBudgetBudgetBudgetType.fromJson(String value) => CreateBudgetBudgetBudgetType._(value);
+  factory CreateBudgetBudgetBudgetType.fromJson(String value) =>
+      CreateBudgetBudgetBudgetType._(value);
 
-  static const productpricing = CreateBudgetBudgetBudgetType._('ProductPricing');
+  static const productpricing =
+      CreateBudgetBudgetBudgetType._('ProductPricing');
   static const skupricing = CreateBudgetBudgetBudgetType._('SkuPricing');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateBudgetBudgetBudgetType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateBudgetBudgetBudgetType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The source type of the property
 final class CustomPropertySourceType {
-
   final String value;
 
   const CustomPropertySourceType._(this.value);
 
-  factory CustomPropertySourceType.fromJson(String value) => CustomPropertySourceType._(value);
+  factory CustomPropertySourceType.fromJson(String value) =>
+      CustomPropertySourceType._(value);
 
   static const organization = CustomPropertySourceType._('organization');
   static const enterprise = CustomPropertySourceType._('enterprise');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CustomPropertySourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CustomPropertySourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the value for the property
 final class CustomPropertyValueType {
-
   final String value;
 
   const CustomPropertyValueType._(this.value);
 
-  factory CustomPropertyValueType.fromJson(String value) => CustomPropertyValueType._(value);
+  factory CustomPropertyValueType.fromJson(String value) =>
+      CustomPropertyValueType._(value);
 
   static const string = CustomPropertyValueType._('string');
   static const singleSelect = CustomPropertyValueType._('single_select');
@@ -256,32 +301,39 @@ final class CustomPropertyValueType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CustomPropertyValueType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CustomPropertyValueType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Who can edit the values of the property
 final class CustomPropertyValuesEditableBy {
-
   final String value;
 
   const CustomPropertyValuesEditableBy._(this.value);
 
-  factory CustomPropertyValuesEditableBy.fromJson(String value) => CustomPropertyValuesEditableBy._(value);
+  factory CustomPropertyValuesEditableBy.fromJson(String value) =>
+      CustomPropertyValuesEditableBy._(value);
 
   static const orgActors = CustomPropertyValuesEditableBy._('org_actors');
-  static const orgAndRepoActors = CustomPropertyValuesEditableBy._('org_and_repo_actors');
+  static const orgAndRepoActors =
+      CustomPropertyValuesEditableBy._('org_and_repo_actors');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CustomPropertyValuesEditableBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CustomPropertyValuesEditableBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

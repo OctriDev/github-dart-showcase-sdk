@@ -8,233 +8,352 @@ part of 'inline.dart';
 /// `oidc_aws`, `oidc_jfrog`, `oidc_cloudsmith`, or `oidc_gcp` for OIDC authentication. Use `anonymous` for registries
 /// that do not require authentication; `username`, `encrypted_value`, and `key_id` must be omitted.
 final class PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType {
-
   final String value;
 
-  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(this.value);
+  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+      this.value);
 
-  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType.fromJson(String value) =>
-    PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(value);
+  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType.fromJson(
+          String value) =>
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(value);
 
-  static const token = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('token');
-  static const usernamePassword = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('username_password');
-  static const oidcAzure = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('oidc_azure');
-  static const oidcAws = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('oidc_aws');
-  static const oidcJfrog = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('oidc_jfrog');
-  static const oidcCloudsmith = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('oidc_cloudsmith');
-  static const oidcGcp = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('oidc_gcp');
-  static const anonymous = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('anonymous');
+  static const token =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._('token');
+  static const usernamePassword =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'username_password');
+  static const oidcAzure =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_azure');
+  static const oidcAws =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_aws');
+  static const oidcJfrog =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_jfrog');
+  static const oidcCloudsmith =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_cloudsmith');
+  static const oidcGcp =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_gcp');
+  static const anonymous =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType._(
+          'anonymous');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType && other.value == value;
+      other is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyAuthType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The registry type.
 final class PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType {
-
   final String value;
 
-  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(this.value);
+  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+      this.value);
 
-  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType.fromJson(String value) =>
-    PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(value);
+  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType.fromJson(
+          String value) =>
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(value);
 
-  static const mavenRepository = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('maven_repository');
-  static const nugetFeed = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('nuget_feed');
-  static const goproxyServer = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('goproxy_server');
-  static const npmRegistry = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('npm_registry');
-  static const rubygemsServer = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('rubygems_server');
-  static const cargoRegistry = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('cargo_registry');
+  static const mavenRepository =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'maven_repository');
+  static const nugetFeed =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'nuget_feed');
+  static const goproxyServer =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'goproxy_server');
+  static const npmRegistry =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'npm_registry');
+  static const rubygemsServer =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'rubygems_server');
+  static const cargoRegistry =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'cargo_registry');
   static const composerRepository =
-    PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('composer_repository');
-  static const dockerRegistry = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('docker_registry');
-  static const gitSource = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('git_source');
-  static const helmRegistry = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('helm_registry');
-  static const hexOrganization = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('hex_organization');
-  static const hexRepository = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('hex_repository');
-  static const pubRepository = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('pub_repository');
-  static const pythonIndex = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('python_index');
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'composer_repository');
+  static const dockerRegistry =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'docker_registry');
+  static const gitSource =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'git_source');
+  static const helmRegistry =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'helm_registry');
+  static const hexOrganization =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'hex_organization');
+  static const hexRepository =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'hex_repository');
+  static const pubRepository =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'pub_repository');
+  static const pythonIndex =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'python_index');
   static const terraformRegistry =
-    PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._('terraform_registry');
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType._(
+          'terraform_registry');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType && other.value == value;
+      other
+          is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Which type of organization repositories have access to the private registry. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the private registry.
 final class PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility {
-
   final String value;
 
-  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(this.value);
+  const PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(
+      this.value);
 
-  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility.fromJson(String value) =>
-    PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(value);
+  factory PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility.fromJson(
+          String value) =>
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(value);
 
-  static const all = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._('all');
-  static const private = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._('private');
-  static const selected = PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._('selected');
+  static const all =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._('all');
+  static const private =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(
+          'private');
+  static const selected =
+      PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility._(
+          'selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility && other.value == value;
+      other is PrivateRegistriesCreateOrgPrivateRegistryRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The authentication type for the private registry. This field cannot be changed after creation. If provided, it must
 /// match the existing `auth_type` of the configuration. To change the authentication type, delete and recreate the
 /// configuration.
 final class PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType {
-
   final String value;
 
-  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(this.value);
+  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+      this.value);
 
-  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType.fromJson(String value) =>
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(value);
+  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType.fromJson(
+          String value) =>
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(value);
 
-  static const token = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('token');
-  static const usernamePassword = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('username_password');
-  static const oidcAzure = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('oidc_azure');
-  static const oidcAws = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('oidc_aws');
-  static const oidcJfrog = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('oidc_jfrog');
-  static const oidcCloudsmith = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('oidc_cloudsmith');
-  static const oidcGcp = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('oidc_gcp');
-  static const anonymous = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('anonymous');
+  static const token =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._('token');
+  static const usernamePassword =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'username_password');
+  static const oidcAzure =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_azure');
+  static const oidcAws =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_aws');
+  static const oidcJfrog =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_jfrog');
+  static const oidcCloudsmith =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_cloudsmith');
+  static const oidcGcp =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'oidc_gcp');
+  static const anonymous =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType._(
+          'anonymous');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType && other.value == value;
+      other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyAuthType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The registry type.
 final class PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType {
-
   final String value;
 
-  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(this.value);
+  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+      this.value);
 
-  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType.fromJson(String value) =>
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(value);
+  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType.fromJson(
+          String value) =>
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(value);
 
-  static const mavenRepository = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('maven_repository');
-  static const nugetFeed = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('nuget_feed');
-  static const goproxyServer = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('goproxy_server');
-  static const npmRegistry = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('npm_registry');
-  static const rubygemsServer = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('rubygems_server');
-  static const cargoRegistry = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('cargo_registry');
+  static const mavenRepository =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'maven_repository');
+  static const nugetFeed =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'nuget_feed');
+  static const goproxyServer =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'goproxy_server');
+  static const npmRegistry =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'npm_registry');
+  static const rubygemsServer =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'rubygems_server');
+  static const cargoRegistry =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'cargo_registry');
   static const composerRepository =
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('composer_repository');
-  static const dockerRegistry = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('docker_registry');
-  static const gitSource = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('git_source');
-  static const helmRegistry = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('helm_registry');
-  static const hexOrganization = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('hex_organization');
-  static const hexRepository = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('hex_repository');
-  static const pubRepository = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('pub_repository');
-  static const pythonIndex = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('python_index');
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'composer_repository');
+  static const dockerRegistry =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'docker_registry');
+  static const gitSource =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'git_source');
+  static const helmRegistry =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'helm_registry');
+  static const hexOrganization =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'hex_organization');
+  static const hexRepository =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'hex_repository');
+  static const pubRepository =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'pub_repository');
+  static const pythonIndex =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'python_index');
   static const terraformRegistry =
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._('terraform_registry');
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType._(
+          'terraform_registry');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType && other.value == value;
+      other
+          is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyRegistryType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Which type of organization repositories have access to the private registry. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the private registry.
 final class PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility {
-
   final String value;
 
-  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(this.value);
+  const PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+      this.value);
 
-  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility.fromJson(String value) =>
-    PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(value);
+  factory PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility.fromJson(
+          String value) =>
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(value);
 
-  static const all = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('all');
-  static const private = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('private');
-  static const selected = PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('selected');
+  static const all =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._('all');
+  static const private =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+          'private');
+  static const selected =
+      PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility._(
+          'selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility && other.value == value;
+      other is PrivateRegistriesUpdateOrgPrivateRegistryRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of item to add to the project. Must be either Issue or PullRequest.
 final class ProjectsAddItemForOrgRequestBodyType {
-
   final String value;
 
   const ProjectsAddItemForOrgRequestBodyType._(this.value);
 
-  factory ProjectsAddItemForOrgRequestBodyType.fromJson(String value) => ProjectsAddItemForOrgRequestBodyType._(value);
+  factory ProjectsAddItemForOrgRequestBodyType.fromJson(String value) =>
+      ProjectsAddItemForOrgRequestBodyType._(value);
 
   static const issue = ProjectsAddItemForOrgRequestBodyType._('Issue');
-  static const pullrequest = ProjectsAddItemForOrgRequestBodyType._('PullRequest');
+  static const pullrequest =
+      ProjectsAddItemForOrgRequestBodyType._('PullRequest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsAddItemForOrgRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsAddItemForOrgRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The layout of the view.
 final class ProjectsCreateViewForOrgRequestBodyLayout {
-
   final String value;
 
   const ProjectsCreateViewForOrgRequestBodyLayout._(this.value);
 
   factory ProjectsCreateViewForOrgRequestBodyLayout.fromJson(String value) =>
-    ProjectsCreateViewForOrgRequestBodyLayout._(value);
+      ProjectsCreateViewForOrgRequestBodyLayout._(value);
 
   static const table = ProjectsCreateViewForOrgRequestBodyLayout._('table');
   static const board = ProjectsCreateViewForOrgRequestBodyLayout._('board');
@@ -242,13 +361,16 @@ final class ProjectsCreateViewForOrgRequestBodyLayout {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsCreateViewForOrgRequestBodyLayout && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsCreateViewForOrgRequestBodyLayout &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -256,27 +378,32 @@ final class ProjectsCreateViewForOrgRequestBodyLayout {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class ReposCreateInOrgRequestBodyMergeCommitMessage {
-
   final String value;
 
   const ReposCreateInOrgRequestBodyMergeCommitMessage._(this.value);
 
-  factory ReposCreateInOrgRequestBodyMergeCommitMessage.fromJson(String value) =>
-    ReposCreateInOrgRequestBodyMergeCommitMessage._(value);
+  factory ReposCreateInOrgRequestBodyMergeCommitMessage.fromJson(
+          String value) =>
+      ReposCreateInOrgRequestBodyMergeCommitMessage._(value);
 
-  static const prBody = ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_BODY');
-  static const prTitle = ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_TITLE');
+  static const prBody =
+      ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_BODY');
+  static const prTitle =
+      ReposCreateInOrgRequestBodyMergeCommitMessage._('PR_TITLE');
   static const blank = ReposCreateInOrgRequestBodyMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposCreateInOrgRequestBodyMergeCommitMessage && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodyMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `merge_commit_message`.
@@ -285,24 +412,28 @@ final class ReposCreateInOrgRequestBodyMergeCommitMessage {
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class ReposCreateInOrgRequestBodyMergeCommitTitle {
-
   final String value;
 
   const ReposCreateInOrgRequestBodyMergeCommitTitle._(this.value);
 
   factory ReposCreateInOrgRequestBodyMergeCommitTitle.fromJson(String value) =>
-    ReposCreateInOrgRequestBodyMergeCommitTitle._(value);
+      ReposCreateInOrgRequestBodyMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateInOrgRequestBodyMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = ReposCreateInOrgRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      ReposCreateInOrgRequestBodyMergeCommitTitle._('PR_TITLE');
+  static const mergeMessage =
+      ReposCreateInOrgRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ReposCreateInOrgRequestBodyMergeCommitTitle && other.value == value;
+  bool operator ==(Object other) =>
+      other is ReposCreateInOrgRequestBodyMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

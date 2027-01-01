@@ -6,24 +6,33 @@ part of 'repos_repository_rule.dart';
 class RepositoryRulePullRequestParameters implements SdkJsonModel {
   /// Array of allowed merge methods. Allowed values include `merge`, `squash`, and `rebase`. At least one option must
   /// be enabled.
-  final List<RepositoryRulePullRequestParametersAllowedMergeMethodsItem>? allowedMergeMethods;
+  final List<RepositoryRulePullRequestParametersAllowedMergeMethodsItem>?
+      allowedMergeMethods;
+
   /// New, reviewable commits pushed will dismiss previous pull request review approvals.
   final bool dismissStaleReviewsOnPush;
+
   /// Specify people, teams, or apps allowed to dismiss pull request reviews.
   final RepositoryRuleParamsDismissalRestriction? dismissalRestriction;
+
   /// Require an approving review in pull requests that modify files that have a designated code owner.
   final bool requireCodeOwnerReview;
+
   /// Whether the most recent reviewable push must be approved by someone other than the person who pushed it.
   final bool requireLastPushApproval;
+
   /// The number of approving reviews that are required before a pull request can be merged.
   final int requiredApprovingReviewCount;
+
   /// All conversations on code must be resolved before a pull request can be merged.
   final bool requiredReviewThreadResolution;
+
   /// &gt; [!NOTE]
   /// &gt; `required_reviewers` is in beta and subject to change.
   /// A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine
   /// the files that reviewer is required to review.
-  final List<RepositoryRuleParamsRequiredReviewerConfiguration>? requiredReviewers;
+  final List<RepositoryRuleParamsRequiredReviewerConfiguration>?
+      requiredReviewers;
 
   const RepositoryRulePullRequestParameters({
     this.allowedMergeMethods,
@@ -37,7 +46,8 @@ class RepositoryRulePullRequestParameters implements SdkJsonModel {
   });
 
   RepositoryRulePullRequestParameters Function({
-    List<RepositoryRulePullRequestParametersAllowedMergeMethodsItem>? allowedMergeMethods,
+    List<RepositoryRulePullRequestParametersAllowedMergeMethodsItem>?
+        allowedMergeMethods,
     bool dismissStaleReviewsOnPush,
     RepositoryRuleParamsDismissalRestriction? dismissalRestriction,
     bool requireCodeOwnerReview,
@@ -56,84 +66,114 @@ class RepositoryRulePullRequestParameters implements SdkJsonModel {
     Object? requiredApprovingReviewCount = sdkOmittedValue,
     Object? requiredReviewThreadResolution = sdkOmittedValue,
     Object? requiredReviewers = sdkOmittedValue,
-  }) => RepositoryRulePullRequestParameters(
-    allowedMergeMethods: identical(
-      allowedMergeMethods,
-      sdkOmittedValue,
-    )
-      ? this.allowedMergeMethods
-      : allowedMergeMethods as List<RepositoryRulePullRequestParametersAllowedMergeMethodsItem>?,
-    dismissStaleReviewsOnPush: identical(
-      dismissStaleReviewsOnPush,
-      sdkOmittedValue,
-    ) ? this.dismissStaleReviewsOnPush : dismissStaleReviewsOnPush as bool,
-    dismissalRestriction: identical(
-      dismissalRestriction,
-      sdkOmittedValue,
-    ) ? this.dismissalRestriction : dismissalRestriction as RepositoryRuleParamsDismissalRestriction?,
-    requireCodeOwnerReview: identical(
-      requireCodeOwnerReview,
-      sdkOmittedValue,
-    ) ? this.requireCodeOwnerReview : requireCodeOwnerReview as bool,
-    requireLastPushApproval: identical(
-      requireLastPushApproval,
-      sdkOmittedValue,
-    ) ? this.requireLastPushApproval : requireLastPushApproval as bool,
-    requiredApprovingReviewCount: identical(
-      requiredApprovingReviewCount,
-      sdkOmittedValue,
-    ) ? this.requiredApprovingReviewCount : requiredApprovingReviewCount as int,
-    requiredReviewThreadResolution: identical(
-      requiredReviewThreadResolution,
-      sdkOmittedValue,
-    ) ? this.requiredReviewThreadResolution : requiredReviewThreadResolution as bool,
-    requiredReviewers: identical(
-      requiredReviewers,
-      sdkOmittedValue,
-    ) ? this.requiredReviewers : requiredReviewers as List<RepositoryRuleParamsRequiredReviewerConfiguration>?,
-  );
+  }) =>
+      RepositoryRulePullRequestParameters(
+        allowedMergeMethods: identical(
+          allowedMergeMethods,
+          sdkOmittedValue,
+        )
+            ? this.allowedMergeMethods
+            : allowedMergeMethods as List<
+                RepositoryRulePullRequestParametersAllowedMergeMethodsItem>?,
+        dismissStaleReviewsOnPush: identical(
+          dismissStaleReviewsOnPush,
+          sdkOmittedValue,
+        )
+            ? this.dismissStaleReviewsOnPush
+            : dismissStaleReviewsOnPush as bool,
+        dismissalRestriction: identical(
+          dismissalRestriction,
+          sdkOmittedValue,
+        )
+            ? this.dismissalRestriction
+            : dismissalRestriction as RepositoryRuleParamsDismissalRestriction?,
+        requireCodeOwnerReview: identical(
+          requireCodeOwnerReview,
+          sdkOmittedValue,
+        )
+            ? this.requireCodeOwnerReview
+            : requireCodeOwnerReview as bool,
+        requireLastPushApproval: identical(
+          requireLastPushApproval,
+          sdkOmittedValue,
+        )
+            ? this.requireLastPushApproval
+            : requireLastPushApproval as bool,
+        requiredApprovingReviewCount: identical(
+          requiredApprovingReviewCount,
+          sdkOmittedValue,
+        )
+            ? this.requiredApprovingReviewCount
+            : requiredApprovingReviewCount as int,
+        requiredReviewThreadResolution: identical(
+          requiredReviewThreadResolution,
+          sdkOmittedValue,
+        )
+            ? this.requiredReviewThreadResolution
+            : requiredReviewThreadResolution as bool,
+        requiredReviewers: identical(
+          requiredReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requiredReviewers
+            : requiredReviewers
+                as List<RepositoryRuleParamsRequiredReviewerConfiguration>?,
+      );
 
-  factory RepositoryRulePullRequestParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulePullRequestParameters(
-    allowedMergeMethods: (json['allowed_merge_methods'] as List?)?.map(
-      (e) => RepositoryRulePullRequestParametersAllowedMergeMethodsItem.fromJson(e as String)
-    ).toList(),
-    dismissStaleReviewsOnPush: sdkRequired<bool>(
-      json['dismiss_stale_reviews_on_push'] as bool?,
-      'dismiss_stale_reviews_on_push',
-    ),
-    dismissalRestriction: json['dismissal_restriction'] != null ? RepositoryRuleParamsDismissalRestriction.fromJson(
-      json['dismissal_restriction'] as Map<String, dynamic>
-    ) : null,
-    requireCodeOwnerReview: sdkRequired<bool>(json['require_code_owner_review'] as bool?, 'require_code_owner_review'),
-    requireLastPushApproval: sdkRequired<bool>(
-      json['require_last_push_approval'] as bool?,
-      'require_last_push_approval',
-    ),
-    requiredApprovingReviewCount: sdkRequired<int>(
-      (json['required_approving_review_count'] as num?)?.toInt(),
-      'required_approving_review_count',
-    ),
-    requiredReviewThreadResolution: sdkRequired<bool>(
-      json['required_review_thread_resolution'] as bool?,
-      'required_review_thread_resolution',
-    ),
-    requiredReviewers: (json['required_reviewers'] as List?)?.map(
-      (e) => RepositoryRuleParamsRequiredReviewerConfiguration.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory RepositoryRulePullRequestParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulePullRequestParameters(
+            allowedMergeMethods: (json['allowed_merge_methods'] as List?)
+                ?.map((e) =>
+                    RepositoryRulePullRequestParametersAllowedMergeMethodsItem
+                        .fromJson(e as String))
+                .toList(),
+            dismissStaleReviewsOnPush: sdkRequired<bool>(
+              json['dismiss_stale_reviews_on_push'] as bool?,
+              'dismiss_stale_reviews_on_push',
+            ),
+            dismissalRestriction: json['dismissal_restriction'] != null
+                ? RepositoryRuleParamsDismissalRestriction.fromJson(
+                    json['dismissal_restriction'] as Map<String, dynamic>)
+                : null,
+            requireCodeOwnerReview: sdkRequired<bool>(
+                json['require_code_owner_review'] as bool?,
+                'require_code_owner_review'),
+            requireLastPushApproval: sdkRequired<bool>(
+              json['require_last_push_approval'] as bool?,
+              'require_last_push_approval',
+            ),
+            requiredApprovingReviewCount: sdkRequired<int>(
+              (json['required_approving_review_count'] as num?)?.toInt(),
+              'required_approving_review_count',
+            ),
+            requiredReviewThreadResolution: sdkRequired<bool>(
+              json['required_review_thread_resolution'] as bool?,
+              'required_review_thread_resolution',
+            ),
+            requiredReviewers: (json['required_reviewers'] as List?)
+                ?.map((e) =>
+                    RepositoryRuleParamsRequiredReviewerConfiguration.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowedMergeMethods case final value?) 'allowed_merge_methods': value.map((item) => item.toJson()).toList(),
-    'dismiss_stale_reviews_on_push': dismissStaleReviewsOnPush,
-    if (dismissalRestriction case final value?) 'dismissal_restriction': value.toJson(),
-    'require_code_owner_review': requireCodeOwnerReview,
-    'require_last_push_approval': requireLastPushApproval,
-    'required_approving_review_count': requiredApprovingReviewCount,
-    'required_review_thread_resolution': requiredReviewThreadResolution,
-    if (requiredReviewers case final value?) 'required_reviewers': value.map((item) => item.toJson()).toList(),
-  };
+        if (allowedMergeMethods case final value?)
+          'allowed_merge_methods': value.map((item) => item.toJson()).toList(),
+        'dismiss_stale_reviews_on_push': dismissStaleReviewsOnPush,
+        if (dismissalRestriction case final value?)
+          'dismissal_restriction': value.toJson(),
+        'require_code_owner_review': requireCodeOwnerReview,
+        'require_last_push_approval': requireLastPushApproval,
+        'required_approving_review_count': requiredApprovingReviewCount,
+        'required_review_thread_resolution': requiredReviewThreadResolution,
+        if (requiredReviewers case final value?)
+          'required_reviewers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Require all commits be made to a non-target branch and submitted via a pull request before they can be merged.
@@ -151,27 +191,39 @@ class RepositoryRulePullRequest implements SdkJsonModel {
   RepositoryRulePullRequest _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRulePullRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRulePullRequestType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRulePullRequestParameters?,
-  );
+  }) =>
+      RepositoryRulePullRequest(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRulePullRequestType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRulePullRequestParameters?,
+      );
 
-  factory RepositoryRulePullRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRulePullRequest(
-    type: sdkRequired<RepositoryRulePullRequestType>(
-      json['type'] != null ? RepositoryRulePullRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRulePullRequestParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRulePullRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulePullRequest(
+            type: sdkRequired<RepositoryRulePullRequestType>(
+              json['type'] != null
+                  ? RepositoryRulePullRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRulePullRequestParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

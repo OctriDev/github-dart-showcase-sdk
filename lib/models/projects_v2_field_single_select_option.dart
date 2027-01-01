@@ -6,12 +6,15 @@ part of 'projects.dart';
 class ProjectsV2FieldSingleSelectOption implements SdkJsonModel {
   /// The display name of the option.
   final String? name;
+
   /// The color associated with the option.
   final ProjectsV2FieldSingleSelectOptionColor? color;
+
   /// The description of the option.
   final String? description;
 
-  const ProjectsV2FieldSingleSelectOption({this.name, this.color, this.description});
+  const ProjectsV2FieldSingleSelectOption(
+      {this.name, this.color, this.description});
 
   ProjectsV2FieldSingleSelectOption Function({
     String? name,
@@ -23,23 +26,34 @@ class ProjectsV2FieldSingleSelectOption implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? color = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => ProjectsV2FieldSingleSelectOption(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as ProjectsV2FieldSingleSelectOptionColor?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      ProjectsV2FieldSingleSelectOption(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as ProjectsV2FieldSingleSelectOptionColor?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory ProjectsV2FieldSingleSelectOption.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2FieldSingleSelectOption(
-    name: json['name'] as String?,
-    color: json['color'] != null ? ProjectsV2FieldSingleSelectOptionColor.fromJson(json['color'] as String) : null,
-    description: json['description'] as String?,
-  ), json);
+  factory ProjectsV2FieldSingleSelectOption.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2FieldSingleSelectOption(
+            name: json['name'] as String?,
+            color: json['color'] != null
+                ? ProjectsV2FieldSingleSelectOptionColor.fromJson(
+                    json['color'] as String)
+                : null,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (color case final value?) 'color': value.toJson(),
-    if (description case final value?) 'description': value,
-  };
+        if (name case final value?) 'name': value,
+        if (color case final value?) 'color': value.toJson(),
+        if (description case final value?) 'description': value,
+      };
 }

@@ -9,23 +9,27 @@ class WebhookTeamEditedChangesDescription implements SdkJsonModel {
 
   const WebhookTeamEditedChangesDescription({required this.from});
 
-  WebhookTeamEditedChangesDescription Function({String from}) get copyWith => _copyWith;
+  WebhookTeamEditedChangesDescription Function({String from}) get copyWith =>
+      _copyWith;
 
   WebhookTeamEditedChangesDescription _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookTeamEditedChangesDescription(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesDescription(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookTeamEditedChangesDescription.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesDescription(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookTeamEditedChangesDescription.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesDescription(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookTeamEditedChangesName implements SdkJsonModel {
@@ -34,21 +38,25 @@ class WebhookTeamEditedChangesName implements SdkJsonModel {
 
   const WebhookTeamEditedChangesName({required this.from});
 
-  WebhookTeamEditedChangesName Function({String from}) get copyWith => _copyWith;
+  WebhookTeamEditedChangesName Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookTeamEditedChangesName _copyWith({Object? from = sdkOmittedValue}) => WebhookTeamEditedChangesName(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookTeamEditedChangesName _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesName(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookTeamEditedChangesName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesName(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesName(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookTeamEditedChangesPrivacy implements SdkJsonModel {
@@ -57,21 +65,25 @@ class WebhookTeamEditedChangesPrivacy implements SdkJsonModel {
 
   const WebhookTeamEditedChangesPrivacy({required this.from});
 
-  WebhookTeamEditedChangesPrivacy Function({String from}) get copyWith => _copyWith;
+  WebhookTeamEditedChangesPrivacy Function({String from}) get copyWith =>
+      _copyWith;
 
-  WebhookTeamEditedChangesPrivacy _copyWith({Object? from = sdkOmittedValue}) => WebhookTeamEditedChangesPrivacy(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+  WebhookTeamEditedChangesPrivacy _copyWith({Object? from = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesPrivacy(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
   factory WebhookTeamEditedChangesPrivacy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesPrivacy(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesPrivacy(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
 class WebhookTeamEditedChangesNotificationSetting implements SdkJsonModel {
@@ -80,34 +92,42 @@ class WebhookTeamEditedChangesNotificationSetting implements SdkJsonModel {
 
   const WebhookTeamEditedChangesNotificationSetting({required this.from});
 
-  WebhookTeamEditedChangesNotificationSetting Function({String from}) get copyWith => _copyWith;
+  WebhookTeamEditedChangesNotificationSetting Function({String from})
+      get copyWith => _copyWith;
 
   WebhookTeamEditedChangesNotificationSetting _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookTeamEditedChangesNotificationSetting(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesNotificationSetting(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+      );
 
-  factory WebhookTeamEditedChangesNotificationSetting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesNotificationSetting(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-  ), json);
+  factory WebhookTeamEditedChangesNotificationSetting.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesNotificationSetting(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookTeamEditedChangesRepositoryPermissionsFrom implements SdkJsonModel {
+class WebhookTeamEditedChangesRepositoryPermissionsFrom
+    implements SdkJsonModel {
   /// The previous version of the team member's `admin` permission on a repository, if the action was `edited`.
   final bool? admin;
+
   /// The previous version of the team member's `pull` permission on a repository, if the action was `edited`.
   final bool? pull;
+
   /// The previous version of the team member's `push` permission on a repository, if the action was `edited`.
   final bool? push;
 
-  const WebhookTeamEditedChangesRepositoryPermissionsFrom({this.admin, this.pull, this.push});
+  const WebhookTeamEditedChangesRepositoryPermissionsFrom(
+      {this.admin, this.pull, this.push});
 
   WebhookTeamEditedChangesRepositoryPermissionsFrom Function({
     bool? admin,
@@ -119,25 +139,29 @@ class WebhookTeamEditedChangesRepositoryPermissionsFrom implements SdkJsonModel 
     Object? admin = sdkOmittedValue,
     Object? pull = sdkOmittedValue,
     Object? push = sdkOmittedValue,
-  }) => WebhookTeamEditedChangesRepositoryPermissionsFrom(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
-  );
+  }) =>
+      WebhookTeamEditedChangesRepositoryPermissionsFrom(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool?,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool?,
+      );
 
-  factory WebhookTeamEditedChangesRepositoryPermissionsFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesRepositoryPermissionsFrom(
-    admin: json['admin'] as bool?,
-    pull: json['pull'] as bool?,
-    push: json['push'] as bool?,
-  ), json);
+  factory WebhookTeamEditedChangesRepositoryPermissionsFrom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesRepositoryPermissionsFrom(
+            admin: json['admin'] as bool?,
+            pull: json['pull'] as bool?,
+            push: json['push'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (admin case final value?) 'admin': value,
-    if (pull case final value?) 'pull': value,
-    if (push case final value?) 'push': value,
-  };
+        if (admin case final value?) 'admin': value,
+        if (pull case final value?) 'pull': value,
+        if (push case final value?) 'push': value,
+      };
 }
 
 class WebhookTeamEditedChangesRepositoryPermissions implements SdkJsonModel {
@@ -145,30 +169,37 @@ class WebhookTeamEditedChangesRepositoryPermissions implements SdkJsonModel {
 
   const WebhookTeamEditedChangesRepositoryPermissions({required this.from});
 
-  WebhookTeamEditedChangesRepositoryPermissions Function({
-    WebhookTeamEditedChangesRepositoryPermissionsFrom from
-  }) get copyWith => _copyWith;
+  WebhookTeamEditedChangesRepositoryPermissions Function(
+          {WebhookTeamEditedChangesRepositoryPermissionsFrom from})
+      get copyWith => _copyWith;
 
   WebhookTeamEditedChangesRepositoryPermissions _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookTeamEditedChangesRepositoryPermissions(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookTeamEditedChangesRepositoryPermissionsFrom,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesRepositoryPermissions(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhookTeamEditedChangesRepositoryPermissionsFrom,
+      );
 
-  factory WebhookTeamEditedChangesRepositoryPermissions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesRepositoryPermissions(
-    from: sdkRequired<WebhookTeamEditedChangesRepositoryPermissionsFrom>(
-      json['from'] != null
-        ? WebhookTeamEditedChangesRepositoryPermissionsFrom.fromJson(json['from'] as Map<String, dynamic>)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookTeamEditedChangesRepositoryPermissions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesRepositoryPermissions(
+            from:
+                sdkRequired<WebhookTeamEditedChangesRepositoryPermissionsFrom>(
+              json['from'] != null
+                  ? WebhookTeamEditedChangesRepositoryPermissionsFrom.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }
 
 class WebhookTeamEditedChangesRepository implements SdkJsonModel {
@@ -176,33 +207,40 @@ class WebhookTeamEditedChangesRepository implements SdkJsonModel {
 
   const WebhookTeamEditedChangesRepository({required this.permissions});
 
-  WebhookTeamEditedChangesRepository Function({
-    WebhookTeamEditedChangesRepositoryPermissions permissions
-  }) get copyWith => _copyWith;
+  WebhookTeamEditedChangesRepository Function(
+          {WebhookTeamEditedChangesRepositoryPermissions permissions})
+      get copyWith => _copyWith;
 
   WebhookTeamEditedChangesRepository _copyWith(
-    {Object? permissions = sdkOmittedValue}
-  ) => WebhookTeamEditedChangesRepository(
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    ) ? this.permissions : permissions as WebhookTeamEditedChangesRepositoryPermissions,
-  );
+          {Object? permissions = sdkOmittedValue}) =>
+      WebhookTeamEditedChangesRepository(
+        permissions: identical(
+          permissions,
+          sdkOmittedValue,
+        )
+            ? this.permissions
+            : permissions as WebhookTeamEditedChangesRepositoryPermissions,
+      );
 
-  factory WebhookTeamEditedChangesRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedChangesRepository(
-    permissions: sdkRequired<WebhookTeamEditedChangesRepositoryPermissions>(
-      json['permissions'] != null ? WebhookTeamEditedChangesRepositoryPermissions.fromJson(
-        json['permissions'] as Map<String, dynamic>
-      ) : null,
-      'permissions',
-    ),
-  ), json);
+  factory WebhookTeamEditedChangesRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChangesRepository(
+            permissions:
+                sdkRequired<WebhookTeamEditedChangesRepositoryPermissions>(
+              json['permissions'] != null
+                  ? WebhookTeamEditedChangesRepositoryPermissions.fromJson(
+                      json['permissions'] as Map<String, dynamic>)
+                  : null,
+              'permissions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'permissions': permissions.toJson(),
-  };
+        'permissions': permissions.toJson(),
+      };
 }
 
 /// The changes to the team if the action was `edited`.
@@ -235,47 +273,70 @@ class WebhookTeamEditedChanges implements SdkJsonModel {
     Object? privacy = sdkOmittedValue,
     Object? notificationSetting = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
-  }) => WebhookTeamEditedChanges(
-    description: identical(
-      description,
-      sdkOmittedValue,
-    ) ? this.description : description as WebhookTeamEditedChangesDescription?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as WebhookTeamEditedChangesName?,
-    privacy: identical(privacy, sdkOmittedValue) ? this.privacy : privacy as WebhookTeamEditedChangesPrivacy?,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as WebhookTeamEditedChangesNotificationSetting?,
-    repository: identical(
-      repository,
-      sdkOmittedValue,
-    ) ? this.repository : repository as WebhookTeamEditedChangesRepository?,
-  );
+  }) =>
+      WebhookTeamEditedChanges(
+        description: identical(
+          description,
+          sdkOmittedValue,
+        )
+            ? this.description
+            : description as WebhookTeamEditedChangesDescription?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as WebhookTeamEditedChangesName?,
+        privacy: identical(privacy, sdkOmittedValue)
+            ? this.privacy
+            : privacy as WebhookTeamEditedChangesPrivacy?,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting
+                as WebhookTeamEditedChangesNotificationSetting?,
+        repository: identical(
+          repository,
+          sdkOmittedValue,
+        )
+            ? this.repository
+            : repository as WebhookTeamEditedChangesRepository?,
+      );
 
-  factory WebhookTeamEditedChanges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookTeamEditedChanges(
-    description: json['description'] != null ? WebhookTeamEditedChangesDescription.fromJson(
-      json['description'] as Map<String, dynamic>
-    ) : null,
-    name: json['name'] != null ? WebhookTeamEditedChangesName.fromJson(json['name'] as Map<String, dynamic>) : null,
-    privacy: json['privacy'] != null
-      ? WebhookTeamEditedChangesPrivacy.fromJson(json['privacy'] as Map<String, dynamic>)
-      : null,
-    notificationSetting: json['notification_setting'] != null ? WebhookTeamEditedChangesNotificationSetting.fromJson(
-      json['notification_setting'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? WebhookTeamEditedChangesRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookTeamEditedChanges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedChanges(
+            description: json['description'] != null
+                ? WebhookTeamEditedChangesDescription.fromJson(
+                    json['description'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] != null
+                ? WebhookTeamEditedChangesName.fromJson(
+                    json['name'] as Map<String, dynamic>)
+                : null,
+            privacy: json['privacy'] != null
+                ? WebhookTeamEditedChangesPrivacy.fromJson(
+                    json['privacy'] as Map<String, dynamic>)
+                : null,
+            notificationSetting: json['notification_setting'] != null
+                ? WebhookTeamEditedChangesNotificationSetting.fromJson(
+                    json['notification_setting'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? WebhookTeamEditedChangesRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value.toJson(),
-    if (name case final value?) 'name': value.toJson(),
-    if (privacy case final value?) 'privacy': value.toJson(),
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-  };
+        if (description case final value?) 'description': value.toJson(),
+        if (name case final value?) 'name': value.toJson(),
+        if (privacy case final value?) 'privacy': value.toJson(),
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+      };
 }
 
 class WebhookTeamEditedRepositoryLicense implements SdkJsonModel {
@@ -307,29 +368,35 @@ class WebhookTeamEditedRepositoryLicense implements SdkJsonModel {
     Object? nodeId = sdkOmittedValue,
     Object? spdxId = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookTeamEditedRepositoryLicense(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    spdxId: identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookTeamEditedRepositoryLicense(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        spdxId:
+            identical(spdxId, sdkOmittedValue) ? this.spdxId : spdxId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookTeamEditedRepositoryLicense.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookTeamEditedRepositoryLicense(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    spdxId: sdkRequired<String>(json['spdx_id'] as String?, 'spdx_id'),
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookTeamEditedRepositoryLicense.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEditedRepositoryLicense(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            spdxId: sdkRequired<String>(json['spdx_id'] as String?, 'spdx_id'),
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'name': name,
-    'node_id': nodeId,
-    'spdx_id': spdxId,
-    'url': url,
-  };
+        'key': key,
+        'name': name,
+        'node_id': nodeId,
+        'spdx_id': spdxId,
+        'url': url,
+      };
 }

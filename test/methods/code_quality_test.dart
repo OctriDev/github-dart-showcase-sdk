@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/code_quality.dart' as code_quality_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/code_quality.dart'
+    as code_quality_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeQualityGetFinding answers 403 with its declared error body', () async {
+    test('codeQualityGetFinding answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeQualityGetFinding', '403');
       await example.expectError(
         403,
@@ -35,15 +38,18 @@ void main() {
 
     test('codeQualityGetSetup', () async {
       final example = MethodExample('codeQualityGetSetup');
-      final actual = await code_quality_methods.codeQualityGetSetup(config, owner: 'octocat', repo: 'Hello-World');
+      final actual = await code_quality_methods.codeQualityGetSetup(config,
+          owner: 'octocat', repo: 'Hello-World');
       example.expectAnswer(actual);
     });
 
-    test('codeQualityGetSetup answers 403 with its declared error body', () async {
+    test('codeQualityGetSetup answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeQualityGetSetup', '403');
       await example.expectError(
         403,
-        () => code_quality_methods.codeQualityGetSetup(config, owner: 'octocat', repo: 'Hello-World'),
+        () => code_quality_methods.codeQualityGetSetup(config,
+            owner: 'octocat', repo: 'Hello-World'),
       );
     });
 
@@ -54,7 +60,8 @@ void main() {
         owner: 'octocat',
         repo: 'Hello-World',
         perPage: 30,
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+        direction:
+            SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
         before: 'before',
         after: 'after',
         state: CodeQualityListFindingsForRepoState.fromJson('open'),
@@ -62,7 +69,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('codeQualityListFindingsForRepo answers 403 with its declared error body', () async {
+    test(
+        'codeQualityListFindingsForRepo answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeQualityListFindingsForRepo', '403');
       await example.expectError(
         403,
@@ -71,7 +80,8 @@ void main() {
           owner: 'octocat',
           repo: 'Hello-World',
           perPage: 30,
-          direction: SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
+          direction:
+              SecurityAdvisoriesListGlobalAdvisoriesDirection.fromJson('desc'),
           before: 'before',
           after: 'after',
           state: CodeQualityListFindingsForRepoState.fromJson('open'),
@@ -88,15 +98,17 @@ void main() {
         state: CodeQualitySetupUpdateState.fromJson('configured'),
         runnerType: null,
         runnerLabel: null,
-        languages: (example.argument('languages') as List).map(
-          (element) => CodeQualitySetupUpdateLanguagesItem.fromJson(element as String)
-        ).toList(),
+        languages: (example.argument('languages') as List)
+            .map((element) =>
+                CodeQualitySetupUpdateLanguagesItem.fromJson(element as String))
+            .toList(),
         aiFindingsOption: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('codeQualityUpdateSetup answers 403 with its declared error body', () async {
+    test('codeQualityUpdateSetup answers 403 with its declared error body',
+        () async {
       final example = MethodExample('codeQualityUpdateSetup', '403');
       await example.expectError(
         403,
@@ -107,9 +119,10 @@ void main() {
           state: CodeQualitySetupUpdateState.fromJson('configured'),
           runnerType: null,
           runnerLabel: null,
-          languages: (example.argument('languages') as List).map(
-            (element) => CodeQualitySetupUpdateLanguagesItem.fromJson(element as String)
-          ).toList(),
+          languages: (example.argument('languages') as List)
+              .map((element) => CodeQualitySetupUpdateLanguagesItem.fromJson(
+                  element as String))
+              .toList(),
           aiFindingsOption: null,
         ),
       );

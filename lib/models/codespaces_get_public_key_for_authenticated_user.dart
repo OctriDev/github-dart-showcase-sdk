@@ -7,29 +7,35 @@ part of 'codespaces.dart';
 class CodespacesUserPublicKey implements SdkJsonModel {
   /// The identifier for the key.
   final String keyId;
+
   /// The Base64 encoded public key.
   final String key;
 
   const CodespacesUserPublicKey({required this.keyId, required this.key});
 
-  CodespacesUserPublicKey Function({String keyId, String key}) get copyWith => _copyWith;
+  CodespacesUserPublicKey Function({String keyId, String key}) get copyWith =>
+      _copyWith;
 
   CodespacesUserPublicKey _copyWith({
     Object? keyId = sdkOmittedValue,
     Object? key = sdkOmittedValue,
-  }) => CodespacesUserPublicKey(
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-  );
+  }) =>
+      CodespacesUserPublicKey(
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+      );
 
-  factory CodespacesUserPublicKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodespacesUserPublicKey(
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-  ), json);
+  factory CodespacesUserPublicKey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesUserPublicKey(
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key_id': keyId,
-    'key': key,
-  };
+        'key_id': keyId,
+        'key': key,
+      };
 }

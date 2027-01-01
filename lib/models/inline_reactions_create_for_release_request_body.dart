@@ -10,31 +10,39 @@ class ReactionsCreateForReleaseRequestBody implements SdkJsonModel {
 
   const ReactionsCreateForReleaseRequestBody({required this.content});
 
-  ReactionsCreateForReleaseRequestBody Function({
-    ReactionsCreateForReleaseRequestBodyContent content
-  }) get copyWith => _copyWith;
+  ReactionsCreateForReleaseRequestBody Function(
+          {ReactionsCreateForReleaseRequestBodyContent content})
+      get copyWith => _copyWith;
 
   ReactionsCreateForReleaseRequestBody _copyWith(
-    {Object? content = sdkOmittedValue}
-  ) => ReactionsCreateForReleaseRequestBody(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ReactionsCreateForReleaseRequestBodyContent,
-  );
+          {Object? content = sdkOmittedValue}) =>
+      ReactionsCreateForReleaseRequestBody(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ReactionsCreateForReleaseRequestBodyContent,
+      );
 
-  factory ReactionsCreateForReleaseRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReactionsCreateForReleaseRequestBody(
-    content: sdkRequired<ReactionsCreateForReleaseRequestBodyContent>(
-      json['content'] != null ? ReactionsCreateForReleaseRequestBodyContent.fromJson(json['content'] as String) : null,
-      'content',
-    ),
-  ), json);
+  factory ReactionsCreateForReleaseRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReactionsCreateForReleaseRequestBody(
+            content: sdkRequired<ReactionsCreateForReleaseRequestBodyContent>(
+              json['content'] != null
+                  ? ReactionsCreateForReleaseRequestBodyContent.fromJson(
+                      json['content'] as String)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-  };
+        'content': content.toJson(),
+      };
 }
 
 class DependencyGraphGenerateSbomReportResponse implements SdkJsonModel {
@@ -43,34 +51,43 @@ class DependencyGraphGenerateSbomReportResponse implements SdkJsonModel {
 
   const DependencyGraphGenerateSbomReportResponse({this.sbomUrl});
 
-  DependencyGraphGenerateSbomReportResponse Function({String? sbomUrl}) get copyWith => _copyWith;
+  DependencyGraphGenerateSbomReportResponse Function({String? sbomUrl})
+      get copyWith => _copyWith;
 
   DependencyGraphGenerateSbomReportResponse _copyWith(
-    {Object? sbomUrl = sdkOmittedValue}
-  ) => DependencyGraphGenerateSbomReportResponse(
-    sbomUrl: identical(sbomUrl, sdkOmittedValue) ? this.sbomUrl : sbomUrl as String?,
-  );
+          {Object? sbomUrl = sdkOmittedValue}) =>
+      DependencyGraphGenerateSbomReportResponse(
+        sbomUrl: identical(sbomUrl, sdkOmittedValue)
+            ? this.sbomUrl
+            : sbomUrl as String?,
+      );
 
-  factory DependencyGraphGenerateSbomReportResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphGenerateSbomReportResponse(
-    sbomUrl: json['sbom_url'] as String?,
-  ), json);
+  factory DependencyGraphGenerateSbomReportResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphGenerateSbomReportResponse(
+            sbomUrl: json['sbom_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sbomUrl case final value?) 'sbom_url': value,
-  };
+        if (sbomUrl case final value?) 'sbom_url': value,
+      };
 }
 
 class DependencyGraphCreateRepositorySnapshotResponse implements SdkJsonModel {
   /// ID of the created snapshot.
   final int id;
+
   /// The time at which the snapshot was created.
   final String createdAt;
+
   /// Either "SUCCESS", "ACCEPTED", or "INVALID". "SUCCESS" indicates that the snapshot was successfully created and the
   /// repository's dependencies were updated. "ACCEPTED" indicates that the snapshot was successfully created, but the
   /// repository's dependencies were not updated. "INVALID" indicates that the snapshot was malformed.
   final String result;
+
   /// A message providing further details about the result, such as why the dependencies were not updated.
   final String message;
 
@@ -93,58 +110,78 @@ class DependencyGraphCreateRepositorySnapshotResponse implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? result = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => DependencyGraphCreateRepositorySnapshotResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      DependencyGraphCreateRepositorySnapshotResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        result:
+            identical(result, sdkOmittedValue) ? this.result : result as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory DependencyGraphCreateRepositorySnapshotResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphCreateRepositorySnapshotResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    result: sdkRequired<String>(json['result'] as String?, 'result'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory DependencyGraphCreateRepositorySnapshotResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphCreateRepositorySnapshotResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            result: sdkRequired<String>(json['result'] as String?, 'result'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'created_at': createdAt,
-    'result': result,
-    'message': message,
-  };
+        'id': id,
+        'created_at': createdAt,
+        'result': result,
+        'message': message,
+      };
 }
 
 class GitCreateBlobRequestBody implements SdkJsonModel {
   /// The new blob's content.
   final String content;
+
   /// The encoding used for `content`. Currently, `"utf-8"` and `"base64"` are supported.
   final String? encoding;
 
   const GitCreateBlobRequestBody({required this.content, this.encoding});
 
-  GitCreateBlobRequestBody Function({String content, String? encoding}) get copyWith => _copyWith;
+  GitCreateBlobRequestBody Function({String content, String? encoding})
+      get copyWith => _copyWith;
 
   GitCreateBlobRequestBody _copyWith({
     Object? content = sdkOmittedValue,
     Object? encoding = sdkOmittedValue,
-  }) => GitCreateBlobRequestBody(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    encoding: identical(encoding, sdkOmittedValue) ? this.encoding : encoding as String?,
-  );
+  }) =>
+      GitCreateBlobRequestBody(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        encoding: identical(encoding, sdkOmittedValue)
+            ? this.encoding
+            : encoding as String?,
+      );
 
-  factory GitCreateBlobRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCreateBlobRequestBody(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    encoding: json['encoding'] as String?,
-  ), json);
+  factory GitCreateBlobRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCreateBlobRequestBody(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+            encoding: json['encoding'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    if (encoding case final value?) 'encoding': value,
-  };
+        'content': content,
+        if (encoding case final value?) 'encoding': value,
+      };
 }
 
 /// Information about the author of the commit. By default, the `author` will be the authenticated user and the current
@@ -152,39 +189,47 @@ class GitCreateBlobRequestBody implements SdkJsonModel {
 class GitCreateCommitRequestBodyAuthor implements SdkJsonModel {
   /// The name of the author (or committer) of the commit
   final String name;
+
   /// The email of the author (or committer) of the commit
   final String email;
+
   /// Indicates when this commit was authored (or committed). This is a timestamp in [ISO
   /// 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? date;
 
-  const GitCreateCommitRequestBodyAuthor({required this.name, required this.email, this.date});
+  const GitCreateCommitRequestBodyAuthor(
+      {required this.name, required this.email, this.date});
 
-  GitCreateCommitRequestBodyAuthor Function({String name, String email, String? date}) get copyWith => _copyWith;
+  GitCreateCommitRequestBodyAuthor Function(
+      {String name, String email, String? date}) get copyWith => _copyWith;
 
   GitCreateCommitRequestBodyAuthor _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => GitCreateCommitRequestBodyAuthor(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      GitCreateCommitRequestBodyAuthor(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory GitCreateCommitRequestBodyAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GitCreateCommitRequestBodyAuthor(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    date: json['date'] as String?,
-  ), json);
+  factory GitCreateCommitRequestBodyAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCreateCommitRequestBodyAuthor(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            date: json['date'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'email': email,
-    if (date case final value?) 'date': value,
-  };
+        'name': name,
+        'email': email,
+        if (date case final value?) 'date': value,
+      };
 }
 
 /// Information about the person who is making the commit. By default, `committer` will use the information set in
@@ -192,56 +237,69 @@ class GitCreateCommitRequestBodyAuthor implements SdkJsonModel {
 class GitCreateCommitRequestBodyCommitter implements SdkJsonModel {
   /// The name of the author (or committer) of the commit
   final String? name;
+
   /// The email of the author (or committer) of the commit
   final String? email;
+
   /// Indicates when this commit was authored (or committed). This is a timestamp in [ISO
   /// 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? date;
 
   const GitCreateCommitRequestBodyCommitter({this.name, this.email, this.date});
 
-  GitCreateCommitRequestBodyCommitter Function({String? name, String? email, String? date}) get copyWith => _copyWith;
+  GitCreateCommitRequestBodyCommitter Function(
+      {String? name, String? email, String? date}) get copyWith => _copyWith;
 
   GitCreateCommitRequestBodyCommitter _copyWith({
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => GitCreateCommitRequestBodyCommitter(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      GitCreateCommitRequestBodyCommitter(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory GitCreateCommitRequestBodyCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GitCreateCommitRequestBodyCommitter(
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-    date: json['date'] as String?,
-  ), json);
+  factory GitCreateCommitRequestBodyCommitter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCreateCommitRequestBodyCommitter(
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+            date: json['date'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-    if (date case final value?) 'date': value,
-  };
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+        if (date case final value?) 'date': value,
+      };
 }
 
 class GitCreateCommitRequestBody implements SdkJsonModel {
   /// The commit message
   final String message;
+
   /// The SHA of the tree object this commit points to
   final String tree;
+
   /// The full SHAs of the commits that were the parents of this commit. If omitted or empty, the commit will be written
   /// as a root commit. For a single parent, an array of one SHA should be provided; for a merge commit, an array of
   /// more than one should be provided.
   final List<String>? parents;
+
   /// Information about the author of the commit. By default, the `author` will be the authenticated user and the
   /// current date. See the `author` and `committer` object below for details.
   final GitCreateCommitRequestBodyAuthor? author;
+
   /// Information about the person who is making the commit. By default, `committer` will use the information set in
   /// `author`. See the `author` and `committer` object below for details.
   final GitCreateCommitRequestBodyCommitter? committer;
+
   /// The [PGP signature](https://en.wikipedia.org/wiki/Pretty_Good_Privacy) of the commit. GitHub adds the signature to
   /// the `gpgsig` header of the created commit. For a commit signature to be verifiable by Git or GitHub, it must be an
   /// ASCII-armored detached PGP signature over the string commit as it would be written to the object database. To pass
@@ -275,100 +333,129 @@ class GitCreateCommitRequestBody implements SdkJsonModel {
     Object? author = sdkOmittedValue,
     Object? committer = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
-  }) => GitCreateCommitRequestBody(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    tree: identical(tree, sdkOmittedValue) ? this.tree : tree as String,
-    parents: identical(parents, sdkOmittedValue) ? this.parents : parents as List<String>?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as GitCreateCommitRequestBodyAuthor?,
-    committer: identical(
-      committer,
-      sdkOmittedValue,
-    ) ? this.committer : committer as GitCreateCommitRequestBodyCommitter?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String?,
-  );
+  }) =>
+      GitCreateCommitRequestBody(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        tree: identical(tree, sdkOmittedValue) ? this.tree : tree as String,
+        parents: identical(parents, sdkOmittedValue)
+            ? this.parents
+            : parents as List<String>?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as GitCreateCommitRequestBodyAuthor?,
+        committer: identical(
+          committer,
+          sdkOmittedValue,
+        )
+            ? this.committer
+            : committer as GitCreateCommitRequestBodyCommitter?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String?,
+      );
 
-  factory GitCreateCommitRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCreateCommitRequestBody(
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    tree: sdkRequired<String>(json['tree'] as String?, 'tree'),
-    parents: (json['parents'] as List?)?.map((e) => e as String).toList(),
-    author: json['author'] != null
-      ? GitCreateCommitRequestBodyAuthor.fromJson(json['author'] as Map<String, dynamic>)
-      : null,
-    committer: json['committer'] != null ? GitCreateCommitRequestBodyCommitter.fromJson(
-      json['committer'] as Map<String, dynamic>
-    ) : null,
-    signature: json['signature'] as String?,
-  ), json);
+  factory GitCreateCommitRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCreateCommitRequestBody(
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            tree: sdkRequired<String>(json['tree'] as String?, 'tree'),
+            parents:
+                (json['parents'] as List?)?.map((e) => e as String).toList(),
+            author: json['author'] != null
+                ? GitCreateCommitRequestBodyAuthor.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            committer: json['committer'] != null
+                ? GitCreateCommitRequestBodyCommitter.fromJson(
+                    json['committer'] as Map<String, dynamic>)
+                : null,
+            signature: json['signature'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message': message,
-    'tree': tree,
-    if (parents case final value?) 'parents': value,
-    if (author case final value?) 'author': value.toJson(),
-    if (committer case final value?) 'committer': value.toJson(),
-    if (signature case final value?) 'signature': value,
-  };
+        'message': message,
+        'tree': tree,
+        if (parents case final value?) 'parents': value,
+        if (author case final value?) 'author': value.toJson(),
+        if (committer case final value?) 'committer': value.toJson(),
+        if (signature case final value?) 'signature': value,
+      };
 }
 
 class GitCreateRefRequestBody implements SdkJsonModel {
   /// The name of the fully qualified reference (ie: `refs/heads/master`). If it doesn't start with 'refs' and have at
   /// least two slashes, it will be rejected.
   final String ref;
+
   /// The SHA1 value for this reference.
   final String sha;
 
   const GitCreateRefRequestBody({required this.ref, required this.sha});
 
-  GitCreateRefRequestBody Function({String ref, String sha}) get copyWith => _copyWith;
+  GitCreateRefRequestBody Function({String ref, String sha}) get copyWith =>
+      _copyWith;
 
   GitCreateRefRequestBody _copyWith({
     Object? ref = sdkOmittedValue,
     Object? sha = sdkOmittedValue,
-  }) => GitCreateRefRequestBody(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-  );
+  }) =>
+      GitCreateRefRequestBody(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+      );
 
-  factory GitCreateRefRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitCreateRefRequestBody(
-    ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-  ), json);
+  factory GitCreateRefRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitCreateRefRequestBody(
+            ref: sdkRequired<String>(json['ref'] as String?, 'ref'),
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ref': ref,
-    'sha': sha,
-  };
+        'ref': ref,
+        'sha': sha,
+      };
 }
 
 class GitUpdateRefRequestBody implements SdkJsonModel {
   /// The SHA1 value to set this reference to
   final String sha;
+
   /// Indicates whether to force the update or to make sure the update is a fast-forward update. Leaving this out or
   /// setting it to `false` will make sure you're not overwriting work.
   final bool? force;
 
   const GitUpdateRefRequestBody({required this.sha, this.force});
 
-  GitUpdateRefRequestBody Function({String sha, bool? force}) get copyWith => _copyWith;
+  GitUpdateRefRequestBody Function({String sha, bool? force}) get copyWith =>
+      _copyWith;
 
   GitUpdateRefRequestBody _copyWith({
     Object? sha = sdkOmittedValue,
     Object? force = sdkOmittedValue,
-  }) => GitUpdateRefRequestBody(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    force: identical(force, sdkOmittedValue) ? this.force : force as bool?,
-  );
+  }) =>
+      GitUpdateRefRequestBody(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        force: identical(force, sdkOmittedValue) ? this.force : force as bool?,
+      );
 
-  factory GitUpdateRefRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitUpdateRefRequestBody(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    force: json['force'] as bool?,
-  ), json);
+  factory GitUpdateRefRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitUpdateRefRequestBody(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            force: json['force'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    if (force case final value?) 'force': value,
-  };
+        'sha': sha,
+        if (force case final value?) 'force': value,
+      };
 }

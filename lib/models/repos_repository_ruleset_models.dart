@@ -11,18 +11,22 @@ class RepositoryRulesetLinksSelf implements SdkJsonModel {
 
   RepositoryRulesetLinksSelf Function({String? href}) get copyWith => _copyWith;
 
-  RepositoryRulesetLinksSelf _copyWith({Object? href = sdkOmittedValue}) => RepositoryRulesetLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String?,
-  );
+  RepositoryRulesetLinksSelf _copyWith({Object? href = sdkOmittedValue}) =>
+      RepositoryRulesetLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String?,
+      );
 
-  factory RepositoryRulesetLinksSelf.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRulesetLinksSelf(
-    href: json['href'] as String?,
-  ), json);
+  factory RepositoryRulesetLinksSelf.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetLinksSelf(
+            href: json['href'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (href case final value?) 'href': value,
-  };
+        if (href case final value?) 'href': value,
+      };
 }
 
 class RepositoryRulesetLinksHtml implements SdkJsonModel {
@@ -33,18 +37,22 @@ class RepositoryRulesetLinksHtml implements SdkJsonModel {
 
   RepositoryRulesetLinksHtml Function({String? href}) get copyWith => _copyWith;
 
-  RepositoryRulesetLinksHtml _copyWith({Object? href = sdkOmittedValue}) => RepositoryRulesetLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String?,
-  );
+  RepositoryRulesetLinksHtml _copyWith({Object? href = sdkOmittedValue}) =>
+      RepositoryRulesetLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String?,
+      );
 
-  factory RepositoryRulesetLinksHtml.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRulesetLinksHtml(
-    href: json['href'] as String?,
-  ), json);
+  factory RepositoryRulesetLinksHtml.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetLinksHtml(
+            href: json['href'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (href case final value?) 'href': value,
-  };
+        if (href case final value?) 'href': value,
+      };
 }
 
 class RepositoryRulesetLinks implements SdkJsonModel {
@@ -61,40 +69,61 @@ class RepositoryRulesetLinks implements SdkJsonModel {
   RepositoryRulesetLinks _copyWith({
     Object? self = sdkOmittedValue,
     Object? html = sdkOmittedValue,
-  }) => RepositoryRulesetLinks(
-    self: identical(self, sdkOmittedValue) ? this.self : self as RepositoryRulesetLinksSelf?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as RepositoryRulesetLinksHtml?,
-  );
+  }) =>
+      RepositoryRulesetLinks(
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as RepositoryRulesetLinksSelf?,
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as RepositoryRulesetLinksHtml?,
+      );
 
-  factory RepositoryRulesetLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRulesetLinks(
-    self: json['self'] != null ? RepositoryRulesetLinksSelf.fromJson(json['self'] as Map<String, dynamic>) : null,
-    html: json['html'] != null ? RepositoryRulesetLinksHtml.fromJson(json['html'] as Map<String, dynamic>) : null,
-  ), json);
+  factory RepositoryRulesetLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetLinks(
+            self: json['self'] != null
+                ? RepositoryRulesetLinksSelf.fromJson(
+                    json['self'] as Map<String, dynamic>)
+                : null,
+            html: json['html'] != null
+                ? RepositoryRulesetLinksHtml.fromJson(
+                    json['html'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (self case final value?) 'self': value.toJson(),
-    if (html case final value?) 'html': value.toJson(),
-  };
+        if (self case final value?) 'self': value.toJson(),
+        if (html case final value?) 'html': value.toJson(),
+      };
 }
 
 /// A set of rules to apply when specified conditions are met.
 class RepositoryRuleset implements SdkJsonModel {
   /// The ID of the ruleset
   final int id;
+
   /// The name of the ruleset
   final String name;
+
   /// The target of the ruleset
   final RepositoryRulesetTarget? target;
+
   /// The type of the source of the ruleset
   final RepositoryRulesetSourceType? sourceType;
+
   /// The name of the source
   final String source;
+
   /// The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can
   /// view insights on the Rule Insights page (`evaluate` is only available with GitHub Enterprise).
   final RepositoryRuleEnforcement enforcement;
+
   /// The actors that can bypass the rules in this ruleset
   final List<RepositoryRulesetBypassActor>? bypassActors;
+
   /// The bypass type of the user making the API request for this ruleset. This field is only returned when
   /// querying the repository-level endpoint.
   final RepositoryRulesetCurrentUserCanBypass? currentUserCanBypass;
@@ -154,75 +183,120 @@ class RepositoryRuleset implements SdkJsonModel {
     Object? rules = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => RepositoryRuleset(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    target: identical(target, sdkOmittedValue) ? this.target : target as RepositoryRulesetTarget?,
-    sourceType: identical(sourceType, sdkOmittedValue) ? this.sourceType : sourceType as RepositoryRulesetSourceType?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as RepositoryRuleEnforcement,
-    bypassActors: identical(
-      bypassActors,
-      sdkOmittedValue,
-    ) ? this.bypassActors : bypassActors as List<RepositoryRulesetBypassActor>?,
-    currentUserCanBypass: identical(
-      currentUserCanBypass,
-      sdkOmittedValue,
-    ) ? this.currentUserCanBypass : currentUserCanBypass as RepositoryRulesetCurrentUserCanBypass?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as RepositoryRulesetLinks?,
-    conditions: identical(
-      conditions,
-      sdkOmittedValue,
-    ) ? this.conditions : conditions as RepositoryRulesetConditionsValue?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<RepositoryRule>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      RepositoryRuleset(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as RepositoryRulesetTarget?,
+        sourceType: identical(sourceType, sdkOmittedValue)
+            ? this.sourceType
+            : sourceType as RepositoryRulesetSourceType?,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as RepositoryRuleEnforcement,
+        bypassActors: identical(
+          bypassActors,
+          sdkOmittedValue,
+        )
+            ? this.bypassActors
+            : bypassActors as List<RepositoryRulesetBypassActor>?,
+        currentUserCanBypass: identical(
+          currentUserCanBypass,
+          sdkOmittedValue,
+        )
+            ? this.currentUserCanBypass
+            : currentUserCanBypass as RepositoryRulesetCurrentUserCanBypass?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as RepositoryRulesetLinks?,
+        conditions: identical(
+          conditions,
+          sdkOmittedValue,
+        )
+            ? this.conditions
+            : conditions as RepositoryRulesetConditionsValue?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<RepositoryRule>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory RepositoryRuleset.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRuleset(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    target: json['target'] != null ? RepositoryRulesetTarget.fromJson(json['target'] as String) : null,
-    sourceType: json['source_type'] != null
-      ? RepositoryRulesetSourceType.fromJson(json['source_type'] as String)
-      : null,
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-    enforcement: sdkRequired<RepositoryRuleEnforcement>(
-      json['enforcement'] != null ? RepositoryRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-      'enforcement',
-    ),
-    bypassActors: (json['bypass_actors'] as List?)?.map(
-      (e) => RepositoryRulesetBypassActor.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    currentUserCanBypass: json['current_user_can_bypass'] != null ? RepositoryRulesetCurrentUserCanBypass.fromJson(
-      json['current_user_can_bypass'] as String
-    ) : null,
-    nodeId: json['node_id'] as String?,
-    links: json['_links'] != null ? RepositoryRulesetLinks.fromJson(json['_links'] as Map<String, dynamic>) : null,
-    conditions: json['conditions'] != null ? RepositoryRulesetConditionsValue.fromJson(json['conditions']) : null,
-    rules: (json['rules'] as List?)?.map((e) => RepositoryRule.fromJson(e)).toList(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory RepositoryRuleset.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleset(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            target: json['target'] != null
+                ? RepositoryRulesetTarget.fromJson(json['target'] as String)
+                : null,
+            sourceType: json['source_type'] != null
+                ? RepositoryRulesetSourceType.fromJson(
+                    json['source_type'] as String)
+                : null,
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+            enforcement: sdkRequired<RepositoryRuleEnforcement>(
+              json['enforcement'] != null
+                  ? RepositoryRuleEnforcement.fromJson(
+                      json['enforcement'] as String)
+                  : null,
+              'enforcement',
+            ),
+            bypassActors: (json['bypass_actors'] as List?)
+                ?.map((e) => RepositoryRulesetBypassActor.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            currentUserCanBypass: json['current_user_can_bypass'] != null
+                ? RepositoryRulesetCurrentUserCanBypass.fromJson(
+                    json['current_user_can_bypass'] as String)
+                : null,
+            nodeId: json['node_id'] as String?,
+            links: json['_links'] != null
+                ? RepositoryRulesetLinks.fromJson(
+                    json['_links'] as Map<String, dynamic>)
+                : null,
+            conditions: json['conditions'] != null
+                ? RepositoryRulesetConditionsValue.fromJson(json['conditions'])
+                : null,
+            rules: (json['rules'] as List?)
+                ?.map((e) => RepositoryRule.fromJson(e))
+                .toList(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    if (target case final value?) 'target': value.toJson(),
-    if (sourceType case final value?) 'source_type': value.toJson(),
-    'source': source,
-    'enforcement': enforcement.toJson(),
-    if (bypassActors case final value?) 'bypass_actors': value.map((item) => item.toJson()).toList(),
-    if (currentUserCanBypass case final value?) 'current_user_can_bypass': value.toJson(),
-    if (nodeId case final value?) 'node_id': value,
-    if (links case final value?) '_links': value.toJson(),
-    if (conditions case final value?) 'conditions': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        'id': id,
+        'name': name,
+        if (target case final value?) 'target': value.toJson(),
+        if (sourceType case final value?) 'source_type': value.toJson(),
+        'source': source,
+        'enforcement': enforcement.toJson(),
+        if (bypassActors case final value?)
+          'bypass_actors': value.map((item) => item.toJson()).toList(),
+        if (currentUserCanBypass case final value?)
+          'current_user_can_bypass': value.toJson(),
+        if (nodeId case final value?) 'node_id': value,
+        if (links case final value?) '_links': value.toJson(),
+        if (conditions case final value?) 'conditions': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// An actor that can bypass rules in a ruleset
@@ -231,17 +305,24 @@ class RepositoryRulesetBypassActor implements SdkJsonModel {
   /// actor types. If `actor_type` is `OrganizationAdmin`, `actor_id` is ignored. If `actor_type` is `DeployKey`, this
   /// should be null. `OrganizationAdmin` is not applicable for personal repositories.
   final int? actorId;
+
   /// The type of actor that can bypass a ruleset.
   final RepositoryRulesetBypassActorActorType actorType;
+
   /// When the specified actor can bypass the ruleset. `pull_request` means that an actor can only bypass rules on pull
   /// requests. `pull_request` is not applicable for the `DeployKey` actor type. Also, `pull_request` is only applicable
   /// to branch rulesets. When `bypass_mode` is `exempt`, rules will not be run for that actor and a bypass audit entry
   /// will not be created.
   final RepositoryRulesetBypassActorBypassMode? bypassMode;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const RepositoryRulesetBypassActor({this.actorId, required this.actorType, this.bypassMode, this.clear = const {}});
+  const RepositoryRulesetBypassActor(
+      {this.actorId,
+      required this.actorType,
+      this.bypassMode,
+      this.clear = const {}});
 
   RepositoryRulesetBypassActor Function({
     int? actorId,
@@ -253,70 +334,95 @@ class RepositoryRulesetBypassActor implements SdkJsonModel {
     Object? actorId = sdkOmittedValue,
     Object? actorType = sdkOmittedValue,
     Object? bypassMode = sdkOmittedValue,
-  }) => RepositoryRulesetBypassActor(
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as int?,
-    actorType: identical(
-      actorType,
-      sdkOmittedValue,
-    ) ? this.actorType : actorType as RepositoryRulesetBypassActorActorType,
-    bypassMode: identical(
-      bypassMode,
-      sdkOmittedValue,
-    ) ? this.bypassMode : bypassMode as RepositoryRulesetBypassActorBypassMode?,
-    clear: clear,
-  );
+  }) =>
+      RepositoryRulesetBypassActor(
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as int?,
+        actorType: identical(
+          actorType,
+          sdkOmittedValue,
+        )
+            ? this.actorType
+            : actorType as RepositoryRulesetBypassActorActorType,
+        bypassMode: identical(
+          bypassMode,
+          sdkOmittedValue,
+        )
+            ? this.bypassMode
+            : bypassMode as RepositoryRulesetBypassActorBypassMode?,
+        clear: clear,
+      );
 
   factory RepositoryRulesetBypassActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetBypassActor(
-    actorId: (json['actor_id'] as num?)?.toInt(),
-    actorType: sdkRequired<RepositoryRulesetBypassActorActorType>(
-      json['actor_type'] != null ? RepositoryRulesetBypassActorActorType.fromJson(json['actor_type'] as String) : null,
-      'actor_type',
-    ),
-    bypassMode: json['bypass_mode'] != null
-      ? RepositoryRulesetBypassActorBypassMode.fromJson(json['bypass_mode'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRulesetBypassActor(
+            actorId: (json['actor_id'] as num?)?.toInt(),
+            actorType: sdkRequired<RepositoryRulesetBypassActorActorType>(
+              json['actor_type'] != null
+                  ? RepositoryRulesetBypassActorActorType.fromJson(
+                      json['actor_type'] as String)
+                  : null,
+              'actor_type',
+            ),
+            bypassMode: json['bypass_mode'] != null
+                ? RepositoryRulesetBypassActorBypassMode.fromJson(
+                    json['bypass_mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'actor_id'}),
-    if (actorId case final value?) 'actor_id': value,
-    'actor_type': actorType.toJson(),
-    if (bypassMode case final value?) 'bypass_mode': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'actor_id'}),
+        if (actorId case final value?) 'actor_id': value,
+        'actor_type': actorType.toJson(),
+        if (bypassMode case final value?) 'bypass_mode': value.toJson(),
+      };
 }
 
 class RepositoryRulesetConditionsRefName implements SdkJsonModel {
   /// Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also
   /// accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include all branches.
   final List<String>? include;
+
   /// Array of ref names or patterns to exclude. The condition will not pass if any of these patterns match.
   final List<String>? exclude;
 
   const RepositoryRulesetConditionsRefName({this.include, this.exclude});
 
-  RepositoryRulesetConditionsRefName Function({List<String>? include, List<String>? exclude}) get copyWith => _copyWith;
+  RepositoryRulesetConditionsRefName Function(
+      {List<String>? include, List<String>? exclude}) get copyWith => _copyWith;
 
   RepositoryRulesetConditionsRefName _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => RepositoryRulesetConditionsRefName(
-    include: identical(include, sdkOmittedValue) ? this.include : include as List<String>?,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>?,
-  );
+  }) =>
+      RepositoryRulesetConditionsRefName(
+        include: identical(include, sdkOmittedValue)
+            ? this.include
+            : include as List<String>?,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>?,
+      );
 
-  factory RepositoryRulesetConditionsRefName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRulesetConditionsRefName(
-    include: (json['include'] as List?)?.map((e) => e as String).toList(),
-    exclude: (json['exclude'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory RepositoryRulesetConditionsRefName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditionsRefName(
+            include:
+                (json['include'] as List?)?.map((e) => e as String).toList(),
+            exclude:
+                (json['exclude'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (include case final value?) 'include': value,
-    if (exclude case final value?) 'exclude': value,
-  };
+        if (include case final value?) 'include': value,
+        if (exclude case final value?) 'exclude': value,
+      };
 }
 
 /// Parameters for a repository ruleset ref name condition
@@ -325,22 +431,30 @@ class RepositoryRulesetConditions implements SdkJsonModel {
 
   const RepositoryRulesetConditions({this.refName});
 
-  RepositoryRulesetConditions Function({RepositoryRulesetConditionsRefName? refName}) get copyWith => _copyWith;
+  RepositoryRulesetConditions Function(
+      {RepositoryRulesetConditionsRefName? refName}) get copyWith => _copyWith;
 
-  RepositoryRulesetConditions _copyWith({Object? refName = sdkOmittedValue}) => RepositoryRulesetConditions(
-    refName: identical(refName, sdkOmittedValue) ? this.refName : refName as RepositoryRulesetConditionsRefName?,
-  );
+  RepositoryRulesetConditions _copyWith({Object? refName = sdkOmittedValue}) =>
+      RepositoryRulesetConditions(
+        refName: identical(refName, sdkOmittedValue)
+            ? this.refName
+            : refName as RepositoryRulesetConditionsRefName?,
+      );
 
-  factory RepositoryRulesetConditions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryRulesetConditions(
-    refName: json['ref_name'] != null ? RepositoryRulesetConditionsRefName.fromJson(
-      json['ref_name'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory RepositoryRulesetConditions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRulesetConditions(
+            refName: json['ref_name'] != null
+                ? RepositoryRulesetConditionsRefName.fromJson(
+                    json['ref_name'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (refName case final value?) 'ref_name': value.toJson(),
-  };
+        if (refName case final value?) 'ref_name': value.toJson(),
+      };
 }
 
 sealed class RepositoryRulesetConditionsValue extends SdkUnion {
@@ -348,24 +462,36 @@ sealed class RepositoryRulesetConditionsValue extends SdkUnion {
   factory RepositoryRulesetConditionsValue.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RepositoryRulesetConditionsValue>(json, [
-        () => RepositoryRulesetConditionsValueRepositoryRulesetConditions(RepositoryRulesetConditions.fromJson(json)),
-        () => RepositoryRulesetConditionsValueOrg(OrgRulesetConditions.fromJson(json)),
+        () => RepositoryRulesetConditionsValueRepositoryRulesetConditions(
+            RepositoryRulesetConditions.fromJson(json)),
+        () => RepositoryRulesetConditionsValueOrg(
+            OrgRulesetConditions.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return RepositoryRulesetConditionsValueOrg(OrgRulesetConditions.fromJson(json)); } catch (_) {}
-    throw FormatException("No variant matched for RepositoryRulesetConditionsValue");
+    try {
+      return RepositoryRulesetConditionsValueOrg(
+          OrgRulesetConditions.fromJson(json));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for RepositoryRulesetConditionsValue");
   }
 }
 
-final class RepositoryRulesetConditionsValueRepositoryRulesetConditions extends RepositoryRulesetConditionsValue {
+final class RepositoryRulesetConditionsValueRepositoryRulesetConditions
+    extends RepositoryRulesetConditionsValue {
   final RepositoryRulesetConditions value;
   const RepositoryRulesetConditionsValueRepositoryRulesetConditions(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRulesetConditionsValueOrg extends RepositoryRulesetConditionsValue {
+final class RepositoryRulesetConditionsValueOrg
+    extends RepositoryRulesetConditionsValue {
   final OrgRulesetConditions value;
   const RepositoryRulesetConditionsValueOrg(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

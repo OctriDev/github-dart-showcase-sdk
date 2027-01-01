@@ -23,9 +23,9 @@ Future<UsersGetAuthenticatedResponse> usersGetAuthenticated(ClientConfig config,
           fromJsonRaw: (value) => UsersGetAuthenticatedResponse.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -64,13 +64,18 @@ Future<PrivateUser> usersUpdateAuthenticated(ClientConfig config,
             'bio': SdkUtils.optional(bio)
           },
           operationId: 'usersUpdateAuthenticated',
-          fromJsonRaw: (value) => PrivateUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrivateUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -83,20 +88,26 @@ Future<PrivateUser> usersUpdateAuthenticated(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListBlockedByAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/blocks',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListBlockedByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -114,10 +125,10 @@ Future<void> usersCheckBlocked(ClientConfig config,
           operationId: 'usersCheckBlocked',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -133,11 +144,12 @@ Future<void> usersBlock(ClientConfig config,
           operationId: 'usersBlock',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -156,31 +168,38 @@ Future<void> usersUnblock(ClientConfig config,
           operationId: 'usersUnblock',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// Sets the visibility for your primary email addresses.
 ///
 /// [visibility] Denotes whether an email is publicly visible.
-Future<List<Email>>
-    usersSetPrimaryEmailVisibilityForAuthenticatedUser(ClientConfig config,
-        {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility visibility,
-        RequestOptions? requestOptions}) async {
+Future<List<Email>> usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+    ClientConfig config,
+    {required UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility
+        visibility,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('PATCH', '/user/email/visibility',
           config: config,
           body: {'visibility': visibility},
           operationId: 'usersSetPrimaryEmailVisibilityForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -200,12 +219,17 @@ Future<List<Email>> usersListEmailsForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListEmailsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -222,14 +246,17 @@ Future<List<Email>> usersAddEmailForAuthenticatedUser(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'usersAddEmailForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -248,11 +275,12 @@ Future<void> usersDeleteEmailForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteEmailForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -264,19 +292,24 @@ Future<void> usersDeleteEmailForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/followers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowersForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -289,19 +322,24 @@ Future<List<SimpleUser>> usersListFollowersForAuthenticatedUser(ClientConfig con
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SimpleUser>> usersListFollowedByAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SimpleUser>>('GET', '/user/following',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowedByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -319,10 +357,10 @@ Future<void> usersCheckPersonIsFollowedByAuthenticated(ClientConfig config,
           operationId: 'usersCheckPersonIsFollowedByAuthenticated',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -340,11 +378,12 @@ Future<void> usersFollow(ClientConfig config,
           operationId: 'usersFollow',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -360,10 +399,10 @@ Future<void> usersUnfollow(ClientConfig config,
           operationId: 'usersUnfollow',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -382,12 +421,17 @@ Future<List<GpgKey>> usersListGpgKeysForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListGpgKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => GpgKey.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GpgKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -408,13 +452,18 @@ Future<GpgKey> usersCreateGpgKeyForAuthenticatedUser(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'usersCreateGpgKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => GpgKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GpgKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -429,13 +478,14 @@ Future<GpgKey> usersGetGpgKeyForAuthenticatedUser(ClientConfig config,
           '/user/gpg_keys/${SdkUtils.pathSegment('gpg_key_id', gpgKeyId)}',
           config: config,
           operationId: 'usersGetGpgKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => GpgKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GpgKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -452,11 +502,12 @@ Future<void> usersDeleteGpgKeyForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteGpgKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -469,18 +520,26 @@ Future<void> usersDeleteGpgKeyForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<Key>> usersListPublicSshKeysForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Key>>('GET', '/user/keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicSshKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Key.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Key.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -494,7 +553,8 @@ Future<Key> usersCreatePublicSshKeyForAuthenticatedUser(ClientConfig config,
     {required String key,
     String? title,
     RequestOptions? requestOptions}) async {
-  sdkValidatePattern('key', key, '^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ');
+  sdkValidatePattern(
+      'key', key, '^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) ');
 
   return (await sdkRequest<Key>('POST', '/user/keys',
           config: config,
@@ -503,10 +563,14 @@ Future<Key> usersCreatePublicSshKeyForAuthenticatedUser(ClientConfig config,
           fromJsonRaw: (value) => Key.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -524,10 +588,10 @@ Future<Key> usersGetPublicSshKeyForAuthenticatedUser(ClientConfig config,
           fromJsonRaw: (value) => Key.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -544,10 +608,10 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeletePublicSshKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -562,18 +626,26 @@ Future<void> usersDeletePublicSshKeyForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Email>>('GET', '/user/public_emails',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicEmailsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Email.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Email.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -588,20 +660,27 @@ Future<List<Email>> usersListPublicEmailsForAuthenticatedUser(ClientConfig confi
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SocialAccount>>('GET', '/user/social_accounts',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSocialAccountsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -610,21 +689,28 @@ Future<List<SocialAccount>> usersListSocialAccountsForAuthenticatedUser(ClientCo
 /// (classic) need the `user` scope to use this endpoint.
 ///
 /// [accountUrls] Full URLs for the social media profiles to add.
-Future<List<SocialAccount>> usersAddSocialAccountForAuthenticatedUser(ClientConfig config,
-    {required List<String> accountUrls, RequestOptions? requestOptions}) async {
+Future<List<SocialAccount>> usersAddSocialAccountForAuthenticatedUser(
+    ClientConfig config,
+    {required List<String> accountUrls,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SocialAccount>>('POST', '/user/social_accounts',
           config: config,
           body: {'account_urls': accountUrls},
           operationId: 'usersAddSocialAccountForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -642,10 +728,14 @@ Future<void> usersDeleteSocialAccountForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteSocialAccountForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -659,20 +749,27 @@ Future<void> usersDeleteSocialAccountForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<SshSigningKey>>('GET', '/user/ssh_signing_keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSshSigningKeysForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SshSigningKey.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SshSigningKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -684,11 +781,11 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForAuthenticatedUser(ClientCo
 ///   information, see "[Checking for existing SSH
 ///   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys)."
 /// [title] A descriptive name for the new key.
-Future<SshSigningKey>
-    usersCreateSshSigningKeyForAuthenticatedUser(ClientConfig config,
-        {required String key,
-        String? title,
-        RequestOptions? requestOptions}) async {
+Future<SshSigningKey> usersCreateSshSigningKeyForAuthenticatedUser(
+    ClientConfig config,
+    {required String key,
+    String? title,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern(
     'key',
     key,
@@ -699,13 +796,18 @@ Future<SshSigningKey>
           config: config,
           body: {'key': key, 'title': SdkUtils.optional(title)},
           operationId: 'usersCreateSshSigningKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => SshSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -714,20 +816,24 @@ Future<SshSigningKey>
 /// `read:ssh_signing_key` scope to use this endpoint.
 ///
 /// [sshSigningKeyId] The unique identifier of the SSH signing key.
-Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig config,
-    {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SshSigningKey>('GET',
+Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(
+    ClientConfig config,
+    {required int sshSigningKeyId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SshSigningKey>(
+          'GET',
           '/user/ssh_signing_keys'
               '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
           operationId: 'usersGetSshSigningKeyForAuthenticatedUser',
-          fromJsonRaw: (value) => SshSigningKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshSigningKey.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -737,7 +843,8 @@ Future<SshSigningKey> usersGetSshSigningKeyForAuthenticatedUser(ClientConfig con
 /// [sshSigningKeyId] The unique identifier of the SSH signing key.
 Future<void> usersDeleteSshSigningKeyForAuthenticatedUser(ClientConfig config,
     {required int sshSigningKeyId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/ssh_signing_keys'
               '/${SdkUtils.pathSegment('ssh_signing_key_id', sshSigningKeyId)}',
           config: config,
@@ -745,10 +852,10 @@ Future<void> usersDeleteSshSigningKeyForAuthenticatedUser(ClientConfig config,
           operationId: 'usersDeleteSshSigningKeyForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -776,7 +883,9 @@ Future<UsersGetByIdResponse> usersGetById(ClientConfig config,
           operationId: 'usersGetById',
           fromJsonRaw: (value) => UsersGetByIdResponse.fromJson(value),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -795,9 +904,9 @@ Future<List<SimpleUser>> usersList(ClientConfig config,
           config: config,
           query: {'since': since, 'per_page': perPage},
           operationId: 'usersList',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -831,7 +940,9 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
           operationId: 'usersGetByUsername',
           fromJsonRaw: (value) => UsersGetByUsernameResponse.fromJson(value),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -864,18 +975,19 @@ Future<UsersGetByUsernameResponse> usersGetByUsername(ClientConfig config,
 /// [predicateType] Optional filter for fetching attestations with a given
 ///   predicate type. This option accepts `provenance`, `sbom`, `release`, or
 ///   freeform text for custom predicate types.
-Future<UsersListAttestationsBulkResponse>
-    usersListAttestationsBulk(ClientConfig config,
-        {required String username,
-        required List<String> subjectDigests,
-        int? perPage,
-        String? before,
-        String? after,
-        String? predicateType,
-        RequestOptions? requestOptions}) async {
+Future<UsersListAttestationsBulkResponse> usersListAttestationsBulk(
+    ClientConfig config,
+    {required String username,
+    required List<String> subjectDigests,
+    int? perPage,
+    String? before,
+    String? after,
+    String? predicateType,
+    RequestOptions? requestOptions}) async {
   validateItems('subject_digests', subjectDigests, min: 1, max: 1024);
 
-  return (await sdkRequest<UsersListAttestationsBulkResponse>('POST',
+  return (await sdkRequest<UsersListAttestationsBulkResponse>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
               '/bulk-list',
           config: config,
@@ -885,7 +997,8 @@ Future<UsersListAttestationsBulkResponse>
             'predicate_type': SdkUtils.optional(predicateType)
           },
           operationId: 'usersListAttestationsBulk',
-          fromJsonRaw: (value) => UsersListAttestationsBulkResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UsersListAttestationsBulkResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -901,7 +1014,8 @@ Future<void> usersDeleteAttestationsBulk(ClientConfig config,
     {required String username,
     required UsersDeleteAttestationsBulkBody body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
               '/delete-request',
           config: config,
@@ -909,7 +1023,9 @@ Future<void> usersDeleteAttestationsBulk(ClientConfig config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsBulk',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -924,14 +1040,17 @@ Future<void> usersDeleteAttestationsBySubjectDigest(ClientConfig config,
     {required String username,
     required String subjectDigest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
               '/digest/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'usersDeleteAttestationsBySubjectDigest',
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -943,7 +1062,8 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
     {required String username,
     required int attestationId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
               '/${SdkUtils.pathSegment('attestation_id', attestationId)}',
           config: config,
@@ -951,9 +1071,9 @@ Future<void> usersDeleteAttestationsById(ClientConfig config,
           operationId: 'usersDeleteAttestationsById',
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -994,7 +1114,8 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
     String? after,
     String? predicateType,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<UsersListAttestationsResponse>('GET',
+  return (await sdkRequest<UsersListAttestationsResponse>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/attestations'
               '/${SdkUtils.pathSegment('subject_digest', subjectDigest)}',
           config: config,
@@ -1005,9 +1126,12 @@ Future<UsersListAttestationsResponse> usersListAttestations(ClientConfig config,
             'predicate_type': predicateType
           },
           operationId: 'usersListAttestations',
-          fromJsonRaw: (value) => UsersListAttestationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UsersListAttestationsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -1033,9 +1157,9 @@ Future<List<SimpleUser>> usersListFollowersForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowersForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1062,9 +1186,9 @@ Future<List<SimpleUser>> usersListFollowingForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListFollowingForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1077,7 +1201,8 @@ Future<void> usersCheckFollowingForUser(ClientConfig config,
     {required String username,
     required String targetUser,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/following'
               '/${SdkUtils.pathSegment('target_user', targetUser)}',
           config: config,
@@ -1106,7 +1231,9 @@ Future<List<GpgKey>> usersListGpgKeysForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListGpgKeysForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => GpgKey.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => GpgKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1134,11 +1261,14 @@ Future<Hovercard> usersGetContextForUser(ClientConfig config,
           config: config,
           query: {'subject_type': subjectType, 'subject_id': subjectId},
           operationId: 'usersGetContextForUser',
-          fromJsonRaw: (value) => Hovercard.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Hovercard.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1162,9 +1292,9 @@ Future<List<KeySimple>> usersListPublicKeysForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListPublicKeysForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => KeySimple.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => KeySimple.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1188,9 +1318,10 @@ Future<List<SocialAccount>> usersListSocialAccountsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSocialAccountsForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SocialAccount.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SocialAccount.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -1209,15 +1340,17 @@ Future<List<SshSigningKey>> usersListSshSigningKeysForUser(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SshSigningKey>>('GET',
+  return (await sdkRequest<List<SshSigningKey>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}'
               '/ssh_signing_keys',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'usersListSshSigningKeysForUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SshSigningKey.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  SshSigningKey.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

@@ -28,28 +28,44 @@ class DependencyGraphDiffItemVulnerabilitiesItem implements SdkJsonModel {
     Object? advisoryGhsaId = sdkOmittedValue,
     Object? advisorySummary = sdkOmittedValue,
     Object? advisoryUrl = sdkOmittedValue,
-  }) => DependencyGraphDiffItemVulnerabilitiesItem(
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as String,
-    advisoryGhsaId: identical(advisoryGhsaId, sdkOmittedValue) ? this.advisoryGhsaId : advisoryGhsaId as String,
-    advisorySummary: identical(advisorySummary, sdkOmittedValue) ? this.advisorySummary : advisorySummary as String,
-    advisoryUrl: identical(advisoryUrl, sdkOmittedValue) ? this.advisoryUrl : advisoryUrl as String,
-  );
+  }) =>
+      DependencyGraphDiffItemVulnerabilitiesItem(
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as String,
+        advisoryGhsaId: identical(advisoryGhsaId, sdkOmittedValue)
+            ? this.advisoryGhsaId
+            : advisoryGhsaId as String,
+        advisorySummary: identical(advisorySummary, sdkOmittedValue)
+            ? this.advisorySummary
+            : advisorySummary as String,
+        advisoryUrl: identical(advisoryUrl, sdkOmittedValue)
+            ? this.advisoryUrl
+            : advisoryUrl as String,
+      );
 
-  factory DependencyGraphDiffItemVulnerabilitiesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphDiffItemVulnerabilitiesItem(
-    severity: sdkRequired<String>(json['severity'] as String?, 'severity'),
-    advisoryGhsaId: sdkRequired<String>(json['advisory_ghsa_id'] as String?, 'advisory_ghsa_id'),
-    advisorySummary: sdkRequired<String>(json['advisory_summary'] as String?, 'advisory_summary'),
-    advisoryUrl: sdkRequired<String>(json['advisory_url'] as String?, 'advisory_url'),
-  ), json);
+  factory DependencyGraphDiffItemVulnerabilitiesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphDiffItemVulnerabilitiesItem(
+            severity:
+                sdkRequired<String>(json['severity'] as String?, 'severity'),
+            advisoryGhsaId: sdkRequired<String>(
+                json['advisory_ghsa_id'] as String?, 'advisory_ghsa_id'),
+            advisorySummary: sdkRequired<String>(
+                json['advisory_summary'] as String?, 'advisory_summary'),
+            advisoryUrl: sdkRequired<String>(
+                json['advisory_url'] as String?, 'advisory_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'severity': severity,
-    'advisory_ghsa_id': advisoryGhsaId,
-    'advisory_summary': advisorySummary,
-    'advisory_url': advisoryUrl,
-  };
+        'severity': severity,
+        'advisory_ghsa_id': advisoryGhsaId,
+        'advisory_summary': advisorySummary,
+        'advisory_url': advisoryUrl,
+      };
 }
 
 class DependencyGraphDiffItem implements SdkJsonModel {
@@ -62,6 +78,7 @@ class DependencyGraphDiffItem implements SdkJsonModel {
   final String? license;
   final String? sourceRepositoryUrl;
   final List<DependencyGraphDiffItemVulnerabilitiesItem> vulnerabilities;
+
   /// Where the dependency is utilized. `development` means that the dependency is only utilized in the development
   /// environment. `runtime` means that the dependency is utilized at runtime and in the development environment.
   final DependencyGraphDiffItemScope scope;
@@ -103,65 +120,100 @@ class DependencyGraphDiffItem implements SdkJsonModel {
     Object? sourceRepositoryUrl = sdkOmittedValue,
     Object? vulnerabilities = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
-  }) => DependencyGraphDiffItem(
-    changeType: identical(
-      changeType,
-      sdkOmittedValue,
-    ) ? this.changeType : changeType as DependencyGraphDiffItemChangeType,
-    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as String,
-    ecosystem: identical(ecosystem, sdkOmittedValue) ? this.ecosystem : ecosystem as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-    packageUrl: identical(packageUrl, sdkOmittedValue) ? this.packageUrl : packageUrl as String?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    sourceRepositoryUrl: identical(
-      sourceRepositoryUrl,
-      sdkOmittedValue,
-    ) ? this.sourceRepositoryUrl : sourceRepositoryUrl as String?,
-    vulnerabilities: identical(
-      vulnerabilities,
-      sdkOmittedValue,
-    ) ? this.vulnerabilities : vulnerabilities as List<DependencyGraphDiffItemVulnerabilitiesItem>,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as DependencyGraphDiffItemScope,
-  );
+  }) =>
+      DependencyGraphDiffItem(
+        changeType: identical(
+          changeType,
+          sdkOmittedValue,
+        )
+            ? this.changeType
+            : changeType as DependencyGraphDiffItemChangeType,
+        manifest: identical(manifest, sdkOmittedValue)
+            ? this.manifest
+            : manifest as String,
+        ecosystem: identical(ecosystem, sdkOmittedValue)
+            ? this.ecosystem
+            : ecosystem as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+        packageUrl: identical(packageUrl, sdkOmittedValue)
+            ? this.packageUrl
+            : packageUrl as String?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        sourceRepositoryUrl: identical(
+          sourceRepositoryUrl,
+          sdkOmittedValue,
+        )
+            ? this.sourceRepositoryUrl
+            : sourceRepositoryUrl as String?,
+        vulnerabilities: identical(
+          vulnerabilities,
+          sdkOmittedValue,
+        )
+            ? this.vulnerabilities
+            : vulnerabilities
+                as List<DependencyGraphDiffItemVulnerabilitiesItem>,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as DependencyGraphDiffItemScope,
+      );
 
-  factory DependencyGraphDiffItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DependencyGraphDiffItem(
-    changeType: sdkRequired<DependencyGraphDiffItemChangeType>(
-      json['change_type'] != null ? DependencyGraphDiffItemChangeType.fromJson(json['change_type'] as String) : null,
-      'change_type',
-    ),
-    manifest: sdkRequired<String>(json['manifest'] as String?, 'manifest'),
-    ecosystem: sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-    packageUrl: json['package_url'] as String?,
-    license: json['license'] as String?,
-    sourceRepositoryUrl: json['source_repository_url'] as String?,
-    vulnerabilities: sdkRequired<List<DependencyGraphDiffItemVulnerabilitiesItem>>(
-      (json['vulnerabilities'] as List?)?.map(
-        (e) => DependencyGraphDiffItemVulnerabilitiesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'vulnerabilities',
-    ),
-    scope: sdkRequired<DependencyGraphDiffItemScope>(
-      json['scope'] != null ? DependencyGraphDiffItemScope.fromJson(json['scope'] as String) : null,
-      'scope',
-    ),
-  ), json);
+  factory DependencyGraphDiffItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphDiffItem(
+            changeType: sdkRequired<DependencyGraphDiffItemChangeType>(
+              json['change_type'] != null
+                  ? DependencyGraphDiffItemChangeType.fromJson(
+                      json['change_type'] as String)
+                  : null,
+              'change_type',
+            ),
+            manifest:
+                sdkRequired<String>(json['manifest'] as String?, 'manifest'),
+            ecosystem:
+                sdkRequired<String>(json['ecosystem'] as String?, 'ecosystem'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+            packageUrl: json['package_url'] as String?,
+            license: json['license'] as String?,
+            sourceRepositoryUrl: json['source_repository_url'] as String?,
+            vulnerabilities:
+                sdkRequired<List<DependencyGraphDiffItemVulnerabilitiesItem>>(
+              (json['vulnerabilities'] as List?)
+                  ?.map((e) =>
+                      DependencyGraphDiffItemVulnerabilitiesItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'vulnerabilities',
+            ),
+            scope: sdkRequired<DependencyGraphDiffItemScope>(
+              json['scope'] != null
+                  ? DependencyGraphDiffItemScope.fromJson(
+                      json['scope'] as String)
+                  : null,
+              'scope',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'change_type': changeType.toJson(),
-    'manifest': manifest,
-    'ecosystem': ecosystem,
-    'name': name,
-    'version': version,
-    'package_url': packageUrl,
-    'license': license,
-    'source_repository_url': sourceRepositoryUrl,
-    'vulnerabilities': vulnerabilities.map((item) => item.toJson()).toList(),
-    'scope': scope.toJson(),
-  };
+        'change_type': changeType.toJson(),
+        'manifest': manifest,
+        'ecosystem': ecosystem,
+        'name': name,
+        'version': version,
+        'package_url': packageUrl,
+        'license': license,
+        'source_repository_url': sourceRepositoryUrl,
+        'vulnerabilities':
+            vulnerabilities.map((item) => item.toJson()).toList(),
+        'scope': scope.toJson(),
+      };
 }
 
 // DependencyGraphDiff = List<DependencyGraphDiffItem>

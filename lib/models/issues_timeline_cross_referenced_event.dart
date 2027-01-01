@@ -5,37 +5,46 @@ part of 'issues_timeline.dart';
 
 class TimelineCrossReferencedEventSource implements SdkJsonModel {
   final String? type;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? issue;
 
   const TimelineCrossReferencedEventSource({this.type, this.issue});
 
-  TimelineCrossReferencedEventSource Function({String? type, Issue? issue}) get copyWith => _copyWith;
+  TimelineCrossReferencedEventSource Function({String? type, Issue? issue})
+      get copyWith => _copyWith;
 
   TimelineCrossReferencedEventSource _copyWith({
     Object? type = sdkOmittedValue,
     Object? issue = sdkOmittedValue,
-  }) => TimelineCrossReferencedEventSource(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue?,
-  );
+  }) =>
+      TimelineCrossReferencedEventSource(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue?,
+      );
 
-  factory TimelineCrossReferencedEventSource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCrossReferencedEventSource(
-    type: json['type'] as String?,
-    issue: json['issue'] != null ? Issue.fromJson(json['issue'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TimelineCrossReferencedEventSource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimelineCrossReferencedEventSource(
+            type: json['type'] as String?,
+            issue: json['issue'] != null
+                ? Issue.fromJson(json['issue'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (issue case final value?) 'issue': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (issue case final value?) 'issue': value.toJson(),
+      };
 }
 
 /// Timeline Cross Referenced Event
 class TimelineCrossReferencedEvent implements SdkJsonModel {
   final String event;
+
   /// A GitHub user.
   final SimpleUser? actor;
   final String createdAt;
@@ -64,34 +73,50 @@ class TimelineCrossReferencedEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => TimelineCrossReferencedEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as TimelineCrossReferencedEventSource,
-  );
+  }) =>
+      TimelineCrossReferencedEvent(
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as TimelineCrossReferencedEventSource,
+      );
 
   factory TimelineCrossReferencedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TimelineCrossReferencedEvent(
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    actor: json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    source: sdkRequired<TimelineCrossReferencedEventSource>(
-      json['source'] != null
-        ? TimelineCrossReferencedEventSource.fromJson(json['source'] as Map<String, dynamic>)
-        : null,
-      'source',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          TimelineCrossReferencedEvent(
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            actor: json['actor'] != null
+                ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            source: sdkRequired<TimelineCrossReferencedEventSource>(
+              json['source'] != null
+                  ? TimelineCrossReferencedEventSource.fromJson(
+                      json['source'] as Map<String, dynamic>)
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event': event,
-    if (actor case final value?) 'actor': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'source': source.toJson(),
-  };
+        'event': event,
+        if (actor case final value?) 'actor': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'source': source.toJson(),
+      };
 }

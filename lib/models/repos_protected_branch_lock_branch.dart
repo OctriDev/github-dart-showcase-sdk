@@ -11,18 +11,24 @@ class ProtectedBranchLockBranch implements SdkJsonModel {
 
   ProtectedBranchLockBranch Function({bool? enabled}) get copyWith => _copyWith;
 
-  ProtectedBranchLockBranch _copyWith({Object? enabled = sdkOmittedValue}) => ProtectedBranchLockBranch(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  ProtectedBranchLockBranch _copyWith({Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchLockBranch(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory ProtectedBranchLockBranch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProtectedBranchLockBranch(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory ProtectedBranchLockBranch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProtectedBranchLockBranch(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set to
@@ -32,26 +38,34 @@ class ProtectedBranchAllowForkSyncing implements SdkJsonModel {
 
   const ProtectedBranchAllowForkSyncing({this.enabled});
 
-  ProtectedBranchAllowForkSyncing Function({bool? enabled}) get copyWith => _copyWith;
+  ProtectedBranchAllowForkSyncing Function({bool? enabled}) get copyWith =>
+      _copyWith;
 
-  ProtectedBranchAllowForkSyncing _copyWith({Object? enabled = sdkOmittedValue}) => ProtectedBranchAllowForkSyncing(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  ProtectedBranchAllowForkSyncing _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      ProtectedBranchAllowForkSyncing(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
   factory ProtectedBranchAllowForkSyncing.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProtectedBranchAllowForkSyncing(
-    enabled: json['enabled'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          ProtectedBranchAllowForkSyncing(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// Branch protections protect branches
 class ProtectedBranch implements SdkJsonModel {
   final String url;
+
   /// Status Check Policy
   final StatusCheckPolicy? requiredStatusChecks;
   final ProtectedBranchRequiredPullRequestReviews? requiredPullRequestReviews;
@@ -60,12 +74,16 @@ class ProtectedBranch implements SdkJsonModel {
   final ProtectedBranchRequiredLinearHistory? requiredLinearHistory;
   final ProtectedBranchAllowForcePushes? allowForcePushes;
   final ProtectedBranchAllowDeletions? allowDeletions;
+
   /// Branch Restriction Policy
   final BranchRestrictionPolicy? restrictions;
-  final ProtectedBranchRequiredConversationResolution? requiredConversationResolution;
+  final ProtectedBranchRequiredConversationResolution?
+      requiredConversationResolution;
   final ProtectedBranchBlockCreations? blockCreations;
+
   /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
   final ProtectedBranchLockBranch? lockBranch;
+
   /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set
   /// to `false` to prevent fork syncing.
   final ProtectedBranchAllowForkSyncing? allowForkSyncing;
@@ -96,7 +114,8 @@ class ProtectedBranch implements SdkJsonModel {
     ProtectedBranchAllowForcePushes? allowForcePushes,
     ProtectedBranchAllowDeletions? allowDeletions,
     BranchRestrictionPolicy? restrictions,
-    ProtectedBranchRequiredConversationResolution? requiredConversationResolution,
+    ProtectedBranchRequiredConversationResolution?
+        requiredConversationResolution,
     ProtectedBranchBlockCreations? blockCreations,
     ProtectedBranchLockBranch? lockBranch,
     ProtectedBranchAllowForkSyncing? allowForkSyncing,
@@ -116,113 +135,160 @@ class ProtectedBranch implements SdkJsonModel {
     Object? blockCreations = sdkOmittedValue,
     Object? lockBranch = sdkOmittedValue,
     Object? allowForkSyncing = sdkOmittedValue,
-  }) => ProtectedBranch(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    requiredStatusChecks: identical(
-      requiredStatusChecks,
-      sdkOmittedValue,
-    ) ? this.requiredStatusChecks : requiredStatusChecks as StatusCheckPolicy?,
-    requiredPullRequestReviews: identical(
-      requiredPullRequestReviews,
-      sdkOmittedValue,
-    ) ? this.requiredPullRequestReviews : requiredPullRequestReviews as ProtectedBranchRequiredPullRequestReviews?,
-    requiredSignatures: identical(
-      requiredSignatures,
-      sdkOmittedValue,
-    ) ? this.requiredSignatures : requiredSignatures as ProtectedBranchRequiredSignatures?,
-    enforceAdmins: identical(
-      enforceAdmins,
-      sdkOmittedValue,
-    ) ? this.enforceAdmins : enforceAdmins as ProtectedBranchEnforceAdmins?,
-    requiredLinearHistory: identical(
-      requiredLinearHistory,
-      sdkOmittedValue,
-    ) ? this.requiredLinearHistory : requiredLinearHistory as ProtectedBranchRequiredLinearHistory?,
-    allowForcePushes: identical(
-      allowForcePushes,
-      sdkOmittedValue,
-    ) ? this.allowForcePushes : allowForcePushes as ProtectedBranchAllowForcePushes?,
-    allowDeletions: identical(
-      allowDeletions,
-      sdkOmittedValue,
-    ) ? this.allowDeletions : allowDeletions as ProtectedBranchAllowDeletions?,
-    restrictions: identical(
-      restrictions,
-      sdkOmittedValue,
-    ) ? this.restrictions : restrictions as BranchRestrictionPolicy?,
-    requiredConversationResolution: identical(
-      requiredConversationResolution,
-      sdkOmittedValue,
-    )
-      ? this.requiredConversationResolution
-      : requiredConversationResolution as ProtectedBranchRequiredConversationResolution?,
-    blockCreations: identical(
-      blockCreations,
-      sdkOmittedValue,
-    ) ? this.blockCreations : blockCreations as ProtectedBranchBlockCreations?,
-    lockBranch: identical(lockBranch, sdkOmittedValue) ? this.lockBranch : lockBranch as ProtectedBranchLockBranch?,
-    allowForkSyncing: identical(
-      allowForkSyncing,
-      sdkOmittedValue,
-    ) ? this.allowForkSyncing : allowForkSyncing as ProtectedBranchAllowForkSyncing?,
-  );
+  }) =>
+      ProtectedBranch(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        requiredStatusChecks: identical(
+          requiredStatusChecks,
+          sdkOmittedValue,
+        )
+            ? this.requiredStatusChecks
+            : requiredStatusChecks as StatusCheckPolicy?,
+        requiredPullRequestReviews: identical(
+          requiredPullRequestReviews,
+          sdkOmittedValue,
+        )
+            ? this.requiredPullRequestReviews
+            : requiredPullRequestReviews
+                as ProtectedBranchRequiredPullRequestReviews?,
+        requiredSignatures: identical(
+          requiredSignatures,
+          sdkOmittedValue,
+        )
+            ? this.requiredSignatures
+            : requiredSignatures as ProtectedBranchRequiredSignatures?,
+        enforceAdmins: identical(
+          enforceAdmins,
+          sdkOmittedValue,
+        )
+            ? this.enforceAdmins
+            : enforceAdmins as ProtectedBranchEnforceAdmins?,
+        requiredLinearHistory: identical(
+          requiredLinearHistory,
+          sdkOmittedValue,
+        )
+            ? this.requiredLinearHistory
+            : requiredLinearHistory as ProtectedBranchRequiredLinearHistory?,
+        allowForcePushes: identical(
+          allowForcePushes,
+          sdkOmittedValue,
+        )
+            ? this.allowForcePushes
+            : allowForcePushes as ProtectedBranchAllowForcePushes?,
+        allowDeletions: identical(
+          allowDeletions,
+          sdkOmittedValue,
+        )
+            ? this.allowDeletions
+            : allowDeletions as ProtectedBranchAllowDeletions?,
+        restrictions: identical(
+          restrictions,
+          sdkOmittedValue,
+        )
+            ? this.restrictions
+            : restrictions as BranchRestrictionPolicy?,
+        requiredConversationResolution: identical(
+          requiredConversationResolution,
+          sdkOmittedValue,
+        )
+            ? this.requiredConversationResolution
+            : requiredConversationResolution
+                as ProtectedBranchRequiredConversationResolution?,
+        blockCreations: identical(
+          blockCreations,
+          sdkOmittedValue,
+        )
+            ? this.blockCreations
+            : blockCreations as ProtectedBranchBlockCreations?,
+        lockBranch: identical(lockBranch, sdkOmittedValue)
+            ? this.lockBranch
+            : lockBranch as ProtectedBranchLockBranch?,
+        allowForkSyncing: identical(
+          allowForkSyncing,
+          sdkOmittedValue,
+        )
+            ? this.allowForkSyncing
+            : allowForkSyncing as ProtectedBranchAllowForkSyncing?,
+      );
 
-  factory ProtectedBranch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProtectedBranch(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    requiredStatusChecks: json['required_status_checks'] != null ? StatusCheckPolicy.fromJson(
-      json['required_status_checks'] as Map<String, dynamic>
-    ) : null,
-    requiredPullRequestReviews: json['required_pull_request_reviews'] != null
-      ? ProtectedBranchRequiredPullRequestReviews.fromJson(
-      json['required_pull_request_reviews'] as Map<String, dynamic>
-    ) : null,
-    requiredSignatures: json['required_signatures'] != null ? ProtectedBranchRequiredSignatures.fromJson(
-      json['required_signatures'] as Map<String, dynamic>
-    ) : null,
-    enforceAdmins: json['enforce_admins'] != null ? ProtectedBranchEnforceAdmins.fromJson(
-      json['enforce_admins'] as Map<String, dynamic>
-    ) : null,
-    requiredLinearHistory: json['required_linear_history'] != null ? ProtectedBranchRequiredLinearHistory.fromJson(
-      json['required_linear_history'] as Map<String, dynamic>
-    ) : null,
-    allowForcePushes: json['allow_force_pushes'] != null ? ProtectedBranchAllowForcePushes.fromJson(
-      json['allow_force_pushes'] as Map<String, dynamic>
-    ) : null,
-    allowDeletions: json['allow_deletions'] != null ? ProtectedBranchAllowDeletions.fromJson(
-      json['allow_deletions'] as Map<String, dynamic>
-    ) : null,
-    restrictions: json['restrictions'] != null ? BranchRestrictionPolicy.fromJson(
-      json['restrictions'] as Map<String, dynamic>
-    ) : null,
-    requiredConversationResolution: json['required_conversation_resolution'] != null
-      ? ProtectedBranchRequiredConversationResolution.fromJson(
-      json['required_conversation_resolution'] as Map<String, dynamic>
-    ) : null,
-    blockCreations: json['block_creations'] != null ? ProtectedBranchBlockCreations.fromJson(
-      json['block_creations'] as Map<String, dynamic>
-    ) : null,
-    lockBranch: json['lock_branch'] != null ? ProtectedBranchLockBranch.fromJson(
-      json['lock_branch'] as Map<String, dynamic>
-    ) : null,
-    allowForkSyncing: json['allow_fork_syncing'] != null ? ProtectedBranchAllowForkSyncing.fromJson(
-      json['allow_fork_syncing'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ProtectedBranch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProtectedBranch(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        requiredStatusChecks: json['required_status_checks'] != null
+            ? StatusCheckPolicy.fromJson(
+                json['required_status_checks'] as Map<String, dynamic>)
+            : null,
+        requiredPullRequestReviews: json['required_pull_request_reviews'] !=
+                null
+            ? ProtectedBranchRequiredPullRequestReviews.fromJson(
+                json['required_pull_request_reviews'] as Map<String, dynamic>)
+            : null,
+        requiredSignatures: json['required_signatures'] != null
+            ? ProtectedBranchRequiredSignatures.fromJson(
+                json['required_signatures'] as Map<String, dynamic>)
+            : null,
+        enforceAdmins: json['enforce_admins'] != null
+            ? ProtectedBranchEnforceAdmins.fromJson(
+                json['enforce_admins'] as Map<String, dynamic>)
+            : null,
+        requiredLinearHistory: json['required_linear_history'] != null
+            ? ProtectedBranchRequiredLinearHistory.fromJson(
+                json['required_linear_history'] as Map<String, dynamic>)
+            : null,
+        allowForcePushes: json['allow_force_pushes'] != null
+            ? ProtectedBranchAllowForcePushes.fromJson(
+                json['allow_force_pushes'] as Map<String, dynamic>)
+            : null,
+        allowDeletions: json['allow_deletions'] != null
+            ? ProtectedBranchAllowDeletions.fromJson(
+                json['allow_deletions'] as Map<String, dynamic>)
+            : null,
+        restrictions: json['restrictions'] != null
+            ? BranchRestrictionPolicy.fromJson(
+                json['restrictions'] as Map<String, dynamic>)
+            : null,
+        requiredConversationResolution:
+            json['required_conversation_resolution'] != null
+                ? ProtectedBranchRequiredConversationResolution.fromJson(
+                    json['required_conversation_resolution']
+                        as Map<String, dynamic>)
+                : null,
+        blockCreations: json['block_creations'] != null
+            ? ProtectedBranchBlockCreations.fromJson(
+                json['block_creations'] as Map<String, dynamic>)
+            : null,
+        lockBranch: json['lock_branch'] != null
+            ? ProtectedBranchLockBranch.fromJson(
+                json['lock_branch'] as Map<String, dynamic>)
+            : null,
+        allowForkSyncing: json['allow_fork_syncing'] != null
+            ? ProtectedBranchAllowForkSyncing.fromJson(
+                json['allow_fork_syncing'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (requiredStatusChecks case final value?) 'required_status_checks': value.toJson(),
-    if (requiredPullRequestReviews case final value?) 'required_pull_request_reviews': value.toJson(),
-    if (requiredSignatures case final value?) 'required_signatures': value.toJson(),
-    if (enforceAdmins case final value?) 'enforce_admins': value.toJson(),
-    if (requiredLinearHistory case final value?) 'required_linear_history': value.toJson(),
-    if (allowForcePushes case final value?) 'allow_force_pushes': value.toJson(),
-    if (allowDeletions case final value?) 'allow_deletions': value.toJson(),
-    if (restrictions case final value?) 'restrictions': value.toJson(),
-    if (requiredConversationResolution case final value?) 'required_conversation_resolution': value.toJson(),
-    if (blockCreations case final value?) 'block_creations': value.toJson(),
-    if (lockBranch case final value?) 'lock_branch': value.toJson(),
-    if (allowForkSyncing case final value?) 'allow_fork_syncing': value.toJson(),
-  };
+        'url': url,
+        if (requiredStatusChecks case final value?)
+          'required_status_checks': value.toJson(),
+        if (requiredPullRequestReviews case final value?)
+          'required_pull_request_reviews': value.toJson(),
+        if (requiredSignatures case final value?)
+          'required_signatures': value.toJson(),
+        if (enforceAdmins case final value?) 'enforce_admins': value.toJson(),
+        if (requiredLinearHistory case final value?)
+          'required_linear_history': value.toJson(),
+        if (allowForcePushes case final value?)
+          'allow_force_pushes': value.toJson(),
+        if (allowDeletions case final value?) 'allow_deletions': value.toJson(),
+        if (restrictions case final value?) 'restrictions': value.toJson(),
+        if (requiredConversationResolution case final value?)
+          'required_conversation_resolution': value.toJson(),
+        if (blockCreations case final value?) 'block_creations': value.toJson(),
+        if (lockBranch case final value?) 'lock_branch': value.toJson(),
+        if (allowForkSyncing case final value?)
+          'allow_fork_syncing': value.toJson(),
+      };
 }

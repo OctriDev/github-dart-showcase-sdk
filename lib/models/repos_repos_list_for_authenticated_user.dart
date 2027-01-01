@@ -4,34 +4,36 @@
 part of 'repos_repos.dart';
 
 final class ReposListForAuthenticatedUserDirection {
-
   final String value;
 
   const ReposListForAuthenticatedUserDirection._(this.value);
 
   factory ReposListForAuthenticatedUserDirection.fromJson(String value) =>
-    ReposListForAuthenticatedUserDirection._(value);
+      ReposListForAuthenticatedUserDirection._(value);
 
   static const asc = ReposListForAuthenticatedUserDirection._('asc');
   static const desc = ReposListForAuthenticatedUserDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForAuthenticatedUserDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForAuthenticatedUserDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListForAuthenticatedUserSort {
-
   final String value;
 
   const ReposListForAuthenticatedUserSort._(this.value);
 
-  factory ReposListForAuthenticatedUserSort.fromJson(String value) => ReposListForAuthenticatedUserSort._(value);
+  factory ReposListForAuthenticatedUserSort.fromJson(String value) =>
+      ReposListForAuthenticatedUserSort._(value);
 
   static const created = ReposListForAuthenticatedUserSort._('created');
   static const updated = ReposListForAuthenticatedUserSort._('updated');
@@ -40,21 +42,24 @@ final class ReposListForAuthenticatedUserSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForAuthenticatedUserSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForAuthenticatedUserSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListForAuthenticatedUserType {
-
   final String value;
 
   const ReposListForAuthenticatedUserType._(this.value);
 
-  factory ReposListForAuthenticatedUserType.fromJson(String value) => ReposListForAuthenticatedUserType._(value);
+  factory ReposListForAuthenticatedUserType.fromJson(String value) =>
+      ReposListForAuthenticatedUserType._(value);
 
   static const all = ReposListForAuthenticatedUserType._('all');
   static const owner = ReposListForAuthenticatedUserType._('owner');
@@ -64,22 +69,24 @@ final class ReposListForAuthenticatedUserType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForAuthenticatedUserType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForAuthenticatedUserType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ReposListForAuthenticatedUserVisibility {
-
   final String value;
 
   const ReposListForAuthenticatedUserVisibility._(this.value);
 
   factory ReposListForAuthenticatedUserVisibility.fromJson(String value) =>
-    ReposListForAuthenticatedUserVisibility._(value);
+      ReposListForAuthenticatedUserVisibility._(value);
 
   static const all = ReposListForAuthenticatedUserVisibility._('all');
   static const public = ReposListForAuthenticatedUserVisibility._('public');
@@ -87,10 +94,13 @@ final class ReposListForAuthenticatedUserVisibility {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReposListForAuthenticatedUserVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReposListForAuthenticatedUserVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

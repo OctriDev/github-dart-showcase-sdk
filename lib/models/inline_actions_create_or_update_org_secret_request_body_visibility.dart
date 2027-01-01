@@ -7,309 +7,391 @@ part of 'inline.dart';
 /// Which type of organization repositories have access to the organization secret. `selected` means only the
 /// repositories specified by `selected_repository_ids` can access the secret.
 final class ActionsCreateOrUpdateOrgSecretRequestBodyVisibility {
-
   final String value;
 
   const ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(this.value);
 
-  factory ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
+  factory ActionsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
 
-  static const all = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
-  static const private = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
-  static const selected = ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
+  static const all =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
+  static const private =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateOrUpdateOrgSecretRequestBodyVisibility && other.value == value;
+      other is ActionsCreateOrUpdateOrgSecretRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class ActionsCreateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const ActionsCreateOrgVariableRequestBodyVisibility._(this.value);
 
-  factory ActionsCreateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateOrgVariableRequestBodyVisibility._(value);
+  factory ActionsCreateOrgVariableRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateOrgVariableRequestBodyVisibility._(value);
 
   static const all = ActionsCreateOrgVariableRequestBodyVisibility._('all');
-  static const private = ActionsCreateOrgVariableRequestBodyVisibility._('private');
-  static const selected = ActionsCreateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      ActionsCreateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsCreateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsCreateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class ActionsUpdateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const ActionsUpdateOrgVariableRequestBodyVisibility._(this.value);
 
-  factory ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    ActionsUpdateOrgVariableRequestBodyVisibility._(value);
+  factory ActionsUpdateOrgVariableRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsUpdateOrgVariableRequestBodyVisibility._(value);
 
   static const all = ActionsUpdateOrgVariableRequestBodyVisibility._('all');
-  static const private = ActionsUpdateOrgVariableRequestBodyVisibility._('private');
-  static const selected = ActionsUpdateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      ActionsUpdateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      ActionsUpdateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ActionsUpdateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is ActionsUpdateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Which type of organization repositories have access to the organization secret. `selected` means only the
 /// repositories specified by `selected_repository_ids` can access the secret.
 final class AgentsCreateOrUpdateOrgSecretRequestBodyVisibility {
-
   final String value;
 
   const AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(this.value);
 
-  factory AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(String value) =>
-    AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
+  factory AgentsCreateOrUpdateOrgSecretRequestBodyVisibility.fromJson(
+          String value) =>
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._(value);
 
-  static const all = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
-  static const private = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
-  static const selected = AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
+  static const all =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('all');
+  static const private =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('private');
+  static const selected =
+      AgentsCreateOrUpdateOrgSecretRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsCreateOrUpdateOrgSecretRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is AgentsCreateOrUpdateOrgSecretRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class AgentsCreateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const AgentsCreateOrgVariableRequestBodyVisibility._(this.value);
 
   factory AgentsCreateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    AgentsCreateOrgVariableRequestBodyVisibility._(value);
+      AgentsCreateOrgVariableRequestBodyVisibility._(value);
 
   static const all = AgentsCreateOrgVariableRequestBodyVisibility._('all');
-  static const private = AgentsCreateOrgVariableRequestBodyVisibility._('private');
-  static const selected = AgentsCreateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      AgentsCreateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      AgentsCreateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsCreateOrgVariableRequestBodyVisibility && other.value == value;
+  bool operator ==(Object other) =>
+      other is AgentsCreateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of repositories in the organization that can access the variable. `selected` means only the repositories
 /// specified by `selected_repository_ids` can access the variable.
 final class AgentsUpdateOrgVariableRequestBodyVisibility {
-
   final String value;
 
   const AgentsUpdateOrgVariableRequestBodyVisibility._(this.value);
 
   factory AgentsUpdateOrgVariableRequestBodyVisibility.fromJson(String value) =>
-    AgentsUpdateOrgVariableRequestBodyVisibility._(value);
+      AgentsUpdateOrgVariableRequestBodyVisibility._(value);
 
   static const all = AgentsUpdateOrgVariableRequestBodyVisibility._('all');
-  static const private = AgentsUpdateOrgVariableRequestBodyVisibility._('private');
-  static const selected = AgentsUpdateOrgVariableRequestBodyVisibility._('selected');
+  static const private =
+      AgentsUpdateOrgVariableRequestBodyVisibility._('private');
+  static const selected =
+      AgentsUpdateOrgVariableRequestBodyVisibility._('selected');
 
   String toJson() => value;
-
-  @override String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is AgentsUpdateOrgVariableRequestBodyVisibility && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem {
-
-  final String value;
-
-  const OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(this.value);
-
-  factory OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem.fromJson(String value) =>
-    OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(value);
-
-  static const criticalResource = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('critical-resource');
-  static const internetExposed = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('internet-exposed');
-  static const lateralMovement = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('lateral-movement');
-  static const sensitiveData = OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._('sensitive-data');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem && other.value == value;
+      other is AgentsUpdateOrgVariableRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem {
+  final String value;
+
+  const OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+      this.value);
+
+  factory OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem.fromJson(
+          String value) =>
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(value);
+
+  static const criticalResource =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'critical-resource');
+  static const internetExposed =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'internet-exposed');
+  static const lateralMovement =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'lateral-movement');
+  static const sensitiveData =
+      OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem._(
+          'sensitive-data');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other is OrgsCreateArtifactDeploymentRecordRequestBodyRuntimeRisksItem &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the artifact. Can be either deployed or decommissioned.
 final class OrgsCreateArtifactDeploymentRecordRequestBodyStatus {
-
   final String value;
 
   const OrgsCreateArtifactDeploymentRecordRequestBodyStatus._(this.value);
 
-  factory OrgsCreateArtifactDeploymentRecordRequestBodyStatus.fromJson(String value) =>
-    OrgsCreateArtifactDeploymentRecordRequestBodyStatus._(value);
+  factory OrgsCreateArtifactDeploymentRecordRequestBodyStatus.fromJson(
+          String value) =>
+      OrgsCreateArtifactDeploymentRecordRequestBodyStatus._(value);
 
-  static const deployed = OrgsCreateArtifactDeploymentRecordRequestBodyStatus._('deployed');
-  static const decommissioned = OrgsCreateArtifactDeploymentRecordRequestBodyStatus._('decommissioned');
+  static const deployed =
+      OrgsCreateArtifactDeploymentRecordRequestBodyStatus._('deployed');
+  static const decommissioned =
+      OrgsCreateArtifactDeploymentRecordRequestBodyStatus._('decommissioned');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsCreateArtifactDeploymentRecordRequestBodyStatus && other.value == value;
+      other is OrgsCreateArtifactDeploymentRecordRequestBodyStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem {
-
   final String value;
 
-  const OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._(this.value);
+  const OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._(
+      this.value);
 
-  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(String value) =>
-    OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._(value);
+  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(
+          String value) =>
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+          ._(value);
 
-  static const criticalResource = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._('critical-resource');
-  static const internetExposed = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._('internet-exposed');
-  static const lateralMovement = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._('lateral-movement');
-  static const sensitiveData = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem._('sensitive-data');
+  static const criticalResource =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('critical-resource');
+  static const internetExposed =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('internet-exposed');
+  static const lateralMovement =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('lateral-movement');
+  static const sensitiveData =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('sensitive-data');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem && other.value == value;
+      other
+          is OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemRuntimeRisksItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The deployment status of the artifact.
 final class OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus {
-
   final String value;
 
-  const OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(this.value);
+  const OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(
+      this.value);
 
-  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus.fromJson(String value) =>
-    OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(value);
+  factory OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus.fromJson(
+          String value) =>
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(value);
 
-  static const deployed = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._('deployed');
-  static const decommissioned = OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._('decommissioned');
+  static const deployed =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(
+          'deployed');
+  static const decommissioned =
+      OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus._(
+          'decommissioned');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus && other.value == value;
+      other
+          is OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason the deployment failed processing.
 final class OrgsSetClusterDeploymentRecordsResponseErrorsItemCause {
-
   final String value;
 
   const OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._(this.value);
 
-  factory OrgsSetClusterDeploymentRecordsResponseErrorsItemCause.fromJson(String value) =>
-    OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._(value);
+  factory OrgsSetClusterDeploymentRecordsResponseErrorsItemCause.fromJson(
+          String value) =>
+      OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._(value);
 
-  static const unauthorized = OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._('unauthorized');
-  static const notFound = OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._('not_found');
+  static const unauthorized =
+      OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._('unauthorized');
+  static const notFound =
+      OrgsSetClusterDeploymentRecordsResponseErrorsItemCause._('not_found');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsSetClusterDeploymentRecordsResponseErrorsItemCause && other.value == value;
+      other is OrgsSetClusterDeploymentRecordsResponseErrorsItemCause &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem {
-
   final String value;
 
-  const OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._(this.value);
+  const OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._(
+      this.value);
 
-  factory OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(String value) =>
-    OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._(value);
+  factory OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem.fromJson(
+          String value) =>
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+          ._(value);
 
-  static const criticalResource = OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._('critical-resource');
-  static const internetExposed = OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._('internet-exposed');
-  static const lateralMovement = OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._('lateral-movement');
-  static const sensitiveData = OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem._('sensitive-data');
+  static const criticalResource =
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('critical-resource');
+  static const internetExposed =
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('internet-exposed');
+  static const lateralMovement =
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('lateral-movement');
+  static const sensitiveData =
+      OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem
+          ._('sensitive-data');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem && other.value == value;
+      other
+          is OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRuntimeRisksItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -3,25 +3,38 @@
 
 part of 'webhook_pull_request_review_comment_edited_pull_request_base_repo_pushed_at.dart';
 
-sealed class WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt();
-  factory WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt");
+  factory WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtString(
+          json);
+    }
+    if (json is num) {
+      return WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtInt
-  extends WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt {
+    extends WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt {
   final int value;
-  const WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtInt(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtString
-  extends WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt {
+    extends WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt {
   final String value;
-  const WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

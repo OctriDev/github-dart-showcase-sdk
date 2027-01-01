@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ActivityNamespace {
   final ClientConfig _config;
   ActivityNamespace(ClientConfig config) : _config = config;
+
   /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
   /// can be anywhere from 30s to 6h.
   Future<List<Event>> listPublicEvents(
@@ -34,7 +35,8 @@ class ActivityNamespace {
   /// Auth](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api#using-basic-authentication) since
   /// current feed URIs use the older, non revocable auth tokens.
   Future<Feed> getFeeds({RequestOptions? requestOptions}) async {
-    return activity_methods.activityGetFeeds(_config, requestOptions: requestOptions);
+    return activity_methods.activityGetFeeds(_config,
+        requestOptions: requestOptions);
   }
 
   /// &gt; [!NOTE] &gt; This API is not built to serve real-time use cases. Depending on the time of day, event latency
@@ -98,21 +100,24 @@ class ActivityNamespace {
   /// Gets information about a notification thread.
   Future<Thread> getThread(
       {required int threadId, RequestOptions? requestOptions}) async {
-    return activity_methods.activityGetThread(_config, threadId: threadId, requestOptions: requestOptions);
+    return activity_methods.activityGetThread(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your notification
   /// inbox on GitHub: https://github.com/notifications.
   Future<void> markThreadAsRead(
       {required int threadId, RequestOptions? requestOptions}) async {
-    return activity_methods.activityMarkThreadAsRead(_config, threadId: threadId, requestOptions: requestOptions);
+    return activity_methods.activityMarkThreadAsRead(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your notification
   /// inbox on GitHub as done: https://github.com/notifications.
   Future<void> markThreadAsDone(
       {required int threadId, RequestOptions? requestOptions}) async {
-    return activity_methods.activityMarkThreadAsDone(_config, threadId: threadId, requestOptions: requestOptions);
+    return activity_methods.activityMarkThreadAsDone(_config,
+        threadId: threadId, requestOptions: requestOptions);
   }
 
   /// This checks to see if the current user is subscribed to a thread. You can also [get a repository
@@ -262,11 +267,10 @@ class ActivityNamespace {
 
   /// Gets the current number of users who have starred the repository. Users who previously starred the repository but
   /// later removed their star are not included.
-  Future<ActivityGetStargazerCountForRepoResponse>
-      getStargazerCountForRepo(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<ActivityGetStargazerCountForRepoResponse> getStargazerCountForRepo(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return activity_methods.activityGetStargazerCountForRepo(
       _config,
       owner: owner,
@@ -559,5 +563,4 @@ class ActivityNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

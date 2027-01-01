@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ReposNamespace {
   final ClientConfig _config;
   ReposNamespace(ClientConfig config) : _config = config;
+
   /// Lists repositories for the specified organization. &gt; [!NOTE] &gt; In order to see the `security_and_analysis`
   /// block for a repository you must have admin permissions for the repository or be an owner or security manager for
   /// the organization that owns the repository. For more information, see "[Managing security managers in your
@@ -56,7 +57,8 @@ class ReposNamespace {
       bool? deleteBranchOnMerge,
       bool? useSquashPrTitleAsDefault,
       ReposCreateInOrgRequestBodySquashMergeCommitTitle? squashMergeCommitTitle,
-      ReposCreateInOrgRequestBodySquashMergeCommitMessage? squashMergeCommitMessage,
+      ReposCreateInOrgRequestBodySquashMergeCommitMessage?
+          squashMergeCommitMessage,
       ReposCreateInOrgRequestBodyMergeCommitTitle? mergeCommitTitle,
       ReposCreateInOrgRequestBodyMergeCommitMessage? mergeCommitMessage,
       Map<String, Object?>? customProperties,
@@ -189,7 +191,8 @@ class ReposNamespace {
       {required String org,
       required int rulesetId,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetOrgRuleset(_config, org: org, rulesetId: rulesetId, requestOptions: requestOptions);
+    return repos_methods.reposGetOrgRuleset(_config,
+        org: org, rulesetId: rulesetId, requestOptions: requestOptions);
   }
 
   /// Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including `target`
@@ -229,7 +232,8 @@ class ReposNamespace {
       {required String org,
       required int rulesetId,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposDeleteOrgRuleset(_config, org: org, rulesetId: rulesetId, requestOptions: requestOptions);
+    return repos_methods.reposDeleteOrgRuleset(_config,
+        org: org, rulesetId: rulesetId, requestOptions: requestOptions);
   }
 
   /// The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
@@ -243,7 +247,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGet(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGet(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// **Note**: To edit a repository's topics, use the [Replace all repository
@@ -261,7 +266,8 @@ class ReposNamespace {
       bool? hasProjects,
       bool? hasWiki,
       bool? hasPullRequests,
-      ReposUpdateRequestBodyPullRequestCreationPolicy? pullRequestCreationPolicy,
+      ReposUpdateRequestBodyPullRequestCreationPolicy?
+          pullRequestCreationPolicy,
       bool? isTemplate,
       String? defaultBranch,
       bool? allowSquashMerge,
@@ -321,7 +327,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposDelete(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposDelete(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Lists a detailed history of changes to a repository, such as pushes, merges, force pushes, and branch changes, and
@@ -412,7 +419,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposListAutolinks(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposListAutolinks(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Users with admin access to the repository can create an autolink.
@@ -578,9 +586,11 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       required String branch,
-      required ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks? requiredStatusChecks,
+      required ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks?
+          requiredStatusChecks,
       required bool? enforceAdmins,
-      required ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews? requiredPullRequestReviews,
+      required ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews?
+          requiredPullRequestReviews,
       required ReposUpdateBranchProtectionRequestBodyRestrictions? restrictions,
       bool? requiredLinearHistory,
       bool? allowForcePushes,
@@ -714,18 +724,19 @@ class ReposNamespace {
   /// documentation. Updating pull request review enforcement requires admin or owner permissions to the repository and
   /// branch protection to be enabled. &gt; [!NOTE] &gt; Passing new arrays of `users` and `teams` replaces their
   /// previous values.
-  Future<ProtectedBranchPullRequestReview>
-      updatePullRequestReviewProtection(
-          {required String owner,
-          required String repo,
-          required String branch,
-          ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions? dismissalRestrictions,
-          bool? dismissStaleReviews,
-          bool? requireCodeOwnerReviews,
-          int? requiredApprovingReviewCount,
-          bool? requireLastPushApproval,
-          ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances? bypassPullRequestAllowances,
-          RequestOptions? requestOptions}) async {
+  Future<ProtectedBranchPullRequestReview> updatePullRequestReviewProtection(
+      {required String owner,
+      required String repo,
+      required String branch,
+      ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions?
+          dismissalRestrictions,
+      bool? dismissStaleReviews,
+      bool? requireCodeOwnerReviews,
+      int? requiredApprovingReviewCount,
+      bool? requireLastPushApproval,
+      ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances?
+          bypassPullRequestAllowances,
+      RequestOptions? requestOptions}) async {
     return repos_methods.reposUpdatePullRequestReviewProtection(
       _config,
       owner: owner,
@@ -2526,7 +2537,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetHashAlgorithm(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetHashAlgorithm(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
@@ -2774,7 +2786,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposCheckImmutableReleases(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposCheckImmutableReleases(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
@@ -2864,7 +2877,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposListIssueTypes(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposListIssueTypes(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
@@ -2944,7 +2958,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposListLanguages(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposListLanguages(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
@@ -2989,7 +3004,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetPages(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetPages(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must be a
@@ -3046,7 +3062,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposDeletePagesSite(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposDeletePagesSite(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
@@ -3076,7 +3093,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposRequestPagesBuild(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposRequestPagesBuild(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal access
@@ -3085,7 +3103,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetLatestPagesBuild(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetLatestPagesBuild(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to identify
@@ -3173,7 +3192,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetPagesHealthCheck(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetPagesHealthCheck(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Returns a boolean indicating whether or not private vulnerability reporting is enabled for the repository. For
@@ -3224,11 +3244,10 @@ class ReposNamespace {
 
   /// Gets all custom property values that are set for a repository. Users with read access to the repository can use
   /// this endpoint.
-  Future<List<CustomPropertyValue>>
-      customPropertiesForReposGetRepositoryValues(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<List<CustomPropertyValue>> customPropertiesForReposGetRepositoryValues(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return repos_methods.reposCustomPropertiesForReposGetRepositoryValues(
       _config,
       owner: owner,
@@ -3245,7 +3264,8 @@ class ReposNamespace {
       required String repo,
       required List<CustomPropertyValue> properties,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+    return repos_methods
+        .reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
       _config,
       owner: owner,
       repo: repo,
@@ -3265,7 +3285,8 @@ class ReposNamespace {
       required String repo,
       String? ref,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetReadme(_config, owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
+    return repos_methods.reposGetReadme(_config,
+        owner: owner, repo: repo, ref: ref, requestOptions: requestOptions);
   }
 
   /// Gets the README from a repository directory. This endpoint supports the following custom media types. For more
@@ -3448,7 +3469,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetLatestRelease(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetLatestRelease(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
@@ -3846,7 +3868,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetCodeFrequencyStats(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetCodeFrequencyStats(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day, starting
@@ -3855,7 +3878,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetCommitActivityStats(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetCommitActivityStats(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Returns the `total` number of commits authored by the contributor. In addition, the response includes a Weekly
@@ -3867,7 +3891,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetContributorsStats(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetContributorsStats(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Returns the total commit counts for the `owner` and total commit counts in `all`. `all` is everyone combined,
@@ -3878,7 +3903,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetParticipationStats(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetParticipationStats(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday - Saturday * `0-23`: Hour
@@ -3888,7 +3914,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetPunchCardStats(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetPunchCardStats(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Creates a commit status for a specific commit in a repository. You need push access to the repository, and `state`
@@ -4018,7 +4045,8 @@ class ReposNamespace {
       required String repo,
       ReposGetClonesPer? per,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetClones(_config, owner: owner, repo: repo, per: per, requestOptions: requestOptions);
+    return repos_methods.reposGetClones(_config,
+        owner: owner, repo: repo, per: per, requestOptions: requestOptions);
   }
 
   /// Get the top 10 popular contents over the last 14 days.
@@ -4026,7 +4054,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetTopPaths(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetTopPaths(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
@@ -4037,7 +4066,8 @@ class ReposNamespace {
       {required String owner,
       required String repo,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetTopReferrers(_config, owner: owner, repo: repo, requestOptions: requestOptions);
+    return repos_methods.reposGetTopReferrers(_config,
+        owner: owner, repo: repo, requestOptions: requestOptions);
   }
 
   /// Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
@@ -4047,7 +4077,8 @@ class ReposNamespace {
       required String repo,
       ReposGetClonesPer? per,
       RequestOptions? requestOptions}) async {
-    return repos_methods.reposGetViews(_config, owner: owner, repo: repo, per: per, requestOptions: requestOptions);
+    return repos_methods.reposGetViews(_config,
+        owner: owner, repo: repo, per: per, requestOptions: requestOptions);
   }
 
   /// A transfer request will need to be accepted by the new owner when transferring a personal repository to another
@@ -4176,7 +4207,8 @@ class ReposNamespace {
   /// for the next page of repositories.
   Future<List<MinimalRepository>> listPublic(
       {int? since, RequestOptions? requestOptions}) async {
-    return repos_methods.reposListPublic(_config, since: since, requestOptions: requestOptions);
+    return repos_methods.reposListPublic(_config,
+        since: since, requestOptions: requestOptions);
   }
 
   /// Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access.
@@ -4228,10 +4260,14 @@ class ReposNamespace {
       bool? allowRebaseMerge,
       bool? allowAutoMerge,
       bool? deleteBranchOnMerge,
-      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle? squashMergeCommitTitle,
-      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage? squashMergeCommitMessage,
-      ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle? mergeCommitTitle,
-      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage? mergeCommitMessage,
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle?
+          squashMergeCommitTitle,
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage?
+          squashMergeCommitMessage,
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle?
+          mergeCommitTitle,
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage?
+          mergeCommitMessage,
       bool? hasDownloads,
       bool? isTemplate,
       RequestOptions? requestOptions}) async {
@@ -4320,5 +4356,4 @@ class ReposNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

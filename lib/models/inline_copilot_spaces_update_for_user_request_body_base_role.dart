@@ -9,193 +9,248 @@ part of 'inline.dart';
 /// - `reader`: Makes the space publicly readable
 /// Note: User spaces do not support writer or admin base roles.
 final class CopilotSpacesUpdateForUserRequestBodyBaseRole {
-
   final String value;
 
   const CopilotSpacesUpdateForUserRequestBodyBaseRole._(this.value);
 
-  factory CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(String value) =>
-    CopilotSpacesUpdateForUserRequestBodyBaseRole._(value);
+  factory CopilotSpacesUpdateForUserRequestBodyBaseRole.fromJson(
+          String value) =>
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._(value);
 
-  static const reader = CopilotSpacesUpdateForUserRequestBodyBaseRole._('reader');
-  static const noAccess = CopilotSpacesUpdateForUserRequestBodyBaseRole._('no_access');
+  static const reader =
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._('reader');
+  static const noAccess =
+      CopilotSpacesUpdateForUserRequestBodyBaseRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesUpdateForUserRequestBodyBaseRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesUpdateForUserRequestBodyBaseRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource.
 final class CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType {
-
   final String value;
 
-  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(this.value);
+  const CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(
+      this.value);
 
-  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(String value) =>
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._(value);
+  factory CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(
+          String value) =>
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._(value);
 
-  static const repository = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('repository');
-  static const githubFile = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_file');
-  static const freeText = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('free_text');
-  static const githubIssue = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_issue');
+  static const repository =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('repository');
+  static const githubFile =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_file');
+  static const freeText =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('free_text');
+  static const githubIssue =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_issue');
   static const githubPullRequest =
-    CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType._('uploaded_text_file');
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_pull_request');
+  static const mediaContent =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('media_content');
+  static const uploadedTextFile =
+      CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType && other.value == value;
+      other
+          is CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of actor (must be `User` for user-owned spaces; `Team` will be rejected).
 final class CopilotSpacesAddCollaboratorForUserRequestBodyActorType {
-
   final String value;
 
   const CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(this.value);
 
-  factory CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(String value) =>
-    CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(value);
+  factory CopilotSpacesAddCollaboratorForUserRequestBodyActorType.fromJson(
+          String value) =>
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._(value);
 
-  static const user = CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('User');
-  static const team = CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('Team');
+  static const user =
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('User');
+  static const team =
+      CopilotSpacesAddCollaboratorForUserRequestBodyActorType._('Team');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesAddCollaboratorForUserRequestBodyActorType && other.value == value;
+      other is CopilotSpacesAddCollaboratorForUserRequestBodyActorType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role to grant to the collaborator.
 final class CopilotSpacesAddCollaboratorForUserRequestBodyRole {
-
   final String value;
 
   const CopilotSpacesAddCollaboratorForUserRequestBodyRole._(this.value);
 
-  factory CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(String value) =>
-    CopilotSpacesAddCollaboratorForUserRequestBodyRole._(value);
+  factory CopilotSpacesAddCollaboratorForUserRequestBodyRole.fromJson(
+          String value) =>
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._(value);
 
-  static const reader = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('reader');
-  static const writer = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('writer');
-  static const admin = CopilotSpacesAddCollaboratorForUserRequestBodyRole._('admin');
+  static const reader =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('reader');
+  static const writer =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('writer');
+  static const admin =
+      CopilotSpacesAddCollaboratorForUserRequestBodyRole._('admin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesAddCollaboratorForUserRequestBodyRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesAddCollaboratorForUserRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The new role to grant to the collaborator. Use `no_access` to remove the collaborator.
 final class CopilotSpacesUpdateCollaboratorForUserRequestBodyRole {
-
   final String value;
 
   const CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(this.value);
 
-  factory CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(String value) =>
-    CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(value);
+  factory CopilotSpacesUpdateCollaboratorForUserRequestBodyRole.fromJson(
+          String value) =>
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._(value);
 
-  static const reader = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('reader');
-  static const writer = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('writer');
-  static const admin = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('admin');
-  static const noAccess = CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('no_access');
+  static const reader =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('reader');
+  static const writer =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('writer');
+  static const admin =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('admin');
+  static const noAccess =
+      CopilotSpacesUpdateCollaboratorForUserRequestBodyRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesUpdateCollaboratorForUserRequestBodyRole && other.value == value;
+      other is CopilotSpacesUpdateCollaboratorForUserRequestBodyRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource to create.
 final class CopilotSpacesCreateResourceForUserRequestBodyResourceType {
-
   final String value;
 
   const CopilotSpacesCreateResourceForUserRequestBodyResourceType._(this.value);
 
-  factory CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(String value) =>
-    CopilotSpacesCreateResourceForUserRequestBodyResourceType._(value);
+  factory CopilotSpacesCreateResourceForUserRequestBodyResourceType.fromJson(
+          String value) =>
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(value);
 
-  static const repository = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('repository');
-  static const githubFile = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_file');
-  static const freeText = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('free_text');
-  static const githubIssue = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_issue');
-  static const githubPullRequest = CopilotSpacesCreateResourceForUserRequestBodyResourceType._('github_pull_request');
+  static const repository =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._('repository');
+  static const githubFile =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_file');
+  static const freeText =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._('free_text');
+  static const githubIssue =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_issue');
+  static const githubPullRequest =
+      CopilotSpacesCreateResourceForUserRequestBodyResourceType._(
+          'github_pull_request');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesCreateResourceForUserRequestBodyResourceType && other.value == value;
+      other is CopilotSpacesCreateResourceForUserRequestBodyResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of item to add to the project. Must be either Issue or PullRequest.
 final class ProjectsAddItemForUserRequestBodyType {
-
   final String value;
 
   const ProjectsAddItemForUserRequestBodyType._(this.value);
 
   factory ProjectsAddItemForUserRequestBodyType.fromJson(String value) =>
-    ProjectsAddItemForUserRequestBodyType._(value);
+      ProjectsAddItemForUserRequestBodyType._(value);
 
   static const issue = ProjectsAddItemForUserRequestBodyType._('Issue');
-  static const pullrequest = ProjectsAddItemForUserRequestBodyType._('PullRequest');
+  static const pullrequest =
+      ProjectsAddItemForUserRequestBodyType._('PullRequest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsAddItemForUserRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsAddItemForUserRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Repository identity for an automation in cross-repository list responses.
-class AgentAutomationsListAutomationsResponseItemRepository implements SdkJsonModel {
+class AgentAutomationsListAutomationsResponseItemRepository
+    implements SdkJsonModel {
   /// The unique identifier of the repository.
   final int id;
+
   /// The repository owner login.
   final String owner;
+
   /// The repository name.
   final String name;
 
@@ -215,42 +270,55 @@ class AgentAutomationsListAutomationsResponseItemRepository implements SdkJsonMo
     Object? id = sdkOmittedValue,
     Object? owner = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AgentAutomationsListAutomationsResponseItemRepository(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      AgentAutomationsListAutomationsResponseItemRepository(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        owner: identical(owner, sdkOmittedValue) ? this.owner : owner as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory AgentAutomationsListAutomationsResponseItemRepository.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationsResponseItemRepository(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    owner: sdkRequired<String>(json['owner'] as String?, 'owner'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory AgentAutomationsListAutomationsResponseItemRepository.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationsResponseItemRepository(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            owner: sdkRequired<String>(json['owner'] as String?, 'owner'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'owner': owner,
-    'name': name,
-  };
+        'id': id,
+        'owner': owner,
+        'name': name,
+      };
 }
 
-class AgentAutomationsListAutomationsResponseItemTriggersInterval implements SdkJsonModel {
+class AgentAutomationsListAutomationsResponseItemTriggersInterval
+    implements SdkJsonModel {
   /// One or more schedules on which the Automation runs.
-  final List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem> cadence;
+  final List<
+          AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>
+      cadence;
+
   /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0`
   /// (midnight UTC).
   final int? hourUtc;
+
   /// UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values default to
   /// Monday (`1`).
   final int? dayOfWeek;
+
   /// UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be omitted
   /// whenever `cadence` includes `hourly`.
-  final AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc? minuteUtc;
+  final AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc?
+      minuteUtc;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope? writeScope;
+  final AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope?
+      writeScope;
 
   const AgentAutomationsListAutomationsResponseItemTriggersInterval({
     required this.cadence,
@@ -261,11 +329,14 @@ class AgentAutomationsListAutomationsResponseItemTriggersInterval implements Sdk
   });
 
   AgentAutomationsListAutomationsResponseItemTriggersInterval Function({
-    List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem> cadence,
+    List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>
+        cadence,
     int? hourUtc,
     int? dayOfWeek,
-    AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc? minuteUtc,
-    AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope? writeScope,
+    AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc?
+        minuteUtc,
+    AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsListAutomationsResponseItemTriggersInterval _copyWith({
@@ -274,87 +345,124 @@ class AgentAutomationsListAutomationsResponseItemTriggersInterval implements Sdk
     Object? dayOfWeek = sdkOmittedValue,
     Object? minuteUtc = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsListAutomationsResponseItemTriggersInterval(
-    cadence: identical(
-      cadence,
-      sdkOmittedValue,
-    ) ? this.cadence : cadence as List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>,
-    hourUtc: identical(hourUtc, sdkOmittedValue) ? this.hourUtc : hourUtc as int?,
-    dayOfWeek: identical(dayOfWeek, sdkOmittedValue) ? this.dayOfWeek : dayOfWeek as int?,
-    minuteUtc: identical(
-      minuteUtc,
-      sdkOmittedValue,
-    ) ? this.minuteUtc : minuteUtc as AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope?,
-  );
+  }) =>
+      AgentAutomationsListAutomationsResponseItemTriggersInterval(
+        cadence: identical(
+          cadence,
+          sdkOmittedValue,
+        )
+            ? this.cadence
+            : cadence as List<
+                AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>,
+        hourUtc: identical(hourUtc, sdkOmittedValue)
+            ? this.hourUtc
+            : hourUtc as int?,
+        dayOfWeek: identical(dayOfWeek, sdkOmittedValue)
+            ? this.dayOfWeek
+            : dayOfWeek as int?,
+        minuteUtc: identical(
+          minuteUtc,
+          sdkOmittedValue,
+        )
+            ? this.minuteUtc
+            : minuteUtc
+                as AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope?,
+      );
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersInterval.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationsResponseItemTriggersInterval(
-    cadence: sdkRequired<List<AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>>(
-      (json['cadence'] as List?)?.map(
-        (e) => AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem.fromJson(e as String)
-      ).toList(),
-      'cadence',
-    ),
-    hourUtc: (json['hour_utc'] as num?)?.toInt(),
-    dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
-    minuteUtc: json['minute_utc'] != null
-      ? AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc.fromJson((json['minute_utc'] as num).toInt())
-      : null,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsListAutomationsResponseItemTriggersInterval.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationsResponseItemTriggersInterval(
+            cadence: sdkRequired<
+                List<
+                    AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem>>(
+              (json['cadence'] as List?)
+                  ?.map((e) =>
+                      AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem
+                          .fromJson(e as String))
+                  .toList(),
+              'cadence',
+            ),
+            hourUtc: (json['hour_utc'] as num?)?.toInt(),
+            dayOfWeek: (json['day_of_week'] as num?)?.toInt(),
+            minuteUtc: json['minute_utc'] != null
+                ? AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc
+                    .fromJson((json['minute_utc'] as num).toInt())
+                : null,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cadence': cadence.map((item) => item.toJson()).toList(),
-    if (hourUtc case final value?) 'hour_utc': value,
-    if (dayOfWeek case final value?) 'day_of_week': value,
-    if (minuteUtc case final value?) 'minute_utc': value.toJson(),
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        'cadence': cadence.map((item) => item.toJson()).toList(),
+        if (hourUtc case final value?) 'hour_utc': value,
+        if (dayOfWeek case final value?) 'day_of_week': value,
+        if (minuteUtc case final value?) 'minute_utc': value.toJson(),
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }
 
-class AgentAutomationsListAutomationsResponseItemTriggersIssueOpened implements SdkJsonModel {
+class AgentAutomationsListAutomationsResponseItemTriggersIssueOpened
+    implements SdkJsonModel {
   /// A GitHub issue or pull request search query.
   final String? query;
+
   /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
   /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
-  final AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope? writeScope;
+  final AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope?
+      writeScope;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIssueOpened({this.query, this.writeScope});
+  const AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
+      {this.query, this.writeScope});
 
   AgentAutomationsListAutomationsResponseItemTriggersIssueOpened Function({
     String? query,
-    AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope? writeScope,
+    AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope?
+        writeScope,
   }) get copyWith => _copyWith;
 
   AgentAutomationsListAutomationsResponseItemTriggersIssueOpened _copyWith({
     Object? query = sdkOmittedValue,
     Object? writeScope = sdkOmittedValue,
-  }) => AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-    writeScope: identical(
-      writeScope,
-      sdkOmittedValue,
-    ) ? this.writeScope : writeScope as AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope?,
-  );
+  }) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+        writeScope: identical(
+          writeScope,
+          sdkOmittedValue,
+        )
+            ? this.writeScope
+            : writeScope
+                as AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope?,
+      );
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIssueOpened.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
-    query: json['query'] as String?,
-    writeScope: json['write_scope'] != null
-      ? AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope.fromJson(json['write_scope'] as String)
-      : null,
-  ), json);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIssueOpened.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentAutomationsListAutomationsResponseItemTriggersIssueOpened(
+            query: json['query'] as String?,
+            writeScope: json['write_scope'] != null
+                ? AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope
+                    .fromJson(json['write_scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (query case final value?) 'query': value,
-    if (writeScope case final value?) 'write_scope': value.toJson(),
-  };
+        if (query case final value?) 'query': value,
+        if (writeScope case final value?) 'write_scope': value.toJson(),
+      };
 }

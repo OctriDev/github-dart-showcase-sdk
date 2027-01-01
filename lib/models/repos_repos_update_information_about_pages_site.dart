@@ -4,13 +4,16 @@
 part of 'repos_repos.dart';
 
 /// Update the source for the repository. Must include the branch name and path.
-class ReposUpdateInformationAboutPagesSiteRequestSourceObject implements SdkJsonModel {
+class ReposUpdateInformationAboutPagesSiteRequestSourceObject
+    implements SdkJsonModel {
   /// The repository branch used to publish your site's source files.
   final String branch;
+
   /// The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`.
   final ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath path;
 
-  const ReposUpdateInformationAboutPagesSiteRequestSourceObject({required this.branch, required this.path});
+  const ReposUpdateInformationAboutPagesSiteRequestSourceObject(
+      {required this.branch, required this.path});
 
   ReposUpdateInformationAboutPagesSiteRequestSourceObject Function({
     String branch,
@@ -20,59 +23,76 @@ class ReposUpdateInformationAboutPagesSiteRequestSourceObject implements SdkJson
   ReposUpdateInformationAboutPagesSiteRequestSourceObject _copyWith({
     Object? branch = sdkOmittedValue,
     Object? path = sdkOmittedValue,
-  }) => ReposUpdateInformationAboutPagesSiteRequestSourceObject(
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String,
-    path: identical(
-      path,
-      sdkOmittedValue,
-    ) ? this.path : path as ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath,
-  );
+  }) =>
+      ReposUpdateInformationAboutPagesSiteRequestSourceObject(
+        branch:
+            identical(branch, sdkOmittedValue) ? this.branch : branch as String,
+        path: identical(
+          path,
+          sdkOmittedValue,
+        )
+            ? this.path
+            : path
+                as ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath,
+      );
 
-  factory ReposUpdateInformationAboutPagesSiteRequestSourceObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateInformationAboutPagesSiteRequestSourceObject(
-    branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
-    path: sdkRequired<ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath>(
-      json['path'] != null
-        ? ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath.fromJson(json['path'] as String)
-        : null,
-      'path',
-    ),
-  ), json);
+  factory ReposUpdateInformationAboutPagesSiteRequestSourceObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateInformationAboutPagesSiteRequestSourceObject(
+            branch: sdkRequired<String>(json['branch'] as String?, 'branch'),
+            path: sdkRequired<
+                ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath>(
+              json['path'] != null
+                  ? ReposUpdateInformationAboutPagesSiteRequestSourceObjectPath
+                      .fromJson(json['path'] as String)
+                  : null,
+              'path',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'branch': branch,
-    'path': path.toJson(),
-  };
+        'branch': branch,
+        'path': path.toJson(),
+      };
 }
 
-sealed class ReposUpdateInformationAboutPagesSiteRequestSource extends SdkUnion {
+sealed class ReposUpdateInformationAboutPagesSiteRequestSource
+    extends SdkUnion {
   const ReposUpdateInformationAboutPagesSiteRequestSource();
-  factory ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(Object? json) {
+  factory ReposUpdateInformationAboutPagesSiteRequestSource.fromJson(
+      Object? json) {
     try {
       return ReposUpdateInformationAboutPagesSiteRequestSourcePresetModel(
-        ReposUpdateInformationAboutPagesSiteRequestSourcePreset.fromJson(json as String)
-      );
+          ReposUpdateInformationAboutPagesSiteRequestSourcePreset.fromJson(
+              json as String));
     } catch (_) {}
     try {
       return ReposUpdateInformationAboutPagesSiteRequestSourceObjectModel(
-        ReposUpdateInformationAboutPagesSiteRequestSourceObject.fromJson(json as Map<String, dynamic>)
-      );
+          ReposUpdateInformationAboutPagesSiteRequestSourceObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ReposUpdateInformationAboutPagesSiteRequestSource");
+    throw FormatException(
+        "No variant matched for ReposUpdateInformationAboutPagesSiteRequestSource");
   }
 }
 
 final class ReposUpdateInformationAboutPagesSiteRequestSourcePresetModel
-  extends ReposUpdateInformationAboutPagesSiteRequestSource {
+    extends ReposUpdateInformationAboutPagesSiteRequestSource {
   final ReposUpdateInformationAboutPagesSiteRequestSourcePreset value;
-  const ReposUpdateInformationAboutPagesSiteRequestSourcePresetModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ReposUpdateInformationAboutPagesSiteRequestSourcePresetModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReposUpdateInformationAboutPagesSiteRequestSourceObjectModel
-  extends ReposUpdateInformationAboutPagesSiteRequestSource {
+    extends ReposUpdateInformationAboutPagesSiteRequestSource {
   final ReposUpdateInformationAboutPagesSiteRequestSourceObject value;
-  const ReposUpdateInformationAboutPagesSiteRequestSourceObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  const ReposUpdateInformationAboutPagesSiteRequestSourceObjectModel(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

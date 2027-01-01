@@ -69,27 +69,27 @@ import '../types.dart';
 ///   see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [sort] The property to sort the results by.
-Future<List<GlobalAdvisory>>
-    securityAdvisoriesListGlobalAdvisories(ClientConfig config,
-        {String? ghsaId,
-        SecurityAdvisoriesListGlobalAdvisoriesType? type,
-        String? cveId,
-        SecurityAdvisoryEcosystems? ecosystem,
-        SecurityAdvisoriesListGlobalAdvisoriesSeverity? severity,
-        SecurityAdvisoriesListGlobalAdvisoriesCwes? cwes,
-        bool? isWithdrawn,
-        SecurityAdvisoriesListGlobalAdvisoriesAffects? affects,
-        String? published,
-        String? updated,
-        String? modified,
-        String? epssPercentage,
-        String? epssPercentile,
-        String? before,
-        String? after,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? perPage,
-        SecurityAdvisoriesListGlobalAdvisoriesSort? sort,
-        RequestOptions? requestOptions}) async {
+Future<List<GlobalAdvisory>> securityAdvisoriesListGlobalAdvisories(
+    ClientConfig config,
+    {String? ghsaId,
+    SecurityAdvisoriesListGlobalAdvisoriesType? type,
+    String? cveId,
+    SecurityAdvisoryEcosystems? ecosystem,
+    SecurityAdvisoriesListGlobalAdvisoriesSeverity? severity,
+    SecurityAdvisoriesListGlobalAdvisoriesCwes? cwes,
+    bool? isWithdrawn,
+    SecurityAdvisoriesListGlobalAdvisoriesAffects? affects,
+    String? published,
+    String? updated,
+    String? modified,
+    String? epssPercentage,
+    String? epssPercentile,
+    String? before,
+    String? after,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? perPage,
+    SecurityAdvisoriesListGlobalAdvisoriesSort? sort,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
@@ -117,13 +117,16 @@ Future<List<GlobalAdvisory>>
             'sort': sort
           },
           operationId: 'securityAdvisoriesListGlobalAdvisories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => GlobalAdvisory.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  GlobalAdvisory.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '422': (value) => ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
-            '429': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationErrorSimple.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -137,9 +140,12 @@ Future<GlobalAdvisory> securityAdvisoriesGetGlobalAdvisory(ClientConfig config,
           'GET', '/advisories/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
           config: config,
           operationId: 'securityAdvisoriesGetGlobalAdvisory',
-          fromJsonRaw: (value) => GlobalAdvisory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GlobalAdvisory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -165,16 +171,16 @@ Future<GlobalAdvisory> securityAdvisoriesGetGlobalAdvisory(ClientConfig config,
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] Filter by the state of the repository advisories. Only advisories of
 ///   this state will be returned.
-Future<List<RepositoryAdvisory>>
-    securityAdvisoriesListOrgRepositoryAdvisories(ClientConfig config,
-        {required String org,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        SecurityAdvisoriesListOrgRepositoryAdvisoriesSort? sort,
-        String? before,
-        String? after,
-        int? perPage,
-        SecurityAdvisoriesListOrgRepositoryAdvisoriesState? state,
-        RequestOptions? requestOptions}) async {
+Future<List<RepositoryAdvisory>> securityAdvisoriesListOrgRepositoryAdvisories(
+    ClientConfig config,
+    {required String org,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    SecurityAdvisoriesListOrgRepositoryAdvisoriesSort? sort,
+    String? before,
+    String? after,
+    int? perPage,
+    SecurityAdvisoriesListOrgRepositoryAdvisoriesState? state,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
@@ -191,13 +197,16 @@ Future<List<RepositoryAdvisory>>
             'state': state
           },
           operationId: 'securityAdvisoriesListOrgRepositoryAdvisories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryAdvisory.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryAdvisory.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -228,22 +237,23 @@ Future<List<RepositoryAdvisory>>
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
 /// [state] Filter by state of the repository advisories. Only advisories of
 ///   this state will be returned.
-Future<List<RepositoryAdvisory>>
-    securityAdvisoriesListRepositoryAdvisories(ClientConfig config,
-        {required String owner,
-        required String repo,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        SecurityAdvisoriesListRepositoryAdvisoriesSort? sort,
-        String? before,
-        String? after,
-        int? perPage,
-        SecurityAdvisoriesListRepositoryAdvisoriesState? state,
-        RequestOptions? requestOptions}) async {
+Future<List<RepositoryAdvisory>> securityAdvisoriesListRepositoryAdvisories(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    SecurityAdvisoriesListRepositoryAdvisoriesSort? sort,
+    String? before,
+    String? after,
+    int? perPage,
+    SecurityAdvisoriesListRepositoryAdvisoriesState? state,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<List<RepositoryAdvisory>>('GET',
+  return (await sdkRequest<List<RepositoryAdvisory>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
           config: config,
@@ -256,13 +266,16 @@ Future<List<RepositoryAdvisory>>
             'state': state
           },
           operationId: 'securityAdvisoriesListRepositoryAdvisories',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => RepositoryAdvisory.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  RepositoryAdvisory.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -288,24 +301,25 @@ Future<List<RepositoryAdvisory>>
 ///   advisory. You must choose between setting this field or `severity`.
 /// [startPrivateFork] Whether to create a temporary private fork of the
 ///   repository to collaborate on a fix.
-Future<RepositoryAdvisory>
-    securityAdvisoriesCreateRepositoryAdvisory(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String summary,
-        required String description,
-        required List<RepositoryAdvisoryCreateVulnerabilitiesItem> vulnerabilities,
-        String? cveId,
-        List<String>? cweIds,
-        List<RepositoryAdvisoryCreateCreditsItem>? credits,
-        RepositoryAdvisoryCreateSeverity? severity,
-        String? cvssVectorString,
-        bool? startPrivateFork,
-        RequestOptions? requestOptions}) async {
+Future<RepositoryAdvisory> securityAdvisoriesCreateRepositoryAdvisory(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String summary,
+    required String description,
+    required List<RepositoryAdvisoryCreateVulnerabilitiesItem> vulnerabilities,
+    String? cveId,
+    List<String>? cweIds,
+    List<RepositoryAdvisoryCreateCreditsItem>? credits,
+    RepositoryAdvisoryCreateSeverity? severity,
+    String? cvssVectorString,
+    bool? startPrivateFork,
+    RequestOptions? requestOptions}) async {
   validateLength('summary', summary, max: 1024);
   validateLength('description', description, max: 65535);
 
-  return (await sdkRequest<RepositoryAdvisory>('POST',
+  return (await sdkRequest<RepositoryAdvisory>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories',
           config: config,
@@ -321,12 +335,17 @@ Future<RepositoryAdvisory>
             'start_private_fork': SdkUtils.optional(startPrivateFork)
           },
           operationId: 'securityAdvisoriesCreateRepositoryAdvisory',
-          fromJsonRaw: (value) => RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => RepositoryAdvisoryDescriptionValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                RepositoryAdvisoryDescriptionValidationError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -351,22 +370,23 @@ Future<RepositoryAdvisory>
 ///   repository to collaborate on a fix. The fork is created only if you are
 ///   permitted to create one; otherwise, this parameter is ignored and the report
 ///   is still created.
-Future<RepositoryAdvisory>
-    securityAdvisoriesCreatePrivateVulnerabilityReport(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String summary,
-        required String description,
-        List<PrivateVulnerabilityReportCreateVulnerabilitiesItem>? vulnerabilities,
-        List<String>? cweIds,
-        PrivateVulnerabilityReportCreateSeverity? severity,
-        String? cvssVectorString,
-        bool? startPrivateFork,
-        RequestOptions? requestOptions}) async {
+Future<RepositoryAdvisory> securityAdvisoriesCreatePrivateVulnerabilityReport(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String summary,
+    required String description,
+    List<PrivateVulnerabilityReportCreateVulnerabilitiesItem>? vulnerabilities,
+    List<String>? cweIds,
+    PrivateVulnerabilityReportCreateSeverity? severity,
+    String? cvssVectorString,
+    bool? startPrivateFork,
+    RequestOptions? requestOptions}) async {
   validateLength('summary', summary, max: 1024);
   validateLength('description', description, max: 65535);
 
-  return (await sdkRequest<RepositoryAdvisory>('POST',
+  return (await sdkRequest<RepositoryAdvisory>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories/reports',
           config: config,
@@ -380,12 +400,17 @@ Future<RepositoryAdvisory>
             'start_private_fork': SdkUtils.optional(startPrivateFork)
           },
           operationId: 'securityAdvisoriesCreatePrivateVulnerabilityReport',
-          fromJsonRaw: (value) => RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => RepositoryAdvisoryDescriptionValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                RepositoryAdvisoryDescriptionValidationError.fromJson(
+                    value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -401,24 +426,26 @@ Future<RepositoryAdvisory>
 /// [repo] The name of the repository without the `.git` extension. The name is
 ///   not case sensitive.
 /// [ghsaId] The GHSA (GitHub Security Advisory) identifier of the advisory.
-Future<RepositoryAdvisory>
-    securityAdvisoriesGetRepositoryAdvisory(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String ghsaId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositoryAdvisory>('GET',
+Future<RepositoryAdvisory> securityAdvisoriesGetRepositoryAdvisory(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String ghsaId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RepositoryAdvisory>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
               '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
           config: config,
           operationId: 'securityAdvisoriesGetRepositoryAdvisory',
-          fromJsonRaw: (value) => RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -448,23 +475,23 @@ Future<RepositoryAdvisory>
 ///   to the advisory.
 /// [collaboratingTeams] A list of team slugs which have been granted write
 ///   access to the advisory.
-Future<RepositoryAdvisory>
-    securityAdvisoriesUpdateRepositoryAdvisory(ClientConfig config,
-        {required String owner,
-        required String repo,
-        required String ghsaId,
-        String? summary,
-        String? description,
-        String? cveId,
-        List<RepositoryAdvisoryUpdateVulnerabilitiesItem>? vulnerabilities,
-        List<String>? cweIds,
-        List<RepositoryAdvisoryUpdateCreditsItem>? credits,
-        RepositoryAdvisoryUpdateSeverity? severity,
-        String? cvssVectorString,
-        RepositoryAdvisoryUpdateState? state,
-        List<String>? collaboratingUsers,
-        List<String>? collaboratingTeams,
-        RequestOptions? requestOptions}) async {
+Future<RepositoryAdvisory> securityAdvisoriesUpdateRepositoryAdvisory(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    required String ghsaId,
+    String? summary,
+    String? description,
+    String? cveId,
+    List<RepositoryAdvisoryUpdateVulnerabilitiesItem>? vulnerabilities,
+    List<String>? cweIds,
+    List<RepositoryAdvisoryUpdateCreditsItem>? credits,
+    RepositoryAdvisoryUpdateSeverity? severity,
+    String? cvssVectorString,
+    RepositoryAdvisoryUpdateState? state,
+    List<String>? collaboratingUsers,
+    List<String>? collaboratingTeams,
+    RequestOptions? requestOptions}) async {
   if (summary != null) {
     validateLength('summary', summary, max: 1024);
   }
@@ -472,7 +499,8 @@ Future<RepositoryAdvisory>
     validateLength('description', description, max: 65535);
   }
 
-  return (await sdkRequest<RepositoryAdvisory>('PATCH',
+  return (await sdkRequest<RepositoryAdvisory>(
+          'PATCH',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
               '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}',
@@ -491,12 +519,16 @@ Future<RepositoryAdvisory>
             'collaborating_teams': SdkUtils.optional(collaboratingTeams)
           },
           operationId: 'securityAdvisoriesUpdateRepositoryAdvisory',
-          fromJsonRaw: (value) => RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryAdvisory.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -519,7 +551,8 @@ Future<Map<String, dynamic>>
         required String repo,
         required String ghsaId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
               '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/cve',
@@ -528,11 +561,12 @@ Future<Map<String, dynamic>>
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -551,19 +585,22 @@ Future<FullRepository> securityAdvisoriesCreateFork(ClientConfig config,
     required String repo,
     required String ghsaId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<FullRepository>('POST',
+  return (await sdkRequest<FullRepository>(
+          'POST',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/security-advisories'
               '/${SdkUtils.pathSegment('ghsa_id', ghsaId)}/forks',
           config: config,
           operationId: 'securityAdvisoriesCreateFork',
-          fromJsonRaw: (value) => FullRepository.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FullRepository.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '422': (value) =>
+            ValidationError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

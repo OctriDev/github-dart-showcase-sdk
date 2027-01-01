@@ -7,16 +7,22 @@ part of 'projects.dart';
 class ProjectsV2DraftIssue implements SdkJsonModel {
   /// The ID of the draft issue
   final double id;
+
   /// The node ID of the draft issue
   final String nodeId;
+
   /// The title of the draft issue
   final String title;
+
   /// The body content of the draft issue
   final String? body;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
+
   /// The time the draft issue was created
   final String createdAt;
+
   /// The time the draft issue was last updated
   final String updatedAt;
 
@@ -48,34 +54,50 @@ class ProjectsV2DraftIssue implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ProjectsV2DraftIssue(
-    id: identical(id, sdkOmittedValue) ? this.id : id as double,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      ProjectsV2DraftIssue(
+        id: identical(id, sdkOmittedValue) ? this.id : id as double,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory ProjectsV2DraftIssue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2DraftIssue(
-    id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    body: json['body'] as String?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory ProjectsV2DraftIssue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2DraftIssue(
+            id: sdkRequired<double>((json['id'] as num?)?.toDouble(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            body: json['body'] as String?,
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'title': title,
-    if (body case final value?) 'body': value,
-    'user': user?.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'node_id': nodeId,
+        'title': title,
+        if (body case final value?) 'body': value,
+        'user': user?.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

@@ -4,36 +4,47 @@
 part of 'inline.dart';
 
 // Inline operation models
-class ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody implements SdkJsonModel {
+class ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody
+    implements SdkJsonModel {
   /// The names of the custom labels to set for the runner. You can pass an empty array to remove all custom labels.
   final List<String> labels;
 
-  const ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody({required this.labels});
+  const ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody(
+      {required this.labels});
 
-  ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody Function({List<String> labels}) get copyWith => _copyWith;
+  ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody Function(
+      {List<String> labels}) get copyWith => _copyWith;
 
   ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody _copyWith(
-    {Object? labels = sdkOmittedValue}
-  ) => ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody(
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>,
-  );
+          {Object? labels = sdkOmittedValue}) =>
+      ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody(
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>,
+      );
 
-  factory ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody(
-    labels: sdkRequired<List<String>>((json['labels'] as List?)?.map((e) => e as String).toList(), 'labels'),
-  ), json);
+  factory ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody(
+            labels: sdkRequired<List<String>>(
+                (json['labels'] as List?)?.map((e) => e as String).toList(),
+                'labels'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'labels': labels,
-  };
+        'labels': labels,
+      };
 }
 
 class ActionsListWorkflowRunsForRepoResponse implements SdkJsonModel {
   final int totalCount;
   final List<WorkflowRun> workflowRuns;
 
-  const ActionsListWorkflowRunsForRepoResponse({required this.totalCount, required this.workflowRuns});
+  const ActionsListWorkflowRunsForRepoResponse(
+      {required this.totalCount, required this.workflowRuns});
 
   ActionsListWorkflowRunsForRepoResponse Function({
     int totalCount,
@@ -43,32 +54,44 @@ class ActionsListWorkflowRunsForRepoResponse implements SdkJsonModel {
   ActionsListWorkflowRunsForRepoResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? workflowRuns = sdkOmittedValue,
-  }) => ActionsListWorkflowRunsForRepoResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    workflowRuns: identical(workflowRuns, sdkOmittedValue) ? this.workflowRuns : workflowRuns as List<WorkflowRun>,
-  );
+  }) =>
+      ActionsListWorkflowRunsForRepoResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        workflowRuns: identical(workflowRuns, sdkOmittedValue)
+            ? this.workflowRuns
+            : workflowRuns as List<WorkflowRun>,
+      );
 
-  factory ActionsListWorkflowRunsForRepoResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListWorkflowRunsForRepoResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    workflowRuns: sdkRequired<List<WorkflowRun>>(
-      (json['workflow_runs'] as List?)?.map((e) => WorkflowRun.fromJson(e as Map<String, dynamic>)).toList(),
-      'workflow_runs',
-    ),
-  ), json);
+  factory ActionsListWorkflowRunsForRepoResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListWorkflowRunsForRepoResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            workflowRuns: sdkRequired<List<WorkflowRun>>(
+              (json['workflow_runs'] as List?)
+                  ?.map((e) => WorkflowRun.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'workflow_runs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'workflow_runs': workflowRuns.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'workflow_runs': workflowRuns.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsListWorkflowRunArtifactsResponse implements SdkJsonModel {
   final int totalCount;
   final List<Artifact> artifacts;
 
-  const ActionsListWorkflowRunArtifactsResponse({required this.totalCount, required this.artifacts});
+  const ActionsListWorkflowRunArtifactsResponse(
+      {required this.totalCount, required this.artifacts});
 
   ActionsListWorkflowRunArtifactsResponse Function({
     int totalCount,
@@ -78,96 +101,131 @@ class ActionsListWorkflowRunArtifactsResponse implements SdkJsonModel {
   ActionsListWorkflowRunArtifactsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? artifacts = sdkOmittedValue,
-  }) => ActionsListWorkflowRunArtifactsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    artifacts: identical(artifacts, sdkOmittedValue) ? this.artifacts : artifacts as List<Artifact>,
-  );
+  }) =>
+      ActionsListWorkflowRunArtifactsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        artifacts: identical(artifacts, sdkOmittedValue)
+            ? this.artifacts
+            : artifacts as List<Artifact>,
+      );
 
-  factory ActionsListWorkflowRunArtifactsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListWorkflowRunArtifactsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    artifacts: sdkRequired<List<Artifact>>(
-      (json['artifacts'] as List?)?.map((e) => Artifact.fromJson(e as Map<String, dynamic>)).toList(),
-      'artifacts',
-    ),
-  ), json);
+  factory ActionsListWorkflowRunArtifactsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListWorkflowRunArtifactsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            artifacts: sdkRequired<List<Artifact>>(
+              (json['artifacts'] as List?)
+                  ?.map((e) => Artifact.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'artifacts',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'artifacts': artifacts.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'artifacts': artifacts.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsListJobsForWorkflowRunAttemptResponse implements SdkJsonModel {
   final int totalCount;
   final List<Job> jobs;
 
-  const ActionsListJobsForWorkflowRunAttemptResponse({required this.totalCount, required this.jobs});
+  const ActionsListJobsForWorkflowRunAttemptResponse(
+      {required this.totalCount, required this.jobs});
 
-  ActionsListJobsForWorkflowRunAttemptResponse Function({int totalCount, List<Job> jobs}) get copyWith => _copyWith;
+  ActionsListJobsForWorkflowRunAttemptResponse Function(
+      {int totalCount, List<Job> jobs}) get copyWith => _copyWith;
 
   ActionsListJobsForWorkflowRunAttemptResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? jobs = sdkOmittedValue,
-  }) => ActionsListJobsForWorkflowRunAttemptResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<Job>,
-  );
+  }) =>
+      ActionsListJobsForWorkflowRunAttemptResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<Job>,
+      );
 
-  factory ActionsListJobsForWorkflowRunAttemptResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListJobsForWorkflowRunAttemptResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    jobs: sdkRequired<List<Job>>(
-      (json['jobs'] as List?)?.map((e) => Job.fromJson(e as Map<String, dynamic>)).toList(),
-      'jobs',
-    ),
-  ), json);
+  factory ActionsListJobsForWorkflowRunAttemptResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListJobsForWorkflowRunAttemptResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            jobs: sdkRequired<List<Job>>(
+              (json['jobs'] as List?)
+                  ?.map((e) => Job.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'jobs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'jobs': jobs.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'jobs': jobs.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsListJobsForWorkflowRunResponse implements SdkJsonModel {
   final int totalCount;
   final List<Job> jobs;
 
-  const ActionsListJobsForWorkflowRunResponse({required this.totalCount, required this.jobs});
+  const ActionsListJobsForWorkflowRunResponse(
+      {required this.totalCount, required this.jobs});
 
-  ActionsListJobsForWorkflowRunResponse Function({int totalCount, List<Job> jobs}) get copyWith => _copyWith;
+  ActionsListJobsForWorkflowRunResponse Function(
+      {int totalCount, List<Job> jobs}) get copyWith => _copyWith;
 
   ActionsListJobsForWorkflowRunResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? jobs = sdkOmittedValue,
-  }) => ActionsListJobsForWorkflowRunResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<Job>,
-  );
+  }) =>
+      ActionsListJobsForWorkflowRunResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<Job>,
+      );
 
-  factory ActionsListJobsForWorkflowRunResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListJobsForWorkflowRunResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    jobs: sdkRequired<List<Job>>(
-      (json['jobs'] as List?)?.map((e) => Job.fromJson(e as Map<String, dynamic>)).toList(),
-      'jobs',
-    ),
-  ), json);
+  factory ActionsListJobsForWorkflowRunResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListJobsForWorkflowRunResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            jobs: sdkRequired<List<Job>>(
+              (json['jobs'] as List?)
+                  ?.map((e) => Job.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'jobs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'jobs': jobs.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'jobs': jobs.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsReviewPendingDeploymentsForRunRequestBody implements SdkJsonModel {
   /// The list of environment ids to approve or reject
   final List<int> environmentIds;
+
   /// Whether to approve or reject deployment to the specified environments.
   final ActionsReviewPendingDeploymentsForRunRequestBodyState state;
+
   /// A comment to accompany the deployment review
   final String comment;
 
@@ -187,36 +245,50 @@ class ActionsReviewPendingDeploymentsForRunRequestBody implements SdkJsonModel {
     Object? environmentIds = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? comment = sdkOmittedValue,
-  }) => ActionsReviewPendingDeploymentsForRunRequestBody(
-    environmentIds: identical(environmentIds, sdkOmittedValue) ? this.environmentIds : environmentIds as List<int>,
-    state: identical(
-      state,
-      sdkOmittedValue,
-    ) ? this.state : state as ActionsReviewPendingDeploymentsForRunRequestBodyState,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String,
-  );
+  }) =>
+      ActionsReviewPendingDeploymentsForRunRequestBody(
+        environmentIds: identical(environmentIds, sdkOmittedValue)
+            ? this.environmentIds
+            : environmentIds as List<int>,
+        state: identical(
+          state,
+          sdkOmittedValue,
+        )
+            ? this.state
+            : state as ActionsReviewPendingDeploymentsForRunRequestBodyState,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String,
+      );
 
-  factory ActionsReviewPendingDeploymentsForRunRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsReviewPendingDeploymentsForRunRequestBody(
-    environmentIds: sdkRequired<List<int>>(
-      (json['environment_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'environment_ids',
-    ),
-    state: sdkRequired<ActionsReviewPendingDeploymentsForRunRequestBodyState>(
-      json['state'] != null
-        ? ActionsReviewPendingDeploymentsForRunRequestBodyState.fromJson(json['state'] as String)
-        : null,
-      'state',
-    ),
-    comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
-  ), json);
+  factory ActionsReviewPendingDeploymentsForRunRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsReviewPendingDeploymentsForRunRequestBody(
+            environmentIds: sdkRequired<List<int>>(
+              (json['environment_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'environment_ids',
+            ),
+            state: sdkRequired<
+                ActionsReviewPendingDeploymentsForRunRequestBodyState>(
+              json['state'] != null
+                  ? ActionsReviewPendingDeploymentsForRunRequestBodyState
+                      .fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            comment: sdkRequired<String>(json['comment'] as String?, 'comment'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'environment_ids': environmentIds,
-    'state': state.toJson(),
-    'comment': comment,
-  };
+        'environment_ids': environmentIds,
+        'state': state.toJson(),
+        'comment': comment,
+      };
 }
 
 class ActionsReRunWorkflowRequestBody implements SdkJsonModel {
@@ -225,26 +297,31 @@ class ActionsReRunWorkflowRequestBody implements SdkJsonModel {
 
   const ActionsReRunWorkflowRequestBody({this.enableDebugLogging});
 
-  ActionsReRunWorkflowRequestBody Function({bool? enableDebugLogging}) get copyWith => _copyWith;
+  ActionsReRunWorkflowRequestBody Function({bool? enableDebugLogging})
+      get copyWith => _copyWith;
 
-  ActionsReRunWorkflowRequestBody _copyWith({
-    Object? enableDebugLogging = sdkOmittedValue
-  }) => ActionsReRunWorkflowRequestBody(
-    enableDebugLogging: identical(
-      enableDebugLogging,
-      sdkOmittedValue,
-    ) ? this.enableDebugLogging : enableDebugLogging as bool?,
-  );
+  ActionsReRunWorkflowRequestBody _copyWith(
+          {Object? enableDebugLogging = sdkOmittedValue}) =>
+      ActionsReRunWorkflowRequestBody(
+        enableDebugLogging: identical(
+          enableDebugLogging,
+          sdkOmittedValue,
+        )
+            ? this.enableDebugLogging
+            : enableDebugLogging as bool?,
+      );
 
   factory ActionsReRunWorkflowRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsReRunWorkflowRequestBody(
-    enableDebugLogging: json['enable_debug_logging'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          ActionsReRunWorkflowRequestBody(
+            enableDebugLogging: json['enable_debug_logging'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enableDebugLogging case final value?) 'enable_debug_logging': value,
-  };
+        if (enableDebugLogging case final value?) 'enable_debug_logging': value,
+      };
 }
 
 class ActionsReRunWorkflowFailedJobsRequestBody implements SdkJsonModel {
@@ -253,58 +330,77 @@ class ActionsReRunWorkflowFailedJobsRequestBody implements SdkJsonModel {
 
   const ActionsReRunWorkflowFailedJobsRequestBody({this.enableDebugLogging});
 
-  ActionsReRunWorkflowFailedJobsRequestBody Function({bool? enableDebugLogging}) get copyWith => _copyWith;
+  ActionsReRunWorkflowFailedJobsRequestBody Function({bool? enableDebugLogging})
+      get copyWith => _copyWith;
 
-  ActionsReRunWorkflowFailedJobsRequestBody _copyWith({
-    Object? enableDebugLogging = sdkOmittedValue
-  }) => ActionsReRunWorkflowFailedJobsRequestBody(
-    enableDebugLogging: identical(
-      enableDebugLogging,
-      sdkOmittedValue,
-    ) ? this.enableDebugLogging : enableDebugLogging as bool?,
-  );
+  ActionsReRunWorkflowFailedJobsRequestBody _copyWith(
+          {Object? enableDebugLogging = sdkOmittedValue}) =>
+      ActionsReRunWorkflowFailedJobsRequestBody(
+        enableDebugLogging: identical(
+          enableDebugLogging,
+          sdkOmittedValue,
+        )
+            ? this.enableDebugLogging
+            : enableDebugLogging as bool?,
+      );
 
-  factory ActionsReRunWorkflowFailedJobsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsReRunWorkflowFailedJobsRequestBody(
-    enableDebugLogging: json['enable_debug_logging'] as bool?,
-  ), json);
+  factory ActionsReRunWorkflowFailedJobsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsReRunWorkflowFailedJobsRequestBody(
+            enableDebugLogging: json['enable_debug_logging'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enableDebugLogging case final value?) 'enable_debug_logging': value,
-  };
+        if (enableDebugLogging case final value?) 'enable_debug_logging': value,
+      };
 }
 
 class ActionsListRepoSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsSecret> secrets;
 
-  const ActionsListRepoSecretsResponse({required this.totalCount, required this.secrets});
+  const ActionsListRepoSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
-  ActionsListRepoSecretsResponse Function({int totalCount, List<ActionsSecret> secrets}) get copyWith => _copyWith;
+  ActionsListRepoSecretsResponse Function(
+      {int totalCount, List<ActionsSecret> secrets}) get copyWith => _copyWith;
 
   ActionsListRepoSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => ActionsListRepoSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<ActionsSecret>,
-  );
+  }) =>
+      ActionsListRepoSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<ActionsSecret>,
+      );
 
   factory ActionsListRepoSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListRepoSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<ActionsSecret>>(
-      (json['secrets'] as List?)?.map((e) => ActionsSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ActionsListRepoSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<ActionsSecret>>(
+              (json['secrets'] as List?)
+                  ?.map(
+                      (e) => ActionsSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
@@ -312,39 +408,50 @@ class ActionsCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get a repository public
   /// key](https://docs.github.com/rest/actions/secrets#get-a-repository-public-key) endpoint.
   final String encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String keyId;
 
-  const ActionsCreateOrUpdateRepoSecretRequestBody({required this.encryptedValue, required this.keyId});
+  const ActionsCreateOrUpdateRepoSecretRequestBody(
+      {required this.encryptedValue, required this.keyId});
 
-  ActionsCreateOrUpdateRepoSecretRequestBody Function({String encryptedValue, String keyId}) get copyWith => _copyWith;
+  ActionsCreateOrUpdateRepoSecretRequestBody Function(
+      {String encryptedValue, String keyId}) get copyWith => _copyWith;
 
   ActionsCreateOrUpdateRepoSecretRequestBody _copyWith({
     Object? encryptedValue = sdkOmittedValue,
     Object? keyId = sdkOmittedValue,
-  }) => ActionsCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-  );
+  }) =>
+      ActionsCreateOrUpdateRepoSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String,
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+      );
 
-  factory ActionsCreateOrUpdateRepoSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: sdkRequired<String>(json['encrypted_value'] as String?, 'encrypted_value'),
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-  ), json);
+  factory ActionsCreateOrUpdateRepoSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsCreateOrUpdateRepoSecretRequestBody(
+            encryptedValue: sdkRequired<String>(
+                json['encrypted_value'] as String?, 'encrypted_value'),
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'encrypted_value': encryptedValue,
-    'key_id': keyId,
-  };
+        'encrypted_value': encryptedValue,
+        'key_id': keyId,
+      };
 }
 
 class ActionsListRepoVariablesResponse implements SdkJsonModel {
   final int totalCount;
   final List<ActionsVariable> variables;
 
-  const ActionsListRepoVariablesResponse({required this.totalCount, required this.variables});
+  const ActionsListRepoVariablesResponse(
+      {required this.totalCount, required this.variables});
 
   ActionsListRepoVariablesResponse Function({
     int totalCount,
@@ -354,23 +461,35 @@ class ActionsListRepoVariablesResponse implements SdkJsonModel {
   ActionsListRepoVariablesResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => ActionsListRepoVariablesResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    variables: identical(variables, sdkOmittedValue) ? this.variables : variables as List<ActionsVariable>,
-  );
+  }) =>
+      ActionsListRepoVariablesResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        variables: identical(variables, sdkOmittedValue)
+            ? this.variables
+            : variables as List<ActionsVariable>,
+      );
 
-  factory ActionsListRepoVariablesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ActionsListRepoVariablesResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    variables: sdkRequired<List<ActionsVariable>>(
-      (json['variables'] as List?)?.map((e) => ActionsVariable.fromJson(e as Map<String, dynamic>)).toList(),
-      'variables',
-    ),
-  ), json);
+  factory ActionsListRepoVariablesResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsListRepoVariablesResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            variables: sdkRequired<List<ActionsVariable>>(
+              (json['variables'] as List?)
+                  ?.map((e) =>
+                      ActionsVariable.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'variables',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'variables': variables.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'variables': variables.map((item) => item.toJson()).toList(),
+      };
 }

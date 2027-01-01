@@ -8,23 +8,27 @@ class WebhookRepositoryRulesetEditedChangesName implements SdkJsonModel {
 
   const WebhookRepositoryRulesetEditedChangesName({this.from});
 
-  WebhookRepositoryRulesetEditedChangesName Function({String? from}) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesName Function({String? from})
+      get copyWith => _copyWith;
 
   WebhookRepositoryRulesetEditedChangesName _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesName(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookRepositoryRulesetEditedChangesName(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesName(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesName(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
 class WebhookRepositoryRulesetEditedChangesEnforcement implements SdkJsonModel {
@@ -32,134 +36,165 @@ class WebhookRepositoryRulesetEditedChangesEnforcement implements SdkJsonModel {
 
   const WebhookRepositoryRulesetEditedChangesEnforcement({this.from});
 
-  WebhookRepositoryRulesetEditedChangesEnforcement Function({String? from}) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesEnforcement Function({String? from})
+      get copyWith => _copyWith;
 
   WebhookRepositoryRulesetEditedChangesEnforcement _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesEnforcement(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookRepositoryRulesetEditedChangesEnforcement(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesEnforcement.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesEnforcement(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesEnforcement.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesEnforcement(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType
+    implements SdkJsonModel {
   final String? from;
 
-  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType({this.from});
+  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
+      {this.from});
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType Function(
-    {String? from}
-  ) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType
+      Function({String? from}) get copyWith => _copyWith;
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
+            from:
+                identical(from, sdkOmittedValue) ? this.from : from as String?,
+          );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget
+    implements SdkJsonModel {
   final String? from;
 
-  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget({this.from});
+  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget(
+      {this.from});
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget Function(
-    {String? from}
-  ) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget
+      Function({String? from}) get copyWith => _copyWith;
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget(
+            from:
+                identical(from, sdkOmittedValue) ? this.from : from as String?,
+          );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude
+    implements SdkJsonModel {
   final List<String>? from;
 
-  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude({this.from});
+  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude(
+      {this.from});
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude Function(
-    {List<String>? from}
-  ) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude
+      Function({List<String>? from}) get copyWith => _copyWith;
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude(
-    from: identical(from, sdkOmittedValue) ? this.from : from as List<String>?,
-  );
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude(
+            from: identical(from, sdkOmittedValue)
+                ? this.from
+                : from as List<String>?,
+          );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude(
-    from: (json['from'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude(
+            from: (json['from'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude
+    implements SdkJsonModel {
   final List<String>? from;
 
-  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude({this.from});
+  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude(
+      {this.from});
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude Function(
-    {List<String>? from}
-  ) get copyWith => _copyWith;
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude
+      Function({List<String>? from}) get copyWith => _copyWith;
 
-  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude(
-    from: identical(from, sdkOmittedValue) ? this.from : from as List<String>?,
-  );
+  WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude(
+            from: identical(from, sdkOmittedValue)
+                ? this.from
+                : from as List<String>?,
+          );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude(
-    from: (json['from'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude(
+            from: (json['from'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges implements SdkJsonModel {
-  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType? conditionType;
-  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget? target;
-  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude? include;
-  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude? exclude;
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges
+    implements SdkJsonModel {
+  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType?
+      conditionType;
+  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget?
+      target;
+  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude?
+      include;
+  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude?
+      exclude;
 
   const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges({
     this.conditionType,
@@ -169,10 +204,14 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges implemen
   });
 
   WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges Function({
-    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType? conditionType,
-    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget? target,
-    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude? include,
-    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude? exclude,
+    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType?
+        conditionType,
+    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget?
+        target,
+    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude?
+        include,
+    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude?
+        exclude,
   }) get copyWith => _copyWith;
 
   WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges _copyWith({
@@ -180,59 +219,79 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges implemen
     Object? target = sdkOmittedValue,
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges(
-    conditionType: identical(
-      conditionType,
-      sdkOmittedValue,
-    )
-      ? this.conditionType
-      : conditionType as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType?,
-    target: identical(
-      target,
-      sdkOmittedValue,
-    ) ? this.target : target as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget?,
-    include: identical(
-      include,
-      sdkOmittedValue,
-    ) ? this.include : include as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude?,
-    exclude: identical(
-      exclude,
-      sdkOmittedValue,
-    ) ? this.exclude : exclude as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude?,
-  );
+  }) =>
+      WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges(
+        conditionType: identical(
+          conditionType,
+          sdkOmittedValue,
+        )
+            ? this.conditionType
+            : conditionType
+                as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType?,
+        target: identical(
+          target,
+          sdkOmittedValue,
+        )
+            ? this.target
+            : target
+                as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget?,
+        include: identical(
+          include,
+          sdkOmittedValue,
+        )
+            ? this.include
+            : include
+                as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude?,
+        exclude: identical(
+          exclude,
+          sdkOmittedValue,
+        )
+            ? this.exclude
+            : exclude
+                as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges(
-    conditionType: json['condition_type'] != null
-      ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType.fromJson(
-      json['condition_type'] as Map<String, dynamic>
-    ) : null,
-    target: json['target'] != null
-      ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget.fromJson(json['target'] as Map<String, dynamic>)
-      : null,
-    include: json['include'] != null
-      ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude.fromJson(json['include'] as Map<String, dynamic>)
-      : null,
-    exclude: json['exclude'] != null
-      ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude.fromJson(json['exclude'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges(
+            conditionType: json['condition_type'] != null
+                ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType
+                    .fromJson(json['condition_type'] as Map<String, dynamic>)
+                : null,
+            target: json['target'] != null
+                ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget
+                    .fromJson(json['target'] as Map<String, dynamic>)
+                : null,
+            include: json['include'] != null
+                ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude
+                    .fromJson(json['include'] as Map<String, dynamic>)
+                : null,
+            exclude: json['exclude'] != null
+                ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude
+                    .fromJson(json['exclude'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conditionType case final value?) 'condition_type': value.toJson(),
-    if (target case final value?) 'target': value.toJson(),
-    if (include case final value?) 'include': value.toJson(),
-    if (exclude case final value?) 'exclude': value.toJson(),
-  };
+        if (conditionType case final value?) 'condition_type': value.toJson(),
+        if (target case final value?) 'target': value.toJson(),
+        if (include case final value?) 'include': value.toJson(),
+        if (exclude case final value?) 'exclude': value.toJson(),
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem
+    implements SdkJsonModel {
   /// Parameters for a repository ruleset ref name condition
   final RepositoryRulesetConditions? condition;
-  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges? changes;
+  final WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges?
+      changes;
 
-  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem({this.condition, this.changes});
+  const WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
+      {this.condition, this.changes});
 
   WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem Function({
     RepositoryRulesetConditions? condition,
@@ -242,37 +301,50 @@ class WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem implements SdkJ
   WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem _copyWith({
     Object? condition = sdkOmittedValue,
     Object? changes = sdkOmittedValue,
-  }) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
-    condition: identical(condition, sdkOmittedValue) ? this.condition : condition as RepositoryRulesetConditions?,
-    changes: identical(
-      changes,
-      sdkOmittedValue,
-    ) ? this.changes : changes as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges?,
-  );
+  }) =>
+      WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
+        condition: identical(condition, sdkOmittedValue)
+            ? this.condition
+            : condition as RepositoryRulesetConditions?,
+        changes: identical(
+          changes,
+          sdkOmittedValue,
+        )
+            ? this.changes
+            : changes
+                as WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
-    condition: json['condition'] != null ? RepositoryRulesetConditions.fromJson(
-      json['condition'] as Map<String, dynamic>
-    ) : null,
-    changes: json['changes'] != null
-      ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges.fromJson(json['changes'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem(
+            condition: json['condition'] != null
+                ? RepositoryRulesetConditions.fromJson(
+                    json['condition'] as Map<String, dynamic>)
+                : null,
+            changes: json['changes'] != null
+                ? WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges
+                    .fromJson(json['changes'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (condition case final value?) 'condition': value.toJson(),
-    if (changes case final value?) 'changes': value.toJson(),
-  };
+        if (condition case final value?) 'condition': value.toJson(),
+        if (changes case final value?) 'changes': value.toJson(),
+      };
 }
 
 class WebhookRepositoryRulesetEditedChangesConditions implements SdkJsonModel {
   final List<RepositoryRulesetConditions>? added;
   final List<RepositoryRulesetConditions>? deleted;
-  final List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>? updated;
+  final List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>?
+      updated;
 
-  const WebhookRepositoryRulesetEditedChangesConditions({this.added, this.deleted, this.updated});
+  const WebhookRepositoryRulesetEditedChangesConditions(
+      {this.added, this.deleted, this.updated});
 
   WebhookRepositoryRulesetEditedChangesConditions Function({
     List<RepositoryRulesetConditions>? added,
@@ -284,110 +356,142 @@ class WebhookRepositoryRulesetEditedChangesConditions implements SdkJsonModel {
     Object? added = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
     Object? updated = sdkOmittedValue,
-  }) => WebhookRepositoryRulesetEditedChangesConditions(
-    added: identical(added, sdkOmittedValue) ? this.added : added as List<RepositoryRulesetConditions>?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as List<RepositoryRulesetConditions>?,
-    updated: identical(
-      updated,
-      sdkOmittedValue,
-    ) ? this.updated : updated as List<WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>?,
-  );
+  }) =>
+      WebhookRepositoryRulesetEditedChangesConditions(
+        added: identical(added, sdkOmittedValue)
+            ? this.added
+            : added as List<RepositoryRulesetConditions>?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as List<RepositoryRulesetConditions>?,
+        updated: identical(
+          updated,
+          sdkOmittedValue,
+        )
+            ? this.updated
+            : updated as List<
+                WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem>?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesConditions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesConditions(
-    added: (json['added'] as List?)?.map(
-      (e) => RepositoryRulesetConditions.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    deleted: (json['deleted'] as List?)?.map(
-      (e) => RepositoryRulesetConditions.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    updated: (json['updated'] as List?)?.map(
-      (e) => WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    if (added case final value?) 'added': value.map((item) => item.toJson()).toList(),
-    if (deleted case final value?) 'deleted': value.map((item) => item.toJson()).toList(),
-    if (updated case final value?) 'updated': value.map((item) => item.toJson()).toList(),
-  };
-}
-
-class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration implements SdkJsonModel {
-  final String? from;
-
-  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration({this.from});
-
-  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration Function(
-    {String? from}
-  ) get copyWith => _copyWith;
-
-  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
-
-  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesConditions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesConditions(
+            added: (json['added'] as List?)
+                ?.map((e) => RepositoryRulesetConditions.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            deleted: (json['deleted'] as List?)
+                ?.map((e) => RepositoryRulesetConditions.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            updated: (json['updated'] as List?)
+                ?.map((e) =>
+                    WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (added case final value?)
+          'added': value.map((item) => item.toJson()).toList(),
+        if (deleted case final value?)
+          'deleted': value.map((item) => item.toJson()).toList(),
+        if (updated case final value?)
+          'updated': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration
+    implements SdkJsonModel {
   final String? from;
 
-  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType({this.from});
+  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
+      {this.from});
+
+  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration
+      Function({String? from}) get copyWith => _copyWith;
+
+  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
+            from:
+                identical(from, sdkOmittedValue) ? this.from : from as String?,
+          );
+
+  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration(
+            from: json['from'] as String?,
+          ),
+          json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        if (from case final value?) 'from': value,
+      };
+}
+
+class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType
+    implements SdkJsonModel {
+  final String? from;
+
+  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
+      {this.from});
 
   WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType Function(
-    {String? from}
-  ) get copyWith => _copyWith;
+      {String? from}) get copyWith => _copyWith;
 
-  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+  WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
+            from:
+                identical(from, sdkOmittedValue) ? this.from : from as String?,
+          );
 
-  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }
 
-class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern implements SdkJsonModel {
+class WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern
+    implements SdkJsonModel {
   final String? from;
 
-  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern({this.from});
+  const WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
+      {this.from});
 
   WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern Function(
-    {String? from}
-  ) get copyWith => _copyWith;
+      {String? from}) get copyWith => _copyWith;
 
   WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+      );
 
-  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
-    from: json['from'] as String?,
-  ), json);
+  factory WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern(
+            from: json['from'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-  };
+        if (from case final value?) 'from': value,
+      };
 }

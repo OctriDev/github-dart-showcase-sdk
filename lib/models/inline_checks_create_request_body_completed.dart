@@ -8,61 +8,84 @@ class ChecksCreateRequestBodyCompleted implements SdkJsonModel {
   final ChecksCreateRequestBodyCompletedStatus status;
   final Map<String, dynamic> additionalProperties;
 
-  const ChecksCreateRequestBodyCompleted({required this.status, this.additionalProperties = const <String, dynamic>{}});
+  const ChecksCreateRequestBodyCompleted(
+      {required this.status,
+      this.additionalProperties = const <String, dynamic>{}});
 
-  ChecksCreateRequestBodyCompleted Function({ChecksCreateRequestBodyCompletedStatus status}) get copyWith => _copyWith;
+  ChecksCreateRequestBodyCompleted Function(
+          {ChecksCreateRequestBodyCompletedStatus status})
+      get copyWith => _copyWith;
 
-  ChecksCreateRequestBodyCompleted _copyWith({Object? status = sdkOmittedValue}) => ChecksCreateRequestBodyCompleted(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ChecksCreateRequestBodyCompletedStatus,
-    additionalProperties: additionalProperties,
-  );
+  ChecksCreateRequestBodyCompleted _copyWith(
+          {Object? status = sdkOmittedValue}) =>
+      ChecksCreateRequestBodyCompleted(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ChecksCreateRequestBodyCompletedStatus,
+        additionalProperties: additionalProperties,
+      );
 
-  factory ChecksCreateRequestBodyCompleted.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyCompleted(
-    status: sdkRequired<ChecksCreateRequestBodyCompletedStatus>(
-      json['status'] != null ? ChecksCreateRequestBodyCompletedStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{'status'}.contains(key)),
-  ), json);
+  factory ChecksCreateRequestBodyCompleted.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyCompleted(
+            status: sdkRequired<ChecksCreateRequestBodyCompletedStatus>(
+              json['status'] != null
+                  ? ChecksCreateRequestBodyCompletedStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{'status'}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'status': status.toJson(),
-  };
+        ...additionalProperties,
+        'status': status.toJson(),
+      };
 }
 
 class ChecksCreateRequestBodyWithStatusQueued implements SdkJsonModel {
   final ChecksCreateRequestBodyWithStatusQueuedStatus? status;
   final Map<String, dynamic> additionalProperties;
 
-  const ChecksCreateRequestBodyWithStatusQueued({this.status, this.additionalProperties = const <String, dynamic>{}});
+  const ChecksCreateRequestBodyWithStatusQueued(
+      {this.status, this.additionalProperties = const <String, dynamic>{}});
 
-  ChecksCreateRequestBodyWithStatusQueued Function({
-    ChecksCreateRequestBodyWithStatusQueuedStatus? status
-  }) get copyWith => _copyWith;
+  ChecksCreateRequestBodyWithStatusQueued Function(
+          {ChecksCreateRequestBodyWithStatusQueuedStatus? status})
+      get copyWith => _copyWith;
 
   ChecksCreateRequestBodyWithStatusQueued _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ChecksCreateRequestBodyWithStatusQueued(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ChecksCreateRequestBodyWithStatusQueuedStatus?,
-    additionalProperties: additionalProperties,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      ChecksCreateRequestBodyWithStatusQueued(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ChecksCreateRequestBodyWithStatusQueuedStatus?,
+        additionalProperties: additionalProperties,
+      );
 
-  factory ChecksCreateRequestBodyWithStatusQueued.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateRequestBodyWithStatusQueued(
-    status: json['status'] != null
-      ? ChecksCreateRequestBodyWithStatusQueuedStatus.fromJson(json['status'] as String)
-      : null,
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{'status'}.contains(key)),
-  ), json);
+  factory ChecksCreateRequestBodyWithStatusQueued.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksCreateRequestBodyWithStatusQueued(
+            status: json['status'] != null
+                ? ChecksCreateRequestBodyWithStatusQueuedStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{'status'}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        ...additionalProperties,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class ChecksCreateSuiteRequestBody implements SdkJsonModel {
@@ -71,31 +94,41 @@ class ChecksCreateSuiteRequestBody implements SdkJsonModel {
 
   const ChecksCreateSuiteRequestBody({required this.headSha});
 
-  ChecksCreateSuiteRequestBody Function({String headSha}) get copyWith => _copyWith;
+  ChecksCreateSuiteRequestBody Function({String headSha}) get copyWith =>
+      _copyWith;
 
-  ChecksCreateSuiteRequestBody _copyWith({Object? headSha = sdkOmittedValue}) => ChecksCreateSuiteRequestBody(
-    headSha: identical(headSha, sdkOmittedValue) ? this.headSha : headSha as String,
-  );
+  ChecksCreateSuiteRequestBody _copyWith({Object? headSha = sdkOmittedValue}) =>
+      ChecksCreateSuiteRequestBody(
+        headSha: identical(headSha, sdkOmittedValue)
+            ? this.headSha
+            : headSha as String,
+      );
 
   factory ChecksCreateSuiteRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksCreateSuiteRequestBody(
-    headSha: sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
-  ), json);
+      sdkKeepRawJson(
+          ChecksCreateSuiteRequestBody(
+            headSha:
+                sdkRequired<String>(json['head_sha'] as String?, 'head_sha'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'head_sha': headSha,
-  };
+        'head_sha': headSha,
+      };
 }
 
-class ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem implements SdkJsonModel {
+class ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem
+    implements SdkJsonModel {
   /// The `id` of the GitHub App.
   final int appId;
+
   /// Set to `true` to enable automatic creation of CheckSuite events upon pushes to the repository, or `false` to
   /// disable them.
   final bool setting;
 
-  const ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem({required this.appId, required this.setting});
+  const ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem(
+      {required this.appId, required this.setting});
 
   ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem Function({
     int appId,
@@ -105,148 +138,203 @@ class ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem implements SdkJ
   ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem _copyWith({
     Object? appId = sdkOmittedValue,
     Object? setting = sdkOmittedValue,
-  }) => ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem(
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
-    setting: identical(setting, sdkOmittedValue) ? this.setting : setting as bool,
-  );
+  }) =>
+      ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem(
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
+        setting: identical(setting, sdkOmittedValue)
+            ? this.setting
+            : setting as bool,
+      );
 
-  factory ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem(
-    appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
-    setting: sdkRequired<bool>(json['setting'] as bool?, 'setting'),
-  ), json);
+  factory ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem(
+            appId:
+                sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
+            setting: sdkRequired<bool>(json['setting'] as bool?, 'setting'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'app_id': appId,
-    'setting': setting,
-  };
+        'app_id': appId,
+        'setting': setting,
+      };
 }
 
 class ChecksSetSuitesPreferencesRequestBody implements SdkJsonModel {
   /// Enables or disables automatic creation of CheckSuite events upon pushes to the repository. Enabled by default.
-  final List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>? autoTriggerChecks;
+  final List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?
+      autoTriggerChecks;
 
   const ChecksSetSuitesPreferencesRequestBody({this.autoTriggerChecks});
 
-  ChecksSetSuitesPreferencesRequestBody Function({
-    List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>? autoTriggerChecks
-  }) get copyWith => _copyWith;
+  ChecksSetSuitesPreferencesRequestBody Function(
+      {List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?
+          autoTriggerChecks}) get copyWith => _copyWith;
 
-  ChecksSetSuitesPreferencesRequestBody _copyWith({
-    Object? autoTriggerChecks = sdkOmittedValue
-  }) => ChecksSetSuitesPreferencesRequestBody(
-    autoTriggerChecks: identical(
-      autoTriggerChecks,
-      sdkOmittedValue,
-    ) ? this.autoTriggerChecks : autoTriggerChecks as List<ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?,
-  );
+  ChecksSetSuitesPreferencesRequestBody _copyWith(
+          {Object? autoTriggerChecks = sdkOmittedValue}) =>
+      ChecksSetSuitesPreferencesRequestBody(
+        autoTriggerChecks: identical(
+          autoTriggerChecks,
+          sdkOmittedValue,
+        )
+            ? this.autoTriggerChecks
+            : autoTriggerChecks as List<
+                ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem>?,
+      );
 
-  factory ChecksSetSuitesPreferencesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksSetSuitesPreferencesRequestBody(
-    autoTriggerChecks: (json['auto_trigger_checks'] as List?)?.map(
-      (e) => ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ChecksSetSuitesPreferencesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksSetSuitesPreferencesRequestBody(
+            autoTriggerChecks: (json['auto_trigger_checks'] as List?)
+                ?.map((e) =>
+                    ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (autoTriggerChecks case final value?) 'auto_trigger_checks': value.map((item) => item.toJson()).toList(),
-  };
+        if (autoTriggerChecks case final value?)
+          'auto_trigger_checks': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChecksListForSuiteResponse implements SdkJsonModel {
   final int totalCount;
   final List<CheckRun> checkRuns;
 
-  const ChecksListForSuiteResponse({required this.totalCount, required this.checkRuns});
+  const ChecksListForSuiteResponse(
+      {required this.totalCount, required this.checkRuns});
 
-  ChecksListForSuiteResponse Function({int totalCount, List<CheckRun> checkRuns}) get copyWith => _copyWith;
+  ChecksListForSuiteResponse Function(
+      {int totalCount, List<CheckRun> checkRuns}) get copyWith => _copyWith;
 
   ChecksListForSuiteResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? checkRuns = sdkOmittedValue,
-  }) => ChecksListForSuiteResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    checkRuns: identical(checkRuns, sdkOmittedValue) ? this.checkRuns : checkRuns as List<CheckRun>,
-  );
+  }) =>
+      ChecksListForSuiteResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        checkRuns: identical(checkRuns, sdkOmittedValue)
+            ? this.checkRuns
+            : checkRuns as List<CheckRun>,
+      );
 
-  factory ChecksListForSuiteResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChecksListForSuiteResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    checkRuns: sdkRequired<List<CheckRun>>(
-      (json['check_runs'] as List?)?.map((e) => CheckRun.fromJson(e as Map<String, dynamic>)).toList(),
-      'check_runs',
-    ),
-  ), json);
+  factory ChecksListForSuiteResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksListForSuiteResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            checkRuns: sdkRequired<List<CheckRun>>(
+              (json['check_runs'] as List?)
+                  ?.map((e) => CheckRun.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'check_runs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'check_runs': checkRuns.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'check_runs': checkRuns.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChecksListForRefResponse implements SdkJsonModel {
   final int totalCount;
   final List<CheckRun> checkRuns;
 
-  const ChecksListForRefResponse({required this.totalCount, required this.checkRuns});
+  const ChecksListForRefResponse(
+      {required this.totalCount, required this.checkRuns});
 
-  ChecksListForRefResponse Function({int totalCount, List<CheckRun> checkRuns}) get copyWith => _copyWith;
+  ChecksListForRefResponse Function({int totalCount, List<CheckRun> checkRuns})
+      get copyWith => _copyWith;
 
   ChecksListForRefResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? checkRuns = sdkOmittedValue,
-  }) => ChecksListForRefResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    checkRuns: identical(checkRuns, sdkOmittedValue) ? this.checkRuns : checkRuns as List<CheckRun>,
-  );
+  }) =>
+      ChecksListForRefResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        checkRuns: identical(checkRuns, sdkOmittedValue)
+            ? this.checkRuns
+            : checkRuns as List<CheckRun>,
+      );
 
-  factory ChecksListForRefResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChecksListForRefResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    checkRuns: sdkRequired<List<CheckRun>>(
-      (json['check_runs'] as List?)?.map((e) => CheckRun.fromJson(e as Map<String, dynamic>)).toList(),
-      'check_runs',
-    ),
-  ), json);
+  factory ChecksListForRefResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChecksListForRefResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            checkRuns: sdkRequired<List<CheckRun>>(
+              (json['check_runs'] as List?)
+                  ?.map((e) => CheckRun.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'check_runs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'check_runs': checkRuns.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'check_runs': checkRuns.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChecksListSuitesForRefResponse implements SdkJsonModel {
   final int totalCount;
   final List<CheckSuite> checkSuites;
 
-  const ChecksListSuitesForRefResponse({required this.totalCount, required this.checkSuites});
+  const ChecksListSuitesForRefResponse(
+      {required this.totalCount, required this.checkSuites});
 
-  ChecksListSuitesForRefResponse Function({int totalCount, List<CheckSuite> checkSuites}) get copyWith => _copyWith;
+  ChecksListSuitesForRefResponse Function(
+      {int totalCount, List<CheckSuite> checkSuites}) get copyWith => _copyWith;
 
   ChecksListSuitesForRefResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? checkSuites = sdkOmittedValue,
-  }) => ChecksListSuitesForRefResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    checkSuites: identical(checkSuites, sdkOmittedValue) ? this.checkSuites : checkSuites as List<CheckSuite>,
-  );
+  }) =>
+      ChecksListSuitesForRefResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        checkSuites: identical(checkSuites, sdkOmittedValue)
+            ? this.checkSuites
+            : checkSuites as List<CheckSuite>,
+      );
 
   factory ChecksListSuitesForRefResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChecksListSuitesForRefResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    checkSuites: sdkRequired<List<CheckSuite>>(
-      (json['check_suites'] as List?)?.map((e) => CheckSuite.fromJson(e as Map<String, dynamic>)).toList(),
-      'check_suites',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          ChecksListSuitesForRefResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            checkSuites: sdkRequired<List<CheckSuite>>(
+              (json['check_suites'] as List?)
+                  ?.map((e) => CheckSuite.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'check_suites',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'check_suites': checkSuites.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'check_suites': checkSuites.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReactionsCreateForCommitCommentRequestBody implements SdkJsonModel {
@@ -256,33 +344,40 @@ class ReactionsCreateForCommitCommentRequestBody implements SdkJsonModel {
 
   const ReactionsCreateForCommitCommentRequestBody({required this.content});
 
-  ReactionsCreateForCommitCommentRequestBody Function({
-    ReactionsCreateForCommitCommentRequestBodyContent content
-  }) get copyWith => _copyWith;
+  ReactionsCreateForCommitCommentRequestBody Function(
+          {ReactionsCreateForCommitCommentRequestBodyContent content})
+      get copyWith => _copyWith;
 
   ReactionsCreateForCommitCommentRequestBody _copyWith(
-    {Object? content = sdkOmittedValue}
-  ) => ReactionsCreateForCommitCommentRequestBody(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ReactionsCreateForCommitCommentRequestBodyContent,
-  );
+          {Object? content = sdkOmittedValue}) =>
+      ReactionsCreateForCommitCommentRequestBody(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ReactionsCreateForCommitCommentRequestBodyContent,
+      );
 
-  factory ReactionsCreateForCommitCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReactionsCreateForCommitCommentRequestBody(
-    content: sdkRequired<ReactionsCreateForCommitCommentRequestBodyContent>(
-      json['content'] != null
-        ? ReactionsCreateForCommitCommentRequestBodyContent.fromJson(json['content'] as String)
-        : null,
-      'content',
-    ),
-  ), json);
+  factory ReactionsCreateForCommitCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReactionsCreateForCommitCommentRequestBody(
+            content:
+                sdkRequired<ReactionsCreateForCommitCommentRequestBodyContent>(
+              json['content'] != null
+                  ? ReactionsCreateForCommitCommentRequestBodyContent.fromJson(
+                      json['content'] as String)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-  };
+        'content': content.toJson(),
+      };
 }
 
 class ReactionsCreateForIssueCommentRequestBody implements SdkJsonModel {
@@ -291,33 +386,40 @@ class ReactionsCreateForIssueCommentRequestBody implements SdkJsonModel {
 
   const ReactionsCreateForIssueCommentRequestBody({required this.content});
 
-  ReactionsCreateForIssueCommentRequestBody Function({
-    ReactionsCreateForIssueCommentRequestBodyContent content
-  }) get copyWith => _copyWith;
+  ReactionsCreateForIssueCommentRequestBody Function(
+          {ReactionsCreateForIssueCommentRequestBodyContent content})
+      get copyWith => _copyWith;
 
   ReactionsCreateForIssueCommentRequestBody _copyWith(
-    {Object? content = sdkOmittedValue}
-  ) => ReactionsCreateForIssueCommentRequestBody(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ReactionsCreateForIssueCommentRequestBodyContent,
-  );
+          {Object? content = sdkOmittedValue}) =>
+      ReactionsCreateForIssueCommentRequestBody(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content as ReactionsCreateForIssueCommentRequestBodyContent,
+      );
 
-  factory ReactionsCreateForIssueCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReactionsCreateForIssueCommentRequestBody(
-    content: sdkRequired<ReactionsCreateForIssueCommentRequestBodyContent>(
-      json['content'] != null
-        ? ReactionsCreateForIssueCommentRequestBodyContent.fromJson(json['content'] as String)
-        : null,
-      'content',
-    ),
-  ), json);
+  factory ReactionsCreateForIssueCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReactionsCreateForIssueCommentRequestBody(
+            content:
+                sdkRequired<ReactionsCreateForIssueCommentRequestBodyContent>(
+              json['content'] != null
+                  ? ReactionsCreateForIssueCommentRequestBodyContent.fromJson(
+                      json['content'] as String)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-  };
+        'content': content.toJson(),
+      };
 }
 
 class ReactionsCreateForIssueRequestBody implements SdkJsonModel {
@@ -326,62 +428,80 @@ class ReactionsCreateForIssueRequestBody implements SdkJsonModel {
 
   const ReactionsCreateForIssueRequestBody({required this.content});
 
-  ReactionsCreateForIssueRequestBody Function({
-    ReactionsCreateForIssueRequestBodyContent content
-  }) get copyWith => _copyWith;
+  ReactionsCreateForIssueRequestBody Function(
+          {ReactionsCreateForIssueRequestBodyContent content})
+      get copyWith => _copyWith;
 
   ReactionsCreateForIssueRequestBody _copyWith(
-    {Object? content = sdkOmittedValue}
-  ) => ReactionsCreateForIssueRequestBody(
-    content: identical(content, sdkOmittedValue) ? this.content : content as ReactionsCreateForIssueRequestBodyContent,
-  );
+          {Object? content = sdkOmittedValue}) =>
+      ReactionsCreateForIssueRequestBody(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as ReactionsCreateForIssueRequestBodyContent,
+      );
 
-  factory ReactionsCreateForIssueRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReactionsCreateForIssueRequestBody(
-    content: sdkRequired<ReactionsCreateForIssueRequestBodyContent>(
-      json['content'] != null ? ReactionsCreateForIssueRequestBodyContent.fromJson(json['content'] as String) : null,
-      'content',
-    ),
-  ), json);
+  factory ReactionsCreateForIssueRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReactionsCreateForIssueRequestBody(
+            content: sdkRequired<ReactionsCreateForIssueRequestBodyContent>(
+              json['content'] != null
+                  ? ReactionsCreateForIssueRequestBodyContent.fromJson(
+                      json['content'] as String)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-  };
+        'content': content.toJson(),
+      };
 }
 
-class ReactionsCreateForPullRequestReviewCommentRequestBody implements SdkJsonModel {
+class ReactionsCreateForPullRequestReviewCommentRequestBody
+    implements SdkJsonModel {
   /// The [reaction type](https://docs.github.com/rest/reactions/reactions#about-reactions) to add to the pull request
   /// review comment.
   final ReactionsCreateForPullRequestReviewCommentRequestBodyContent content;
 
-  const ReactionsCreateForPullRequestReviewCommentRequestBody({required this.content});
+  const ReactionsCreateForPullRequestReviewCommentRequestBody(
+      {required this.content});
 
-  ReactionsCreateForPullRequestReviewCommentRequestBody Function({
-    ReactionsCreateForPullRequestReviewCommentRequestBodyContent content
-  }) get copyWith => _copyWith;
+  ReactionsCreateForPullRequestReviewCommentRequestBody Function(
+      {ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+          content}) get copyWith => _copyWith;
 
   ReactionsCreateForPullRequestReviewCommentRequestBody _copyWith(
-    {Object? content = sdkOmittedValue}
-  ) => ReactionsCreateForPullRequestReviewCommentRequestBody(
-    content: identical(
-      content,
-      sdkOmittedValue,
-    ) ? this.content : content as ReactionsCreateForPullRequestReviewCommentRequestBodyContent,
-  );
+          {Object? content = sdkOmittedValue}) =>
+      ReactionsCreateForPullRequestReviewCommentRequestBody(
+        content: identical(
+          content,
+          sdkOmittedValue,
+        )
+            ? this.content
+            : content
+                as ReactionsCreateForPullRequestReviewCommentRequestBodyContent,
+      );
 
-  factory ReactionsCreateForPullRequestReviewCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReactionsCreateForPullRequestReviewCommentRequestBody(
-    content: sdkRequired<ReactionsCreateForPullRequestReviewCommentRequestBodyContent>(
-      json['content'] != null
-        ? ReactionsCreateForPullRequestReviewCommentRequestBodyContent.fromJson(json['content'] as String)
-        : null,
-      'content',
-    ),
-  ), json);
+  factory ReactionsCreateForPullRequestReviewCommentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReactionsCreateForPullRequestReviewCommentRequestBody(
+            content: sdkRequired<
+                ReactionsCreateForPullRequestReviewCommentRequestBodyContent>(
+              json['content'] != null
+                  ? ReactionsCreateForPullRequestReviewCommentRequestBodyContent
+                      .fromJson(json['content'] as String)
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content.toJson(),
-  };
+        'content': content.toJson(),
+      };
 }

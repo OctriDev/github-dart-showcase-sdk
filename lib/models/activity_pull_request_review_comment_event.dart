@@ -100,91 +100,134 @@ class PullRequestReviewCommentEventCommentUser implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => PullRequestReviewCommentEventCommentUser(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as PullRequestReviewCommentEventCommentUserType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      PullRequestReviewCommentEventCommentUser(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PullRequestReviewCommentEventCommentUserType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory PullRequestReviewCommentEventCommentUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentUser(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    login: json['login'] as String?,
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null ? PullRequestReviewCommentEventCommentUserType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory PullRequestReviewCommentEventCommentUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentUser(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+            login: json['login'] as String?,
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? PullRequestReviewCommentEventCommentUserType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (id case final value?) 'id': value,
-    if (login case final value?) 'login': value,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (id case final value?) 'id': value,
+        if (login case final value?) 'login': value,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class PullRequestReviewCommentEventCommentLinksHtml implements SdkJsonModel {
@@ -192,47 +235,57 @@ class PullRequestReviewCommentEventCommentLinksHtml implements SdkJsonModel {
 
   const PullRequestReviewCommentEventCommentLinksHtml({required this.href});
 
-  PullRequestReviewCommentEventCommentLinksHtml Function({String href}) get copyWith => _copyWith;
+  PullRequestReviewCommentEventCommentLinksHtml Function({String href})
+      get copyWith => _copyWith;
 
   PullRequestReviewCommentEventCommentLinksHtml _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => PullRequestReviewCommentEventCommentLinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      PullRequestReviewCommentEventCommentLinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory PullRequestReviewCommentEventCommentLinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentLinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory PullRequestReviewCommentEventCommentLinksHtml.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentLinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
-class PullRequestReviewCommentEventCommentLinksPullRequest implements SdkJsonModel {
+class PullRequestReviewCommentEventCommentLinksPullRequest
+    implements SdkJsonModel {
   final String href;
 
-  const PullRequestReviewCommentEventCommentLinksPullRequest({required this.href});
+  const PullRequestReviewCommentEventCommentLinksPullRequest(
+      {required this.href});
 
-  PullRequestReviewCommentEventCommentLinksPullRequest Function({String href}) get copyWith => _copyWith;
+  PullRequestReviewCommentEventCommentLinksPullRequest Function({String href})
+      get copyWith => _copyWith;
 
   PullRequestReviewCommentEventCommentLinksPullRequest _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => PullRequestReviewCommentEventCommentLinksPullRequest(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      PullRequestReviewCommentEventCommentLinksPullRequest(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory PullRequestReviewCommentEventCommentLinksPullRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentLinksPullRequest(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory PullRequestReviewCommentEventCommentLinksPullRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentLinksPullRequest(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class PullRequestReviewCommentEventCommentLinksSelf implements SdkJsonModel {
@@ -240,23 +293,27 @@ class PullRequestReviewCommentEventCommentLinksSelf implements SdkJsonModel {
 
   const PullRequestReviewCommentEventCommentLinksSelf({required this.href});
 
-  PullRequestReviewCommentEventCommentLinksSelf Function({String href}) get copyWith => _copyWith;
+  PullRequestReviewCommentEventCommentLinksSelf Function({String href})
+      get copyWith => _copyWith;
 
   PullRequestReviewCommentEventCommentLinksSelf _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => PullRequestReviewCommentEventCommentLinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      PullRequestReviewCommentEventCommentLinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory PullRequestReviewCommentEventCommentLinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentLinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory PullRequestReviewCommentEventCommentLinksSelf.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentLinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class PullRequestReviewCommentEventCommentLinks implements SdkJsonModel {
@@ -264,7 +321,8 @@ class PullRequestReviewCommentEventCommentLinks implements SdkJsonModel {
   final PullRequestReviewCommentEventCommentLinksPullRequest pullRequest;
   final PullRequestReviewCommentEventCommentLinksSelf self;
 
-  const PullRequestReviewCommentEventCommentLinks({required this.html, required this.pullRequest, required this.self});
+  const PullRequestReviewCommentEventCommentLinks(
+      {required this.html, required this.pullRequest, required this.self});
 
   PullRequestReviewCommentEventCommentLinks Function({
     PullRequestReviewCommentEventCommentLinksHtml html,
@@ -276,43 +334,58 @@ class PullRequestReviewCommentEventCommentLinks implements SdkJsonModel {
     Object? html = sdkOmittedValue,
     Object? pullRequest = sdkOmittedValue,
     Object? self = sdkOmittedValue,
-  }) => PullRequestReviewCommentEventCommentLinks(
-    html: identical(html, sdkOmittedValue) ? this.html : html as PullRequestReviewCommentEventCommentLinksHtml,
-    pullRequest: identical(
-      pullRequest,
-      sdkOmittedValue,
-    ) ? this.pullRequest : pullRequest as PullRequestReviewCommentEventCommentLinksPullRequest,
-    self: identical(self, sdkOmittedValue) ? this.self : self as PullRequestReviewCommentEventCommentLinksSelf,
-  );
+  }) =>
+      PullRequestReviewCommentEventCommentLinks(
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as PullRequestReviewCommentEventCommentLinksHtml,
+        pullRequest: identical(
+          pullRequest,
+          sdkOmittedValue,
+        )
+            ? this.pullRequest
+            : pullRequest
+                as PullRequestReviewCommentEventCommentLinksPullRequest,
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as PullRequestReviewCommentEventCommentLinksSelf,
+      );
 
-  factory PullRequestReviewCommentEventCommentLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentLinks(
-    html: sdkRequired<PullRequestReviewCommentEventCommentLinksHtml>(
-      json['html'] != null
-        ? PullRequestReviewCommentEventCommentLinksHtml.fromJson(json['html'] as Map<String, dynamic>)
-        : null,
-      'html',
-    ),
-    pullRequest: sdkRequired<PullRequestReviewCommentEventCommentLinksPullRequest>(
-      json['pull_request'] != null ? PullRequestReviewCommentEventCommentLinksPullRequest.fromJson(
-        json['pull_request'] as Map<String, dynamic>
-      ) : null,
-      'pull_request',
-    ),
-    self: sdkRequired<PullRequestReviewCommentEventCommentLinksSelf>(
-      json['self'] != null
-        ? PullRequestReviewCommentEventCommentLinksSelf.fromJson(json['self'] as Map<String, dynamic>)
-        : null,
-      'self',
-    ),
-  ), json);
+  factory PullRequestReviewCommentEventCommentLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentLinks(
+            html: sdkRequired<PullRequestReviewCommentEventCommentLinksHtml>(
+              json['html'] != null
+                  ? PullRequestReviewCommentEventCommentLinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            pullRequest: sdkRequired<
+                PullRequestReviewCommentEventCommentLinksPullRequest>(
+              json['pull_request'] != null
+                  ? PullRequestReviewCommentEventCommentLinksPullRequest
+                      .fromJson(json['pull_request'] as Map<String, dynamic>)
+                  : null,
+              'pull_request',
+            ),
+            self: sdkRequired<PullRequestReviewCommentEventCommentLinksSelf>(
+              json['self'] != null
+                  ? PullRequestReviewCommentEventCommentLinksSelf.fromJson(
+                      json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'html': html.toJson(),
-    'pull_request': pullRequest.toJson(),
-    'self': self.toJson(),
-  };
+        'html': html.toJson(),
+        'pull_request': pullRequest.toJson(),
+        'self': self.toJson(),
+      };
 }
 
 class PullRequestReviewCommentEventCommentReactions implements SdkJsonModel {
@@ -364,44 +437,55 @@ class PullRequestReviewCommentEventCommentReactions implements SdkJsonModel {
     Object? rocket = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => PullRequestReviewCommentEventCommentReactions(
-    plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int?,
-    minus1: identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int?,
-    confused: identical(confused, sdkOmittedValue) ? this.confused : confused as int?,
-    eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int?,
-    heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int?,
-    hooray: identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int?,
-    laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int?,
-    rocket: identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      PullRequestReviewCommentEventCommentReactions(
+        plus1: identical(plus1, sdkOmittedValue) ? this.plus1 : plus1 as int?,
+        minus1:
+            identical(minus1, sdkOmittedValue) ? this.minus1 : minus1 as int?,
+        confused: identical(confused, sdkOmittedValue)
+            ? this.confused
+            : confused as int?,
+        eyes: identical(eyes, sdkOmittedValue) ? this.eyes : eyes as int?,
+        heart: identical(heart, sdkOmittedValue) ? this.heart : heart as int?,
+        hooray:
+            identical(hooray, sdkOmittedValue) ? this.hooray : hooray as int?,
+        laugh: identical(laugh, sdkOmittedValue) ? this.laugh : laugh as int?,
+        rocket:
+            identical(rocket, sdkOmittedValue) ? this.rocket : rocket as int?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory PullRequestReviewCommentEventCommentReactions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PullRequestReviewCommentEventCommentReactions(
-    plus1: (json['+1'] as num?)?.toInt(),
-    minus1: (json['-1'] as num?)?.toInt(),
-    confused: (json['confused'] as num?)?.toInt(),
-    eyes: (json['eyes'] as num?)?.toInt(),
-    heart: (json['heart'] as num?)?.toInt(),
-    hooray: (json['hooray'] as num?)?.toInt(),
-    laugh: (json['laugh'] as num?)?.toInt(),
-    rocket: (json['rocket'] as num?)?.toInt(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    url: json['url'] as String?,
-  ), json);
+  factory PullRequestReviewCommentEventCommentReactions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PullRequestReviewCommentEventCommentReactions(
+            plus1: (json['+1'] as num?)?.toInt(),
+            minus1: (json['-1'] as num?)?.toInt(),
+            confused: (json['confused'] as num?)?.toInt(),
+            eyes: (json['eyes'] as num?)?.toInt(),
+            heart: (json['heart'] as num?)?.toInt(),
+            hooray: (json['hooray'] as num?)?.toInt(),
+            laugh: (json['laugh'] as num?)?.toInt(),
+            rocket: (json['rocket'] as num?)?.toInt(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (plus1 case final value?) '+1': value,
-    if (minus1 case final value?) '-1': value,
-    if (confused case final value?) 'confused': value,
-    if (eyes case final value?) 'eyes': value,
-    if (heart case final value?) 'heart': value,
-    if (hooray case final value?) 'hooray': value,
-    if (laugh case final value?) 'laugh': value,
-    if (rocket case final value?) 'rocket': value,
-    if (totalCount case final value?) 'total_count': value,
-    if (url case final value?) 'url': value,
-  };
+        if (plus1 case final value?) '+1': value,
+        if (minus1 case final value?) '-1': value,
+        if (confused case final value?) 'confused': value,
+        if (eyes case final value?) 'eyes': value,
+        if (heart case final value?) 'heart': value,
+        if (hooray case final value?) 'hooray': value,
+        if (laugh case final value?) 'laugh': value,
+        if (rocket case final value?) 'rocket': value,
+        if (totalCount case final value?) 'total_count': value,
+        if (url case final value?) 'url': value,
+      };
 }

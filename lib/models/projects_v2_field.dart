@@ -7,11 +7,13 @@ part of 'projects.dart';
 class ProjectsV2FieldConfiguration implements SdkJsonModel {
   /// The day of the week when the iteration starts.
   final int? startDay;
+
   /// The duration of the iteration in days.
   final int? duration;
   final List<ProjectsV2IterationSettings>? iterations;
 
-  const ProjectsV2FieldConfiguration({this.startDay, this.duration, this.iterations});
+  const ProjectsV2FieldConfiguration(
+      {this.startDay, this.duration, this.iterations});
 
   ProjectsV2FieldConfiguration Function({
     int? startDay,
@@ -23,52 +25,72 @@ class ProjectsV2FieldConfiguration implements SdkJsonModel {
     Object? startDay = sdkOmittedValue,
     Object? duration = sdkOmittedValue,
     Object? iterations = sdkOmittedValue,
-  }) => ProjectsV2FieldConfiguration(
-    startDay: identical(startDay, sdkOmittedValue) ? this.startDay : startDay as int?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as int?,
-    iterations: identical(
-      iterations,
-      sdkOmittedValue,
-    ) ? this.iterations : iterations as List<ProjectsV2IterationSettings>?,
-  );
+  }) =>
+      ProjectsV2FieldConfiguration(
+        startDay: identical(startDay, sdkOmittedValue)
+            ? this.startDay
+            : startDay as int?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as int?,
+        iterations: identical(
+          iterations,
+          sdkOmittedValue,
+        )
+            ? this.iterations
+            : iterations as List<ProjectsV2IterationSettings>?,
+      );
 
   factory ProjectsV2FieldConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2FieldConfiguration(
-    startDay: (json['start_day'] as num?)?.toInt(),
-    duration: (json['duration'] as num?)?.toInt(),
-    iterations: (json['iterations'] as List?)?.map(
-      (e) => ProjectsV2IterationSettings.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ProjectsV2FieldConfiguration(
+            startDay: (json['start_day'] as num?)?.toInt(),
+            duration: (json['duration'] as num?)?.toInt(),
+            iterations: (json['iterations'] as List?)
+                ?.map((e) => ProjectsV2IterationSettings.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startDay case final value?) 'start_day': value,
-    if (duration case final value?) 'duration': value,
-    if (iterations case final value?) 'iterations': value.map((item) => item.toJson()).toList(),
-  };
+        if (startDay case final value?) 'start_day': value,
+        if (duration case final value?) 'duration': value,
+        if (iterations case final value?)
+          'iterations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A field inside a projects v2 project
 class ProjectsV2Field implements SdkJsonModel {
   /// The unique identifier of the field.
   final int id;
+
   /// The ID of the issue field.
   final int? issueFieldId;
+
   /// The node ID of the field.
   final String? nodeId;
+
   /// The API URL of the project that contains the field.
   final String projectUrl;
+
   /// The name of the field.
   final String name;
+
   /// The field's data type.
   final ProjectsV2FieldDataType dataType;
+
   /// The options available for single select fields.
   final List<ProjectsV2SingleSelectOptions>? options;
+
   /// Configuration for iteration fields.
   final ProjectsV2FieldConfiguration? configuration;
+
   /// The time when the field was created.
   final String createdAt;
+
   /// The time when the field was last updated.
   final String updatedAt;
 
@@ -109,53 +131,80 @@ class ProjectsV2Field implements SdkJsonModel {
     Object? configuration = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ProjectsV2Field(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueFieldId: identical(issueFieldId, sdkOmittedValue) ? this.issueFieldId : issueFieldId as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    projectUrl: identical(projectUrl, sdkOmittedValue) ? this.projectUrl : projectUrl as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataType: identical(dataType, sdkOmittedValue) ? this.dataType : dataType as ProjectsV2FieldDataType,
-    options: identical(options, sdkOmittedValue) ? this.options : options as List<ProjectsV2SingleSelectOptions>?,
-    configuration: identical(
-      configuration,
-      sdkOmittedValue,
-    ) ? this.configuration : configuration as ProjectsV2FieldConfiguration?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      ProjectsV2Field(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issueFieldId: identical(issueFieldId, sdkOmittedValue)
+            ? this.issueFieldId
+            : issueFieldId as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        projectUrl: identical(projectUrl, sdkOmittedValue)
+            ? this.projectUrl
+            : projectUrl as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataType: identical(dataType, sdkOmittedValue)
+            ? this.dataType
+            : dataType as ProjectsV2FieldDataType,
+        options: identical(options, sdkOmittedValue)
+            ? this.options
+            : options as List<ProjectsV2SingleSelectOptions>?,
+        configuration: identical(
+          configuration,
+          sdkOmittedValue,
+        )
+            ? this.configuration
+            : configuration as ProjectsV2FieldConfiguration?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory ProjectsV2Field.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2Field(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueFieldId: (json['issue_field_id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    projectUrl: sdkRequired<String>(json['project_url'] as String?, 'project_url'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataType: sdkRequired<ProjectsV2FieldDataType>(
-      json['data_type'] != null ? ProjectsV2FieldDataType.fromJson(json['data_type'] as String) : null,
-      'data_type',
-    ),
-    options: (json['options'] as List?)?.map(
-      (e) => ProjectsV2SingleSelectOptions.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    configuration: json['configuration'] != null ? ProjectsV2FieldConfiguration.fromJson(
-      json['configuration'] as Map<String, dynamic>
-    ) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory ProjectsV2Field.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProjectsV2Field(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        issueFieldId: (json['issue_field_id'] as num?)?.toInt(),
+        nodeId: json['node_id'] as String?,
+        projectUrl:
+            sdkRequired<String>(json['project_url'] as String?, 'project_url'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        dataType: sdkRequired<ProjectsV2FieldDataType>(
+          json['data_type'] != null
+              ? ProjectsV2FieldDataType.fromJson(json['data_type'] as String)
+              : null,
+          'data_type',
+        ),
+        options: (json['options'] as List?)
+            ?.map((e) => ProjectsV2SingleSelectOptions.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        configuration: json['configuration'] != null
+            ? ProjectsV2FieldConfiguration.fromJson(
+                json['configuration'] as Map<String, dynamic>)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (issueFieldId case final value?) 'issue_field_id': value,
-    if (nodeId case final value?) 'node_id': value,
-    'project_url': projectUrl,
-    'name': name,
-    'data_type': dataType.toJson(),
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-    if (configuration case final value?) 'configuration': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        if (issueFieldId case final value?) 'issue_field_id': value,
+        if (nodeId case final value?) 'node_id': value,
+        'project_url': projectUrl,
+        'name': name,
+        'data_type': dataType.toJson(),
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+        if (configuration case final value?) 'configuration': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

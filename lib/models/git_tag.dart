@@ -8,32 +8,37 @@ class GitTagTagger implements SdkJsonModel {
   final String email;
   final String name;
 
-  const GitTagTagger({required this.date, required this.email, required this.name});
+  const GitTagTagger(
+      {required this.date, required this.email, required this.name});
 
-  GitTagTagger Function({String date, String email, String name}) get copyWith => _copyWith;
+  GitTagTagger Function({String date, String email, String name})
+      get copyWith => _copyWith;
 
   GitTagTagger _copyWith({
     Object? date = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => GitTagTagger(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      GitTagTagger(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory GitTagTagger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitTagTagger(
-    date: sdkRequired<String>(json['date'] as String?, 'date'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory GitTagTagger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitTagTagger(
+        date: sdkRequired<String>(json['date'] as String?, 'date'),
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'date': date,
-    'email': email,
-    'name': name,
-  };
+        'date': date,
+        'email': email,
+        'name': name,
+      };
 }
 
 class GitTagObject implements SdkJsonModel {
@@ -41,42 +46,50 @@ class GitTagObject implements SdkJsonModel {
   final String type;
   final String url;
 
-  const GitTagObject({required this.sha, required this.type, required this.url});
+  const GitTagObject(
+      {required this.sha, required this.type, required this.url});
 
-  GitTagObject Function({String sha, String type, String url}) get copyWith => _copyWith;
+  GitTagObject Function({String sha, String type, String url}) get copyWith =>
+      _copyWith;
 
   GitTagObject _copyWith({
     Object? sha = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => GitTagObject(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      GitTagObject(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory GitTagObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitTagObject(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory GitTagObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitTagObject(
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'type': type,
-    'url': url,
-  };
+        'sha': sha,
+        'type': type,
+        'url': url,
+      };
 }
 
 /// Metadata for a Git tag
 class GitTag implements SdkJsonModel {
   final String nodeId;
+
   /// Name of the tag
   final String tag;
   final String sha;
+
   /// URL for the tag
   final String url;
+
   /// Message describing the purpose of the tag
   final String message;
   final GitTagTagger tagger;
@@ -114,45 +127,62 @@ class GitTag implements SdkJsonModel {
     Object? tagger = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? verification = sdkOmittedValue,
-  }) => GitTag(
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String,
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    tagger: identical(tagger, sdkOmittedValue) ? this.tagger : tagger as GitTagTagger,
-    object: identical(object, sdkOmittedValue) ? this.object : object as GitTagObject,
-    verification: identical(verification, sdkOmittedValue) ? this.verification : verification as Verification?,
-  );
+  }) =>
+      GitTag(
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String,
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        tagger: identical(tagger, sdkOmittedValue)
+            ? this.tagger
+            : tagger as GitTagTagger,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as GitTagObject,
+        verification: identical(verification, sdkOmittedValue)
+            ? this.verification
+            : verification as Verification?,
+      );
 
-  factory GitTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitTag(
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    tag: sdkRequired<String>(json['tag'] as String?, 'tag'),
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    tagger: sdkRequired<GitTagTagger>(
-      json['tagger'] != null ? GitTagTagger.fromJson(json['tagger'] as Map<String, dynamic>) : null,
-      'tagger',
-    ),
-    object: sdkRequired<GitTagObject>(
-      json['object'] != null ? GitTagObject.fromJson(json['object'] as Map<String, dynamic>) : null,
-      'object',
-    ),
-    verification: json['verification'] != null ? Verification.fromJson(
-      json['verification'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GitTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GitTag(
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        tag: sdkRequired<String>(json['tag'] as String?, 'tag'),
+        sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        tagger: sdkRequired<GitTagTagger>(
+          json['tagger'] != null
+              ? GitTagTagger.fromJson(json['tagger'] as Map<String, dynamic>)
+              : null,
+          'tagger',
+        ),
+        object: sdkRequired<GitTagObject>(
+          json['object'] != null
+              ? GitTagObject.fromJson(json['object'] as Map<String, dynamic>)
+              : null,
+          'object',
+        ),
+        verification: json['verification'] != null
+            ? Verification.fromJson(
+                json['verification'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'node_id': nodeId,
-    'tag': tag,
-    'sha': sha,
-    'url': url,
-    'message': message,
-    'tagger': tagger.toJson(),
-    'object': object.toJson(),
-    if (verification case final value?) 'verification': value.toJson(),
-  };
+        'node_id': nodeId,
+        'tag': tag,
+        'sha': sha,
+        'url': url,
+        'message': message,
+        'tagger': tagger.toJson(),
+        'object': object.toJson(),
+        if (verification case final value?) 'verification': value.toJson(),
+      };
 }

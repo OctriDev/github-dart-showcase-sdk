@@ -6,38 +6,43 @@ part of 'inline.dart';
 // Inline operation models
 /// The confidence level for this label choice.
 final class IssuesAddLabelsBodyObjectLabelsItemObjectConfidence {
-
   final String value;
 
   const IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._(this.value);
 
-  factory IssuesAddLabelsBodyObjectLabelsItemObjectConfidence.fromJson(String value) =>
-    IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._(value);
+  factory IssuesAddLabelsBodyObjectLabelsItemObjectConfidence.fromJson(
+          String value) =>
+      IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._(value);
 
-  static const low = IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('low');
-  static const medium = IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('medium');
-  static const high = IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('high');
+  static const low =
+      IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('low');
+  static const medium =
+      IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('medium');
+  static const high =
+      IssuesAddLabelsBodyObjectLabelsItemObjectConfidence._('high');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is IssuesAddLabelsBodyObjectLabelsItemObjectConfidence && other.value == value;
+      other is IssuesAddLabelsBodyObjectLabelsItemObjectConfidence &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The kind of change proposed.
 final class IssueSuggestionAction {
-
   final String value;
 
   const IssueSuggestionAction._(this.value);
 
-  factory IssueSuggestionAction.fromJson(String value) => IssueSuggestionAction._(value);
+  factory IssueSuggestionAction.fromJson(String value) =>
+      IssueSuggestionAction._(value);
 
   static const setType = IssueSuggestionAction._('set_type');
   static const addLabel = IssueSuggestionAction._('add_label');
@@ -47,22 +52,25 @@ final class IssueSuggestionAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssueSuggestionAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssueSuggestionAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The actor's confidence level in the suggestion.
 final class IssueSuggestionConfidence {
-
   final String value;
 
   const IssueSuggestionConfidence._(this.value);
 
-  factory IssueSuggestionConfidence.fromJson(String value) => IssueSuggestionConfidence._(value);
+  factory IssueSuggestionConfidence.fromJson(String value) =>
+      IssueSuggestionConfidence._(value);
 
   static const low = IssueSuggestionConfidence._('LOW');
   static const medium = IssueSuggestionConfidence._('MEDIUM');
@@ -70,22 +78,25 @@ final class IssueSuggestionConfidence {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssueSuggestionConfidence && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssueSuggestionConfidence && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The suggestion's lifecycle state.
 final class IssueSuggestionState {
-
   final String value;
 
   const IssueSuggestionState._(this.value);
 
-  factory IssueSuggestionState.fromJson(String value) => IssueSuggestionState._(value);
+  factory IssueSuggestionState.fromJson(String value) =>
+      IssueSuggestionState._(value);
 
   static const pending = IssueSuggestionState._('pending');
   static const applied = IssueSuggestionState._('applied');
@@ -96,73 +107,84 @@ final class IssueSuggestionState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssueSuggestionState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssueSuggestionState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The confidence level for this assignee choice.
 final class IssuesUpdateRequestAssigneesItemObjectConfidence {
-
   final String value;
 
   const IssuesUpdateRequestAssigneesItemObjectConfidence._(this.value);
 
-  factory IssuesUpdateRequestAssigneesItemObjectConfidence.fromJson(String value) =>
-    IssuesUpdateRequestAssigneesItemObjectConfidence._(value);
+  factory IssuesUpdateRequestAssigneesItemObjectConfidence.fromJson(
+          String value) =>
+      IssuesUpdateRequestAssigneesItemObjectConfidence._(value);
 
   static const low = IssuesUpdateRequestAssigneesItemObjectConfidence._('low');
-  static const medium = IssuesUpdateRequestAssigneesItemObjectConfidence._('medium');
-  static const high = IssuesUpdateRequestAssigneesItemObjectConfidence._('high');
+  static const medium =
+      IssuesUpdateRequestAssigneesItemObjectConfidence._('medium');
+  static const high =
+      IssuesUpdateRequestAssigneesItemObjectConfidence._('high');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is IssuesUpdateRequestAssigneesItemObjectConfidence && other.value == value;
+  bool operator ==(Object other) =>
+      other is IssuesUpdateRequestAssigneesItemObjectConfidence &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The confidence level for this label choice.
 final class IssuesUpdateRequestLabelsItemObjectConfidence {
-
   final String value;
 
   const IssuesUpdateRequestLabelsItemObjectConfidence._(this.value);
 
-  factory IssuesUpdateRequestLabelsItemObjectConfidence.fromJson(String value) =>
-    IssuesUpdateRequestLabelsItemObjectConfidence._(value);
+  factory IssuesUpdateRequestLabelsItemObjectConfidence.fromJson(
+          String value) =>
+      IssuesUpdateRequestLabelsItemObjectConfidence._(value);
 
   static const low = IssuesUpdateRequestLabelsItemObjectConfidence._('low');
-  static const medium = IssuesUpdateRequestLabelsItemObjectConfidence._('medium');
+  static const medium =
+      IssuesUpdateRequestLabelsItemObjectConfidence._('medium');
   static const high = IssuesUpdateRequestLabelsItemObjectConfidence._('high');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is IssuesUpdateRequestLabelsItemObjectConfidence && other.value == value;
+  bool operator ==(Object other) =>
+      other is IssuesUpdateRequestLabelsItemObjectConfidence &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The confidence level for this type choice.
 final class IssuesUpdateRequestTypeObjectConfidence {
-
   final String value;
 
   const IssuesUpdateRequestTypeObjectConfidence._(this.value);
 
   factory IssuesUpdateRequestTypeObjectConfidence.fromJson(String value) =>
-    IssuesUpdateRequestTypeObjectConfidence._(value);
+      IssuesUpdateRequestTypeObjectConfidence._(value);
 
   static const low = IssuesUpdateRequestTypeObjectConfidence._('low');
   static const medium = IssuesUpdateRequestTypeObjectConfidence._('medium');
@@ -170,17 +192,19 @@ final class IssuesUpdateRequestTypeObjectConfidence {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesUpdateRequestTypeObjectConfidence && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesUpdateRequestTypeObjectConfidence && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The color of the issue type.
 final class IssueTypeColor {
-
   final String value;
 
   const IssueTypeColor._(this.value);
@@ -198,22 +222,25 @@ final class IssueTypeColor {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssueTypeColor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssueTypeColor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The color of the issue type.
 final class IssueTypeWebhookColor {
-
   final String value;
 
   const IssueTypeWebhookColor._(this.value);
 
-  factory IssueTypeWebhookColor.fromJson(String value) => IssueTypeWebhookColor._(value);
+  factory IssueTypeWebhookColor.fromJson(String value) =>
+      IssueTypeWebhookColor._(value);
 
   static const gray = IssueTypeWebhookColor._('gray');
   static const blue = IssueTypeWebhookColor._('blue');
@@ -226,17 +253,19 @@ final class IssueTypeWebhookColor {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssueTypeWebhookColor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssueTypeWebhookColor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The outcome of the job.
 final class JobConclusion {
-
   final String value;
 
   const JobConclusion._(this.value);
@@ -253,17 +282,19 @@ final class JobConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is JobConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is JobConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The phase of the lifecycle that the job is currently in.
 final class JobStatus {
-
   final String value;
 
   const JobStatus._(this.value);
@@ -279,10 +310,12 @@ final class JobStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is JobStatus && other.value == value;
+  @override
+  bool operator ==(Object other) => other is JobStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

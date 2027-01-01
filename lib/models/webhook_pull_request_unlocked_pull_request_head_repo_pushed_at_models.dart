@@ -3,25 +3,35 @@
 
 part of 'webhook_pull_request_unlocked_pull_request_head_repo_pushed_at.dart';
 
-sealed class WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt extends SdkUnion {
+sealed class WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt
+    extends SdkUnion {
   const WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt();
-  factory WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtString(json); }
-    if (json is num) { return WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt");
+  factory WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt");
   }
 }
 
 final class WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtInt
-  extends WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt {
   final int value;
   const WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtString
-  extends WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt {
+    extends WebhookPullRequestUnlockedPullRequestHeadRepoPushedAt {
   final String value;
   const WebhookPullRequestUnlockedPullRequestHeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

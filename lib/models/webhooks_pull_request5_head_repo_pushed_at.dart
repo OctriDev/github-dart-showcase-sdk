@@ -6,20 +6,29 @@ part of 'webhooks_pull_request5.dart';
 sealed class WebhooksPullRequest5HeadRepoPushedAt extends SdkUnion {
   const WebhooksPullRequest5HeadRepoPushedAt();
   factory WebhooksPullRequest5HeadRepoPushedAt.fromJson(Object? json) {
-    if (json is String) { return WebhooksPullRequest5HeadRepoPushedAtString(json); }
-    if (json is num) { return WebhooksPullRequest5HeadRepoPushedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhooksPullRequest5HeadRepoPushedAt");
+    if (json is String) {
+      return WebhooksPullRequest5HeadRepoPushedAtString(json);
+    }
+    if (json is num) {
+      return WebhooksPullRequest5HeadRepoPushedAtInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhooksPullRequest5HeadRepoPushedAt");
   }
 }
 
-final class WebhooksPullRequest5HeadRepoPushedAtInt extends WebhooksPullRequest5HeadRepoPushedAt {
+final class WebhooksPullRequest5HeadRepoPushedAtInt
+    extends WebhooksPullRequest5HeadRepoPushedAt {
   final int value;
   const WebhooksPullRequest5HeadRepoPushedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class WebhooksPullRequest5HeadRepoPushedAtString extends WebhooksPullRequest5HeadRepoPushedAt {
+final class WebhooksPullRequest5HeadRepoPushedAtString
+    extends WebhooksPullRequest5HeadRepoPushedAt {
   final String value;
   const WebhooksPullRequest5HeadRepoPushedAtString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

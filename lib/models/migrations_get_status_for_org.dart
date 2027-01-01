@@ -5,21 +5,25 @@ part of 'migrations.dart';
 
 /// Allowed values that can be passed to the exclude param.
 final class MigrationsGetStatusForOrgExclude {
-
   final String value;
 
   const MigrationsGetStatusForOrgExclude._(this.value);
 
-  factory MigrationsGetStatusForOrgExclude.fromJson(String value) => MigrationsGetStatusForOrgExclude._(value);
+  factory MigrationsGetStatusForOrgExclude.fromJson(String value) =>
+      MigrationsGetStatusForOrgExclude._(value);
 
-  static const repositories = MigrationsGetStatusForOrgExclude._('repositories');
+  static const repositories =
+      MigrationsGetStatusForOrgExclude._('repositories');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MigrationsGetStatusForOrgExclude && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MigrationsGetStatusForOrgExclude && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -101,90 +101,128 @@ class Contributor implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => Contributor(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    contributions: identical(contributions, sdkOmittedValue) ? this.contributions : contributions as int,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      Contributor(
+        login:
+            identical(login, sdkOmittedValue) ? this.login : login as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        contributions: identical(contributions, sdkOmittedValue)
+            ? this.contributions
+            : contributions as int,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory Contributor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Contributor(
-    login: json['login'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-    nodeId: json['node_id'] as String?,
-    avatarUrl: json['avatar_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    url: json['url'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    siteAdmin: json['site_admin'] as bool?,
-    contributions: sdkRequired<int>((json['contributions'] as num?)?.toInt(), 'contributions'),
-    email: json['email'] as String?,
-    name: json['name'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory Contributor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Contributor(
+        login: json['login'] as String?,
+        id: (json['id'] as num?)?.toInt(),
+        nodeId: json['node_id'] as String?,
+        avatarUrl: json['avatar_url'] as String?,
+        gravatarId: json['gravatar_id'] as String?,
+        url: json['url'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        followersUrl: json['followers_url'] as String?,
+        followingUrl: json['following_url'] as String?,
+        gistsUrl: json['gists_url'] as String?,
+        starredUrl: json['starred_url'] as String?,
+        subscriptionsUrl: json['subscriptions_url'] as String?,
+        organizationsUrl: json['organizations_url'] as String?,
+        reposUrl: json['repos_url'] as String?,
+        eventsUrl: json['events_url'] as String?,
+        receivedEventsUrl: json['received_events_url'] as String?,
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        siteAdmin: json['site_admin'] as bool?,
+        contributions: sdkRequired<int>(
+            (json['contributions'] as num?)?.toInt(), 'contributions'),
+        email: json['email'] as String?,
+        name: json['name'] as String?,
+        userViewType: json['user_view_type'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (login case final value?) 'login': value,
-    if (id case final value?) 'id': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (url case final value?) 'url': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    'type': type,
-    if (siteAdmin case final value?) 'site_admin': value,
-    'contributions': contributions,
-    if (email case final value?) 'email': value,
-    if (name case final value?) 'name': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (login case final value?) 'login': value,
+        if (id case final value?) 'id': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (url case final value?) 'url': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        'type': type,
+        if (siteAdmin case final value?) 'site_admin': value,
+        'contributions': contributions,
+        if (email case final value?) 'email': value,
+        if (name case final value?) 'name': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class ContributorActivityWeeksItem implements SdkJsonModel {
@@ -195,35 +233,39 @@ class ContributorActivityWeeksItem implements SdkJsonModel {
 
   const ContributorActivityWeeksItem({this.w, this.a, this.d, this.c});
 
-  ContributorActivityWeeksItem Function({int? w, int? a, int? d, int? c}) get copyWith => _copyWith;
+  ContributorActivityWeeksItem Function({int? w, int? a, int? d, int? c})
+      get copyWith => _copyWith;
 
   ContributorActivityWeeksItem _copyWith({
     Object? w = sdkOmittedValue,
     Object? a = sdkOmittedValue,
     Object? d = sdkOmittedValue,
     Object? c = sdkOmittedValue,
-  }) => ContributorActivityWeeksItem(
-    w: identical(w, sdkOmittedValue) ? this.w : w as int?,
-    a: identical(a, sdkOmittedValue) ? this.a : a as int?,
-    d: identical(d, sdkOmittedValue) ? this.d : d as int?,
-    c: identical(c, sdkOmittedValue) ? this.c : c as int?,
-  );
+  }) =>
+      ContributorActivityWeeksItem(
+        w: identical(w, sdkOmittedValue) ? this.w : w as int?,
+        a: identical(a, sdkOmittedValue) ? this.a : a as int?,
+        d: identical(d, sdkOmittedValue) ? this.d : d as int?,
+        c: identical(c, sdkOmittedValue) ? this.c : c as int?,
+      );
 
   factory ContributorActivityWeeksItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContributorActivityWeeksItem(
-    w: (json['w'] as num?)?.toInt(),
-    a: (json['a'] as num?)?.toInt(),
-    d: (json['d'] as num?)?.toInt(),
-    c: (json['c'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          ContributorActivityWeeksItem(
+            w: (json['w'] as num?)?.toInt(),
+            a: (json['a'] as num?)?.toInt(),
+            d: (json['d'] as num?)?.toInt(),
+            c: (json['c'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (w case final value?) 'w': value,
-    if (a case final value?) 'a': value,
-    if (d case final value?) 'd': value,
-    if (c case final value?) 'c': value,
-  };
+        if (w case final value?) 'w': value,
+        if (a case final value?) 'a': value,
+        if (d case final value?) 'd': value,
+        if (c case final value?) 'c': value,
+      };
 }
 
 /// Contributor Activity
@@ -233,7 +275,8 @@ class ContributorActivity implements SdkJsonModel {
   final int total;
   final List<ContributorActivityWeeksItem> weeks;
 
-  const ContributorActivity({required this.author, required this.total, required this.weeks});
+  const ContributorActivity(
+      {required this.author, required this.total, required this.weeks});
 
   ContributorActivity Function({
     NullableSimpleUser? author,
@@ -245,25 +288,39 @@ class ContributorActivity implements SdkJsonModel {
     Object? author = sdkOmittedValue,
     Object? total = sdkOmittedValue,
     Object? weeks = sdkOmittedValue,
-  }) => ContributorActivity(
-    author: identical(author, sdkOmittedValue) ? this.author : author as NullableSimpleUser?,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-    weeks: identical(weeks, sdkOmittedValue) ? this.weeks : weeks as List<ContributorActivityWeeksItem>,
-  );
+  }) =>
+      ContributorActivity(
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as NullableSimpleUser?,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+        weeks: identical(weeks, sdkOmittedValue)
+            ? this.weeks
+            : weeks as List<ContributorActivityWeeksItem>,
+      );
 
-  factory ContributorActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContributorActivity(
-    author: json['author'] != null ? NullableSimpleUser.fromJson(json['author'] as Map<String, dynamic>) : null,
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-    weeks: sdkRequired<List<ContributorActivityWeeksItem>>(
-      (json['weeks'] as List?)?.map((e) => ContributorActivityWeeksItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'weeks',
-    ),
-  ), json);
+  factory ContributorActivity.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContributorActivity(
+            author: json['author'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+            weeks: sdkRequired<List<ContributorActivityWeeksItem>>(
+              (json['weeks'] as List?)
+                  ?.map((e) => ContributorActivityWeeksItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'weeks',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author?.toJson(),
-    'total': total,
-    'weeks': weeks.map((item) => item.toJson()).toList(),
-  };
+        'author': author?.toJson(),
+        'total': total,
+        'weeks': weeks.map((item) => item.toJson()).toList(),
+      };
 }

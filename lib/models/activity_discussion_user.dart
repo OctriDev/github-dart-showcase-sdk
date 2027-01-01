@@ -100,90 +100,130 @@ class DiscussionUser implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => DiscussionUser(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DiscussionUserType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      DiscussionUser(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DiscussionUserType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory DiscussionUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DiscussionUser(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null ? DiscussionUserType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory DiscussionUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DiscussionUser(
+        avatarUrl: json['avatar_url'] as String?,
+        deleted: json['deleted'] as bool?,
+        email: json['email'] as String?,
+        eventsUrl: json['events_url'] as String?,
+        followersUrl: json['followers_url'] as String?,
+        followingUrl: json['following_url'] as String?,
+        gistsUrl: json['gists_url'] as String?,
+        gravatarId: json['gravatar_id'] as String?,
+        htmlUrl: json['html_url'] as String?,
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        login: sdkRequired<String>(json['login'] as String?, 'login'),
+        name: json['name'] as String?,
+        nodeId: json['node_id'] as String?,
+        organizationsUrl: json['organizations_url'] as String?,
+        receivedEventsUrl: json['received_events_url'] as String?,
+        reposUrl: json['repos_url'] as String?,
+        siteAdmin: json['site_admin'] as bool?,
+        starredUrl: json['starred_url'] as String?,
+        subscriptionsUrl: json['subscriptions_url'] as String?,
+        type: json['type'] != null
+            ? DiscussionUserType.fromJson(json['type'] as String)
+            : null,
+        url: json['url'] as String?,
+        userViewType: json['user_view_type'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 /// A Discussion in a repository.
@@ -192,6 +232,7 @@ class Discussion implements SdkJsonModel {
   final String? answerChosenAt;
   final DiscussionAnswerChosenBy? answerChosenBy;
   final String? answerHtmlUrl;
+
   /// How the author is associated with the repository.
   final DiscussionAuthorAssociation? authorAssociation;
   final String body;
@@ -205,10 +246,12 @@ class Discussion implements SdkJsonModel {
   final int number;
   final DiscussionReactions? reactions;
   final String repositoryUrl;
+
   /// The current state of the discussion.
   /// `converting` means that the discussion is being converted from an issue.
   /// `transferring` means that the discussion is being transferred from another repository.
   final DiscussionState state;
+
   /// The reason for the current state
   final DiscussionStateReason? stateReason;
   final String? timelineUrl;
@@ -293,103 +336,163 @@ class Discussion implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => Discussion(
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as String?,
-    answerChosenAt: identical(answerChosenAt, sdkOmittedValue) ? this.answerChosenAt : answerChosenAt as String?,
-    answerChosenBy: identical(
-      answerChosenBy,
-      sdkOmittedValue,
-    ) ? this.answerChosenBy : answerChosenBy as DiscussionAnswerChosenBy?,
-    answerHtmlUrl: identical(answerHtmlUrl, sdkOmittedValue) ? this.answerHtmlUrl : answerHtmlUrl as String?,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as DiscussionAuthorAssociation?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    category: identical(category, sdkOmittedValue) ? this.category : category as DiscussionCategory,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as DiscussionReactions?,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as DiscussionState,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as DiscussionStateReason?,
-    timelineUrl: identical(timelineUrl, sdkOmittedValue) ? this.timelineUrl : timelineUrl as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as DiscussionUser?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<Label>?,
-  );
+  }) =>
+      Discussion(
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as String?,
+        answerChosenAt: identical(answerChosenAt, sdkOmittedValue)
+            ? this.answerChosenAt
+            : answerChosenAt as String?,
+        answerChosenBy: identical(
+          answerChosenBy,
+          sdkOmittedValue,
+        )
+            ? this.answerChosenBy
+            : answerChosenBy as DiscussionAnswerChosenBy?,
+        answerHtmlUrl: identical(answerHtmlUrl, sdkOmittedValue)
+            ? this.answerHtmlUrl
+            : answerHtmlUrl as String?,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as DiscussionAuthorAssociation?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as DiscussionCategory,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as DiscussionReactions?,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as DiscussionState,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as DiscussionStateReason?,
+        timelineUrl: identical(timelineUrl, sdkOmittedValue)
+            ? this.timelineUrl
+            : timelineUrl as String?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as DiscussionUser?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<Label>?,
+      );
 
-  factory Discussion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Discussion(
-    activeLockReason: json['active_lock_reason'] as String?,
-    answerChosenAt: json['answer_chosen_at'] as String?,
-    answerChosenBy: json['answer_chosen_by'] != null ? DiscussionAnswerChosenBy.fromJson(
-      json['answer_chosen_by'] as Map<String, dynamic>
-    ) : null,
-    answerHtmlUrl: json['answer_html_url'] as String?,
-    authorAssociation: json['author_association'] != null
-      ? DiscussionAuthorAssociation.fromJson(json['author_association'] as String)
-      : null,
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    category: sdkRequired<DiscussionCategory>(
-      json['category'] != null ? DiscussionCategory.fromJson(json['category'] as Map<String, dynamic>) : null,
-      'category',
-    ),
-    comments: sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    reactions: json['reactions'] != null ? DiscussionReactions.fromJson(
-      json['reactions'] as Map<String, dynamic>
-    ) : null,
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    state: sdkRequired<DiscussionState>(
-      json['state'] != null ? DiscussionState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    stateReason: json['state_reason'] != null ? DiscussionStateReason.fromJson(json['state_reason'] as String) : null,
-    timelineUrl: json['timeline_url'] as String?,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    user: json['user'] != null ? DiscussionUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    labels: (json['labels'] as List?)?.map((e) => Label.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Discussion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Discussion(
+        activeLockReason: json['active_lock_reason'] as String?,
+        answerChosenAt: json['answer_chosen_at'] as String?,
+        answerChosenBy: json['answer_chosen_by'] != null
+            ? DiscussionAnswerChosenBy.fromJson(
+                json['answer_chosen_by'] as Map<String, dynamic>)
+            : null,
+        answerHtmlUrl: json['answer_html_url'] as String?,
+        authorAssociation: json['author_association'] != null
+            ? DiscussionAuthorAssociation.fromJson(
+                json['author_association'] as String)
+            : null,
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        category: sdkRequired<DiscussionCategory>(
+          json['category'] != null
+              ? DiscussionCategory.fromJson(
+                  json['category'] as Map<String, dynamic>)
+              : null,
+          'category',
+        ),
+        comments:
+            sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+        reactions: json['reactions'] != null
+            ? DiscussionReactions.fromJson(
+                json['reactions'] as Map<String, dynamic>)
+            : null,
+        repositoryUrl: sdkRequired<String>(
+            json['repository_url'] as String?, 'repository_url'),
+        state: sdkRequired<DiscussionState>(
+          json['state'] != null
+              ? DiscussionState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        stateReason: json['state_reason'] != null
+            ? DiscussionStateReason.fromJson(json['state_reason'] as String)
+            : null,
+        timelineUrl: json['timeline_url'] as String?,
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        user: json['user'] != null
+            ? DiscussionUser.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+        labels: (json['labels'] as List?)
+            ?.map((e) => Label.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'active_lock_reason': activeLockReason,
-    'answer_chosen_at': answerChosenAt,
-    'answer_chosen_by': answerChosenBy?.toJson(),
-    'answer_html_url': answerHtmlUrl,
-    if (authorAssociation case final value?) 'author_association': value.toJson(),
-    'body': body,
-    'category': category.toJson(),
-    'comments': comments,
-    'created_at': createdAt,
-    'html_url': htmlUrl,
-    'id': id,
-    'locked': locked,
-    'node_id': nodeId,
-    'number': number,
-    if (reactions case final value?) 'reactions': value.toJson(),
-    'repository_url': repositoryUrl,
-    'state': state.toJson(),
-    'state_reason': stateReason?.toJson(),
-    if (timelineUrl case final value?) 'timeline_url': value,
-    'title': title,
-    'updated_at': updatedAt,
-    'user': user?.toJson(),
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-  };
+        'active_lock_reason': activeLockReason,
+        'answer_chosen_at': answerChosenAt,
+        'answer_chosen_by': answerChosenBy?.toJson(),
+        'answer_html_url': answerHtmlUrl,
+        if (authorAssociation case final value?)
+          'author_association': value.toJson(),
+        'body': body,
+        'category': category.toJson(),
+        'comments': comments,
+        'created_at': createdAt,
+        'html_url': htmlUrl,
+        'id': id,
+        'locked': locked,
+        'node_id': nodeId,
+        'number': number,
+        if (reactions case final value?) 'reactions': value.toJson(),
+        'repository_url': repositoryUrl,
+        'state': state.toJson(),
+        'state_reason': stateReason?.toJson(),
+        if (timelineUrl case final value?) 'timeline_url': value,
+        'title': title,
+        'updated_at': updatedAt,
+        'user': user?.toJson(),
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+      };
 }

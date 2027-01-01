@@ -124,114 +124,179 @@ class PagesHealthCheckDomain implements SdkJsonModel {
     Object? httpsError = sdkOmittedValue,
     Object? isHttpsEligible = sdkOmittedValue,
     Object? caaError = sdkOmittedValue,
-  }) => PagesHealthCheckDomain(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    nameservers: identical(nameservers, sdkOmittedValue) ? this.nameservers : nameservers as String?,
-    dnsResolves: identical(dnsResolves, sdkOmittedValue) ? this.dnsResolves : dnsResolves as bool?,
-    isProxied: identical(isProxied, sdkOmittedValue) ? this.isProxied : isProxied as bool?,
-    isCloudflareIp: identical(isCloudflareIp, sdkOmittedValue) ? this.isCloudflareIp : isCloudflareIp as bool?,
-    isFastlyIp: identical(isFastlyIp, sdkOmittedValue) ? this.isFastlyIp : isFastlyIp as bool?,
-    isOldIpAddress: identical(isOldIpAddress, sdkOmittedValue) ? this.isOldIpAddress : isOldIpAddress as bool?,
-    isARecord: identical(isARecord, sdkOmittedValue) ? this.isARecord : isARecord as bool?,
-    hasCnameRecord: identical(hasCnameRecord, sdkOmittedValue) ? this.hasCnameRecord : hasCnameRecord as bool?,
-    hasMxRecordsPresent: identical(
-      hasMxRecordsPresent,
-      sdkOmittedValue,
-    ) ? this.hasMxRecordsPresent : hasMxRecordsPresent as bool?,
-    isValidDomain: identical(isValidDomain, sdkOmittedValue) ? this.isValidDomain : isValidDomain as bool?,
-    isApexDomain: identical(isApexDomain, sdkOmittedValue) ? this.isApexDomain : isApexDomain as bool?,
-    shouldBeARecord: identical(shouldBeARecord, sdkOmittedValue) ? this.shouldBeARecord : shouldBeARecord as bool?,
-    isCnameToGithubUserDomain: identical(
-      isCnameToGithubUserDomain,
-      sdkOmittedValue,
-    ) ? this.isCnameToGithubUserDomain : isCnameToGithubUserDomain as bool?,
-    isCnameToPagesDotGithubDotCom: identical(
-      isCnameToPagesDotGithubDotCom,
-      sdkOmittedValue,
-    ) ? this.isCnameToPagesDotGithubDotCom : isCnameToPagesDotGithubDotCom as bool?,
-    isCnameToFastly: identical(isCnameToFastly, sdkOmittedValue) ? this.isCnameToFastly : isCnameToFastly as bool?,
-    isPointedToGithubPagesIp: identical(
-      isPointedToGithubPagesIp,
-      sdkOmittedValue,
-    ) ? this.isPointedToGithubPagesIp : isPointedToGithubPagesIp as bool?,
-    isNonGithubPagesIpPresent: identical(
-      isNonGithubPagesIpPresent,
-      sdkOmittedValue,
-    ) ? this.isNonGithubPagesIpPresent : isNonGithubPagesIpPresent as bool?,
-    isPagesDomain: identical(isPagesDomain, sdkOmittedValue) ? this.isPagesDomain : isPagesDomain as bool?,
-    isServedByPages: identical(isServedByPages, sdkOmittedValue) ? this.isServedByPages : isServedByPages as bool?,
-    isValid: identical(isValid, sdkOmittedValue) ? this.isValid : isValid as bool?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    respondsToHttps: identical(respondsToHttps, sdkOmittedValue) ? this.respondsToHttps : respondsToHttps as bool?,
-    enforcesHttps: identical(enforcesHttps, sdkOmittedValue) ? this.enforcesHttps : enforcesHttps as bool?,
-    httpsError: identical(httpsError, sdkOmittedValue) ? this.httpsError : httpsError as String?,
-    isHttpsEligible: identical(isHttpsEligible, sdkOmittedValue) ? this.isHttpsEligible : isHttpsEligible as bool?,
-    caaError: identical(caaError, sdkOmittedValue) ? this.caaError : caaError as String?,
-  );
+  }) =>
+      PagesHealthCheckDomain(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        nameservers: identical(nameservers, sdkOmittedValue)
+            ? this.nameservers
+            : nameservers as String?,
+        dnsResolves: identical(dnsResolves, sdkOmittedValue)
+            ? this.dnsResolves
+            : dnsResolves as bool?,
+        isProxied: identical(isProxied, sdkOmittedValue)
+            ? this.isProxied
+            : isProxied as bool?,
+        isCloudflareIp: identical(isCloudflareIp, sdkOmittedValue)
+            ? this.isCloudflareIp
+            : isCloudflareIp as bool?,
+        isFastlyIp: identical(isFastlyIp, sdkOmittedValue)
+            ? this.isFastlyIp
+            : isFastlyIp as bool?,
+        isOldIpAddress: identical(isOldIpAddress, sdkOmittedValue)
+            ? this.isOldIpAddress
+            : isOldIpAddress as bool?,
+        isARecord: identical(isARecord, sdkOmittedValue)
+            ? this.isARecord
+            : isARecord as bool?,
+        hasCnameRecord: identical(hasCnameRecord, sdkOmittedValue)
+            ? this.hasCnameRecord
+            : hasCnameRecord as bool?,
+        hasMxRecordsPresent: identical(
+          hasMxRecordsPresent,
+          sdkOmittedValue,
+        )
+            ? this.hasMxRecordsPresent
+            : hasMxRecordsPresent as bool?,
+        isValidDomain: identical(isValidDomain, sdkOmittedValue)
+            ? this.isValidDomain
+            : isValidDomain as bool?,
+        isApexDomain: identical(isApexDomain, sdkOmittedValue)
+            ? this.isApexDomain
+            : isApexDomain as bool?,
+        shouldBeARecord: identical(shouldBeARecord, sdkOmittedValue)
+            ? this.shouldBeARecord
+            : shouldBeARecord as bool?,
+        isCnameToGithubUserDomain: identical(
+          isCnameToGithubUserDomain,
+          sdkOmittedValue,
+        )
+            ? this.isCnameToGithubUserDomain
+            : isCnameToGithubUserDomain as bool?,
+        isCnameToPagesDotGithubDotCom: identical(
+          isCnameToPagesDotGithubDotCom,
+          sdkOmittedValue,
+        )
+            ? this.isCnameToPagesDotGithubDotCom
+            : isCnameToPagesDotGithubDotCom as bool?,
+        isCnameToFastly: identical(isCnameToFastly, sdkOmittedValue)
+            ? this.isCnameToFastly
+            : isCnameToFastly as bool?,
+        isPointedToGithubPagesIp: identical(
+          isPointedToGithubPagesIp,
+          sdkOmittedValue,
+        )
+            ? this.isPointedToGithubPagesIp
+            : isPointedToGithubPagesIp as bool?,
+        isNonGithubPagesIpPresent: identical(
+          isNonGithubPagesIpPresent,
+          sdkOmittedValue,
+        )
+            ? this.isNonGithubPagesIpPresent
+            : isNonGithubPagesIpPresent as bool?,
+        isPagesDomain: identical(isPagesDomain, sdkOmittedValue)
+            ? this.isPagesDomain
+            : isPagesDomain as bool?,
+        isServedByPages: identical(isServedByPages, sdkOmittedValue)
+            ? this.isServedByPages
+            : isServedByPages as bool?,
+        isValid: identical(isValid, sdkOmittedValue)
+            ? this.isValid
+            : isValid as bool?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        respondsToHttps: identical(respondsToHttps, sdkOmittedValue)
+            ? this.respondsToHttps
+            : respondsToHttps as bool?,
+        enforcesHttps: identical(enforcesHttps, sdkOmittedValue)
+            ? this.enforcesHttps
+            : enforcesHttps as bool?,
+        httpsError: identical(httpsError, sdkOmittedValue)
+            ? this.httpsError
+            : httpsError as String?,
+        isHttpsEligible: identical(isHttpsEligible, sdkOmittedValue)
+            ? this.isHttpsEligible
+            : isHttpsEligible as bool?,
+        caaError: identical(caaError, sdkOmittedValue)
+            ? this.caaError
+            : caaError as String?,
+      );
 
-  factory PagesHealthCheckDomain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesHealthCheckDomain(
-    host: json['host'] as String?,
-    uri: json['uri'] as String?,
-    nameservers: json['nameservers'] as String?,
-    dnsResolves: json['dns_resolves'] as bool?,
-    isProxied: json['is_proxied'] as bool?,
-    isCloudflareIp: json['is_cloudflare_ip'] as bool?,
-    isFastlyIp: json['is_fastly_ip'] as bool?,
-    isOldIpAddress: json['is_old_ip_address'] as bool?,
-    isARecord: json['is_a_record'] as bool?,
-    hasCnameRecord: json['has_cname_record'] as bool?,
-    hasMxRecordsPresent: json['has_mx_records_present'] as bool?,
-    isValidDomain: json['is_valid_domain'] as bool?,
-    isApexDomain: json['is_apex_domain'] as bool?,
-    shouldBeARecord: json['should_be_a_record'] as bool?,
-    isCnameToGithubUserDomain: json['is_cname_to_github_user_domain'] as bool?,
-    isCnameToPagesDotGithubDotCom: json['is_cname_to_pages_dot_github_dot_com'] as bool?,
-    isCnameToFastly: json['is_cname_to_fastly'] as bool?,
-    isPointedToGithubPagesIp: json['is_pointed_to_github_pages_ip'] as bool?,
-    isNonGithubPagesIpPresent: json['is_non_github_pages_ip_present'] as bool?,
-    isPagesDomain: json['is_pages_domain'] as bool?,
-    isServedByPages: json['is_served_by_pages'] as bool?,
-    isValid: json['is_valid'] as bool?,
-    reason: json['reason'] as String?,
-    respondsToHttps: json['responds_to_https'] as bool?,
-    enforcesHttps: json['enforces_https'] as bool?,
-    httpsError: json['https_error'] as String?,
-    isHttpsEligible: json['is_https_eligible'] as bool?,
-    caaError: json['caa_error'] as String?,
-  ), json);
+  factory PagesHealthCheckDomain.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PagesHealthCheckDomain(
+            host: json['host'] as String?,
+            uri: json['uri'] as String?,
+            nameservers: json['nameservers'] as String?,
+            dnsResolves: json['dns_resolves'] as bool?,
+            isProxied: json['is_proxied'] as bool?,
+            isCloudflareIp: json['is_cloudflare_ip'] as bool?,
+            isFastlyIp: json['is_fastly_ip'] as bool?,
+            isOldIpAddress: json['is_old_ip_address'] as bool?,
+            isARecord: json['is_a_record'] as bool?,
+            hasCnameRecord: json['has_cname_record'] as bool?,
+            hasMxRecordsPresent: json['has_mx_records_present'] as bool?,
+            isValidDomain: json['is_valid_domain'] as bool?,
+            isApexDomain: json['is_apex_domain'] as bool?,
+            shouldBeARecord: json['should_be_a_record'] as bool?,
+            isCnameToGithubUserDomain:
+                json['is_cname_to_github_user_domain'] as bool?,
+            isCnameToPagesDotGithubDotCom:
+                json['is_cname_to_pages_dot_github_dot_com'] as bool?,
+            isCnameToFastly: json['is_cname_to_fastly'] as bool?,
+            isPointedToGithubPagesIp:
+                json['is_pointed_to_github_pages_ip'] as bool?,
+            isNonGithubPagesIpPresent:
+                json['is_non_github_pages_ip_present'] as bool?,
+            isPagesDomain: json['is_pages_domain'] as bool?,
+            isServedByPages: json['is_served_by_pages'] as bool?,
+            isValid: json['is_valid'] as bool?,
+            reason: json['reason'] as String?,
+            respondsToHttps: json['responds_to_https'] as bool?,
+            enforcesHttps: json['enforces_https'] as bool?,
+            httpsError: json['https_error'] as String?,
+            isHttpsEligible: json['is_https_eligible'] as bool?,
+            caaError: json['caa_error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (uri case final value?) 'uri': value,
-    if (nameservers case final value?) 'nameservers': value,
-    if (dnsResolves case final value?) 'dns_resolves': value,
-    if (isProxied case final value?) 'is_proxied': value,
-    if (isCloudflareIp case final value?) 'is_cloudflare_ip': value,
-    if (isFastlyIp case final value?) 'is_fastly_ip': value,
-    if (isOldIpAddress case final value?) 'is_old_ip_address': value,
-    if (isARecord case final value?) 'is_a_record': value,
-    if (hasCnameRecord case final value?) 'has_cname_record': value,
-    if (hasMxRecordsPresent case final value?) 'has_mx_records_present': value,
-    if (isValidDomain case final value?) 'is_valid_domain': value,
-    if (isApexDomain case final value?) 'is_apex_domain': value,
-    if (shouldBeARecord case final value?) 'should_be_a_record': value,
-    if (isCnameToGithubUserDomain case final value?) 'is_cname_to_github_user_domain': value,
-    if (isCnameToPagesDotGithubDotCom case final value?) 'is_cname_to_pages_dot_github_dot_com': value,
-    if (isCnameToFastly case final value?) 'is_cname_to_fastly': value,
-    if (isPointedToGithubPagesIp case final value?) 'is_pointed_to_github_pages_ip': value,
-    if (isNonGithubPagesIpPresent case final value?) 'is_non_github_pages_ip_present': value,
-    if (isPagesDomain case final value?) 'is_pages_domain': value,
-    if (isServedByPages case final value?) 'is_served_by_pages': value,
-    if (isValid case final value?) 'is_valid': value,
-    if (reason case final value?) 'reason': value,
-    if (respondsToHttps case final value?) 'responds_to_https': value,
-    if (enforcesHttps case final value?) 'enforces_https': value,
-    if (httpsError case final value?) 'https_error': value,
-    if (isHttpsEligible case final value?) 'is_https_eligible': value,
-    if (caaError case final value?) 'caa_error': value,
-  };
+        if (host case final value?) 'host': value,
+        if (uri case final value?) 'uri': value,
+        if (nameservers case final value?) 'nameservers': value,
+        if (dnsResolves case final value?) 'dns_resolves': value,
+        if (isProxied case final value?) 'is_proxied': value,
+        if (isCloudflareIp case final value?) 'is_cloudflare_ip': value,
+        if (isFastlyIp case final value?) 'is_fastly_ip': value,
+        if (isOldIpAddress case final value?) 'is_old_ip_address': value,
+        if (isARecord case final value?) 'is_a_record': value,
+        if (hasCnameRecord case final value?) 'has_cname_record': value,
+        if (hasMxRecordsPresent case final value?)
+          'has_mx_records_present': value,
+        if (isValidDomain case final value?) 'is_valid_domain': value,
+        if (isApexDomain case final value?) 'is_apex_domain': value,
+        if (shouldBeARecord case final value?) 'should_be_a_record': value,
+        if (isCnameToGithubUserDomain case final value?)
+          'is_cname_to_github_user_domain': value,
+        if (isCnameToPagesDotGithubDotCom case final value?)
+          'is_cname_to_pages_dot_github_dot_com': value,
+        if (isCnameToFastly case final value?) 'is_cname_to_fastly': value,
+        if (isPointedToGithubPagesIp case final value?)
+          'is_pointed_to_github_pages_ip': value,
+        if (isNonGithubPagesIpPresent case final value?)
+          'is_non_github_pages_ip_present': value,
+        if (isPagesDomain case final value?) 'is_pages_domain': value,
+        if (isServedByPages case final value?) 'is_served_by_pages': value,
+        if (isValid case final value?) 'is_valid': value,
+        if (reason case final value?) 'reason': value,
+        if (respondsToHttps case final value?) 'responds_to_https': value,
+        if (enforcesHttps case final value?) 'enforces_https': value,
+        if (httpsError case final value?) 'https_error': value,
+        if (isHttpsEligible case final value?) 'is_https_eligible': value,
+        if (caaError case final value?) 'caa_error': value,
+      };
 }
 
 class PagesHealthCheckAltDomain implements SdkJsonModel {
@@ -355,114 +420,179 @@ class PagesHealthCheckAltDomain implements SdkJsonModel {
     Object? httpsError = sdkOmittedValue,
     Object? isHttpsEligible = sdkOmittedValue,
     Object? caaError = sdkOmittedValue,
-  }) => PagesHealthCheckAltDomain(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    nameservers: identical(nameservers, sdkOmittedValue) ? this.nameservers : nameservers as String?,
-    dnsResolves: identical(dnsResolves, sdkOmittedValue) ? this.dnsResolves : dnsResolves as bool?,
-    isProxied: identical(isProxied, sdkOmittedValue) ? this.isProxied : isProxied as bool?,
-    isCloudflareIp: identical(isCloudflareIp, sdkOmittedValue) ? this.isCloudflareIp : isCloudflareIp as bool?,
-    isFastlyIp: identical(isFastlyIp, sdkOmittedValue) ? this.isFastlyIp : isFastlyIp as bool?,
-    isOldIpAddress: identical(isOldIpAddress, sdkOmittedValue) ? this.isOldIpAddress : isOldIpAddress as bool?,
-    isARecord: identical(isARecord, sdkOmittedValue) ? this.isARecord : isARecord as bool?,
-    hasCnameRecord: identical(hasCnameRecord, sdkOmittedValue) ? this.hasCnameRecord : hasCnameRecord as bool?,
-    hasMxRecordsPresent: identical(
-      hasMxRecordsPresent,
-      sdkOmittedValue,
-    ) ? this.hasMxRecordsPresent : hasMxRecordsPresent as bool?,
-    isValidDomain: identical(isValidDomain, sdkOmittedValue) ? this.isValidDomain : isValidDomain as bool?,
-    isApexDomain: identical(isApexDomain, sdkOmittedValue) ? this.isApexDomain : isApexDomain as bool?,
-    shouldBeARecord: identical(shouldBeARecord, sdkOmittedValue) ? this.shouldBeARecord : shouldBeARecord as bool?,
-    isCnameToGithubUserDomain: identical(
-      isCnameToGithubUserDomain,
-      sdkOmittedValue,
-    ) ? this.isCnameToGithubUserDomain : isCnameToGithubUserDomain as bool?,
-    isCnameToPagesDotGithubDotCom: identical(
-      isCnameToPagesDotGithubDotCom,
-      sdkOmittedValue,
-    ) ? this.isCnameToPagesDotGithubDotCom : isCnameToPagesDotGithubDotCom as bool?,
-    isCnameToFastly: identical(isCnameToFastly, sdkOmittedValue) ? this.isCnameToFastly : isCnameToFastly as bool?,
-    isPointedToGithubPagesIp: identical(
-      isPointedToGithubPagesIp,
-      sdkOmittedValue,
-    ) ? this.isPointedToGithubPagesIp : isPointedToGithubPagesIp as bool?,
-    isNonGithubPagesIpPresent: identical(
-      isNonGithubPagesIpPresent,
-      sdkOmittedValue,
-    ) ? this.isNonGithubPagesIpPresent : isNonGithubPagesIpPresent as bool?,
-    isPagesDomain: identical(isPagesDomain, sdkOmittedValue) ? this.isPagesDomain : isPagesDomain as bool?,
-    isServedByPages: identical(isServedByPages, sdkOmittedValue) ? this.isServedByPages : isServedByPages as bool?,
-    isValid: identical(isValid, sdkOmittedValue) ? this.isValid : isValid as bool?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    respondsToHttps: identical(respondsToHttps, sdkOmittedValue) ? this.respondsToHttps : respondsToHttps as bool?,
-    enforcesHttps: identical(enforcesHttps, sdkOmittedValue) ? this.enforcesHttps : enforcesHttps as bool?,
-    httpsError: identical(httpsError, sdkOmittedValue) ? this.httpsError : httpsError as String?,
-    isHttpsEligible: identical(isHttpsEligible, sdkOmittedValue) ? this.isHttpsEligible : isHttpsEligible as bool?,
-    caaError: identical(caaError, sdkOmittedValue) ? this.caaError : caaError as String?,
-  );
+  }) =>
+      PagesHealthCheckAltDomain(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        nameservers: identical(nameservers, sdkOmittedValue)
+            ? this.nameservers
+            : nameservers as String?,
+        dnsResolves: identical(dnsResolves, sdkOmittedValue)
+            ? this.dnsResolves
+            : dnsResolves as bool?,
+        isProxied: identical(isProxied, sdkOmittedValue)
+            ? this.isProxied
+            : isProxied as bool?,
+        isCloudflareIp: identical(isCloudflareIp, sdkOmittedValue)
+            ? this.isCloudflareIp
+            : isCloudflareIp as bool?,
+        isFastlyIp: identical(isFastlyIp, sdkOmittedValue)
+            ? this.isFastlyIp
+            : isFastlyIp as bool?,
+        isOldIpAddress: identical(isOldIpAddress, sdkOmittedValue)
+            ? this.isOldIpAddress
+            : isOldIpAddress as bool?,
+        isARecord: identical(isARecord, sdkOmittedValue)
+            ? this.isARecord
+            : isARecord as bool?,
+        hasCnameRecord: identical(hasCnameRecord, sdkOmittedValue)
+            ? this.hasCnameRecord
+            : hasCnameRecord as bool?,
+        hasMxRecordsPresent: identical(
+          hasMxRecordsPresent,
+          sdkOmittedValue,
+        )
+            ? this.hasMxRecordsPresent
+            : hasMxRecordsPresent as bool?,
+        isValidDomain: identical(isValidDomain, sdkOmittedValue)
+            ? this.isValidDomain
+            : isValidDomain as bool?,
+        isApexDomain: identical(isApexDomain, sdkOmittedValue)
+            ? this.isApexDomain
+            : isApexDomain as bool?,
+        shouldBeARecord: identical(shouldBeARecord, sdkOmittedValue)
+            ? this.shouldBeARecord
+            : shouldBeARecord as bool?,
+        isCnameToGithubUserDomain: identical(
+          isCnameToGithubUserDomain,
+          sdkOmittedValue,
+        )
+            ? this.isCnameToGithubUserDomain
+            : isCnameToGithubUserDomain as bool?,
+        isCnameToPagesDotGithubDotCom: identical(
+          isCnameToPagesDotGithubDotCom,
+          sdkOmittedValue,
+        )
+            ? this.isCnameToPagesDotGithubDotCom
+            : isCnameToPagesDotGithubDotCom as bool?,
+        isCnameToFastly: identical(isCnameToFastly, sdkOmittedValue)
+            ? this.isCnameToFastly
+            : isCnameToFastly as bool?,
+        isPointedToGithubPagesIp: identical(
+          isPointedToGithubPagesIp,
+          sdkOmittedValue,
+        )
+            ? this.isPointedToGithubPagesIp
+            : isPointedToGithubPagesIp as bool?,
+        isNonGithubPagesIpPresent: identical(
+          isNonGithubPagesIpPresent,
+          sdkOmittedValue,
+        )
+            ? this.isNonGithubPagesIpPresent
+            : isNonGithubPagesIpPresent as bool?,
+        isPagesDomain: identical(isPagesDomain, sdkOmittedValue)
+            ? this.isPagesDomain
+            : isPagesDomain as bool?,
+        isServedByPages: identical(isServedByPages, sdkOmittedValue)
+            ? this.isServedByPages
+            : isServedByPages as bool?,
+        isValid: identical(isValid, sdkOmittedValue)
+            ? this.isValid
+            : isValid as bool?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        respondsToHttps: identical(respondsToHttps, sdkOmittedValue)
+            ? this.respondsToHttps
+            : respondsToHttps as bool?,
+        enforcesHttps: identical(enforcesHttps, sdkOmittedValue)
+            ? this.enforcesHttps
+            : enforcesHttps as bool?,
+        httpsError: identical(httpsError, sdkOmittedValue)
+            ? this.httpsError
+            : httpsError as String?,
+        isHttpsEligible: identical(isHttpsEligible, sdkOmittedValue)
+            ? this.isHttpsEligible
+            : isHttpsEligible as bool?,
+        caaError: identical(caaError, sdkOmittedValue)
+            ? this.caaError
+            : caaError as String?,
+      );
 
-  factory PagesHealthCheckAltDomain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesHealthCheckAltDomain(
-    host: json['host'] as String?,
-    uri: json['uri'] as String?,
-    nameservers: json['nameservers'] as String?,
-    dnsResolves: json['dns_resolves'] as bool?,
-    isProxied: json['is_proxied'] as bool?,
-    isCloudflareIp: json['is_cloudflare_ip'] as bool?,
-    isFastlyIp: json['is_fastly_ip'] as bool?,
-    isOldIpAddress: json['is_old_ip_address'] as bool?,
-    isARecord: json['is_a_record'] as bool?,
-    hasCnameRecord: json['has_cname_record'] as bool?,
-    hasMxRecordsPresent: json['has_mx_records_present'] as bool?,
-    isValidDomain: json['is_valid_domain'] as bool?,
-    isApexDomain: json['is_apex_domain'] as bool?,
-    shouldBeARecord: json['should_be_a_record'] as bool?,
-    isCnameToGithubUserDomain: json['is_cname_to_github_user_domain'] as bool?,
-    isCnameToPagesDotGithubDotCom: json['is_cname_to_pages_dot_github_dot_com'] as bool?,
-    isCnameToFastly: json['is_cname_to_fastly'] as bool?,
-    isPointedToGithubPagesIp: json['is_pointed_to_github_pages_ip'] as bool?,
-    isNonGithubPagesIpPresent: json['is_non_github_pages_ip_present'] as bool?,
-    isPagesDomain: json['is_pages_domain'] as bool?,
-    isServedByPages: json['is_served_by_pages'] as bool?,
-    isValid: json['is_valid'] as bool?,
-    reason: json['reason'] as String?,
-    respondsToHttps: json['responds_to_https'] as bool?,
-    enforcesHttps: json['enforces_https'] as bool?,
-    httpsError: json['https_error'] as String?,
-    isHttpsEligible: json['is_https_eligible'] as bool?,
-    caaError: json['caa_error'] as String?,
-  ), json);
+  factory PagesHealthCheckAltDomain.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PagesHealthCheckAltDomain(
+            host: json['host'] as String?,
+            uri: json['uri'] as String?,
+            nameservers: json['nameservers'] as String?,
+            dnsResolves: json['dns_resolves'] as bool?,
+            isProxied: json['is_proxied'] as bool?,
+            isCloudflareIp: json['is_cloudflare_ip'] as bool?,
+            isFastlyIp: json['is_fastly_ip'] as bool?,
+            isOldIpAddress: json['is_old_ip_address'] as bool?,
+            isARecord: json['is_a_record'] as bool?,
+            hasCnameRecord: json['has_cname_record'] as bool?,
+            hasMxRecordsPresent: json['has_mx_records_present'] as bool?,
+            isValidDomain: json['is_valid_domain'] as bool?,
+            isApexDomain: json['is_apex_domain'] as bool?,
+            shouldBeARecord: json['should_be_a_record'] as bool?,
+            isCnameToGithubUserDomain:
+                json['is_cname_to_github_user_domain'] as bool?,
+            isCnameToPagesDotGithubDotCom:
+                json['is_cname_to_pages_dot_github_dot_com'] as bool?,
+            isCnameToFastly: json['is_cname_to_fastly'] as bool?,
+            isPointedToGithubPagesIp:
+                json['is_pointed_to_github_pages_ip'] as bool?,
+            isNonGithubPagesIpPresent:
+                json['is_non_github_pages_ip_present'] as bool?,
+            isPagesDomain: json['is_pages_domain'] as bool?,
+            isServedByPages: json['is_served_by_pages'] as bool?,
+            isValid: json['is_valid'] as bool?,
+            reason: json['reason'] as String?,
+            respondsToHttps: json['responds_to_https'] as bool?,
+            enforcesHttps: json['enforces_https'] as bool?,
+            httpsError: json['https_error'] as String?,
+            isHttpsEligible: json['is_https_eligible'] as bool?,
+            caaError: json['caa_error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (uri case final value?) 'uri': value,
-    if (nameservers case final value?) 'nameservers': value,
-    if (dnsResolves case final value?) 'dns_resolves': value,
-    if (isProxied case final value?) 'is_proxied': value,
-    if (isCloudflareIp case final value?) 'is_cloudflare_ip': value,
-    if (isFastlyIp case final value?) 'is_fastly_ip': value,
-    if (isOldIpAddress case final value?) 'is_old_ip_address': value,
-    if (isARecord case final value?) 'is_a_record': value,
-    if (hasCnameRecord case final value?) 'has_cname_record': value,
-    if (hasMxRecordsPresent case final value?) 'has_mx_records_present': value,
-    if (isValidDomain case final value?) 'is_valid_domain': value,
-    if (isApexDomain case final value?) 'is_apex_domain': value,
-    if (shouldBeARecord case final value?) 'should_be_a_record': value,
-    if (isCnameToGithubUserDomain case final value?) 'is_cname_to_github_user_domain': value,
-    if (isCnameToPagesDotGithubDotCom case final value?) 'is_cname_to_pages_dot_github_dot_com': value,
-    if (isCnameToFastly case final value?) 'is_cname_to_fastly': value,
-    if (isPointedToGithubPagesIp case final value?) 'is_pointed_to_github_pages_ip': value,
-    if (isNonGithubPagesIpPresent case final value?) 'is_non_github_pages_ip_present': value,
-    if (isPagesDomain case final value?) 'is_pages_domain': value,
-    if (isServedByPages case final value?) 'is_served_by_pages': value,
-    if (isValid case final value?) 'is_valid': value,
-    if (reason case final value?) 'reason': value,
-    if (respondsToHttps case final value?) 'responds_to_https': value,
-    if (enforcesHttps case final value?) 'enforces_https': value,
-    if (httpsError case final value?) 'https_error': value,
-    if (isHttpsEligible case final value?) 'is_https_eligible': value,
-    if (caaError case final value?) 'caa_error': value,
-  };
+        if (host case final value?) 'host': value,
+        if (uri case final value?) 'uri': value,
+        if (nameservers case final value?) 'nameservers': value,
+        if (dnsResolves case final value?) 'dns_resolves': value,
+        if (isProxied case final value?) 'is_proxied': value,
+        if (isCloudflareIp case final value?) 'is_cloudflare_ip': value,
+        if (isFastlyIp case final value?) 'is_fastly_ip': value,
+        if (isOldIpAddress case final value?) 'is_old_ip_address': value,
+        if (isARecord case final value?) 'is_a_record': value,
+        if (hasCnameRecord case final value?) 'has_cname_record': value,
+        if (hasMxRecordsPresent case final value?)
+          'has_mx_records_present': value,
+        if (isValidDomain case final value?) 'is_valid_domain': value,
+        if (isApexDomain case final value?) 'is_apex_domain': value,
+        if (shouldBeARecord case final value?) 'should_be_a_record': value,
+        if (isCnameToGithubUserDomain case final value?)
+          'is_cname_to_github_user_domain': value,
+        if (isCnameToPagesDotGithubDotCom case final value?)
+          'is_cname_to_pages_dot_github_dot_com': value,
+        if (isCnameToFastly case final value?) 'is_cname_to_fastly': value,
+        if (isPointedToGithubPagesIp case final value?)
+          'is_pointed_to_github_pages_ip': value,
+        if (isNonGithubPagesIpPresent case final value?)
+          'is_non_github_pages_ip_present': value,
+        if (isPagesDomain case final value?) 'is_pages_domain': value,
+        if (isServedByPages case final value?) 'is_served_by_pages': value,
+        if (isValid case final value?) 'is_valid': value,
+        if (reason case final value?) 'reason': value,
+        if (respondsToHttps case final value?) 'responds_to_https': value,
+        if (enforcesHttps case final value?) 'enforces_https': value,
+        if (httpsError case final value?) 'https_error': value,
+        if (isHttpsEligible case final value?) 'is_https_eligible': value,
+        if (caaError case final value?) 'caa_error': value,
+      };
 }
 
 /// Pages Health Check Status
@@ -480,21 +610,33 @@ class PagesHealthCheck implements SdkJsonModel {
   PagesHealthCheck _copyWith({
     Object? domain = sdkOmittedValue,
     Object? altDomain = sdkOmittedValue,
-  }) => PagesHealthCheck(
-    domain: identical(domain, sdkOmittedValue) ? this.domain : domain as PagesHealthCheckDomain?,
-    altDomain: identical(altDomain, sdkOmittedValue) ? this.altDomain : altDomain as PagesHealthCheckAltDomain?,
-  );
+  }) =>
+      PagesHealthCheck(
+        domain: identical(domain, sdkOmittedValue)
+            ? this.domain
+            : domain as PagesHealthCheckDomain?,
+        altDomain: identical(altDomain, sdkOmittedValue)
+            ? this.altDomain
+            : altDomain as PagesHealthCheckAltDomain?,
+      );
 
-  factory PagesHealthCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesHealthCheck(
-    domain: json['domain'] != null ? PagesHealthCheckDomain.fromJson(json['domain'] as Map<String, dynamic>) : null,
-    altDomain: json['alt_domain'] != null ? PagesHealthCheckAltDomain.fromJson(
-      json['alt_domain'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory PagesHealthCheck.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PagesHealthCheck(
+            domain: json['domain'] != null
+                ? PagesHealthCheckDomain.fromJson(
+                    json['domain'] as Map<String, dynamic>)
+                : null,
+            altDomain: json['alt_domain'] != null
+                ? PagesHealthCheckAltDomain.fromJson(
+                    json['alt_domain'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (domain case final value?) 'domain': value.toJson(),
-    if (altDomain case final value?) 'alt_domain': value.toJson(),
-  };
+        if (domain case final value?) 'domain': value.toJson(),
+        if (altDomain case final value?) 'alt_domain': value.toJson(),
+      };
 }

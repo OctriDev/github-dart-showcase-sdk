@@ -3,76 +3,97 @@
 
 part of 'actions_enterprise.dart';
 
-class EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId implements SdkJsonModel {
+class EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
+    implements SdkJsonModel {
   /// The organization IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
   final List<int>? organizationIds;
 
-  const EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId({this.organizationIds});
+  const EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
+      {this.organizationIds});
 
   EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId Function(
-    {List<int>? organizationIds}
-  ) get copyWith => _copyWith;
+      {List<int>? organizationIds}) get copyWith => _copyWith;
 
-  EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId _copyWith({
-    Object? organizationIds = sdkOmittedValue
-  }) => EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
-    organizationIds: identical(organizationIds, sdkOmittedValue) ? this.organizationIds : organizationIds as List<int>?,
-  );
+  EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId _copyWith(
+          {Object? organizationIds = sdkOmittedValue}) =>
+      EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
+        organizationIds: identical(organizationIds, sdkOmittedValue)
+            ? this.organizationIds
+            : organizationIds as List<int>?,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
-    organizationIds: (json['organization_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId(
+            organizationIds: (json['organization_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organizationIds case final value?) 'organization_ids': value,
-  };
+        if (organizationIds case final value?) 'organization_ids': value,
+      };
 }
 
 /// Parameters for an organization ID condition
 class EnterpriseRulesetConditionsOrganizationIdTarget implements SdkJsonModel {
-  final EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId organizationId;
+  final EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
+      organizationId;
 
-  const EnterpriseRulesetConditionsOrganizationIdTarget({required this.organizationId});
+  const EnterpriseRulesetConditionsOrganizationIdTarget(
+      {required this.organizationId});
 
-  EnterpriseRulesetConditionsOrganizationIdTarget Function({
-    EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId organizationId
-  }) get copyWith => _copyWith;
+  EnterpriseRulesetConditionsOrganizationIdTarget Function(
+      {EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
+          organizationId}) get copyWith => _copyWith;
 
-  EnterpriseRulesetConditionsOrganizationIdTarget _copyWith({
-    Object? organizationId = sdkOmittedValue
-  }) => EnterpriseRulesetConditionsOrganizationIdTarget(
-    organizationId: identical(
-      organizationId,
-      sdkOmittedValue,
-    ) ? this.organizationId : organizationId as EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
-  );
+  EnterpriseRulesetConditionsOrganizationIdTarget _copyWith(
+          {Object? organizationId = sdkOmittedValue}) =>
+      EnterpriseRulesetConditionsOrganizationIdTarget(
+        organizationId: identical(
+          organizationId,
+          sdkOmittedValue,
+        )
+            ? this.organizationId
+            : organizationId
+                as EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationIdTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationIdTarget(
-    organizationId: sdkRequired<EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId>(
-      json['organization_id'] != null ? EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId.fromJson(
-        json['organization_id'] as Map<String, dynamic>
-      ) : null,
-      'organization_id',
-    ),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationIdTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationIdTarget(
+            organizationId: sdkRequired<
+                EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId>(
+              json['organization_id'] != null
+                  ? EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
+                      .fromJson(json['organization_id'] as Map<String, dynamic>)
+                  : null,
+              'organization_id',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'organization_id': organizationId.toJson(),
-  };
+        'organization_id': organizationId.toJson(),
+      };
 }
 
-class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName implements SdkJsonModel {
+class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
+    implements SdkJsonModel {
   /// Array of organization names or patterns to include. One of these patterns must match for the condition to pass.
   /// Also accepts `~ALL` to include all organizations and ~EMUS to target all enterprise managed user accounts.
   final List<String>? include;
+
   /// Array of organization names or patterns to exclude. The condition will not pass if any of these patterns match.
   final List<String>? exclude;
 
-  const EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName({this.include, this.exclude});
+  const EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
+      {this.include, this.exclude});
 
   EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName Function({
     List<String>? include,
@@ -82,67 +103,92 @@ class EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName implemen
   EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
-    include: identical(include, sdkOmittedValue) ? this.include : include as List<String>?,
-    exclude: identical(exclude, sdkOmittedValue) ? this.exclude : exclude as List<String>?,
-  );
+  }) =>
+      EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
+        include: identical(include, sdkOmittedValue)
+            ? this.include
+            : include as List<String>?,
+        exclude: identical(exclude, sdkOmittedValue)
+            ? this.exclude
+            : exclude as List<String>?,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
-    include: (json['include'] as List?)?.map((e) => e as String).toList(),
-    exclude: (json['exclude'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName(
+            include:
+                (json['include'] as List?)?.map((e) => e as String).toList(),
+            exclude:
+                (json['exclude'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (include case final value?) 'include': value,
-    if (exclude case final value?) 'exclude': value,
-  };
+        if (include case final value?) 'include': value,
+        if (exclude case final value?) 'exclude': value,
+      };
 }
 
 /// Parameters for an organization name condition
-class EnterpriseRulesetConditionsOrganizationNameTarget implements SdkJsonModel {
-  final EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName organizationName;
+class EnterpriseRulesetConditionsOrganizationNameTarget
+    implements SdkJsonModel {
+  final EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
+      organizationName;
 
-  const EnterpriseRulesetConditionsOrganizationNameTarget({required this.organizationName});
+  const EnterpriseRulesetConditionsOrganizationNameTarget(
+      {required this.organizationName});
 
-  EnterpriseRulesetConditionsOrganizationNameTarget Function({
-    EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName organizationName
-  }) get copyWith => _copyWith;
+  EnterpriseRulesetConditionsOrganizationNameTarget Function(
+      {EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
+          organizationName}) get copyWith => _copyWith;
 
-  EnterpriseRulesetConditionsOrganizationNameTarget _copyWith({
-    Object? organizationName = sdkOmittedValue
-  }) => EnterpriseRulesetConditionsOrganizationNameTarget(
-    organizationName: identical(
-      organizationName,
-      sdkOmittedValue,
-    ) ? this.organizationName : organizationName as EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName,
-  );
+  EnterpriseRulesetConditionsOrganizationNameTarget _copyWith(
+          {Object? organizationName = sdkOmittedValue}) =>
+      EnterpriseRulesetConditionsOrganizationNameTarget(
+        organizationName: identical(
+          organizationName,
+          sdkOmittedValue,
+        )
+            ? this.organizationName
+            : organizationName
+                as EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationNameTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationNameTarget(
-    organizationName: sdkRequired<EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName>(
-      json['organization_name'] != null ? EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName.fromJson(
-        json['organization_name'] as Map<String, dynamic>
-      ) : null,
-      'organization_name',
-    ),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationNameTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationNameTarget(
+            organizationName: sdkRequired<
+                EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName>(
+              json['organization_name'] != null
+                  ? EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
+                      .fromJson(
+                          json['organization_name'] as Map<String, dynamic>)
+                  : null,
+              'organization_name',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'organization_name': organizationName.toJson(),
-  };
+        'organization_name': organizationName.toJson(),
+      };
 }
 
 /// Parameters for a targeting a organization property
-class EnterpriseRulesetConditionsOrganizationPropertySpec implements SdkJsonModel {
+class EnterpriseRulesetConditionsOrganizationPropertySpec
+    implements SdkJsonModel {
   /// The name of the organization property to target
   final String name;
+
   /// The values to match for the organization property
   final List<String> propertyValues;
 
-  const EnterpriseRulesetConditionsOrganizationPropertySpec({required this.name, required this.propertyValues});
+  const EnterpriseRulesetConditionsOrganizationPropertySpec(
+      {required this.name, required this.propertyValues});
 
   EnterpriseRulesetConditionsOrganizationPropertySpec Function({
     String name,
@@ -152,105 +198,141 @@ class EnterpriseRulesetConditionsOrganizationPropertySpec implements SdkJsonMode
   EnterpriseRulesetConditionsOrganizationPropertySpec _copyWith({
     Object? name = sdkOmittedValue,
     Object? propertyValues = sdkOmittedValue,
-  }) => EnterpriseRulesetConditionsOrganizationPropertySpec(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    propertyValues: identical(propertyValues, sdkOmittedValue) ? this.propertyValues : propertyValues as List<String>,
-  );
+  }) =>
+      EnterpriseRulesetConditionsOrganizationPropertySpec(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        propertyValues: identical(propertyValues, sdkOmittedValue)
+            ? this.propertyValues
+            : propertyValues as List<String>,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationPropertySpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationPropertySpec(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    propertyValues: sdkRequired<List<String>>(
-      (json['property_values'] as List?)?.map((e) => e as String).toList(),
-      'property_values',
-    ),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationPropertySpec.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationPropertySpec(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            propertyValues: sdkRequired<List<String>>(
+              (json['property_values'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'property_values',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'property_values': propertyValues,
-  };
+        'name': name,
+        'property_values': propertyValues,
+      };
 }
 
-class EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty implements SdkJsonModel {
+class EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+    implements SdkJsonModel {
   /// The organization properties and values to include. All of these properties must match for the condition to pass.
   final List<EnterpriseRulesetConditionsOrganizationPropertySpec>? include;
+
   /// The organization properties and values to exclude. The condition will not pass if any of these properties match.
   final List<EnterpriseRulesetConditionsOrganizationPropertySpec>? exclude;
 
-  const EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty({this.include, this.exclude});
+  const EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
+      {this.include, this.exclude});
 
-  EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty Function({
+  EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+      Function({
     List<EnterpriseRulesetConditionsOrganizationPropertySpec>? include,
     List<EnterpriseRulesetConditionsOrganizationPropertySpec>? exclude,
   }) get copyWith => _copyWith;
 
-  EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty _copyWith({
+  EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+      _copyWith({
     Object? include = sdkOmittedValue,
     Object? exclude = sdkOmittedValue,
-  }) => EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
-    include: identical(
-      include,
-      sdkOmittedValue,
-    ) ? this.include : include as List<EnterpriseRulesetConditionsOrganizationPropertySpec>?,
-    exclude: identical(
-      exclude,
-      sdkOmittedValue,
-    ) ? this.exclude : exclude as List<EnterpriseRulesetConditionsOrganizationPropertySpec>?,
-  );
+  }) =>
+          EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
+            include: identical(
+              include,
+              sdkOmittedValue,
+            )
+                ? this.include
+                : include as List<
+                    EnterpriseRulesetConditionsOrganizationPropertySpec>?,
+            exclude: identical(
+              exclude,
+              sdkOmittedValue,
+            )
+                ? this.exclude
+                : exclude as List<
+                    EnterpriseRulesetConditionsOrganizationPropertySpec>?,
+          );
 
-  factory EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
-    include: (json['include'] as List?)?.map(
-      (e) => EnterpriseRulesetConditionsOrganizationPropertySpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    exclude: (json['exclude'] as List?)?.map(
-      (e) => EnterpriseRulesetConditionsOrganizationPropertySpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty(
+            include: (json['include'] as List?)
+                ?.map((e) => EnterpriseRulesetConditionsOrganizationPropertySpec
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            exclude: (json['exclude'] as List?)
+                ?.map((e) => EnterpriseRulesetConditionsOrganizationPropertySpec
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (include case final value?) 'include': value.map((item) => item.toJson()).toList(),
-    if (exclude case final value?) 'exclude': value.map((item) => item.toJson()).toList(),
-  };
+        if (include case final value?)
+          'include': value.map((item) => item.toJson()).toList(),
+        if (exclude case final value?)
+          'exclude': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Parameters for a organization property condition
-class EnterpriseRulesetConditionsOrganizationPropertyTarget implements SdkJsonModel {
-  final EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty organizationProperty;
+class EnterpriseRulesetConditionsOrganizationPropertyTarget
+    implements SdkJsonModel {
+  final EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+      organizationProperty;
 
-  const EnterpriseRulesetConditionsOrganizationPropertyTarget({required this.organizationProperty});
+  const EnterpriseRulesetConditionsOrganizationPropertyTarget(
+      {required this.organizationProperty});
 
-  EnterpriseRulesetConditionsOrganizationPropertyTarget Function({
-    EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty organizationProperty
-  }) get copyWith => _copyWith;
+  EnterpriseRulesetConditionsOrganizationPropertyTarget Function(
+      {EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+          organizationProperty}) get copyWith => _copyWith;
 
-  EnterpriseRulesetConditionsOrganizationPropertyTarget _copyWith({
-    Object? organizationProperty = sdkOmittedValue
-  }) => EnterpriseRulesetConditionsOrganizationPropertyTarget(
-    organizationProperty: identical(
-      organizationProperty,
-      sdkOmittedValue,
-    )
-      ? this.organizationProperty
-      : organizationProperty as EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
-  );
+  EnterpriseRulesetConditionsOrganizationPropertyTarget _copyWith(
+          {Object? organizationProperty = sdkOmittedValue}) =>
+      EnterpriseRulesetConditionsOrganizationPropertyTarget(
+        organizationProperty: identical(
+          organizationProperty,
+          sdkOmittedValue,
+        )
+            ? this.organizationProperty
+            : organizationProperty
+                as EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty,
+      );
 
-  factory EnterpriseRulesetConditionsOrganizationPropertyTarget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnterpriseRulesetConditionsOrganizationPropertyTarget(
-    organizationProperty: sdkRequired<EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty>(
-      json['organization_property'] != null
-        ? EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty.fromJson(
-        json['organization_property'] as Map<String, dynamic>
-      ) : null,
-      'organization_property',
-    ),
-  ), json);
+  factory EnterpriseRulesetConditionsOrganizationPropertyTarget.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnterpriseRulesetConditionsOrganizationPropertyTarget(
+            organizationProperty: sdkRequired<
+                EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty>(
+              json['organization_property'] != null
+                  ? EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
+                      .fromJson(
+                          json['organization_property'] as Map<String, dynamic>)
+                  : null,
+              'organization_property',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'organization_property': organizationProperty.toJson(),
-  };
+        'organization_property': organizationProperty.toJson(),
+      };
 }

@@ -6,12 +6,16 @@ part of 'orgs_organization.dart';
 class OrganizationUpdateIssueType implements SdkJsonModel {
   /// Name of the issue type.
   final String name;
+
   /// Whether or not the issue type is enabled at the organization level.
   final bool isEnabled;
+
   /// Description of the issue type.
   final String? description;
+
   /// Color for the issue type.
   final OrganizationUpdateIssueTypeColor? color;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -35,27 +39,41 @@ class OrganizationUpdateIssueType implements SdkJsonModel {
     Object? isEnabled = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? color = sdkOmittedValue,
-  }) => OrganizationUpdateIssueType(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    isEnabled: identical(isEnabled, sdkOmittedValue) ? this.isEnabled : isEnabled as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    color: identical(color, sdkOmittedValue) ? this.color : color as OrganizationUpdateIssueTypeColor?,
-    clear: clear,
-  );
+  }) =>
+      OrganizationUpdateIssueType(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        isEnabled: identical(isEnabled, sdkOmittedValue)
+            ? this.isEnabled
+            : isEnabled as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        color: identical(color, sdkOmittedValue)
+            ? this.color
+            : color as OrganizationUpdateIssueTypeColor?,
+        clear: clear,
+      );
 
-  factory OrganizationUpdateIssueType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationUpdateIssueType(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    isEnabled: sdkRequired<bool>(json['is_enabled'] as bool?, 'is_enabled'),
-    description: json['description'] as String?,
-    color: json['color'] != null ? OrganizationUpdateIssueTypeColor.fromJson(json['color'] as String) : null,
-  ), json);
+  factory OrganizationUpdateIssueType.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationUpdateIssueType(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            isEnabled:
+                sdkRequired<bool>(json['is_enabled'] as bool?, 'is_enabled'),
+            description: json['description'] as String?,
+            color: json['color'] != null
+                ? OrganizationUpdateIssueTypeColor.fromJson(
+                    json['color'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'description', 'color'}),
-    'name': name,
-    'is_enabled': isEnabled,
-    if (description case final value?) 'description': value,
-    if (color case final value?) 'color': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'description', 'color'}),
+        'name': name,
+        'is_enabled': isEnabled,
+        if (description case final value?) 'description': value,
+        if (color case final value?) 'color': value.toJson(),
+      };
 }

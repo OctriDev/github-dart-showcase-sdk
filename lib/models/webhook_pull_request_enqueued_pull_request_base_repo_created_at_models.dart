@@ -3,25 +3,36 @@
 
 part of 'webhook_pull_request_enqueued_pull_request_base_repo_created_at.dart';
 
-sealed class WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt extends SdkUnion {
+sealed class WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt
+    extends SdkUnion {
   const WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt();
-  factory WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt.fromJson(Object? json) {
-    if (json is String) { return WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtString(json); }
-    if (json is num) { return WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtInt(json.toInt()); }
-    throw FormatException("No variant matched for WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt");
+  factory WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt.fromJson(
+      Object? json) {
+    if (json is String) {
+      return WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtString(json);
+    }
+    if (json is num) {
+      return WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtInt(
+          json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt");
   }
 }
 
 final class WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtInt
-  extends WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt {
   final int value;
   const WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtString
-  extends WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt {
+    extends WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAt {
   final String value;
-  const WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtString(this.value);
-  @override Object? toJson() => value;
+  const WebhookPullRequestEnqueuedPullRequestBaseRepoCreatedAtString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

@@ -6,146 +6,166 @@ part of 'inline.dart';
 // Inline operation models
 /// The level of permission to grant the access token to list and manage repositories a user is starring.
 final class AppPermissionsStarring {
-
   final String value;
 
   const AppPermissionsStarring._(this.value);
 
-  factory AppPermissionsStarring.fromJson(String value) => AppPermissionsStarring._(value);
+  factory AppPermissionsStarring.fromJson(String value) =>
+      AppPermissionsStarring._(value);
 
   static const read = AppPermissionsStarring._('read');
   static const write = AppPermissionsStarring._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsStarring && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsStarring && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token for commit statuses.
 final class AppPermissionsStatuses {
-
   final String value;
 
   const AppPermissionsStatuses._(this.value);
 
-  factory AppPermissionsStatuses.fromJson(String value) => AppPermissionsStatuses._(value);
+  factory AppPermissionsStatuses.fromJson(String value) =>
+      AppPermissionsStatuses._(value);
 
   static const read = AppPermissionsStatuses._('read');
   static const write = AppPermissionsStatuses._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsStatuses && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsStatuses && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to manage Dependabot alerts.
 final class AppPermissionsVulnerabilityAlerts {
-
   final String value;
 
   const AppPermissionsVulnerabilityAlerts._(this.value);
 
-  factory AppPermissionsVulnerabilityAlerts.fromJson(String value) => AppPermissionsVulnerabilityAlerts._(value);
+  factory AppPermissionsVulnerabilityAlerts.fromJson(String value) =>
+      AppPermissionsVulnerabilityAlerts._(value);
 
   static const read = AppPermissionsVulnerabilityAlerts._('read');
   static const write = AppPermissionsVulnerabilityAlerts._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsVulnerabilityAlerts && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsVulnerabilityAlerts && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level of permission to grant the access token to update GitHub Actions workflow files.
 final class AppPermissionsWorkflows {
-
   final String value;
 
   const AppPermissionsWorkflows._(this.value);
 
-  factory AppPermissionsWorkflows.fromJson(String value) => AppPermissionsWorkflows._(value);
+  factory AppPermissionsWorkflows.fromJson(String value) =>
+      AppPermissionsWorkflows._(value);
 
   static const write = AppPermissionsWorkflows._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppPermissionsWorkflows && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppPermissionsWorkflows && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ArtifactDeploymentRecordRuntimeRisksItem {
-
   final String value;
 
   const ArtifactDeploymentRecordRuntimeRisksItem._(this.value);
 
   factory ArtifactDeploymentRecordRuntimeRisksItem.fromJson(String value) =>
-    ArtifactDeploymentRecordRuntimeRisksItem._(value);
+      ArtifactDeploymentRecordRuntimeRisksItem._(value);
 
-  static const criticalResource = ArtifactDeploymentRecordRuntimeRisksItem._('critical-resource');
-  static const internetExposed = ArtifactDeploymentRecordRuntimeRisksItem._('internet-exposed');
-  static const lateralMovement = ArtifactDeploymentRecordRuntimeRisksItem._('lateral-movement');
-  static const sensitiveData = ArtifactDeploymentRecordRuntimeRisksItem._('sensitive-data');
+  static const criticalResource =
+      ArtifactDeploymentRecordRuntimeRisksItem._('critical-resource');
+  static const internetExposed =
+      ArtifactDeploymentRecordRuntimeRisksItem._('internet-exposed');
+  static const lateralMovement =
+      ArtifactDeploymentRecordRuntimeRisksItem._('lateral-movement');
+  static const sensitiveData =
+      ArtifactDeploymentRecordRuntimeRisksItem._('sensitive-data');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ArtifactDeploymentRecordRuntimeRisksItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ArtifactDeploymentRecordRuntimeRisksItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Describe whether all repositories have been selected or there's a selection involved
 final class AuthenticationTokenRepositorySelection {
-
   final String value;
 
   const AuthenticationTokenRepositorySelection._(this.value);
 
   factory AuthenticationTokenRepositorySelection.fromJson(String value) =>
-    AuthenticationTokenRepositorySelection._(value);
+      AuthenticationTokenRepositorySelection._(value);
 
   static const all = AuthenticationTokenRepositorySelection._('all');
   static const selected = AuthenticationTokenRepositorySelection._('selected');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AuthenticationTokenRepositorySelection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AuthenticationTokenRepositorySelection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The merge method to use.
 final class AutoMergeMergeMethod {
-
   final String value;
 
   const AutoMergeMergeMethod._(this.value);
 
-  factory AutoMergeMergeMethod.fromJson(String value) => AutoMergeMergeMethod._(value);
+  factory AutoMergeMergeMethod.fromJson(String value) =>
+      AutoMergeMergeMethod._(value);
 
   static const merge = AutoMergeMergeMethod._('merge');
   static const squash = AutoMergeMergeMethod._('squash');
@@ -153,66 +173,74 @@ final class AutoMergeMergeMethod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AutoMergeMergeMethod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AutoMergeMergeMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BillingUpdateBudgetOrgBodyExpiresAtPreset {
-
   final int value;
 
   const BillingUpdateBudgetOrgBodyExpiresAtPreset._(this.value);
 
   factory BillingUpdateBudgetOrgBodyExpiresAtPreset.fromJson(int value) =>
-    BillingUpdateBudgetOrgBodyExpiresAtPreset._(value);
+      BillingUpdateBudgetOrgBodyExpiresAtPreset._(value);
 
   static const v0 = BillingUpdateBudgetOrgBodyExpiresAtPreset._(0);
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is BillingUpdateBudgetOrgBodyExpiresAtPreset && other.value == value;
+  bool operator ==(Object other) =>
+      other is BillingUpdateBudgetOrgBodyExpiresAtPreset &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the budget
 final class BudgetBudgetScope {
-
   final String value;
 
   const BudgetBudgetScope._(this.value);
 
-  factory BudgetBudgetScope.fromJson(String value) => BudgetBudgetScope._(value);
+  factory BudgetBudgetScope.fromJson(String value) =>
+      BudgetBudgetScope._(value);
 
   static const enterprise = BudgetBudgetScope._('enterprise');
   static const organization = BudgetBudgetScope._('organization');
   static const repository = BudgetBudgetScope._('repository');
   static const costCenter = BudgetBudgetScope._('cost_center');
   static const multiUserCustomer = BudgetBudgetScope._('multi_user_customer');
-  static const multiUserCostCenter = BudgetBudgetScope._('multi_user_cost_center');
+  static const multiUserCostCenter =
+      BudgetBudgetScope._('multi_user_cost_center');
   static const user = BudgetBudgetScope._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BudgetBudgetScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BudgetBudgetScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of pricing for the budget
 final class BudgetBudgetType {
-
   final String value;
 
   const BudgetBudgetType._(this.value);
@@ -224,21 +252,24 @@ final class BudgetBudgetType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BudgetBudgetType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BudgetBudgetType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CheckRunConclusion {
-
   final String value;
 
   const CheckRunConclusion._(this.value);
 
-  factory CheckRunConclusion.fromJson(String value) => CheckRunConclusion._(value);
+  factory CheckRunConclusion.fromJson(String value) =>
+      CheckRunConclusion._(value);
 
   static const success = CheckRunConclusion._('success');
   static const failure = CheckRunConclusion._('failure');
@@ -250,18 +281,20 @@ final class CheckRunConclusion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckRunConclusion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckRunConclusion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are reserved
 /// for GitHub Actions check runs.
 final class CheckRunStatus {
-
   final String value;
 
   const CheckRunStatus._(this.value);
@@ -277,10 +310,13 @@ final class CheckRunStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckRunStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckRunStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

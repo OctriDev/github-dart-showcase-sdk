@@ -11,11 +11,13 @@ class WebhooksRelease1AssetsItem implements SdkJsonModel {
   final int downloadCount;
   final int id;
   final String? label;
+
   /// The file name of the asset.
   final String name;
   final String nodeId;
   final int size;
   final String? digest;
+
   /// State of the release asset.
   final WebhooksRelease1AssetsItemState state;
   final String updatedAt;
@@ -71,65 +73,97 @@ class WebhooksRelease1AssetsItem implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? uploader = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhooksRelease1AssetsItem(
-    browserDownloadUrl: identical(
-      browserDownloadUrl,
-      sdkOmittedValue,
-    ) ? this.browserDownloadUrl : browserDownloadUrl as String,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    downloadCount: identical(downloadCount, sdkOmittedValue) ? this.downloadCount : downloadCount as int,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhooksRelease1AssetsItemState,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    uploader: identical(uploader, sdkOmittedValue) ? this.uploader : uploader as WebhooksRelease1AssetsItemUploader?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhooksRelease1AssetsItem(
+        browserDownloadUrl: identical(
+          browserDownloadUrl,
+          sdkOmittedValue,
+        )
+            ? this.browserDownloadUrl
+            : browserDownloadUrl as String,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        downloadCount: identical(downloadCount, sdkOmittedValue)
+            ? this.downloadCount
+            : downloadCount as int,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhooksRelease1AssetsItemState,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        uploader: identical(uploader, sdkOmittedValue)
+            ? this.uploader
+            : uploader as WebhooksRelease1AssetsItemUploader?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhooksRelease1AssetsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRelease1AssetsItem(
-    browserDownloadUrl: sdkRequired<String>(json['browser_download_url'] as String?, 'browser_download_url'),
-    contentType: sdkRequired<String>(json['content_type'] as String?, 'content_type'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    downloadCount: sdkRequired<int>((json['download_count'] as num?)?.toInt(), 'download_count'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    label: json['label'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    digest: json['digest'] as String?,
-    state: sdkRequired<WebhooksRelease1AssetsItemState>(
-      json['state'] != null ? WebhooksRelease1AssetsItemState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    uploader: json['uploader'] != null ? WebhooksRelease1AssetsItemUploader.fromJson(
-      json['uploader'] as Map<String, dynamic>
-    ) : null,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhooksRelease1AssetsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksRelease1AssetsItem(
+            browserDownloadUrl: sdkRequired<String>(
+                json['browser_download_url'] as String?,
+                'browser_download_url'),
+            contentType: sdkRequired<String>(
+                json['content_type'] as String?, 'content_type'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            downloadCount: sdkRequired<int>(
+                (json['download_count'] as num?)?.toInt(), 'download_count'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            label: json['label'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+            digest: json['digest'] as String?,
+            state: sdkRequired<WebhooksRelease1AssetsItemState>(
+              json['state'] != null
+                  ? WebhooksRelease1AssetsItemState.fromJson(
+                      json['state'] as String)
+                  : null,
+              'state',
+            ),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            uploader: json['uploader'] != null
+                ? WebhooksRelease1AssetsItemUploader.fromJson(
+                    json['uploader'] as Map<String, dynamic>)
+                : null,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'browser_download_url': browserDownloadUrl,
-    'content_type': contentType,
-    'created_at': createdAt,
-    'download_count': downloadCount,
-    'id': id,
-    'label': label,
-    'name': name,
-    'node_id': nodeId,
-    'size': size,
-    'digest': digest,
-    'state': state.toJson(),
-    'updated_at': updatedAt,
-    if (uploader case final value?) 'uploader': value.toJson(),
-    'url': url,
-  };
+        'browser_download_url': browserDownloadUrl,
+        'content_type': contentType,
+        'created_at': createdAt,
+        'download_count': downloadCount,
+        'id': id,
+        'label': label,
+        'name': name,
+        'node_id': nodeId,
+        'size': size,
+        'digest': digest,
+        'state': state.toJson(),
+        'updated_at': updatedAt,
+        if (uploader case final value?) 'uploader': value.toJson(),
+        'url': url,
+      };
 }
 
 /// The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
@@ -140,21 +174,26 @@ class WebhooksRelease1 implements SdkJsonModel {
   final String? body;
   final String? createdAt;
   final String? discussionUrl;
+
   /// Whether the release is a draft or published
   final bool draft;
   final String htmlUrl;
   final int id;
+
   /// Whether or not the release is immutable.
   final bool immutable;
   final String? name;
   final String nodeId;
+
   /// Whether the release is identified as a prerelease or a full release.
   final bool prerelease;
   final String? publishedAt;
   final WebhooksRelease1Reactions? reactions;
+
   /// The name of the tag.
   final String tagName;
   final String? tarballUrl;
+
   /// Specifies the commitish value that determines where the Git tag is created from.
   final String targetCommitish;
   final String? updatedAt;
@@ -235,86 +274,137 @@ class WebhooksRelease1 implements SdkJsonModel {
     Object? uploadUrl = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? zipballUrl = sdkOmittedValue,
-  }) => WebhooksRelease1(
-    assets: identical(assets, sdkOmittedValue) ? this.assets : assets as List<WebhooksRelease1AssetsItem?>,
-    assetsUrl: identical(assetsUrl, sdkOmittedValue) ? this.assetsUrl : assetsUrl as String,
-    author: identical(author, sdkOmittedValue) ? this.author : author as WebhooksRelease1Author?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    discussionUrl: identical(discussionUrl, sdkOmittedValue) ? this.discussionUrl : discussionUrl as String?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    immutable: identical(immutable, sdkOmittedValue) ? this.immutable : immutable as bool,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    prerelease: identical(prerelease, sdkOmittedValue) ? this.prerelease : prerelease as bool,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as WebhooksRelease1Reactions?,
-    tagName: identical(tagName, sdkOmittedValue) ? this.tagName : tagName as String,
-    tarballUrl: identical(tarballUrl, sdkOmittedValue) ? this.tarballUrl : tarballUrl as String?,
-    targetCommitish: identical(targetCommitish, sdkOmittedValue) ? this.targetCommitish : targetCommitish as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uploadUrl: identical(uploadUrl, sdkOmittedValue) ? this.uploadUrl : uploadUrl as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    zipballUrl: identical(zipballUrl, sdkOmittedValue) ? this.zipballUrl : zipballUrl as String?,
-  );
+  }) =>
+      WebhooksRelease1(
+        assets: identical(assets, sdkOmittedValue)
+            ? this.assets
+            : assets as List<WebhooksRelease1AssetsItem?>,
+        assetsUrl: identical(assetsUrl, sdkOmittedValue)
+            ? this.assetsUrl
+            : assetsUrl as String,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as WebhooksRelease1Author?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        discussionUrl: identical(discussionUrl, sdkOmittedValue)
+            ? this.discussionUrl
+            : discussionUrl as String?,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        immutable: identical(immutable, sdkOmittedValue)
+            ? this.immutable
+            : immutable as bool,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        prerelease: identical(prerelease, sdkOmittedValue)
+            ? this.prerelease
+            : prerelease as bool,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as WebhooksRelease1Reactions?,
+        tagName: identical(tagName, sdkOmittedValue)
+            ? this.tagName
+            : tagName as String,
+        tarballUrl: identical(tarballUrl, sdkOmittedValue)
+            ? this.tarballUrl
+            : tarballUrl as String?,
+        targetCommitish: identical(targetCommitish, sdkOmittedValue)
+            ? this.targetCommitish
+            : targetCommitish as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uploadUrl: identical(uploadUrl, sdkOmittedValue)
+            ? this.uploadUrl
+            : uploadUrl as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        zipballUrl: identical(zipballUrl, sdkOmittedValue)
+            ? this.zipballUrl
+            : zipballUrl as String?,
+      );
 
-  factory WebhooksRelease1.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksRelease1(
-    assets: sdkRequired<List<WebhooksRelease1AssetsItem?>>(
-      (json['assets'] as List?)?.map(
-        (e) => e == null ? null : WebhooksRelease1AssetsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assets',
-    ),
-    assetsUrl: sdkRequired<String>(json['assets_url'] as String?, 'assets_url'),
-    author: json['author'] != null ? WebhooksRelease1Author.fromJson(json['author'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-    createdAt: json['created_at'] as String?,
-    discussionUrl: json['discussion_url'] as String?,
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    immutable: sdkRequired<bool>(json['immutable'] as bool?, 'immutable'),
-    name: json['name'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    prerelease: sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
-    publishedAt: json['published_at'] as String?,
-    reactions: json['reactions'] != null ? WebhooksRelease1Reactions.fromJson(
-      json['reactions'] as Map<String, dynamic>
-    ) : null,
-    tagName: sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
-    tarballUrl: json['tarball_url'] as String?,
-    targetCommitish: sdkRequired<String>(json['target_commitish'] as String?, 'target_commitish'),
-    updatedAt: json['updated_at'] as String?,
-    uploadUrl: sdkRequired<String>(json['upload_url'] as String?, 'upload_url'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    zipballUrl: json['zipball_url'] as String?,
-  ), json);
+  factory WebhooksRelease1.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksRelease1(
+            assets: sdkRequired<List<WebhooksRelease1AssetsItem?>>(
+              (json['assets'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhooksRelease1AssetsItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'assets',
+            ),
+            assetsUrl: sdkRequired<String>(
+                json['assets_url'] as String?, 'assets_url'),
+            author: json['author'] != null
+                ? WebhooksRelease1Author.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            body: json['body'] as String?,
+            createdAt: json['created_at'] as String?,
+            discussionUrl: json['discussion_url'] as String?,
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            immutable:
+                sdkRequired<bool>(json['immutable'] as bool?, 'immutable'),
+            name: json['name'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            prerelease:
+                sdkRequired<bool>(json['prerelease'] as bool?, 'prerelease'),
+            publishedAt: json['published_at'] as String?,
+            reactions: json['reactions'] != null
+                ? WebhooksRelease1Reactions.fromJson(
+                    json['reactions'] as Map<String, dynamic>)
+                : null,
+            tagName:
+                sdkRequired<String>(json['tag_name'] as String?, 'tag_name'),
+            tarballUrl: json['tarball_url'] as String?,
+            targetCommitish: sdkRequired<String>(
+                json['target_commitish'] as String?, 'target_commitish'),
+            updatedAt: json['updated_at'] as String?,
+            uploadUrl: sdkRequired<String>(
+                json['upload_url'] as String?, 'upload_url'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            zipballUrl: json['zipball_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'assets': assets.map((item) => item?.toJson()).toList(),
-    'assets_url': assetsUrl,
-    'author': author?.toJson(),
-    'body': body,
-    'created_at': createdAt,
-    if (discussionUrl case final value?) 'discussion_url': value,
-    'draft': draft,
-    'html_url': htmlUrl,
-    'id': id,
-    'immutable': immutable,
-    'name': name,
-    'node_id': nodeId,
-    'prerelease': prerelease,
-    'published_at': publishedAt,
-    if (reactions case final value?) 'reactions': value.toJson(),
-    'tag_name': tagName,
-    'tarball_url': tarballUrl,
-    'target_commitish': targetCommitish,
-    'updated_at': updatedAt,
-    'upload_url': uploadUrl,
-    'url': url,
-    'zipball_url': zipballUrl,
-  };
+        'assets': assets.map((item) => item?.toJson()).toList(),
+        'assets_url': assetsUrl,
+        'author': author?.toJson(),
+        'body': body,
+        'created_at': createdAt,
+        if (discussionUrl case final value?) 'discussion_url': value,
+        'draft': draft,
+        'html_url': htmlUrl,
+        'id': id,
+        'immutable': immutable,
+        'name': name,
+        'node_id': nodeId,
+        'prerelease': prerelease,
+        'published_at': publishedAt,
+        if (reactions case final value?) 'reactions': value.toJson(),
+        'tag_name': tagName,
+        'tarball_url': tarballUrl,
+        'target_commitish': targetCommitish,
+        'updated_at': updatedAt,
+        'upload_url': uploadUrl,
+        'url': url,
+        'zipball_url': zipballUrl,
+      };
 }

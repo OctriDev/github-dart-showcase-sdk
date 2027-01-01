@@ -3,7 +3,8 @@
 
 part of 'webhook_projects_v2_item_edited_changes.dart';
 
-class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue implements SdkJsonModel {
+class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
+    implements SdkJsonModel {
   final String? fieldNodeId;
   final String? fieldType;
   final String? fieldName;
@@ -36,73 +37,104 @@ class WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue implements SdkJ
     Object? projectNumber = sdkOmittedValue,
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
-  }) => WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue(
-    fieldNodeId: identical(fieldNodeId, sdkOmittedValue) ? this.fieldNodeId : fieldNodeId as String?,
-    fieldType: identical(fieldType, sdkOmittedValue) ? this.fieldType : fieldType as String?,
-    fieldName: identical(fieldName, sdkOmittedValue) ? this.fieldName : fieldName as String?,
-    projectNumber: identical(projectNumber, sdkOmittedValue) ? this.projectNumber : projectNumber as int?,
-    from: identical(
-      from,
-      sdkOmittedValue,
-    ) ? this.from : from as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo?,
-  );
+  }) =>
+      WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue(
+        fieldNodeId: identical(fieldNodeId, sdkOmittedValue)
+            ? this.fieldNodeId
+            : fieldNodeId as String?,
+        fieldType: identical(fieldType, sdkOmittedValue)
+            ? this.fieldType
+            : fieldType as String?,
+        fieldName: identical(fieldName, sdkOmittedValue)
+            ? this.fieldName
+            : fieldName as String?,
+        projectNumber: identical(projectNumber, sdkOmittedValue)
+            ? this.projectNumber
+            : projectNumber as int?,
+        from: identical(
+          from,
+          sdkOmittedValue,
+        )
+            ? this.from
+            : from
+                as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom?,
+        to: identical(to, sdkOmittedValue)
+            ? this.to
+            : to
+                as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo?,
+      );
 
-  factory WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue(
-    fieldNodeId: json['field_node_id'] as String?,
-    fieldType: json['field_type'] as String?,
-    fieldName: json['field_name'] as String?,
-    projectNumber: (json['project_number'] as num?)?.toInt(),
-    from: json['from'] != null
-      ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom.fromJson(json['from'])
-      : null,
-    to: json['to'] != null ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo.fromJson(json['to']) : null,
-  ), json);
+  factory WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue(
+            fieldNodeId: json['field_node_id'] as String?,
+            fieldType: json['field_type'] as String?,
+            fieldName: json['field_name'] as String?,
+            projectNumber: (json['project_number'] as num?)?.toInt(),
+            from: json['from'] != null
+                ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom
+                    .fromJson(json['from'])
+                : null,
+            to: json['to'] != null
+                ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo
+                    .fromJson(json['to'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fieldNodeId case final value?) 'field_node_id': value,
-    if (fieldType case final value?) 'field_type': value,
-    if (fieldName case final value?) 'field_name': value,
-    if (projectNumber case final value?) 'project_number': value,
-    if (from case final value?) 'from': value.toJson(),
-    if (to case final value?) 'to': value.toJson(),
-  };
+        if (fieldNodeId case final value?) 'field_node_id': value,
+        if (fieldType case final value?) 'field_type': value,
+        if (fieldName case final value?) 'field_name': value,
+        if (projectNumber case final value?) 'project_number': value,
+        if (from case final value?) 'from': value.toJson(),
+        if (to case final value?) 'to': value.toJson(),
+      };
 }
 
 class WebhookProjectsV2ItemEditedChangesWithFieldValue implements SdkJsonModel {
   final WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue fieldValue;
 
-  const WebhookProjectsV2ItemEditedChangesWithFieldValue({required this.fieldValue});
+  const WebhookProjectsV2ItemEditedChangesWithFieldValue(
+      {required this.fieldValue});
 
-  WebhookProjectsV2ItemEditedChangesWithFieldValue Function({
-    WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue fieldValue
-  }) get copyWith => _copyWith;
+  WebhookProjectsV2ItemEditedChangesWithFieldValue Function(
+      {WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
+          fieldValue}) get copyWith => _copyWith;
 
   WebhookProjectsV2ItemEditedChangesWithFieldValue _copyWith(
-    {Object? fieldValue = sdkOmittedValue}
-  ) => WebhookProjectsV2ItemEditedChangesWithFieldValue(
-    fieldValue: identical(
-      fieldValue,
-      sdkOmittedValue,
-    ) ? this.fieldValue : fieldValue as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue,
-  );
+          {Object? fieldValue = sdkOmittedValue}) =>
+      WebhookProjectsV2ItemEditedChangesWithFieldValue(
+        fieldValue: identical(
+          fieldValue,
+          sdkOmittedValue,
+        )
+            ? this.fieldValue
+            : fieldValue
+                as WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue,
+      );
 
-  factory WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemEditedChangesWithFieldValue(
-    fieldValue: sdkRequired<WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue>(
-      json['field_value'] != null ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue.fromJson(
-        json['field_value'] as Map<String, dynamic>
-      ) : null,
-      'field_value',
-    ),
-  ), json);
+  factory WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemEditedChangesWithFieldValue(
+            fieldValue: sdkRequired<
+                WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue>(
+              json['field_value'] != null
+                  ? WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
+                      .fromJson(json['field_value'] as Map<String, dynamic>)
+                  : null,
+              'field_value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field_value': fieldValue.toJson(),
-  };
+        'field_value': fieldValue.toJson(),
+      };
 }
 
 class WebhookProjectsV2ItemEditedChangesWithBodyBody implements SdkJsonModel {
@@ -111,27 +143,32 @@ class WebhookProjectsV2ItemEditedChangesWithBodyBody implements SdkJsonModel {
 
   const WebhookProjectsV2ItemEditedChangesWithBodyBody({this.from, this.to});
 
-  WebhookProjectsV2ItemEditedChangesWithBodyBody Function({String? from, String? to}) get copyWith => _copyWith;
+  WebhookProjectsV2ItemEditedChangesWithBodyBody Function(
+      {String? from, String? to}) get copyWith => _copyWith;
 
   WebhookProjectsV2ItemEditedChangesWithBodyBody _copyWith({
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
-  }) => WebhookProjectsV2ItemEditedChangesWithBodyBody(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String?,
-  );
+  }) =>
+      WebhookProjectsV2ItemEditedChangesWithBodyBody(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String?,
+      );
 
-  factory WebhookProjectsV2ItemEditedChangesWithBodyBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemEditedChangesWithBodyBody(
-    from: json['from'] as String?,
-    to: json['to'] as String?,
-  ), json);
+  factory WebhookProjectsV2ItemEditedChangesWithBodyBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemEditedChangesWithBodyBody(
+            from: json['from'] as String?,
+            to: json['to'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-  };
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+      };
 }
 
 class WebhookProjectsV2ItemEditedChangesWithBody implements SdkJsonModel {
@@ -139,58 +176,70 @@ class WebhookProjectsV2ItemEditedChangesWithBody implements SdkJsonModel {
 
   const WebhookProjectsV2ItemEditedChangesWithBody({required this.body});
 
-  WebhookProjectsV2ItemEditedChangesWithBody Function({
-    WebhookProjectsV2ItemEditedChangesWithBodyBody body
-  }) get copyWith => _copyWith;
+  WebhookProjectsV2ItemEditedChangesWithBody Function(
+          {WebhookProjectsV2ItemEditedChangesWithBodyBody body})
+      get copyWith => _copyWith;
 
   WebhookProjectsV2ItemEditedChangesWithBody _copyWith(
-    {Object? body = sdkOmittedValue}
-  ) => WebhookProjectsV2ItemEditedChangesWithBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as WebhookProjectsV2ItemEditedChangesWithBodyBody,
-  );
+          {Object? body = sdkOmittedValue}) =>
+      WebhookProjectsV2ItemEditedChangesWithBody(
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as WebhookProjectsV2ItemEditedChangesWithBodyBody,
+      );
 
-  factory WebhookProjectsV2ItemEditedChangesWithBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookProjectsV2ItemEditedChangesWithBody(
-    body: sdkRequired<WebhookProjectsV2ItemEditedChangesWithBodyBody>(
-      json['body'] != null
-        ? WebhookProjectsV2ItemEditedChangesWithBodyBody.fromJson(json['body'] as Map<String, dynamic>)
-        : null,
-      'body',
-    ),
-  ), json);
+  factory WebhookProjectsV2ItemEditedChangesWithBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProjectsV2ItemEditedChangesWithBody(
+            body: sdkRequired<WebhookProjectsV2ItemEditedChangesWithBodyBody>(
+              json['body'] != null
+                  ? WebhookProjectsV2ItemEditedChangesWithBodyBody.fromJson(
+                      json['body'] as Map<String, dynamic>)
+                  : null,
+              'body',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body.toJson(),
-  };
+        'body': body.toJson(),
+      };
 }
 
 sealed class WebhookProjectsV2ItemEditedChanges extends SdkUnion {
   const WebhookProjectsV2ItemEditedChanges();
   factory WebhookProjectsV2ItemEditedChanges.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<WebhookProjectsV2ItemEditedChanges>(json, [
+      final closest =
+          sdkClosestMember<WebhookProjectsV2ItemEditedChanges>(json, [
         () => WebhookProjectsV2ItemEditedChangesWithFieldValueModel(
-          WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(json)
-        ),
+            WebhookProjectsV2ItemEditedChangesWithFieldValue.fromJson(json)),
         () => WebhookProjectsV2ItemEditedChangesWithBodyModel(
-          WebhookProjectsV2ItemEditedChangesWithBody.fromJson(json)
-        ),
+            WebhookProjectsV2ItemEditedChangesWithBody.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for WebhookProjectsV2ItemEditedChanges");
+    throw FormatException(
+        "No variant matched for WebhookProjectsV2ItemEditedChanges");
   }
 }
 
-final class WebhookProjectsV2ItemEditedChangesWithFieldValueModel extends WebhookProjectsV2ItemEditedChanges {
+final class WebhookProjectsV2ItemEditedChangesWithFieldValueModel
+    extends WebhookProjectsV2ItemEditedChanges {
   final WebhookProjectsV2ItemEditedChangesWithFieldValue value;
   const WebhookProjectsV2ItemEditedChangesWithFieldValueModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class WebhookProjectsV2ItemEditedChangesWithBodyModel extends WebhookProjectsV2ItemEditedChanges {
+final class WebhookProjectsV2ItemEditedChangesWithBodyModel
+    extends WebhookProjectsV2ItemEditedChanges {
   final WebhookProjectsV2ItemEditedChangesWithBody value;
   const WebhookProjectsV2ItemEditedChangesWithBodyModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

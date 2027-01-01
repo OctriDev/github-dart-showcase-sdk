@@ -5,27 +5,36 @@ part of 'webhook_issue_dependencies_blocked_by_added.dart';
 
 class WebhookIssueDependenciesBlockedByAdded implements SdkJsonModel {
   final WebhookIssueDependenciesBlockedByAddedAction action;
+
   /// The ID of the blocked issue.
   final double? blockedIssueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? blockedIssue;
+
   /// The ID of the blocking issue.
   final double? blockingIssueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? blockingIssue;
+
   /// A repository on GitHub.
   final Repository? blockingIssueRepo;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -66,70 +75,108 @@ class WebhookIssueDependenciesBlockedByAdded implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookIssueDependenciesBlockedByAdded(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookIssueDependenciesBlockedByAddedAction,
-    blockedIssueId: identical(blockedIssueId, sdkOmittedValue) ? this.blockedIssueId : blockedIssueId as double?,
-    blockedIssue: identical(blockedIssue, sdkOmittedValue) ? this.blockedIssue : blockedIssue as Issue?,
-    blockingIssueId: identical(blockingIssueId, sdkOmittedValue) ? this.blockingIssueId : blockingIssueId as double?,
-    blockingIssue: identical(blockingIssue, sdkOmittedValue) ? this.blockingIssue : blockingIssue as Issue?,
-    blockingIssueRepo: identical(
-      blockingIssueRepo,
-      sdkOmittedValue,
-    ) ? this.blockingIssueRepo : blockingIssueRepo as Repository?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookIssueDependenciesBlockedByAdded(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookIssueDependenciesBlockedByAddedAction,
+        blockedIssueId: identical(blockedIssueId, sdkOmittedValue)
+            ? this.blockedIssueId
+            : blockedIssueId as double?,
+        blockedIssue: identical(blockedIssue, sdkOmittedValue)
+            ? this.blockedIssue
+            : blockedIssue as Issue?,
+        blockingIssueId: identical(blockingIssueId, sdkOmittedValue)
+            ? this.blockingIssueId
+            : blockingIssueId as double?,
+        blockingIssue: identical(blockingIssue, sdkOmittedValue)
+            ? this.blockingIssue
+            : blockingIssue as Issue?,
+        blockingIssueRepo: identical(
+          blockingIssueRepo,
+          sdkOmittedValue,
+        )
+            ? this.blockingIssueRepo
+            : blockingIssueRepo as Repository?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookIssueDependenciesBlockedByAdded.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookIssueDependenciesBlockedByAdded(
-    action: sdkRequired<WebhookIssueDependenciesBlockedByAddedAction>(
-      json['action'] != null ? WebhookIssueDependenciesBlockedByAddedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    blockedIssueId: (json['blocked_issue_id'] as num?)?.toDouble(),
-    blockedIssue: json['blocked_issue'] != null ? Issue.fromJson(json['blocked_issue'] as Map<String, dynamic>) : null,
-    blockingIssueId: (json['blocking_issue_id'] as num?)?.toDouble(),
-    blockingIssue: json['blocking_issue'] != null ? Issue.fromJson(
-      json['blocking_issue'] as Map<String, dynamic>
-    ) : null,
-    blockingIssueRepo: json['blocking_issue_repo'] != null ? Repository.fromJson(
-      json['blocking_issue_repo'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookIssueDependenciesBlockedByAdded.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssueDependenciesBlockedByAdded(
+            action: sdkRequired<WebhookIssueDependenciesBlockedByAddedAction>(
+              json['action'] != null
+                  ? WebhookIssueDependenciesBlockedByAddedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            blockedIssueId: (json['blocked_issue_id'] as num?)?.toDouble(),
+            blockedIssue: json['blocked_issue'] != null
+                ? Issue.fromJson(json['blocked_issue'] as Map<String, dynamic>)
+                : null,
+            blockingIssueId: (json['blocking_issue_id'] as num?)?.toDouble(),
+            blockingIssue: json['blocking_issue'] != null
+                ? Issue.fromJson(json['blocking_issue'] as Map<String, dynamic>)
+                : null,
+            blockingIssueRepo: json['blocking_issue_repo'] != null
+                ? Repository.fromJson(
+                    json['blocking_issue_repo'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (blockedIssueId case final value?) 'blocked_issue_id': value,
-    if (blockedIssue case final value?) 'blocked_issue': value.toJson(),
-    if (blockingIssueId case final value?) 'blocking_issue_id': value,
-    if (blockingIssue case final value?) 'blocking_issue': value.toJson(),
-    if (blockingIssueRepo case final value?) 'blocking_issue_repo': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (blockedIssueId case final value?) 'blocked_issue_id': value,
+        if (blockedIssue case final value?) 'blocked_issue': value.toJson(),
+        if (blockingIssueId case final value?) 'blocking_issue_id': value,
+        if (blockingIssue case final value?) 'blocking_issue': value.toJson(),
+        if (blockingIssueRepo case final value?)
+          'blocking_issue_repo': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

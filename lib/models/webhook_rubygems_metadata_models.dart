@@ -8,23 +8,29 @@ class WebhookRubygemsMetadataVersionInfo implements SdkJsonModel {
 
   const WebhookRubygemsMetadataVersionInfo({this.version});
 
-  WebhookRubygemsMetadataVersionInfo Function({String? version}) get copyWith => _copyWith;
+  WebhookRubygemsMetadataVersionInfo Function({String? version}) get copyWith =>
+      _copyWith;
 
   WebhookRubygemsMetadataVersionInfo _copyWith(
-    {Object? version = sdkOmittedValue}
-  ) => WebhookRubygemsMetadataVersionInfo(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+          {Object? version = sdkOmittedValue}) =>
+      WebhookRubygemsMetadataVersionInfo(
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory WebhookRubygemsMetadataVersionInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRubygemsMetadataVersionInfo(
-    version: json['version'] as String?,
-  ), json);
+  factory WebhookRubygemsMetadataVersionInfo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRubygemsMetadataVersionInfo(
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-  };
+        if (version case final value?) 'version': value,
+      };
 }
 
 class WebhookRubygemsMetadata implements SdkJsonModel {
@@ -76,55 +82,78 @@ class WebhookRubygemsMetadata implements SdkJsonModel {
     Object? repo = sdkOmittedValue,
     Object? dependencies = sdkOmittedValue,
     Object? commitOid = sdkOmittedValue,
-  }) => WebhookRubygemsMetadata(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    readme: identical(readme, sdkOmittedValue) ? this.readme : readme as String?,
-    homepage: identical(homepage, sdkOmittedValue) ? this.homepage : homepage as String?,
-    versionInfo: identical(
-      versionInfo,
-      sdkOmittedValue,
-    ) ? this.versionInfo : versionInfo as WebhookRubygemsMetadataVersionInfo?,
-    platform: identical(platform, sdkOmittedValue) ? this.platform : platform as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as String?,
-    dependencies: identical(
-      dependencies,
-      sdkOmittedValue,
-    ) ? this.dependencies : dependencies as List<Map<String, String>>?,
-    commitOid: identical(commitOid, sdkOmittedValue) ? this.commitOid : commitOid as String?,
-  );
+  }) =>
+      WebhookRubygemsMetadata(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        readme: identical(readme, sdkOmittedValue)
+            ? this.readme
+            : readme as String?,
+        homepage: identical(homepage, sdkOmittedValue)
+            ? this.homepage
+            : homepage as String?,
+        versionInfo: identical(
+          versionInfo,
+          sdkOmittedValue,
+        )
+            ? this.versionInfo
+            : versionInfo as WebhookRubygemsMetadataVersionInfo?,
+        platform: identical(platform, sdkOmittedValue)
+            ? this.platform
+            : platform as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        repo: identical(repo, sdkOmittedValue) ? this.repo : repo as String?,
+        dependencies: identical(
+          dependencies,
+          sdkOmittedValue,
+        )
+            ? this.dependencies
+            : dependencies as List<Map<String, String>>?,
+        commitOid: identical(commitOid, sdkOmittedValue)
+            ? this.commitOid
+            : commitOid as String?,
+      );
 
-  factory WebhookRubygemsMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookRubygemsMetadata(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    readme: json['readme'] as String?,
-    homepage: json['homepage'] as String?,
-    versionInfo: json['version_info'] != null ? WebhookRubygemsMetadataVersionInfo.fromJson(
-      json['version_info'] as Map<String, dynamic>
-    ) : null,
-    platform: json['platform'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    repo: json['repo'] as String?,
-    dependencies: (json['dependencies'] as List?)?.map(
-      (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value as String))
-    ).toList(),
-    commitOid: json['commit_oid'] as String?,
-  ), json);
+  factory WebhookRubygemsMetadata.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRubygemsMetadata(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            readme: json['readme'] as String?,
+            homepage: json['homepage'] as String?,
+            versionInfo: json['version_info'] != null
+                ? WebhookRubygemsMetadataVersionInfo.fromJson(
+                    json['version_info'] as Map<String, dynamic>)
+                : null,
+            platform: json['platform'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            repo: json['repo'] as String?,
+            dependencies: (json['dependencies'] as List?)
+                ?.map((e) => Map<String, dynamic>.from(e as Map)
+                    .map((key, value) => MapEntry(key, value as String)))
+                .toList(),
+            commitOid: json['commit_oid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (readme case final value?) 'readme': value,
-    if (homepage case final value?) 'homepage': value,
-    if (versionInfo case final value?) 'version_info': value.toJson(),
-    if (platform case final value?) 'platform': value,
-    if (metadata case final value?) 'metadata': value,
-    if (repo case final value?) 'repo': value,
-    if (dependencies case final value?) 'dependencies': value,
-    if (commitOid case final value?) 'commit_oid': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (readme case final value?) 'readme': value,
+        if (homepage case final value?) 'homepage': value,
+        if (versionInfo case final value?) 'version_info': value.toJson(),
+        if (platform case final value?) 'platform': value,
+        if (metadata case final value?) 'metadata': value,
+        if (repo case final value?) 'repo': value,
+        if (dependencies case final value?) 'dependencies': value,
+        if (commitOid case final value?) 'commit_oid': value,
+      };
 }

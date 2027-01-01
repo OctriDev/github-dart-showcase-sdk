@@ -6,12 +6,15 @@ part of 'secret_scanning_secret_scanning_push.dart';
 class SecretScanningPushProtectionBypass implements SdkJsonModel {
   /// The reason for bypassing push protection.
   final SecretScanningPushProtectionBypassReason? reason;
+
   /// The time that the bypass will expire in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
   final String? expireAt;
+
   /// The token type this bypass is for.
   final String? tokenType;
 
-  const SecretScanningPushProtectionBypass({this.reason, this.expireAt, this.tokenType});
+  const SecretScanningPushProtectionBypass(
+      {this.reason, this.expireAt, this.tokenType});
 
   SecretScanningPushProtectionBypass Function({
     SecretScanningPushProtectionBypassReason? reason,
@@ -23,47 +26,65 @@ class SecretScanningPushProtectionBypass implements SdkJsonModel {
     Object? reason = sdkOmittedValue,
     Object? expireAt = sdkOmittedValue,
     Object? tokenType = sdkOmittedValue,
-  }) => SecretScanningPushProtectionBypass(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as SecretScanningPushProtectionBypassReason?,
-    expireAt: identical(expireAt, sdkOmittedValue) ? this.expireAt : expireAt as String?,
-    tokenType: identical(tokenType, sdkOmittedValue) ? this.tokenType : tokenType as String?,
-  );
+  }) =>
+      SecretScanningPushProtectionBypass(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as SecretScanningPushProtectionBypassReason?,
+        expireAt: identical(expireAt, sdkOmittedValue)
+            ? this.expireAt
+            : expireAt as String?,
+        tokenType: identical(tokenType, sdkOmittedValue)
+            ? this.tokenType
+            : tokenType as String?,
+      );
 
-  factory SecretScanningPushProtectionBypass.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecretScanningPushProtectionBypass(
-    reason: json['reason'] != null ? SecretScanningPushProtectionBypassReason.fromJson(json['reason'] as String) : null,
-    expireAt: json['expire_at'] as String?,
-    tokenType: json['token_type'] as String?,
-  ), json);
+  factory SecretScanningPushProtectionBypass.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecretScanningPushProtectionBypass(
+            reason: json['reason'] != null
+                ? SecretScanningPushProtectionBypassReason.fromJson(
+                    json['reason'] as String)
+                : null,
+            expireAt: json['expire_at'] as String?,
+            tokenType: json['token_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value.toJson(),
-    if (expireAt case final value?) 'expire_at': value,
-    if (tokenType case final value?) 'token_type': value,
-  };
+        if (reason case final value?) 'reason': value.toJson(),
+        if (expireAt case final value?) 'expire_at': value,
+        if (tokenType case final value?) 'token_type': value,
+      };
 }
 
 /// The reason for bypassing push protection.
 final class SecretScanningPushProtectionBypassReason {
-
   final String value;
 
   const SecretScanningPushProtectionBypassReason._(this.value);
 
   factory SecretScanningPushProtectionBypassReason.fromJson(String value) =>
-    SecretScanningPushProtectionBypassReason._(value);
+      SecretScanningPushProtectionBypassReason._(value);
 
-  static const falsePositive = SecretScanningPushProtectionBypassReason._('false_positive');
-  static const usedInTests = SecretScanningPushProtectionBypassReason._('used_in_tests');
-  static const willFixLater = SecretScanningPushProtectionBypassReason._('will_fix_later');
+  static const falsePositive =
+      SecretScanningPushProtectionBypassReason._('false_positive');
+  static const usedInTests =
+      SecretScanningPushProtectionBypassReason._('used_in_tests');
+  static const willFixLater =
+      SecretScanningPushProtectionBypassReason._('will_fix_later');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecretScanningPushProtectionBypassReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecretScanningPushProtectionBypassReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

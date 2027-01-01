@@ -35,7 +35,8 @@ Future<BillingAiCreditUsageReportOrg>
         String? model,
         String? product,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingAiCreditUsageReportOrg>('GET',
+  return (await sdkRequest<BillingAiCreditUsageReportOrg>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/ai_credit/usage',
           config: config,
@@ -48,14 +49,20 @@ Future<BillingAiCreditUsageReportOrg>
             'product': product
           },
           operationId: 'billingGetGithubBillingAiCreditUsageReportOrg',
-          fromJsonRaw: (value) => BillingAiCreditUsageReportOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingAiCreditUsageReportOrg.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -79,7 +86,8 @@ Future<GetAllBudgets> billingGetAllBudgetsOrg(ClientConfig config,
     BillingGetAllBudgetsOrgScope? scope,
     String? user,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetAllBudgets>('GET',
+  return (await sdkRequest<GetAllBudgets>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/budgets',
           config: config,
@@ -90,12 +98,16 @@ Future<GetAllBudgets> billingGetAllBudgetsOrg(ClientConfig config,
             'user': user
           },
           operationId: 'billingGetAllBudgetsOrg',
-          fromJsonRaw: (value) => GetAllBudgets.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetAllBudgets.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -149,7 +161,8 @@ Future<CreateBudget> billingCreateOrganizationBudget(ClientConfig config,
     sdkValidateDate('expires_at', expiresAt);
   }
 
-  return (await sdkRequest<CreateBudget>('POST',
+  return (await sdkRequest<CreateBudget>(
+          'POST',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/budgets',
           config: config,
@@ -165,15 +178,22 @@ Future<CreateBudget> billingCreateOrganizationBudget(ClientConfig config,
             'expires_at': SdkUtils.optional(expiresAt)
           },
           operationId: 'billingCreateOrganizationBudget',
-          fromJsonRaw: (value) => CreateBudget.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateBudget.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -186,20 +206,23 @@ Future<GetBudget> billingGetBudgetOrg(ClientConfig config,
     {required String org,
     required String budgetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetBudget>('GET',
+  return (await sdkRequest<GetBudget>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
           operationId: 'billingGetBudgetOrg',
-          fromJsonRaw: (value) => GetBudget.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetBudget.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -229,7 +252,8 @@ Future<UpdateBudget> billingUpdateBudgetOrg(ClientConfig config,
     BillingUpdateBudgetOrgRequestBodyBudgetAlerting? budgetAlerting,
     BillingUpdateBudgetOrgBodyExpiresAt? expiresAt,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<UpdateBudget>('PATCH',
+  return (await sdkRequest<UpdateBudget>(
+          'PATCH',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
@@ -240,15 +264,22 @@ Future<UpdateBudget> billingUpdateBudgetOrg(ClientConfig config,
             'expires_at': SdkUtils.optional(expiresAt)
           },
           operationId: 'billingUpdateBudgetOrg',
-          fromJsonRaw: (value) => UpdateBudget.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateBudget.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -261,20 +292,23 @@ Future<DeleteBudget> billingDeleteBudgetOrg(ClientConfig config,
     {required String org,
     required String budgetId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteBudget>('DELETE',
+  return (await sdkRequest<DeleteBudget>(
+          'DELETE',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/budgets/${SdkUtils.pathSegment('budget_id', budgetId)}',
           config: config,
           operationId: 'billingDeleteBudgetOrg',
-          fromJsonRaw: (value) => DeleteBudget.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteBudget.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '503': (value) =>
+            ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -306,7 +340,8 @@ Future<BillingPremiumRequestUsageReportOrg>
         String? model,
         String? product,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingPremiumRequestUsageReportOrg>('GET',
+  return (await sdkRequest<BillingPremiumRequestUsageReportOrg>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/premium_request/usage',
           config: config,
@@ -319,14 +354,20 @@ Future<BillingPremiumRequestUsageReportOrg>
             'product': product
           },
           operationId: 'billingGetGithubBillingPremiumRequestUsageReportOrg',
-          fromJsonRaw: (value) => BillingPremiumRequestUsageReportOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingPremiumRequestUsageReportOrg.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -346,26 +387,32 @@ Future<BillingPremiumRequestUsageReportOrg>
 /// [day] If specified, only return results for a single day. The value of `day`
 ///   is an integer between `1` and `31`. If no `year` or `month` is specified,
 ///   the default `year` and `month` are used.
-Future<BillingUsageReport>
-    billingGetGithubBillingUsageReportOrg(ClientConfig config,
-        {required String org,
-        int? year,
-        int? month,
-        int? day,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingUsageReport>('GET',
+Future<BillingUsageReport> billingGetGithubBillingUsageReportOrg(
+    ClientConfig config,
+    {required String org,
+    int? year,
+    int? month,
+    int? day,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BillingUsageReport>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/usage',
           config: config,
           query: {'year': year, 'month': month, 'day': day},
           operationId: 'billingGetGithubBillingUsageReportOrg',
-          fromJsonRaw: (value) => BillingUsageReport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BillingUsageReport.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -399,7 +446,8 @@ Future<BillingUsageSummaryReportOrg>
         String? product,
         String? sku,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingUsageSummaryReportOrg>('GET',
+  return (await sdkRequest<BillingUsageSummaryReportOrg>(
+          'GET',
           '/organizations/${SdkUtils.pathSegment('org', org)}/settings/billing'
               '/usage/summary',
           config: config,
@@ -412,13 +460,18 @@ Future<BillingUsageSummaryReportOrg>
             'sku': sku
           },
           operationId: 'billingGetGithubBillingUsageSummaryReportOrg',
-          fromJsonRaw: (value) => BillingUsageSummaryReportOrg.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingUsageSummaryReportOrg.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -448,7 +501,8 @@ Future<BillingAiCreditUsageReportUser>
         String? model,
         String? product,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingAiCreditUsageReportUser>('GET',
+  return (await sdkRequest<BillingAiCreditUsageReportUser>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
               '/billing/ai_credit/usage',
           config: config,
@@ -460,14 +514,20 @@ Future<BillingAiCreditUsageReportUser>
             'product': product
           },
           operationId: 'billingGetGithubBillingAiCreditUsageReportUser',
-          fromJsonRaw: (value) => BillingAiCreditUsageReportUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingAiCreditUsageReportUser.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -497,7 +557,8 @@ Future<BillingPremiumRequestUsageReportUser>
         String? model,
         String? product,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingPremiumRequestUsageReportUser>('GET',
+  return (await sdkRequest<BillingPremiumRequestUsageReportUser>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
               '/billing/premium_request/usage',
           config: config,
@@ -509,14 +570,20 @@ Future<BillingPremiumRequestUsageReportUser>
             'product': product
           },
           operationId: 'billingGetGithubBillingPremiumRequestUsageReportUser',
-          fromJsonRaw: (value) => BillingPremiumRequestUsageReportUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingPremiumRequestUsageReportUser.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -534,26 +601,32 @@ Future<BillingPremiumRequestUsageReportUser>
 /// [day] If specified, only return results for a single day. The value of `day`
 ///   is an integer between `1` and `31`. If no `year` or `month` is specified,
 ///   the default `year` and `month` are used.
-Future<BillingUsageReportUser>
-    billingGetGithubBillingUsageReportUser(ClientConfig config,
-        {required String username,
-        int? year,
-        int? month,
-        int? day,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingUsageReportUser>('GET',
+Future<BillingUsageReportUser> billingGetGithubBillingUsageReportUser(
+    ClientConfig config,
+    {required String username,
+    int? year,
+    int? month,
+    int? day,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<BillingUsageReportUser>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
               '/billing/usage',
           config: config,
           query: {'year': year, 'month': month, 'day': day},
           operationId: 'billingGetGithubBillingUsageReportUser',
-          fromJsonRaw: (value) => BillingUsageReportUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BillingUsageReportUser.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -586,7 +659,8 @@ Future<BillingUsageSummaryReportUser>
         String? product,
         String? sku,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BillingUsageSummaryReportUser>('GET',
+  return (await sdkRequest<BillingUsageSummaryReportUser>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/settings'
               '/billing/usage/summary',
           config: config,
@@ -599,14 +673,20 @@ Future<BillingUsageSummaryReportUser>
             'sku': sku
           },
           operationId: 'billingGetGithubBillingUsageSummaryReportUser',
-          fromJsonRaw: (value) => BillingUsageSummaryReportUser.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BillingUsageSummaryReportUser.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -10,21 +10,28 @@ class GitignoreTemplate implements SdkJsonModel {
 
   const GitignoreTemplate({required this.name, required this.source});
 
-  GitignoreTemplate Function({String name, String source}) get copyWith => _copyWith;
+  GitignoreTemplate Function({String name, String source}) get copyWith =>
+      _copyWith;
 
-  GitignoreTemplate _copyWith({Object? name = sdkOmittedValue, Object? source = sdkOmittedValue}) => GitignoreTemplate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String,
-  );
+  GitignoreTemplate _copyWith(
+          {Object? name = sdkOmittedValue, Object? source = sdkOmittedValue}) =>
+      GitignoreTemplate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        source:
+            identical(source, sdkOmittedValue) ? this.source : source as String,
+      );
 
-  factory GitignoreTemplate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GitignoreTemplate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    source: sdkRequired<String>(json['source'] as String?, 'source'),
-  ), json);
+  factory GitignoreTemplate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GitignoreTemplate(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            source: sdkRequired<String>(json['source'] as String?, 'source'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'source': source,
-  };
+        'name': name,
+        'source': source,
+      };
 }

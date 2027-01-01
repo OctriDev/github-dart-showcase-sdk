@@ -3,308 +3,398 @@
 
 part of 'webhook_branch_protection_rule_edited.dart';
 
-class WebhookBranchProtectionRuleEditedChangesAdminEnforced implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesAdminEnforced
+    implements SdkJsonModel {
   final bool? from;
 
-  const WebhookBranchProtectionRuleEditedChangesAdminEnforced({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesAdminEnforced(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesAdminEnforced Function({bool? from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesAdminEnforced Function({bool? from})
+      get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesAdminEnforced _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesAdminEnforced(
-    from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesAdminEnforced(
+        from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesAdminEnforced.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesAdminEnforced(
-    from: json['from'] as bool?,
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesAdminEnforced.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesAdminEnforced(
+            from: json['from'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames
+    implements SdkJsonModel {
   final List<String> from;
 
-  const WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames Function({List<String> from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames Function(
+      {List<String> from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
-    from: identical(from, sdkOmittedValue) ? this.from : from as List<String>,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
+        from:
+            identical(from, sdkOmittedValue) ? this.from : from as List<String>,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
-    from: sdkRequired<List<String>>((json['from'] as List?)?.map((e) => e as String).toList(), 'from'),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames(
+            from: sdkRequired<List<String>>(
+                (json['from'] as List?)?.map((e) => e as String).toList(),
+                'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly
+    implements SdkJsonModel {
   final bool? from;
 
-  const WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly Function({bool? from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly Function(
+      {bool? from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
-    from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
+        from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
-    from: json['from'] as bool?,
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly(
+            from: json['from'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly
+    implements SdkJsonModel {
   final bool? from;
 
-  const WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly Function(
-    {bool? from}
-  ) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly
+      Function({bool? from}) get copyWith => _copyWith;
 
-  WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly(
-    from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
-  );
+  WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly(
+            from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
+          );
 
-  factory WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly(
-    from: json['from'] as bool?,
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'from': from,
-  };
-}
-
-class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel implements SdkJsonModel {
-  final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom from;
-
-  const WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel({required this.from});
-
-  WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel Function({
-    WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom from
-  }) get copyWith => _copyWith;
-
-  WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
-    from: identical(
-      from,
-      sdkOmittedValue,
-    ) ? this.from : from as WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom,
-  );
-
-  factory WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
-    from: sdkRequired<WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom>(
-      json['from'] != null
-        ? WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom.fromJson(json['from'] as String)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly(
+            from: json['from'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel implements SdkJsonModel {
-  final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom from;
+class WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel
+    implements SdkJsonModel {
+  final WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+      from;
 
-  const WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel Function({
-    WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom from
-  }) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel Function(
+      {WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+          from}) get copyWith => _copyWith;
+
+  WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
+            from: identical(
+              from,
+              sdkOmittedValue,
+            )
+                ? this.from
+                : from
+                    as WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom,
+          );
+
+  factory WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel(
+            from: sdkRequired<
+                WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom>(
+              json['from'] != null
+                  ? WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
+                      .fromJson(json['from'] as String)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'from': from.toJson(),
+      };
+}
+
+class WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel
+    implements SdkJsonModel {
+  final WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom
+      from;
+
+  const WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
+      {required this.from});
+
+  WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel Function(
+      {WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom
+          from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
-    from: identical(
-      from,
-      sdkOmittedValue,
-    ) ? this.from : from as WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
+        from: identical(
+          from,
+          sdkOmittedValue,
+        )
+            ? this.from
+            : from
+                as WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
-    from: sdkRequired<WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom>(
-      json['from'] != null
-        ? WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom.fromJson(json['from'] as String)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel(
+            from: sdkRequired<
+                WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom>(
+              json['from'] != null
+                  ? WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom
+                      .fromJson(json['from'] as String)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync
+    implements SdkJsonModel {
   final bool? from;
 
-  const WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync Function({bool? from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync Function(
+      {bool? from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync(
-    from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync(
+        from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync(
-    from: json['from'] as bool?,
-  ), json);
-
-  @override
-  Map<String, dynamic> toJson() => {
-    'from': from,
-  };
-}
-
-class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel implements SdkJsonModel {
-  final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom from;
-
-  const WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel({required this.from});
-
-  WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel Function({
-    WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom from
-  }) get copyWith => _copyWith;
-
-  WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel(
-    from: identical(
-      from,
-      sdkOmittedValue,
-    ) ? this.from : from as WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom,
-  );
-
-  factory WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel(
-    from: sdkRequired<WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom>(
-      json['from'] != null
-        ? WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom.fromJson(json['from'] as String)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync(
+            from: json['from'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel
+    implements SdkJsonModel {
+  final WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+      from;
+
+  const WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel(
+      {required this.from});
+
+  WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel Function(
+      {WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+          from}) get copyWith => _copyWith;
+
+  WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel(
+            from: identical(
+              from,
+              sdkOmittedValue,
+            )
+                ? this.from
+                : from
+                    as WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom,
+          );
+
+  factory WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel(
+            from: sdkRequired<
+                WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom>(
+              json['from'] != null
+                  ? WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
+                      .fromJson(json['from'] as String)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'from': from.toJson(),
+      };
+}
+
+class WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval
+    implements SdkJsonModel {
   final bool? from;
 
-  const WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval Function({bool? from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval Function(
+      {bool? from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
-    from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
+        from: identical(from, sdkOmittedValue) ? this.from : from as bool?,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
-    from: json['from'] as bool?,
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval(
+            from: json['from'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks implements SdkJsonModel {
+class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks
+    implements SdkJsonModel {
   final List<String> from;
 
-  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks Function({List<String> from}) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks Function(
+      {List<String> from}) get copyWith => _copyWith;
 
   WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
-    from: identical(from, sdkOmittedValue) ? this.from : from as List<String>,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
+        from:
+            identical(from, sdkOmittedValue) ? this.from : from as List<String>,
+      );
 
-  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
-    from: sdkRequired<List<String>>((json['from'] as List?)?.map((e) => e as String).toList(), 'from'),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks(
+            from: sdkRequired<List<String>>(
+                (json['from'] as List?)?.map((e) => e as String).toList(),
+                'from'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-  };
+        'from': from,
+      };
 }
 
-class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel implements SdkJsonModel {
-  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom from;
+class WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel
+    implements SdkJsonModel {
+  final WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+      from;
 
-  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel({required this.from});
+  const WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
+      {required this.from});
 
-  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel Function({
-    WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom from
-  }) get copyWith => _copyWith;
+  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel Function(
+      {WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+          from}) get copyWith => _copyWith;
 
-  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
-    from: identical(
-      from,
-      sdkOmittedValue,
-    ) ? this.from : from as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom,
-  );
+  WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel
+      _copyWith({Object? from = sdkOmittedValue}) =>
+          WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
+            from: identical(
+              from,
+              sdkOmittedValue,
+            )
+                ? this.from
+                : from
+                    as WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom,
+          );
 
-  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
-    from: sdkRequired<WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom>(
-      json['from'] != null
-        ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom.fromJson(json['from'] as String)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel(
+            from: sdkRequired<
+                WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom>(
+              json['from'] != null
+                  ? WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
+                      .fromJson(json['from'] as String)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }

@@ -8,21 +8,27 @@ class WebhooksPullRequest5LinksComments implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksComments({required this.href});
 
-  WebhooksPullRequest5LinksComments Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksComments Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksComments _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksComments _copyWith(
+          {Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhooksPullRequest5LinksComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhooksPullRequest5LinksComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksCommits implements SdkJsonModel {
@@ -30,21 +36,27 @@ class WebhooksPullRequest5LinksCommits implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksCommits({required this.href});
 
-  WebhooksPullRequest5LinksCommits Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksCommits Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksCommits _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksCommits(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksCommits _copyWith(
+          {Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksCommits(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhooksPullRequest5LinksCommits.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksCommits(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhooksPullRequest5LinksCommits.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksCommits(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksHtml implements SdkJsonModel {
@@ -52,21 +64,25 @@ class WebhooksPullRequest5LinksHtml implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksHtml({required this.href});
 
-  WebhooksPullRequest5LinksHtml Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksHtml Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksHtml _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksHtml(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksHtml _copyWith({Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksHtml(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
   factory WebhooksPullRequest5LinksHtml.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksHtml(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksHtml(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksIssue implements SdkJsonModel {
@@ -74,21 +90,25 @@ class WebhooksPullRequest5LinksIssue implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksIssue({required this.href});
 
-  WebhooksPullRequest5LinksIssue Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksIssue Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksIssue _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksIssue(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksIssue _copyWith({Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksIssue(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
   factory WebhooksPullRequest5LinksIssue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksIssue(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksIssue(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksReviewComment implements SdkJsonModel {
@@ -96,23 +116,27 @@ class WebhooksPullRequest5LinksReviewComment implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksReviewComment({required this.href});
 
-  WebhooksPullRequest5LinksReviewComment Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksReviewComment Function({String href}) get copyWith =>
+      _copyWith;
 
   WebhooksPullRequest5LinksReviewComment _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhooksPullRequest5LinksReviewComment(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksReviewComment(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhooksPullRequest5LinksReviewComment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksReviewComment(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhooksPullRequest5LinksReviewComment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksReviewComment(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksReviewComments implements SdkJsonModel {
@@ -120,23 +144,27 @@ class WebhooksPullRequest5LinksReviewComments implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksReviewComments({required this.href});
 
-  WebhooksPullRequest5LinksReviewComments Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksReviewComments Function({String href})
+      get copyWith => _copyWith;
 
   WebhooksPullRequest5LinksReviewComments _copyWith(
-    {Object? href = sdkOmittedValue}
-  ) => WebhooksPullRequest5LinksReviewComments(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+          {Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksReviewComments(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhooksPullRequest5LinksReviewComments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksReviewComments(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhooksPullRequest5LinksReviewComments.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksReviewComments(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksSelf implements SdkJsonModel {
@@ -144,21 +172,25 @@ class WebhooksPullRequest5LinksSelf implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksSelf({required this.href});
 
-  WebhooksPullRequest5LinksSelf Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksSelf Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksSelf _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksSelf(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksSelf _copyWith({Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksSelf(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
   factory WebhooksPullRequest5LinksSelf.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksSelf(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksSelf(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5LinksStatuses implements SdkJsonModel {
@@ -166,21 +198,27 @@ class WebhooksPullRequest5LinksStatuses implements SdkJsonModel {
 
   const WebhooksPullRequest5LinksStatuses({required this.href});
 
-  WebhooksPullRequest5LinksStatuses Function({String href}) get copyWith => _copyWith;
+  WebhooksPullRequest5LinksStatuses Function({String href}) get copyWith =>
+      _copyWith;
 
-  WebhooksPullRequest5LinksStatuses _copyWith({Object? href = sdkOmittedValue}) => WebhooksPullRequest5LinksStatuses(
-    href: identical(href, sdkOmittedValue) ? this.href : href as String,
-  );
+  WebhooksPullRequest5LinksStatuses _copyWith(
+          {Object? href = sdkOmittedValue}) =>
+      WebhooksPullRequest5LinksStatuses(
+        href: identical(href, sdkOmittedValue) ? this.href : href as String,
+      );
 
-  factory WebhooksPullRequest5LinksStatuses.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhooksPullRequest5LinksStatuses(
-    href: sdkRequired<String>(json['href'] as String?, 'href'),
-  ), json);
+  factory WebhooksPullRequest5LinksStatuses.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5LinksStatuses(
+            href: sdkRequired<String>(json['href'] as String?, 'href'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'href': href,
-  };
+        'href': href,
+      };
 }
 
 class WebhooksPullRequest5Links implements SdkJsonModel {
@@ -224,77 +262,112 @@ class WebhooksPullRequest5Links implements SdkJsonModel {
     Object? reviewComments = sdkOmittedValue,
     Object? self = sdkOmittedValue,
     Object? statuses = sdkOmittedValue,
-  }) => WebhooksPullRequest5Links(
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as WebhooksPullRequest5LinksComments,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as WebhooksPullRequest5LinksCommits,
-    html: identical(html, sdkOmittedValue) ? this.html : html as WebhooksPullRequest5LinksHtml,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as WebhooksPullRequest5LinksIssue,
-    reviewComment: identical(
-      reviewComment,
-      sdkOmittedValue,
-    ) ? this.reviewComment : reviewComment as WebhooksPullRequest5LinksReviewComment,
-    reviewComments: identical(
-      reviewComments,
-      sdkOmittedValue,
-    ) ? this.reviewComments : reviewComments as WebhooksPullRequest5LinksReviewComments,
-    self: identical(self, sdkOmittedValue) ? this.self : self as WebhooksPullRequest5LinksSelf,
-    statuses: identical(statuses, sdkOmittedValue) ? this.statuses : statuses as WebhooksPullRequest5LinksStatuses,
-  );
+  }) =>
+      WebhooksPullRequest5Links(
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as WebhooksPullRequest5LinksComments,
+        commits: identical(commits, sdkOmittedValue)
+            ? this.commits
+            : commits as WebhooksPullRequest5LinksCommits,
+        html: identical(html, sdkOmittedValue)
+            ? this.html
+            : html as WebhooksPullRequest5LinksHtml,
+        issue: identical(issue, sdkOmittedValue)
+            ? this.issue
+            : issue as WebhooksPullRequest5LinksIssue,
+        reviewComment: identical(
+          reviewComment,
+          sdkOmittedValue,
+        )
+            ? this.reviewComment
+            : reviewComment as WebhooksPullRequest5LinksReviewComment,
+        reviewComments: identical(
+          reviewComments,
+          sdkOmittedValue,
+        )
+            ? this.reviewComments
+            : reviewComments as WebhooksPullRequest5LinksReviewComments,
+        self: identical(self, sdkOmittedValue)
+            ? this.self
+            : self as WebhooksPullRequest5LinksSelf,
+        statuses: identical(statuses, sdkOmittedValue)
+            ? this.statuses
+            : statuses as WebhooksPullRequest5LinksStatuses,
+      );
 
-  factory WebhooksPullRequest5Links.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksPullRequest5Links(
-    comments: sdkRequired<WebhooksPullRequest5LinksComments>(
-      json['comments'] != null ? WebhooksPullRequest5LinksComments.fromJson(
-        json['comments'] as Map<String, dynamic>
-      ) : null,
-      'comments',
-    ),
-    commits: sdkRequired<WebhooksPullRequest5LinksCommits>(
-      json['commits'] != null
-        ? WebhooksPullRequest5LinksCommits.fromJson(json['commits'] as Map<String, dynamic>)
-        : null,
-      'commits',
-    ),
-    html: sdkRequired<WebhooksPullRequest5LinksHtml>(
-      json['html'] != null ? WebhooksPullRequest5LinksHtml.fromJson(json['html'] as Map<String, dynamic>) : null,
-      'html',
-    ),
-    issue: sdkRequired<WebhooksPullRequest5LinksIssue>(
-      json['issue'] != null ? WebhooksPullRequest5LinksIssue.fromJson(json['issue'] as Map<String, dynamic>) : null,
-      'issue',
-    ),
-    reviewComment: sdkRequired<WebhooksPullRequest5LinksReviewComment>(
-      json['review_comment'] != null ? WebhooksPullRequest5LinksReviewComment.fromJson(
-        json['review_comment'] as Map<String, dynamic>
-      ) : null,
-      'review_comment',
-    ),
-    reviewComments: sdkRequired<WebhooksPullRequest5LinksReviewComments>(
-      json['review_comments'] != null ? WebhooksPullRequest5LinksReviewComments.fromJson(
-        json['review_comments'] as Map<String, dynamic>
-      ) : null,
-      'review_comments',
-    ),
-    self: sdkRequired<WebhooksPullRequest5LinksSelf>(
-      json['self'] != null ? WebhooksPullRequest5LinksSelf.fromJson(json['self'] as Map<String, dynamic>) : null,
-      'self',
-    ),
-    statuses: sdkRequired<WebhooksPullRequest5LinksStatuses>(
-      json['statuses'] != null ? WebhooksPullRequest5LinksStatuses.fromJson(
-        json['statuses'] as Map<String, dynamic>
-      ) : null,
-      'statuses',
-    ),
-  ), json);
+  factory WebhooksPullRequest5Links.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5Links(
+            comments: sdkRequired<WebhooksPullRequest5LinksComments>(
+              json['comments'] != null
+                  ? WebhooksPullRequest5LinksComments.fromJson(
+                      json['comments'] as Map<String, dynamic>)
+                  : null,
+              'comments',
+            ),
+            commits: sdkRequired<WebhooksPullRequest5LinksCommits>(
+              json['commits'] != null
+                  ? WebhooksPullRequest5LinksCommits.fromJson(
+                      json['commits'] as Map<String, dynamic>)
+                  : null,
+              'commits',
+            ),
+            html: sdkRequired<WebhooksPullRequest5LinksHtml>(
+              json['html'] != null
+                  ? WebhooksPullRequest5LinksHtml.fromJson(
+                      json['html'] as Map<String, dynamic>)
+                  : null,
+              'html',
+            ),
+            issue: sdkRequired<WebhooksPullRequest5LinksIssue>(
+              json['issue'] != null
+                  ? WebhooksPullRequest5LinksIssue.fromJson(
+                      json['issue'] as Map<String, dynamic>)
+                  : null,
+              'issue',
+            ),
+            reviewComment: sdkRequired<WebhooksPullRequest5LinksReviewComment>(
+              json['review_comment'] != null
+                  ? WebhooksPullRequest5LinksReviewComment.fromJson(
+                      json['review_comment'] as Map<String, dynamic>)
+                  : null,
+              'review_comment',
+            ),
+            reviewComments:
+                sdkRequired<WebhooksPullRequest5LinksReviewComments>(
+              json['review_comments'] != null
+                  ? WebhooksPullRequest5LinksReviewComments.fromJson(
+                      json['review_comments'] as Map<String, dynamic>)
+                  : null,
+              'review_comments',
+            ),
+            self: sdkRequired<WebhooksPullRequest5LinksSelf>(
+              json['self'] != null
+                  ? WebhooksPullRequest5LinksSelf.fromJson(
+                      json['self'] as Map<String, dynamic>)
+                  : null,
+              'self',
+            ),
+            statuses: sdkRequired<WebhooksPullRequest5LinksStatuses>(
+              json['statuses'] != null
+                  ? WebhooksPullRequest5LinksStatuses.fromJson(
+                      json['statuses'] as Map<String, dynamic>)
+                  : null,
+              'statuses',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'comments': comments.toJson(),
-    'commits': commits.toJson(),
-    'html': html.toJson(),
-    'issue': issue.toJson(),
-    'review_comment': reviewComment.toJson(),
-    'review_comments': reviewComments.toJson(),
-    'self': self.toJson(),
-    'statuses': statuses.toJson(),
-  };
+        'comments': comments.toJson(),
+        'commits': commits.toJson(),
+        'html': html.toJson(),
+        'issue': issue.toJson(),
+        'review_comment': reviewComment.toJson(),
+        'review_comments': reviewComments.toJson(),
+        'self': self.toJson(),
+        'statuses': statuses.toJson(),
+      };
 }

@@ -6,34 +6,47 @@ part of 'actions_actions_runner.dart';
 class ActionsRunnerJitconfig implements SdkJsonModel {
   /// A self hosted runner
   final Runner runner;
+
   /// The base64 encoded runner configuration.
   final String encodedJitConfig;
 
-  const ActionsRunnerJitconfig({required this.runner, required this.encodedJitConfig});
+  const ActionsRunnerJitconfig(
+      {required this.runner, required this.encodedJitConfig});
 
-  ActionsRunnerJitconfig Function({Runner runner, String encodedJitConfig}) get copyWith => _copyWith;
+  ActionsRunnerJitconfig Function({Runner runner, String encodedJitConfig})
+      get copyWith => _copyWith;
 
   ActionsRunnerJitconfig _copyWith({
     Object? runner = sdkOmittedValue,
     Object? encodedJitConfig = sdkOmittedValue,
-  }) => ActionsRunnerJitconfig(
-    runner: identical(runner, sdkOmittedValue) ? this.runner : runner as Runner,
-    encodedJitConfig: identical(encodedJitConfig, sdkOmittedValue) ? this.encodedJitConfig : encodedJitConfig as String,
-  );
+  }) =>
+      ActionsRunnerJitconfig(
+        runner:
+            identical(runner, sdkOmittedValue) ? this.runner : runner as Runner,
+        encodedJitConfig: identical(encodedJitConfig, sdkOmittedValue)
+            ? this.encodedJitConfig
+            : encodedJitConfig as String,
+      );
 
-  factory ActionsRunnerJitconfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsRunnerJitconfig(
-    runner: sdkRequired<Runner>(
-      json['runner'] != null ? Runner.fromJson(json['runner'] as Map<String, dynamic>) : null,
-      'runner',
-    ),
-    encodedJitConfig: sdkRequired<String>(json['encoded_jit_config'] as String?, 'encoded_jit_config'),
-  ), json);
+  factory ActionsRunnerJitconfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRunnerJitconfig(
+            runner: sdkRequired<Runner>(
+              json['runner'] != null
+                  ? Runner.fromJson(json['runner'] as Map<String, dynamic>)
+                  : null,
+              'runner',
+            ),
+            encodedJitConfig: sdkRequired<String>(
+                json['encoded_jit_config'] as String?, 'encoded_jit_config'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'runner': runner.toJson(),
-    'encoded_jit_config': encodedJitConfig,
-  };
+        'runner': runner.toJson(),
+        'encoded_jit_config': encodedJitConfig,
+      };
 }
 
 class ActionsRunnerLabels implements SdkJsonModel {
@@ -42,58 +55,83 @@ class ActionsRunnerLabels implements SdkJsonModel {
 
   const ActionsRunnerLabels({required this.totalCount, required this.labels});
 
-  ActionsRunnerLabels Function({int totalCount, List<RunnerLabel> labels}) get copyWith => _copyWith;
+  ActionsRunnerLabels Function({int totalCount, List<RunnerLabel> labels})
+      get copyWith => _copyWith;
 
   ActionsRunnerLabels _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => ActionsRunnerLabels(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<RunnerLabel>,
-  );
+  }) =>
+      ActionsRunnerLabels(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<RunnerLabel>,
+      );
 
-  factory ActionsRunnerLabels.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsRunnerLabels(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    labels: sdkRequired<List<RunnerLabel>>(
-      (json['labels'] as List?)?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-  ), json);
+  factory ActionsRunnerLabels.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRunnerLabels(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            labels: sdkRequired<List<RunnerLabel>>(
+              (json['labels'] as List?)
+                  ?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'labels': labels.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'labels': labels.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ActionsRunnerLabelsReadonly implements SdkJsonModel {
   final int totalCount;
   final List<RunnerLabel> labels;
 
-  const ActionsRunnerLabelsReadonly({required this.totalCount, required this.labels});
+  const ActionsRunnerLabelsReadonly(
+      {required this.totalCount, required this.labels});
 
-  ActionsRunnerLabelsReadonly Function({int totalCount, List<RunnerLabel> labels}) get copyWith => _copyWith;
+  ActionsRunnerLabelsReadonly Function(
+      {int totalCount, List<RunnerLabel> labels}) get copyWith => _copyWith;
 
   ActionsRunnerLabelsReadonly _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => ActionsRunnerLabelsReadonly(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<RunnerLabel>,
-  );
+  }) =>
+      ActionsRunnerLabelsReadonly(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<RunnerLabel>,
+      );
 
-  factory ActionsRunnerLabelsReadonly.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActionsRunnerLabelsReadonly(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    labels: sdkRequired<List<RunnerLabel>>(
-      (json['labels'] as List?)?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-  ), json);
+  factory ActionsRunnerLabelsReadonly.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActionsRunnerLabelsReadonly(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            labels: sdkRequired<List<RunnerLabel>>(
+              (json['labels'] as List?)
+                  ?.map((e) => RunnerLabel.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'labels': labels.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'labels': labels.map((item) => item.toJson()).toList(),
+      };
 }

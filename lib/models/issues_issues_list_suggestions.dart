@@ -4,12 +4,12 @@
 part of 'issues_issues.dart';
 
 final class IssuesListSuggestionsAction {
-
   final String value;
 
   const IssuesListSuggestionsAction._(this.value);
 
-  factory IssuesListSuggestionsAction.fromJson(String value) => IssuesListSuggestionsAction._(value);
+  factory IssuesListSuggestionsAction.fromJson(String value) =>
+      IssuesListSuggestionsAction._(value);
 
   static const setType = IssuesListSuggestionsAction._('set_type');
   static const addLabel = IssuesListSuggestionsAction._('add_label');
@@ -19,21 +19,24 @@ final class IssuesListSuggestionsAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListSuggestionsAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListSuggestionsAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class IssuesListSuggestionsState {
-
   final String value;
 
   const IssuesListSuggestionsState._(this.value);
 
-  factory IssuesListSuggestionsState.fromJson(String value) => IssuesListSuggestionsState._(value);
+  factory IssuesListSuggestionsState.fromJson(String value) =>
+      IssuesListSuggestionsState._(value);
 
   static const pending = IssuesListSuggestionsState._('pending');
   static const applied = IssuesListSuggestionsState._('applied');
@@ -45,10 +48,13 @@ final class IssuesListSuggestionsState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is IssuesListSuggestionsState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is IssuesListSuggestionsState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

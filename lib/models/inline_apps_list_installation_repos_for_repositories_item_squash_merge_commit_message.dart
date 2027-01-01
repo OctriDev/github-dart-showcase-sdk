@@ -9,29 +9,39 @@ part of 'inline.dart';
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage {
-
   final String value;
 
-  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._(this.value);
+  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._(
+      this.value);
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage.fromJson(String value) =>
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._(value);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage.fromJson(
+          String value) =>
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage
+          ._(value);
 
-  static const prBody = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage
+          ._('PR_BODY');
+  static const commitMessages =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage
+          ._('COMMIT_MESSAGES');
+  static const blank =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage
+          ._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage
-      && other.value == value;
+      other
+          is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit title:
@@ -39,76 +49,91 @@ final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesIte
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle {
-
   final String value;
 
-  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle._(this.value);
+  const AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle._(
+      this.value);
 
-  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle.fromJson(String value) =>
-    AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle._(value);
+  factory AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle.fromJson(
+          String value) =>
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle
-      && other.value == value;
+      other
+          is AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state that the membership should be in. Only `"active"` will be accepted.
 final class OrgsUpdateMembershipForAuthenticatedUserRequestBodyState {
-
   final String value;
 
   const OrgsUpdateMembershipForAuthenticatedUserRequestBodyState._(this.value);
 
-  factory OrgsUpdateMembershipForAuthenticatedUserRequestBodyState.fromJson(String value) =>
-    OrgsUpdateMembershipForAuthenticatedUserRequestBodyState._(value);
+  factory OrgsUpdateMembershipForAuthenticatedUserRequestBodyState.fromJson(
+          String value) =>
+      OrgsUpdateMembershipForAuthenticatedUserRequestBodyState._(value);
 
-  static const active = OrgsUpdateMembershipForAuthenticatedUserRequestBodyState._('active');
+  static const active =
+      OrgsUpdateMembershipForAuthenticatedUserRequestBodyState._('active');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsUpdateMembershipForAuthenticatedUserRequestBodyState && other.value == value;
+      other is OrgsUpdateMembershipForAuthenticatedUserRequestBodyState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Allowed values that can be passed to the exclude param.
 final class MigrationsStartForAuthenticatedUserRequestBodyExcludeItem {
-
   final String value;
 
   const MigrationsStartForAuthenticatedUserRequestBodyExcludeItem._(this.value);
 
-  factory MigrationsStartForAuthenticatedUserRequestBodyExcludeItem.fromJson(String value) =>
-    MigrationsStartForAuthenticatedUserRequestBodyExcludeItem._(value);
+  factory MigrationsStartForAuthenticatedUserRequestBodyExcludeItem.fromJson(
+          String value) =>
+      MigrationsStartForAuthenticatedUserRequestBodyExcludeItem._(value);
 
-  static const repositories = MigrationsStartForAuthenticatedUserRequestBodyExcludeItem._('repositories');
+  static const repositories =
+      MigrationsStartForAuthenticatedUserRequestBodyExcludeItem._(
+          'repositories');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is MigrationsStartForAuthenticatedUserRequestBodyExcludeItem && other.value == value;
+      other is MigrationsStartForAuthenticatedUserRequestBodyExcludeItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a merge commit message.
@@ -116,28 +141,35 @@ final class MigrationsStartForAuthenticatedUserRequestBodyExcludeItem {
 /// - `PR_BODY` - default to the pull request's body.
 /// - `BLANK` - default to a blank commit message.
 final class ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage {
-
   final String value;
 
-  const ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._(this.value);
+  const ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._(
+      this.value);
 
-  factory ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage.fromJson(String value) =>
-    ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._(value);
+  factory ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage.fromJson(
+          String value) =>
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._(value);
 
-  static const prBody = ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._('PR_BODY');
-  static const prTitle = ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._('PR_TITLE');
-  static const blank = ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._('BLANK');
+  static const prBody =
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._('PR_BODY');
+  static const prTitle =
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._(
+          'PR_TITLE');
+  static const blank =
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage._('BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage && other.value == value;
+      other is ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `merge_commit_message`.
@@ -146,27 +178,33 @@ final class ReposCreateForAuthenticatedUserRequestBodyMergeCommitMessage {
 /// - `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
 ///   branch-name).
 final class ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle {
-
   final String value;
 
-  const ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._(this.value);
+  const ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._(
+      this.value);
 
-  factory ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle.fromJson(String value) =>
-    ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._(value);
+  factory ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle.fromJson(
+          String value) =>
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._('PR_TITLE');
-  static const mergeMessage = ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._('MERGE_MESSAGE');
+  static const prTitle =
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._('PR_TITLE');
+  static const mergeMessage =
+      ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle._(
+          'MERGE_MESSAGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle && other.value == value;
+      other is ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default value for a squash merge commit message:
@@ -174,28 +212,39 @@ final class ReposCreateForAuthenticatedUserRequestBodyMergeCommitTitle {
 /// - `COMMIT_MESSAGES` - default to the branch's commit messages.
 /// - `BLANK` - default to a blank commit message.
 final class ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage {
-
   final String value;
 
-  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(this.value);
+  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(
+      this.value);
 
-  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage.fromJson(String value) =>
-    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(value);
+  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage.fromJson(
+          String value) =>
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(
+          value);
 
-  static const prBody = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._('PR_BODY');
-  static const commitMessages = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._('COMMIT_MESSAGES');
-  static const blank = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._('BLANK');
+  static const prBody =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(
+          'PR_BODY');
+  static const commitMessages =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(
+          'COMMIT_MESSAGES');
+  static const blank =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage._(
+          'BLANK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage && other.value == value;
+      other
+          is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required when using `squash_merge_commit_message`.
@@ -204,52 +253,63 @@ final class ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitMessage {
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle {
-
   final String value;
 
-  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(this.value);
+  const ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+      this.value);
 
-  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle.fromJson(String value) =>
-    ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(value);
+  factory ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle.fromJson(
+          String value) =>
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(value);
 
-  static const prTitle = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+          'PR_TITLE');
+  static const commitOrPrTitle =
+      ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle._(
+          'COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle && other.value == value;
+      other
+          is ReposCreateForAuthenticatedUserRequestBodySquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The layout of the view.
 final class ProjectsCreateViewForUserRequestBodyLayout {
-
   final String value;
 
   const ProjectsCreateViewForUserRequestBodyLayout._(this.value);
 
   factory ProjectsCreateViewForUserRequestBodyLayout.fromJson(String value) =>
-    ProjectsCreateViewForUserRequestBodyLayout._(value);
+      ProjectsCreateViewForUserRequestBodyLayout._(value);
 
   static const table = ProjectsCreateViewForUserRequestBodyLayout._('table');
   static const board = ProjectsCreateViewForUserRequestBodyLayout._('board');
-  static const roadmap = ProjectsCreateViewForUserRequestBodyLayout._('roadmap');
+  static const roadmap =
+      ProjectsCreateViewForUserRequestBodyLayout._('roadmap');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsCreateViewForUserRequestBodyLayout && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsCreateViewForUserRequestBodyLayout &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The base role that determines default permissions for the space.
@@ -257,55 +317,78 @@ final class ProjectsCreateViewForUserRequestBodyLayout {
 /// - `reader`: Makes the space publicly readable
 /// Note: User spaces do not support writer or admin base roles.
 final class CopilotSpacesCreateForUserRequestBodyBaseRole {
-
   final String value;
 
   const CopilotSpacesCreateForUserRequestBodyBaseRole._(this.value);
 
-  factory CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(String value) =>
-    CopilotSpacesCreateForUserRequestBodyBaseRole._(value);
+  factory CopilotSpacesCreateForUserRequestBodyBaseRole.fromJson(
+          String value) =>
+      CopilotSpacesCreateForUserRequestBodyBaseRole._(value);
 
-  static const reader = CopilotSpacesCreateForUserRequestBodyBaseRole._('reader');
-  static const noAccess = CopilotSpacesCreateForUserRequestBodyBaseRole._('no_access');
+  static const reader =
+      CopilotSpacesCreateForUserRequestBodyBaseRole._('reader');
+  static const noAccess =
+      CopilotSpacesCreateForUserRequestBodyBaseRole._('no_access');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CopilotSpacesCreateForUserRequestBodyBaseRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is CopilotSpacesCreateForUserRequestBodyBaseRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource.
 final class CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType {
-
   final String value;
 
-  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(this.value);
+  const CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(
+      this.value);
 
-  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(String value) =>
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._(value);
+  factory CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType.fromJson(
+          String value) =>
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._(value);
 
-  static const repository = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('repository');
-  static const githubFile = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_file');
-  static const freeText = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('free_text');
-  static const githubIssue = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_issue');
+  static const repository =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('repository');
+  static const githubFile =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_file');
+  static const freeText =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('free_text');
+  static const githubIssue =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_issue');
   static const githubPullRequest =
-    CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('github_pull_request');
-  static const mediaContent = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('media_content');
-  static const uploadedTextFile = CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType._('uploaded_text_file');
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('github_pull_request');
+  static const mediaContent =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('media_content');
+  static const uploadedTextFile =
+      CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType
+          ._('uploaded_text_file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType && other.value == value;
+      other
+          is CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -3,7 +3,8 @@
 
 part of 'webhook_repository_transferred.dart';
 
-class WebhookRepositoryTransferredChangesOwnerFromOrganization implements SdkJsonModel {
+class WebhookRepositoryTransferredChangesOwnerFromOrganization
+    implements SdkJsonModel {
   final String avatarUrl;
   final String? description;
   final String eventsUrl;
@@ -64,55 +65,85 @@ class WebhookRepositoryTransferredChangesOwnerFromOrganization implements SdkJso
     Object? publicMembersUrl = sdkOmittedValue,
     Object? reposUrl = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookRepositoryTransferredChangesOwnerFromOrganization(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    hooksUrl: identical(hooksUrl, sdkOmittedValue) ? this.hooksUrl : hooksUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issuesUrl: identical(issuesUrl, sdkOmittedValue) ? this.issuesUrl : issuesUrl as String,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue) ? this.publicMembersUrl : publicMembersUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookRepositoryTransferredChangesOwnerFromOrganization(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        hooksUrl: identical(hooksUrl, sdkOmittedValue)
+            ? this.hooksUrl
+            : hooksUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issuesUrl: identical(issuesUrl, sdkOmittedValue)
+            ? this.issuesUrl
+            : issuesUrl as String,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        publicMembersUrl: identical(publicMembersUrl, sdkOmittedValue)
+            ? this.publicMembersUrl
+            : publicMembersUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookRepositoryTransferredChangesOwnerFromOrganization.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryTransferredChangesOwnerFromOrganization(
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    description: json['description'] as String?,
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    hooksUrl: sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issuesUrl: sdkRequired<String>(json['issues_url'] as String?, 'issues_url'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    publicMembersUrl: sdkRequired<String>(json['public_members_url'] as String?, 'public_members_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookRepositoryTransferredChangesOwnerFromOrganization.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryTransferredChangesOwnerFromOrganization(
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            description: json['description'] as String?,
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            hooksUrl:
+                sdkRequired<String>(json['hooks_url'] as String?, 'hooks_url'),
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            issuesUrl: sdkRequired<String>(
+                json['issues_url'] as String?, 'issues_url'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            membersUrl: sdkRequired<String>(
+                json['members_url'] as String?, 'members_url'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            publicMembersUrl: sdkRequired<String>(
+                json['public_members_url'] as String?, 'public_members_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'avatar_url': avatarUrl,
-    'description': description,
-    'events_url': eventsUrl,
-    'hooks_url': hooksUrl,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'issues_url': issuesUrl,
-    'login': login,
-    'members_url': membersUrl,
-    'node_id': nodeId,
-    'public_members_url': publicMembersUrl,
-    'repos_url': reposUrl,
-    'url': url,
-  };
+        'avatar_url': avatarUrl,
+        'description': description,
+        'events_url': eventsUrl,
+        'hooks_url': hooksUrl,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'issues_url': issuesUrl,
+        'login': login,
+        'members_url': membersUrl,
+        'node_id': nodeId,
+        'public_members_url': publicMembersUrl,
+        'repos_url': reposUrl,
+        'url': url,
+      };
 }
 
 class WebhookRepositoryTransferredChangesOwnerFromUser implements SdkJsonModel {
@@ -212,100 +243,141 @@ class WebhookRepositoryTransferredChangesOwnerFromUser implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookRepositoryTransferredChangesOwnerFromUser(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookRepositoryTransferredChangesOwnerFromUserType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookRepositoryTransferredChangesOwnerFromUser(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookRepositoryTransferredChangesOwnerFromUserType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookRepositoryTransferredChangesOwnerFromUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryTransferredChangesOwnerFromUser(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookRepositoryTransferredChangesOwnerFromUserType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookRepositoryTransferredChangesOwnerFromUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryTransferredChangesOwnerFromUser(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookRepositoryTransferredChangesOwnerFromUserType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }
 
 class WebhookRepositoryTransferredChangesOwnerFrom implements SdkJsonModel {
   final WebhookRepositoryTransferredChangesOwnerFromOrganization? organization;
   final WebhookRepositoryTransferredChangesOwnerFromUser? user;
 
-  const WebhookRepositoryTransferredChangesOwnerFrom({this.organization, this.user});
+  const WebhookRepositoryTransferredChangesOwnerFrom(
+      {this.organization, this.user});
 
   WebhookRepositoryTransferredChangesOwnerFrom Function({
     WebhookRepositoryTransferredChangesOwnerFromOrganization? organization,
@@ -315,29 +387,40 @@ class WebhookRepositoryTransferredChangesOwnerFrom implements SdkJsonModel {
   WebhookRepositoryTransferredChangesOwnerFrom _copyWith({
     Object? organization = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhookRepositoryTransferredChangesOwnerFrom(
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as WebhookRepositoryTransferredChangesOwnerFromOrganization?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhookRepositoryTransferredChangesOwnerFromUser?,
-  );
+  }) =>
+      WebhookRepositoryTransferredChangesOwnerFrom(
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization
+                as WebhookRepositoryTransferredChangesOwnerFromOrganization?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhookRepositoryTransferredChangesOwnerFromUser?,
+      );
 
-  factory WebhookRepositoryTransferredChangesOwnerFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryTransferredChangesOwnerFrom(
-    organization: json['organization'] != null ? WebhookRepositoryTransferredChangesOwnerFromOrganization.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    user: json['user'] != null
-      ? WebhookRepositoryTransferredChangesOwnerFromUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WebhookRepositoryTransferredChangesOwnerFrom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryTransferredChangesOwnerFrom(
+            organization: json['organization'] != null
+                ? WebhookRepositoryTransferredChangesOwnerFromOrganization
+                    .fromJson(json['organization'] as Map<String, dynamic>)
+                : null,
+            user: json['user'] != null
+                ? WebhookRepositoryTransferredChangesOwnerFromUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (organization case final value?) 'organization': value.toJson(),
-    if (user case final value?) 'user': value.toJson(),
-  };
+        if (organization case final value?) 'organization': value.toJson(),
+        if (user case final value?) 'user': value.toJson(),
+      };
 }
 
 class WebhookRepositoryTransferredChangesOwner implements SdkJsonModel {
@@ -345,30 +428,36 @@ class WebhookRepositoryTransferredChangesOwner implements SdkJsonModel {
 
   const WebhookRepositoryTransferredChangesOwner({required this.from});
 
-  WebhookRepositoryTransferredChangesOwner Function({
-    WebhookRepositoryTransferredChangesOwnerFrom from
-  }) get copyWith => _copyWith;
+  WebhookRepositoryTransferredChangesOwner Function(
+          {WebhookRepositoryTransferredChangesOwnerFrom from})
+      get copyWith => _copyWith;
 
   WebhookRepositoryTransferredChangesOwner _copyWith(
-    {Object? from = sdkOmittedValue}
-  ) => WebhookRepositoryTransferredChangesOwner(
-    from: identical(from, sdkOmittedValue) ? this.from : from as WebhookRepositoryTransferredChangesOwnerFrom,
-  );
+          {Object? from = sdkOmittedValue}) =>
+      WebhookRepositoryTransferredChangesOwner(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as WebhookRepositoryTransferredChangesOwnerFrom,
+      );
 
-  factory WebhookRepositoryTransferredChangesOwner.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryTransferredChangesOwner(
-    from: sdkRequired<WebhookRepositoryTransferredChangesOwnerFrom>(
-      json['from'] != null
-        ? WebhookRepositoryTransferredChangesOwnerFrom.fromJson(json['from'] as Map<String, dynamic>)
-        : null,
-      'from',
-    ),
-  ), json);
+  factory WebhookRepositoryTransferredChangesOwner.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryTransferredChangesOwner(
+            from: sdkRequired<WebhookRepositoryTransferredChangesOwnerFrom>(
+              json['from'] != null
+                  ? WebhookRepositoryTransferredChangesOwnerFrom.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-  };
+        'from': from.toJson(),
+      };
 }
 
 class WebhookRepositoryTransferredChanges implements SdkJsonModel {
@@ -376,28 +465,34 @@ class WebhookRepositoryTransferredChanges implements SdkJsonModel {
 
   const WebhookRepositoryTransferredChanges({required this.owner});
 
-  WebhookRepositoryTransferredChanges Function({
-    WebhookRepositoryTransferredChangesOwner owner
-  }) get copyWith => _copyWith;
+  WebhookRepositoryTransferredChanges Function(
+          {WebhookRepositoryTransferredChangesOwner owner})
+      get copyWith => _copyWith;
 
   WebhookRepositoryTransferredChanges _copyWith(
-    {Object? owner = sdkOmittedValue}
-  ) => WebhookRepositoryTransferredChanges(
-    owner: identical(owner, sdkOmittedValue) ? this.owner : owner as WebhookRepositoryTransferredChangesOwner,
-  );
+          {Object? owner = sdkOmittedValue}) =>
+      WebhookRepositoryTransferredChanges(
+        owner: identical(owner, sdkOmittedValue)
+            ? this.owner
+            : owner as WebhookRepositoryTransferredChangesOwner,
+      );
 
-  factory WebhookRepositoryTransferredChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookRepositoryTransferredChanges(
-    owner: sdkRequired<WebhookRepositoryTransferredChangesOwner>(
-      json['owner'] != null
-        ? WebhookRepositoryTransferredChangesOwner.fromJson(json['owner'] as Map<String, dynamic>)
-        : null,
-      'owner',
-    ),
-  ), json);
+  factory WebhookRepositoryTransferredChanges.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookRepositoryTransferredChanges(
+            owner: sdkRequired<WebhookRepositoryTransferredChangesOwner>(
+              json['owner'] != null
+                  ? WebhookRepositoryTransferredChangesOwner.fromJson(
+                      json['owner'] as Map<String, dynamic>)
+                  : null,
+              'owner',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'owner': owner.toJson(),
-  };
+        'owner': owner.toJson(),
+      };
 }

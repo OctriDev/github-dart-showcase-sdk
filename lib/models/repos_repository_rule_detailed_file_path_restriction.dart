@@ -6,10 +6,13 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleDetailedFilePathRestriction implements SdkJsonModel {
   final RepositoryRuleFilePathRestrictionType type;
   final RepositoryRuleFilePathRestrictionParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -35,53 +38,76 @@ class RepositoryRuleDetailedFilePathRestriction implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedFilePathRestriction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleFilePathRestrictionType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleFilePathRestrictionParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedFilePathRestriction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleFilePathRestrictionType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleFilePathRestrictionParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedFilePathRestriction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedFilePathRestriction(
-    type: sdkRequired<RepositoryRuleFilePathRestrictionType>(
-      json['type'] != null ? RepositoryRuleFilePathRestrictionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleFilePathRestrictionParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedFilePathRestriction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedFilePathRestriction(
+            type: sdkRequired<RepositoryRuleFilePathRestrictionType>(
+              json['type'] != null
+                  ? RepositoryRuleFilePathRestrictionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleFilePathRestrictionParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedMaxFilePathLength implements SdkJsonModel {
   final RepositoryRuleMaxFilePathLengthType type;
   final RepositoryRuleMaxFilePathLengthParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -107,53 +133,76 @@ class RepositoryRuleDetailedMaxFilePathLength implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedMaxFilePathLength(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMaxFilePathLengthType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMaxFilePathLengthParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedMaxFilePathLength(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMaxFilePathLengthType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMaxFilePathLengthParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedMaxFilePathLength.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedMaxFilePathLength(
-    type: sdkRequired<RepositoryRuleMaxFilePathLengthType>(
-      json['type'] != null ? RepositoryRuleMaxFilePathLengthType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMaxFilePathLengthParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedMaxFilePathLength.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedMaxFilePathLength(
+            type: sdkRequired<RepositoryRuleMaxFilePathLengthType>(
+              json['type'] != null
+                  ? RepositoryRuleMaxFilePathLengthType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMaxFilePathLengthParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedFileExtensionRestriction implements SdkJsonModel {
   final RepositoryRuleFileExtensionRestrictionType type;
   final RepositoryRuleFileExtensionRestrictionParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -179,53 +228,76 @@ class RepositoryRuleDetailedFileExtensionRestriction implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedFileExtensionRestriction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleFileExtensionRestrictionType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleFileExtensionRestrictionParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedFileExtensionRestriction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleFileExtensionRestrictionType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleFileExtensionRestrictionParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedFileExtensionRestriction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedFileExtensionRestriction(
-    type: sdkRequired<RepositoryRuleFileExtensionRestrictionType>(
-      json['type'] != null ? RepositoryRuleFileExtensionRestrictionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleFileExtensionRestrictionParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedFileExtensionRestriction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedFileExtensionRestriction(
+            type: sdkRequired<RepositoryRuleFileExtensionRestrictionType>(
+              json['type'] != null
+                  ? RepositoryRuleFileExtensionRestrictionType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleFileExtensionRestrictionParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 class RepositoryRuleDetailedMaxFileSize implements SdkJsonModel {
   final RepositoryRuleMaxFileSizeType type;
   final RepositoryRuleMaxFileSizeParameters? parameters;
+
   /// The type of source for the ruleset that includes this rule.
   final RepositoryRuleRulesetInfoRulesetSourceType? rulesetSourceType;
+
   /// The name of the source of the ruleset that includes this rule.
   final String? rulesetSource;
+
   /// The ID of the ruleset that includes this rule.
   final int? rulesetId;
 
@@ -251,44 +323,64 @@ class RepositoryRuleDetailedMaxFileSize implements SdkJsonModel {
     Object? rulesetSourceType = sdkOmittedValue,
     Object? rulesetSource = sdkOmittedValue,
     Object? rulesetId = sdkOmittedValue,
-  }) => RepositoryRuleDetailedMaxFileSize(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleMaxFileSizeType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleMaxFileSizeParameters?,
-    rulesetSourceType: identical(
-      rulesetSourceType,
-      sdkOmittedValue,
-    ) ? this.rulesetSourceType : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
-    rulesetSource: identical(rulesetSource, sdkOmittedValue) ? this.rulesetSource : rulesetSource as String?,
-    rulesetId: identical(rulesetId, sdkOmittedValue) ? this.rulesetId : rulesetId as int?,
-  );
+  }) =>
+      RepositoryRuleDetailedMaxFileSize(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleMaxFileSizeType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleMaxFileSizeParameters?,
+        rulesetSourceType: identical(
+          rulesetSourceType,
+          sdkOmittedValue,
+        )
+            ? this.rulesetSourceType
+            : rulesetSourceType as RepositoryRuleRulesetInfoRulesetSourceType?,
+        rulesetSource: identical(rulesetSource, sdkOmittedValue)
+            ? this.rulesetSource
+            : rulesetSource as String?,
+        rulesetId: identical(rulesetId, sdkOmittedValue)
+            ? this.rulesetId
+            : rulesetId as int?,
+      );
 
-  factory RepositoryRuleDetailedMaxFileSize.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleDetailedMaxFileSize(
-    type: sdkRequired<RepositoryRuleMaxFileSizeType>(
-      json['type'] != null ? RepositoryRuleMaxFileSizeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleMaxFileSizeParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-    rulesetSourceType: json['ruleset_source_type'] != null
-      ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(json['ruleset_source_type'] as String)
-      : null,
-    rulesetSource: json['ruleset_source'] as String?,
-    rulesetId: (json['ruleset_id'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryRuleDetailedMaxFileSize.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleDetailedMaxFileSize(
+            type: sdkRequired<RepositoryRuleMaxFileSizeType>(
+              json['type'] != null
+                  ? RepositoryRuleMaxFileSizeType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleMaxFileSizeParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+            rulesetSourceType: json['ruleset_source_type'] != null
+                ? RepositoryRuleRulesetInfoRulesetSourceType.fromJson(
+                    json['ruleset_source_type'] as String)
+                : null,
+            rulesetSource: json['ruleset_source'] as String?,
+            rulesetId: (json['ruleset_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-    if (rulesetSourceType case final value?) 'ruleset_source_type': value.toJson(),
-    if (rulesetSource case final value?) 'ruleset_source': value,
-    if (rulesetId case final value?) 'ruleset_id': value,
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+        if (rulesetSourceType case final value?)
+          'ruleset_source_type': value.toJson(),
+        if (rulesetSource case final value?) 'ruleset_source': value,
+        if (rulesetId case final value?) 'ruleset_id': value,
+      };
 }
 
 sealed class RepositoryRuleDetailed extends SdkUnion {
@@ -296,47 +388,60 @@ sealed class RepositoryRuleDetailed extends SdkUnion {
   factory RepositoryRuleDetailed.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RepositoryRuleDetailed>(json, [
-        () => RepositoryRuleDetailedCreationModel(RepositoryRuleDetailedCreation.fromJson(json)),
-        () => RepositoryRuleDetailedUpdateModel(RepositoryRuleDetailedUpdate.fromJson(json)),
-        () => RepositoryRuleDetailedDeletionModel(RepositoryRuleDetailedDeletion.fromJson(json)),
+        () => RepositoryRuleDetailedCreationModel(
+            RepositoryRuleDetailedCreation.fromJson(json)),
+        () => RepositoryRuleDetailedUpdateModel(
+            RepositoryRuleDetailedUpdate.fromJson(json)),
+        () => RepositoryRuleDetailedDeletionModel(
+            RepositoryRuleDetailedDeletion.fromJson(json)),
         () => RepositoryRuleDetailedRequiredLinearHistoryModel(
-          RepositoryRuleDetailedRequiredLinearHistory.fromJson(json)
-        ),
-        () => RepositoryRuleDetailedMergeQueueModel(RepositoryRuleDetailedMergeQueue.fromJson(json)),
-        () => RepositoryRuleDetailedRequiredDeploymentsModel(RepositoryRuleDetailedRequiredDeployments.fromJson(json)),
-        () => RepositoryRuleDetailedRequiredSignaturesModel(RepositoryRuleDetailedRequiredSignatures.fromJson(json)),
-        () => RepositoryRuleDetailedPullRequestModel(RepositoryRuleDetailedPullRequest.fromJson(json)),
+            RepositoryRuleDetailedRequiredLinearHistory.fromJson(json)),
+        () => RepositoryRuleDetailedMergeQueueModel(
+            RepositoryRuleDetailedMergeQueue.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredDeploymentsModel(
+            RepositoryRuleDetailedRequiredDeployments.fromJson(json)),
+        () => RepositoryRuleDetailedRequiredSignaturesModel(
+            RepositoryRuleDetailedRequiredSignatures.fromJson(json)),
+        () => RepositoryRuleDetailedPullRequestModel(
+            RepositoryRuleDetailedPullRequest.fromJson(json)),
         () => RepositoryRuleDetailedRequiredStatusChecksModel(
-          RepositoryRuleDetailedRequiredStatusChecks.fromJson(json)
-        ),
-        () => RepositoryRuleDetailedNonFastForwardModel(RepositoryRuleDetailedNonFastForward.fromJson(json)),
+            RepositoryRuleDetailedRequiredStatusChecks.fromJson(json)),
+        () => RepositoryRuleDetailedNonFastForwardModel(
+            RepositoryRuleDetailedNonFastForward.fromJson(json)),
         () => RepositoryRuleDetailedCommitMessagePatternModel(
-          RepositoryRuleDetailedCommitMessagePattern.fromJson(json)
-        ),
+            RepositoryRuleDetailedCommitMessagePattern.fromJson(json)),
         () => RepositoryRuleDetailedCommitAuthorEmailPatternModel(
-          RepositoryRuleDetailedCommitAuthorEmailPattern.fromJson(json)
-        ),
+            RepositoryRuleDetailedCommitAuthorEmailPattern.fromJson(json)),
         () => RepositoryRuleDetailedCommitterEmailPatternModel(
-          RepositoryRuleDetailedCommitterEmailPattern.fromJson(json)
-        ),
-        () => RepositoryRuleDetailedBranchNamePatternModel(RepositoryRuleDetailedBranchNamePattern.fromJson(json)),
-        () => RepositoryRuleDetailedTagNamePatternModel(RepositoryRuleDetailedTagNamePattern.fromJson(json)),
-        () => RepositoryRuleDetailedWorkflowsModel(RepositoryRuleDetailedWorkflows.fromJson(json)),
-        () => RepositoryRuleDetailedCodeScanningModel(RepositoryRuleDetailedCodeScanning.fromJson(json)),
-        () => RepositoryRuleDetailedCodeQualityModel(RepositoryRuleDetailedCodeQuality.fromJson(json)),
-        () => RepositoryRuleDetailedCodeCoverageModel(RepositoryRuleDetailedCodeCoverage.fromJson(json)),
-        () => RepositoryRuleDetailedCopilotCodeReviewModel(RepositoryRuleDetailedCopilotCodeReview.fromJson(json)),
+            RepositoryRuleDetailedCommitterEmailPattern.fromJson(json)),
+        () => RepositoryRuleDetailedBranchNamePatternModel(
+            RepositoryRuleDetailedBranchNamePattern.fromJson(json)),
+        () => RepositoryRuleDetailedTagNamePatternModel(
+            RepositoryRuleDetailedTagNamePattern.fromJson(json)),
+        () => RepositoryRuleDetailedWorkflowsModel(
+            RepositoryRuleDetailedWorkflows.fromJson(json)),
+        () => RepositoryRuleDetailedCodeScanningModel(
+            RepositoryRuleDetailedCodeScanning.fromJson(json)),
+        () => RepositoryRuleDetailedCodeQualityModel(
+            RepositoryRuleDetailedCodeQuality.fromJson(json)),
+        () => RepositoryRuleDetailedCodeCoverageModel(
+            RepositoryRuleDetailedCodeCoverage.fromJson(json)),
+        () => RepositoryRuleDetailedCopilotCodeReviewModel(
+            RepositoryRuleDetailedCopilotCodeReview.fromJson(json)),
         () => RepositoryRuleDetailedLicenseComplianceScanningModel(
-          RepositoryRuleDetailedLicenseComplianceScanning.fromJson(json)
-        ),
-        () => RepositoryRuleDetailedFilePathRestrictionModel(RepositoryRuleDetailedFilePathRestriction.fromJson(json)),
-        () => RepositoryRuleDetailedMaxFilePathLengthModel(RepositoryRuleDetailedMaxFilePathLength.fromJson(json)),
+            RepositoryRuleDetailedLicenseComplianceScanning.fromJson(json)),
+        () => RepositoryRuleDetailedFilePathRestrictionModel(
+            RepositoryRuleDetailedFilePathRestriction.fromJson(json)),
+        () => RepositoryRuleDetailedMaxFilePathLengthModel(
+            RepositoryRuleDetailedMaxFilePathLength.fromJson(json)),
         () => RepositoryRuleDetailedFileExtensionRestrictionModel(
-          RepositoryRuleDetailedFileExtensionRestriction.fromJson(json)
-        ),
-        () => RepositoryRuleDetailedMaxFileSizeModel(RepositoryRuleDetailedMaxFileSize.fromJson(json)),
+            RepositoryRuleDetailedFileExtensionRestriction.fromJson(json)),
+        () => RepositoryRuleDetailedMaxFileSizeModel(
+            RepositoryRuleDetailedMaxFileSize.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for RepositoryRuleDetailed");
   }
@@ -345,83 +450,108 @@ sealed class RepositoryRuleDetailed extends SdkUnion {
 final class RepositoryRuleDetailedCreationModel extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCreation value;
   const RepositoryRuleDetailedCreationModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleDetailedUpdateModel extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedUpdate value;
   const RepositoryRuleDetailedUpdateModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RepositoryRuleDetailedDeletionModel extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedDeletion value;
   const RepositoryRuleDetailedDeletionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedRequiredLinearHistoryModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedRequiredLinearHistoryModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedRequiredLinearHistory value;
   const RepositoryRuleDetailedRequiredLinearHistoryModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedMergeQueueModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedMergeQueueModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedMergeQueue value;
   const RepositoryRuleDetailedMergeQueueModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedRequiredDeploymentsModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedRequiredDeploymentsModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedRequiredDeployments value;
   const RepositoryRuleDetailedRequiredDeploymentsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedRequiredSignaturesModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedRequiredSignaturesModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedRequiredSignatures value;
   const RepositoryRuleDetailedRequiredSignaturesModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedPullRequestModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedPullRequestModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedPullRequest value;
   const RepositoryRuleDetailedPullRequestModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedRequiredStatusChecksModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedRequiredStatusChecksModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedRequiredStatusChecks value;
   const RepositoryRuleDetailedRequiredStatusChecksModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedNonFastForwardModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedNonFastForwardModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedNonFastForward value;
   const RepositoryRuleDetailedNonFastForwardModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCommitMessagePatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitMessagePatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitMessagePattern value;
   const RepositoryRuleDetailedCommitMessagePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCommitAuthorEmailPatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitAuthorEmailPatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitAuthorEmailPattern value;
   const RepositoryRuleDetailedCommitAuthorEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedCommitterEmailPatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedCommitterEmailPatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedCommitterEmailPattern value;
   const RepositoryRuleDetailedCommitterEmailPatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class RepositoryRuleDetailedBranchNamePatternModel extends RepositoryRuleDetailed {
+final class RepositoryRuleDetailedBranchNamePatternModel
+    extends RepositoryRuleDetailed {
   final RepositoryRuleDetailedBranchNamePattern value;
   const RepositoryRuleDetailedBranchNamePatternModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

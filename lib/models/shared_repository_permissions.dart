@@ -32,30 +32,37 @@ class RepositoryPermissions implements SdkJsonModel {
     Object? triage = sdkOmittedValue,
     Object? push = sdkOmittedValue,
     Object? maintain = sdkOmittedValue,
-  }) => RepositoryPermissions(
-    admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
-    pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
-    triage: identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
-    push: identical(push, sdkOmittedValue) ? this.push : push as bool,
-    maintain: identical(maintain, sdkOmittedValue) ? this.maintain : maintain as bool?,
-  );
+  }) =>
+      RepositoryPermissions(
+        admin: identical(admin, sdkOmittedValue) ? this.admin : admin as bool,
+        pull: identical(pull, sdkOmittedValue) ? this.pull : pull as bool,
+        triage:
+            identical(triage, sdkOmittedValue) ? this.triage : triage as bool?,
+        push: identical(push, sdkOmittedValue) ? this.push : push as bool,
+        maintain: identical(maintain, sdkOmittedValue)
+            ? this.maintain
+            : maintain as bool?,
+      );
 
-  factory RepositoryPermissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryPermissions(
-    admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
-    pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
-    triage: json['triage'] as bool?,
-    push: sdkRequired<bool>(json['push'] as bool?, 'push'),
-    maintain: json['maintain'] as bool?,
-  ), json);
+  factory RepositoryPermissions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryPermissions(
+            admin: sdkRequired<bool>(json['admin'] as bool?, 'admin'),
+            pull: sdkRequired<bool>(json['pull'] as bool?, 'pull'),
+            triage: json['triage'] as bool?,
+            push: sdkRequired<bool>(json['push'] as bool?, 'push'),
+            maintain: json['maintain'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin': admin,
-    'pull': pull,
-    if (triage case final value?) 'triage': value,
-    'push': push,
-    if (maintain case final value?) 'maintain': value,
-  };
+        'admin': admin,
+        'pull': pull,
+        if (triage case final value?) 'triage': value,
+        'push': push,
+        if (maintain case final value?) 'maintain': value,
+      };
 }
 
 /// The status of the code search index for this repository
@@ -63,30 +70,40 @@ class RepositoryCodeSearchIndexStatus implements SdkJsonModel {
   final bool? lexicalSearchOk;
   final String? lexicalCommitSha;
 
-  const RepositoryCodeSearchIndexStatus({this.lexicalSearchOk, this.lexicalCommitSha});
+  const RepositoryCodeSearchIndexStatus(
+      {this.lexicalSearchOk, this.lexicalCommitSha});
 
-  RepositoryCodeSearchIndexStatus Function({bool? lexicalSearchOk, String? lexicalCommitSha}) get copyWith => _copyWith;
+  RepositoryCodeSearchIndexStatus Function(
+      {bool? lexicalSearchOk,
+      String? lexicalCommitSha}) get copyWith => _copyWith;
 
   RepositoryCodeSearchIndexStatus _copyWith({
     Object? lexicalSearchOk = sdkOmittedValue,
     Object? lexicalCommitSha = sdkOmittedValue,
-  }) => RepositoryCodeSearchIndexStatus(
-    lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue) ? this.lexicalSearchOk : lexicalSearchOk as bool?,
-    lexicalCommitSha: identical(
-      lexicalCommitSha,
-      sdkOmittedValue,
-    ) ? this.lexicalCommitSha : lexicalCommitSha as String?,
-  );
+  }) =>
+      RepositoryCodeSearchIndexStatus(
+        lexicalSearchOk: identical(lexicalSearchOk, sdkOmittedValue)
+            ? this.lexicalSearchOk
+            : lexicalSearchOk as bool?,
+        lexicalCommitSha: identical(
+          lexicalCommitSha,
+          sdkOmittedValue,
+        )
+            ? this.lexicalCommitSha
+            : lexicalCommitSha as String?,
+      );
 
   factory RepositoryCodeSearchIndexStatus.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryCodeSearchIndexStatus(
-    lexicalSearchOk: json['lexical_search_ok'] as bool?,
-    lexicalCommitSha: json['lexical_commit_sha'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          RepositoryCodeSearchIndexStatus(
+            lexicalSearchOk: json['lexical_search_ok'] as bool?,
+            lexicalCommitSha: json['lexical_commit_sha'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
-    if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
-  };
+        if (lexicalSearchOk case final value?) 'lexical_search_ok': value,
+        if (lexicalCommitSha case final value?) 'lexical_commit_sha': value,
+      };
 }

@@ -4,25 +4,29 @@
 part of 'packages.dart';
 
 final class PackagesGetAllPackageVersionsForPackageOwnedByOrgState {
-
   final String value;
 
   const PackagesGetAllPackageVersionsForPackageOwnedByOrgState._(this.value);
 
-  factory PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson(String value) =>
-    PackagesGetAllPackageVersionsForPackageOwnedByOrgState._(value);
+  factory PackagesGetAllPackageVersionsForPackageOwnedByOrgState.fromJson(
+          String value) =>
+      PackagesGetAllPackageVersionsForPackageOwnedByOrgState._(value);
 
-  static const active = PackagesGetAllPackageVersionsForPackageOwnedByOrgState._('active');
-  static const deleted = PackagesGetAllPackageVersionsForPackageOwnedByOrgState._('deleted');
+  static const active =
+      PackagesGetAllPackageVersionsForPackageOwnedByOrgState._('active');
+  static const deleted =
+      PackagesGetAllPackageVersionsForPackageOwnedByOrgState._('deleted');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PackagesGetAllPackageVersionsForPackageOwnedByOrgState && other.value == value;
+      other is PackagesGetAllPackageVersionsForPackageOwnedByOrgState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

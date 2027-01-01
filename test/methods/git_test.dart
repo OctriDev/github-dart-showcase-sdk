@@ -3,7 +3,8 @@
 
 import 'package:octridev_github/octridev_github.dart';
 import 'package:octridev_github/methods/git.dart' as git_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -44,7 +45,8 @@ void main() {
         message: 'my commit message',
         tree: '827efc6d56897b048c772eb4087f854f46256132',
         parents: ['7d1b31e74ee336d15cbd21741bc88a537ed063a0'],
-        author: GitCreateCommitRequestBodyAuthor.fromJson((example.argument('author') as Map).cast<String, dynamic>()),
+        author: GitCreateCommitRequestBodyAuthor.fromJson(
+            (example.argument('author') as Map).cast<String, dynamic>()),
         committer: null,
         signature: example.argument('signature') as String,
       );
@@ -63,8 +65,7 @@ void main() {
           tree: '827efc6d56897b048c772eb4087f854f46256132',
           parents: ['7d1b31e74ee336d15cbd21741bc88a537ed063a0'],
           author: GitCreateCommitRequestBodyAuthor.fromJson(
-            (example.argument('author') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('author') as Map).cast<String, dynamic>()),
           committer: null,
           signature: example.argument('signature') as String,
         ),
@@ -107,7 +108,8 @@ void main() {
         message: 'initial version',
         object: 'c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c',
         type: GitCreateTagRequestBodyType.fromJson('commit'),
-        tagger: GitCreateTagRequestBodyTagger.fromJson((example.argument('tagger') as Map).cast<String, dynamic>()),
+        tagger: GitCreateTagRequestBodyTagger.fromJson(
+            (example.argument('tagger') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -124,7 +126,8 @@ void main() {
           message: 'initial version',
           object: 'c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c',
           type: GitCreateTagRequestBodyType.fromJson('commit'),
-          tagger: GitCreateTagRequestBodyTagger.fromJson((example.argument('tagger') as Map).cast<String, dynamic>()),
+          tagger: GitCreateTagRequestBodyTagger.fromJson(
+              (example.argument('tagger') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -135,9 +138,10 @@ void main() {
         config,
         owner: 'octocat',
         repo: 'Hello-World',
-        tree: (example.argument('tree') as List).map(
-          (element) => GitCreateTreeRequestBodyTreeItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tree: (example.argument('tree') as List)
+            .map((element) => GitCreateTreeRequestBodyTreeItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         baseTree: '9fb037999f264ba9a7fc6274d15fa3ae2ab98312',
       );
       example.expectAnswer(actual);
@@ -151,29 +155,33 @@ void main() {
           config,
           owner: 'octocat',
           repo: 'Hello-World',
-          tree: (example.argument('tree') as List).map(
-            (element) => GitCreateTreeRequestBodyTreeItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tree: (example.argument('tree') as List)
+              .map((element) => GitCreateTreeRequestBodyTreeItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           baseTree: '9fb037999f264ba9a7fc6274d15fa3ae2ab98312',
         ),
       );
     });
 
     test('gitDeleteRef', () async {
-      await git_methods.gitDeleteRef(config, owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a');
+      await git_methods.gitDeleteRef(config,
+          owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a');
     });
 
     test('gitDeleteRef answers 409 with its declared error body', () async {
       final example = MethodExample('gitDeleteRef', '409');
       await example.expectError(
         409,
-        () => git_methods.gitDeleteRef(config, owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
+        () => git_methods.gitDeleteRef(config,
+            owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
       );
     });
 
     test('gitGetBlob', () async {
       final example = MethodExample('gitGetBlob');
-      final actual = await git_methods.gitGetBlob(config, owner: 'octocat', repo: 'Hello-World', fileSha: 'file_sha');
+      final actual = await git_methods.gitGetBlob(config,
+          owner: 'octocat', repo: 'Hello-World', fileSha: 'file_sha');
       example.expectAnswer(actual);
     });
 
@@ -181,7 +189,8 @@ void main() {
       final example = MethodExample('gitGetBlob', '403');
       await example.expectError(
         403,
-        () => git_methods.gitGetBlob(config, owner: 'octocat', repo: 'Hello-World', fileSha: 'file_sha'),
+        () => git_methods.gitGetBlob(config,
+            owner: 'octocat', repo: 'Hello-World', fileSha: 'file_sha'),
       );
     });
 
@@ -200,13 +209,15 @@ void main() {
       final example = MethodExample('gitGetCommit', '404');
       await example.expectError(
         404,
-        () => git_methods.gitGetCommit(config, owner: 'octocat', repo: 'Hello-World', commitSha: 'commit_sha'),
+        () => git_methods.gitGetCommit(config,
+            owner: 'octocat', repo: 'Hello-World', commitSha: 'commit_sha'),
       );
     });
 
     test('gitGetRef', () async {
       final example = MethodExample('gitGetRef');
-      final actual = await git_methods.gitGetRef(config, owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a');
+      final actual = await git_methods.gitGetRef(config,
+          owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a');
       example.expectAnswer(actual);
     });
 
@@ -214,13 +225,15 @@ void main() {
       final example = MethodExample('gitGetRef', '404');
       await example.expectError(
         404,
-        () => git_methods.gitGetRef(config, owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
+        () => git_methods.gitGetRef(config,
+            owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
       );
     });
 
     test('gitGetTag', () async {
       final example = MethodExample('gitGetTag');
-      final actual = await git_methods.gitGetTag(config, owner: 'octocat', repo: 'Hello-World', tagSha: 'tag_sha');
+      final actual = await git_methods.gitGetTag(config,
+          owner: 'octocat', repo: 'Hello-World', tagSha: 'tag_sha');
       example.expectAnswer(actual);
     });
 
@@ -228,7 +241,8 @@ void main() {
       final example = MethodExample('gitGetTag', '404');
       await example.expectError(
         404,
-        () => git_methods.gitGetTag(config, owner: 'octocat', repo: 'Hello-World', tagSha: 'tag_sha'),
+        () => git_methods.gitGetTag(config,
+            owner: 'octocat', repo: 'Hello-World', tagSha: 'tag_sha'),
       );
     });
 
@@ -269,11 +283,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gitListMatchingRefs answers 409 with its declared error body', () async {
+    test('gitListMatchingRefs answers 409 with its declared error body',
+        () async {
       final example = MethodExample('gitListMatchingRefs', '409');
       await example.expectError(
         409,
-        () => git_methods.gitListMatchingRefs(config, owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
+        () => git_methods.gitListMatchingRefs(config,
+            owner: 'octocat', repo: 'Hello-World', ref: 'heads/feature-a'),
       );
     });
 

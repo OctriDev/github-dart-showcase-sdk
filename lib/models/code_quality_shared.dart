@@ -7,16 +7,22 @@ part of 'code_quality.dart';
 class CodeQualityFinding implements SdkJsonModel {
   /// The finding number.
   final int number;
+
   /// State of the code quality finding.
   final CodeQualityFindingState state;
+
   /// The REST API URL of the code quality finding resource.
   final String url;
+
   /// Code quality rule
   final CodeQualityFindingRule rule;
+
   /// Code quality file location
   final CodeQualityFindingLocation location;
+
   /// Code quality finding message
   final CodeQualityFindingMessage message;
+
   /// The time the code quality finding was created.
   final String? createdAt;
 
@@ -48,60 +54,91 @@ class CodeQualityFinding implements SdkJsonModel {
     Object? location = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => CodeQualityFinding(
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as CodeQualityFindingState,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as CodeQualityFindingRule,
-    location: identical(location, sdkOmittedValue) ? this.location : location as CodeQualityFindingLocation,
-    message: identical(message, sdkOmittedValue) ? this.message : message as CodeQualityFindingMessage,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      CodeQualityFinding(
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CodeQualityFindingState,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        rule: identical(rule, sdkOmittedValue)
+            ? this.rule
+            : rule as CodeQualityFindingRule,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as CodeQualityFindingLocation,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as CodeQualityFindingMessage,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory CodeQualityFinding.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualityFinding(
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<CodeQualityFindingState>(
-      json['state'] != null ? CodeQualityFindingState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    rule: sdkRequired<CodeQualityFindingRule>(
-      json['rule'] != null ? CodeQualityFindingRule.fromJson(json['rule'] as Map<String, dynamic>) : null,
-      'rule',
-    ),
-    location: sdkRequired<CodeQualityFindingLocation>(
-      json['location'] != null ? CodeQualityFindingLocation.fromJson(json['location'] as Map<String, dynamic>) : null,
-      'location',
-    ),
-    message: sdkRequired<CodeQualityFindingMessage>(
-      json['message'] != null ? CodeQualityFindingMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory CodeQualityFinding.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualityFinding(
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<CodeQualityFindingState>(
+              json['state'] != null
+                  ? CodeQualityFindingState.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            rule: sdkRequired<CodeQualityFindingRule>(
+              json['rule'] != null
+                  ? CodeQualityFindingRule.fromJson(
+                      json['rule'] as Map<String, dynamic>)
+                  : null,
+              'rule',
+            ),
+            location: sdkRequired<CodeQualityFindingLocation>(
+              json['location'] != null
+                  ? CodeQualityFindingLocation.fromJson(
+                      json['location'] as Map<String, dynamic>)
+                  : null,
+              'location',
+            ),
+            message: sdkRequired<CodeQualityFindingMessage>(
+              json['message'] != null
+                  ? CodeQualityFindingMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'number': number,
-    'state': state.toJson(),
-    'url': url,
-    'rule': rule.toJson(),
-    'location': location.toJson(),
-    'message': message.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        'number': number,
+        'state': state.toJson(),
+        'url': url,
+        'rule': rule.toJson(),
+        'location': location.toJson(),
+        'message': message.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Code quality file location
 class CodeQualityFindingLocation implements SdkJsonModel {
   /// The file path where the finding was detected.
   final String path;
+
   /// The line number where the finding starts.
   final int? startLine;
+
   /// The column number where the finding starts.
   final int? startColumn;
+
   /// The line number where the finding ends.
   final int? endLine;
+
   /// The column number where the finding ends.
   final int? endColumn;
 
@@ -127,75 +164,101 @@ class CodeQualityFindingLocation implements SdkJsonModel {
     Object? startColumn = sdkOmittedValue,
     Object? endLine = sdkOmittedValue,
     Object? endColumn = sdkOmittedValue,
-  }) => CodeQualityFindingLocation(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    startLine: identical(startLine, sdkOmittedValue) ? this.startLine : startLine as int?,
-    startColumn: identical(startColumn, sdkOmittedValue) ? this.startColumn : startColumn as int?,
-    endLine: identical(endLine, sdkOmittedValue) ? this.endLine : endLine as int?,
-    endColumn: identical(endColumn, sdkOmittedValue) ? this.endColumn : endColumn as int?,
-  );
+  }) =>
+      CodeQualityFindingLocation(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        startLine: identical(startLine, sdkOmittedValue)
+            ? this.startLine
+            : startLine as int?,
+        startColumn: identical(startColumn, sdkOmittedValue)
+            ? this.startColumn
+            : startColumn as int?,
+        endLine: identical(endLine, sdkOmittedValue)
+            ? this.endLine
+            : endLine as int?,
+        endColumn: identical(endColumn, sdkOmittedValue)
+            ? this.endColumn
+            : endColumn as int?,
+      );
 
-  factory CodeQualityFindingLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualityFindingLocation(
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    startLine: (json['start_line'] as num?)?.toInt(),
-    startColumn: (json['start_column'] as num?)?.toInt(),
-    endLine: (json['end_line'] as num?)?.toInt(),
-    endColumn: (json['end_column'] as num?)?.toInt(),
-  ), json);
+  factory CodeQualityFindingLocation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualityFindingLocation(
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            startLine: (json['start_line'] as num?)?.toInt(),
+            startColumn: (json['start_column'] as num?)?.toInt(),
+            endLine: (json['end_line'] as num?)?.toInt(),
+            endColumn: (json['end_column'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'path': path,
-    if (startLine case final value?) 'start_line': value,
-    if (startColumn case final value?) 'start_column': value,
-    if (endLine case final value?) 'end_line': value,
-    if (endColumn case final value?) 'end_column': value,
-  };
+        'path': path,
+        if (startLine case final value?) 'start_line': value,
+        if (startColumn case final value?) 'start_column': value,
+        if (endLine case final value?) 'end_line': value,
+        if (endColumn case final value?) 'end_column': value,
+      };
 }
 
 /// Code quality finding message
 class CodeQualityFindingMessage implements SdkJsonModel {
   /// The message text of the code quality finding.
   final String text;
+
   /// The message text of the code quality finding in markdown format.
   final String markdown;
 
   const CodeQualityFindingMessage({required this.text, required this.markdown});
 
-  CodeQualityFindingMessage Function({String text, String markdown}) get copyWith => _copyWith;
+  CodeQualityFindingMessage Function({String text, String markdown})
+      get copyWith => _copyWith;
 
   CodeQualityFindingMessage _copyWith({
     Object? text = sdkOmittedValue,
     Object? markdown = sdkOmittedValue,
-  }) => CodeQualityFindingMessage(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    markdown: identical(markdown, sdkOmittedValue) ? this.markdown : markdown as String,
-  );
+  }) =>
+      CodeQualityFindingMessage(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        markdown: identical(markdown, sdkOmittedValue)
+            ? this.markdown
+            : markdown as String,
+      );
 
-  factory CodeQualityFindingMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualityFindingMessage(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    markdown: sdkRequired<String>(json['markdown'] as String?, 'markdown'),
-  ), json);
+  factory CodeQualityFindingMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualityFindingMessage(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            markdown:
+                sdkRequired<String>(json['markdown'] as String?, 'markdown'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    'markdown': markdown,
-  };
+        'text': text,
+        'markdown': markdown,
+      };
 }
 
 /// Code quality rule
 class CodeQualityFindingRule implements SdkJsonModel {
   /// A unique identifier for the rule used to detect the finding.
   final String id;
+
   /// The name of the rule used to detect the finding.
   final String title;
+
   /// A short description of the rule used to detect the finding.
   final String description;
+
   /// A detailed description of the rule used to detect the finding.
   final String? help;
+
   /// The severity of the rule used to detect the finding.
   final CodeQualityFindingRuleSeverity severity;
+
   /// The category of the rule used to detect the finding.
   final CodeQualityFindingRuleCategory category;
 
@@ -224,37 +287,54 @@ class CodeQualityFindingRule implements SdkJsonModel {
     Object? help = sdkOmittedValue,
     Object? severity = sdkOmittedValue,
     Object? category = sdkOmittedValue,
-  }) => CodeQualityFindingRule(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    help: identical(help, sdkOmittedValue) ? this.help : help as String?,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as CodeQualityFindingRuleSeverity,
-    category: identical(category, sdkOmittedValue) ? this.category : category as CodeQualityFindingRuleCategory,
-  );
+  }) =>
+      CodeQualityFindingRule(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        help: identical(help, sdkOmittedValue) ? this.help : help as String?,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as CodeQualityFindingRuleSeverity,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as CodeQualityFindingRuleCategory,
+      );
 
-  factory CodeQualityFindingRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeQualityFindingRule(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    help: json['help'] as String?,
-    severity: sdkRequired<CodeQualityFindingRuleSeverity>(
-      json['severity'] != null ? CodeQualityFindingRuleSeverity.fromJson(json['severity'] as String) : null,
-      'severity',
-    ),
-    category: sdkRequired<CodeQualityFindingRuleCategory>(
-      json['category'] != null ? CodeQualityFindingRuleCategory.fromJson(json['category'] as String) : null,
-      'category',
-    ),
-  ), json);
+  factory CodeQualityFindingRule.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeQualityFindingRule(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            help: json['help'] as String?,
+            severity: sdkRequired<CodeQualityFindingRuleSeverity>(
+              json['severity'] != null
+                  ? CodeQualityFindingRuleSeverity.fromJson(
+                      json['severity'] as String)
+                  : null,
+              'severity',
+            ),
+            category: sdkRequired<CodeQualityFindingRuleCategory>(
+              json['category'] != null
+                  ? CodeQualityFindingRuleCategory.fromJson(
+                      json['category'] as String)
+                  : null,
+              'category',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'description': description,
-    if (help case final value?) 'help': value,
-    'severity': severity.toJson(),
-    'category': category.toJson(),
-  };
+        'id': id,
+        'title': title,
+        'description': description,
+        if (help case final value?) 'help': value,
+        'severity': severity.toJson(),
+        'category': category.toJson(),
+      };
 }

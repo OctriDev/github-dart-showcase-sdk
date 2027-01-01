@@ -5,24 +5,31 @@ part of 'webhook_team_edited.dart';
 
 class WebhookTeamEdited implements SdkJsonModel {
   final WebhookTeamEditedAction action;
+
   /// The changes to the team if the action was `edited`.
   final WebhookTeamEditedChanges changes;
+
   /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
   /// on an enterprise account or an organization that's part of an enterprise account. For more information,
   /// see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
   final EnterpriseWebhooks? enterprise;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// A git repository
   final WebhookTeamEditedRepository? repository;
+
   /// A GitHub user.
   final SimpleUser sender;
+
   /// Groups of organization members that gives permissions on specified repositories.
   final WebhooksTeam1 team;
 
@@ -57,63 +64,96 @@ class WebhookTeamEdited implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? team = sdkOmittedValue,
-  }) => WebhookTeamEdited(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookTeamEditedAction,
-    changes: identical(changes, sdkOmittedValue) ? this.changes : changes as WebhookTeamEditedChanges,
-    enterprise: identical(enterprise, sdkOmittedValue) ? this.enterprise : enterprise as EnterpriseWebhooks?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as WebhookTeamEditedRepository?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-    team: identical(team, sdkOmittedValue) ? this.team : team as WebhooksTeam1,
-  );
+  }) =>
+      WebhookTeamEdited(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookTeamEditedAction,
+        changes: identical(changes, sdkOmittedValue)
+            ? this.changes
+            : changes as WebhookTeamEditedChanges,
+        enterprise: identical(enterprise, sdkOmittedValue)
+            ? this.enterprise
+            : enterprise as EnterpriseWebhooks?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as WebhookTeamEditedRepository?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+        team: identical(team, sdkOmittedValue)
+            ? this.team
+            : team as WebhooksTeam1,
+      );
 
-  factory WebhookTeamEdited.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookTeamEdited(
-    action: sdkRequired<WebhookTeamEditedAction>(
-      json['action'] != null ? WebhookTeamEditedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    changes: sdkRequired<WebhookTeamEditedChanges>(
-      json['changes'] != null ? WebhookTeamEditedChanges.fromJson(json['changes'] as Map<String, dynamic>) : null,
-      'changes',
-    ),
-    enterprise: json['enterprise'] != null ? EnterpriseWebhooks.fromJson(
-      json['enterprise'] as Map<String, dynamic>
-    ) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    repository: json['repository'] != null ? WebhookTeamEditedRepository.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-    team: sdkRequired<WebhooksTeam1>(
-      json['team'] != null ? WebhooksTeam1.fromJson(json['team'] as Map<String, dynamic>) : null,
-      'team',
-    ),
-  ), json);
+  factory WebhookTeamEdited.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookTeamEdited(
+            action: sdkRequired<WebhookTeamEditedAction>(
+              json['action'] != null
+                  ? WebhookTeamEditedAction.fromJson(json['action'] as String)
+                  : null,
+              'action',
+            ),
+            changes: sdkRequired<WebhookTeamEditedChanges>(
+              json['changes'] != null
+                  ? WebhookTeamEditedChanges.fromJson(
+                      json['changes'] as Map<String, dynamic>)
+                  : null,
+              'changes',
+            ),
+            enterprise: json['enterprise'] != null
+                ? EnterpriseWebhooks.fromJson(
+                    json['enterprise'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            repository: json['repository'] != null
+                ? WebhookTeamEditedRepository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+            team: sdkRequired<WebhooksTeam1>(
+              json['team'] != null
+                  ? WebhooksTeam1.fromJson(json['team'] as Map<String, dynamic>)
+                  : null,
+              'team',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'changes': changes.toJson(),
-    if (enterprise case final value?) 'enterprise': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    'sender': sender.toJson(),
-    'team': team.toJson(),
-  };
+        'action': action.toJson(),
+        'changes': changes.toJson(),
+        if (enterprise case final value?) 'enterprise': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        'sender': sender.toJson(),
+        'team': team.toJson(),
+      };
 }

@@ -6,10 +6,13 @@ part of 'repos_repository_rule.dart';
 class RepositoryRuleTagNamePatternParameters implements SdkJsonModel {
   /// How this rule appears when configuring it.
   final String? name;
+
   /// If true, the rule will fail if the pattern matches.
   final bool? negate;
+
   /// The operator to use for matching.
   final RepositoryRuleTagNamePatternParametersOperator operator_;
+
   /// The pattern to match with.
   final String pattern;
 
@@ -32,36 +35,47 @@ class RepositoryRuleTagNamePatternParameters implements SdkJsonModel {
     Object? negate = sdkOmittedValue,
     Object? operator_ = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
-  }) => RepositoryRuleTagNamePatternParameters(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    negate: identical(negate, sdkOmittedValue) ? this.negate : negate as bool?,
-    operator_: identical(
-      operator_,
-      sdkOmittedValue,
-    ) ? this.operator_ : operator_ as RepositoryRuleTagNamePatternParametersOperator,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String,
-  );
+  }) =>
+      RepositoryRuleTagNamePatternParameters(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        negate:
+            identical(negate, sdkOmittedValue) ? this.negate : negate as bool?,
+        operator_: identical(
+          operator_,
+          sdkOmittedValue,
+        )
+            ? this.operator_
+            : operator_ as RepositoryRuleTagNamePatternParametersOperator,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String,
+      );
 
-  factory RepositoryRuleTagNamePatternParameters.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleTagNamePatternParameters(
-    name: json['name'] as String?,
-    negate: json['negate'] as bool?,
-    operator_: sdkRequired<RepositoryRuleTagNamePatternParametersOperator>(
-      json['operator'] != null
-        ? RepositoryRuleTagNamePatternParametersOperator.fromJson(json['operator'] as String)
-        : null,
-      'operator',
-    ),
-    pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
-  ), json);
+  factory RepositoryRuleTagNamePatternParameters.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleTagNamePatternParameters(
+            name: json['name'] as String?,
+            negate: json['negate'] as bool?,
+            operator_:
+                sdkRequired<RepositoryRuleTagNamePatternParametersOperator>(
+              json['operator'] != null
+                  ? RepositoryRuleTagNamePatternParametersOperator.fromJson(
+                      json['operator'] as String)
+                  : null,
+              'operator',
+            ),
+            pattern: sdkRequired<String>(json['pattern'] as String?, 'pattern'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (negate case final value?) 'negate': value,
-    'operator': operator_.toJson(),
-    'pattern': pattern,
-  };
+        if (name case final value?) 'name': value,
+        if (negate case final value?) 'negate': value,
+        'operator': operator_.toJson(),
+        'pattern': pattern,
+      };
 }
 
 /// Parameters to be used for the tag_name_pattern rule
@@ -79,28 +93,39 @@ class RepositoryRuleTagNamePattern implements SdkJsonModel {
   RepositoryRuleTagNamePattern _copyWith({
     Object? type = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => RepositoryRuleTagNamePattern(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleTagNamePatternType,
-    parameters: identical(
-      parameters,
-      sdkOmittedValue,
-    ) ? this.parameters : parameters as RepositoryRuleTagNamePatternParameters?,
-  );
+  }) =>
+      RepositoryRuleTagNamePattern(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleTagNamePatternType,
+        parameters: identical(
+          parameters,
+          sdkOmittedValue,
+        )
+            ? this.parameters
+            : parameters as RepositoryRuleTagNamePatternParameters?,
+      );
 
   factory RepositoryRuleTagNamePattern.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleTagNamePattern(
-    type: sdkRequired<RepositoryRuleTagNamePatternType>(
-      json['type'] != null ? RepositoryRuleTagNamePatternType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    parameters: json['parameters'] != null ? RepositoryRuleTagNamePatternParameters.fromJson(
-      json['parameters'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          RepositoryRuleTagNamePattern(
+            type: sdkRequired<RepositoryRuleTagNamePatternType>(
+              json['type'] != null
+                  ? RepositoryRuleTagNamePatternType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            parameters: json['parameters'] != null
+                ? RepositoryRuleTagNamePatternParameters.fromJson(
+                    json['parameters'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (parameters case final value?) 'parameters': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (parameters case final value?) 'parameters': value.toJson(),
+      };
 }

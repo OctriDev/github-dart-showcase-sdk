@@ -5,210 +5,258 @@ part of 'inline.dart';
 
 // Inline operation models
 /// Use the `status` property to enable or disable GitHub Code Security for this repository.
-class ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
   const ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity({this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity Function({String? status}) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity Function(
+      {String? status}) get copyWith => _copyWith;
 
   ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning for this repository. For more information, see "About
 /// secret scanning."
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanning implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanning
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
   const ReposUpdateRequestBodySecurityAndAnalysisSecretScanning({this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanning Function({String? status}) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanning Function(
+      {String? status}) get copyWith => _copyWith;
 
   ReposUpdateRequestBodySecurityAndAnalysisSecretScanning _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanning(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanning(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanning(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanning(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning push protection for this repository. For more
 /// information, see "Protecting pushes with secret scanning."
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection({this.status});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection(
+      {this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection Function(
-    {String? status}
-  ) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection
+      Function({String? status}) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection
+      _copyWith({Object? status = sdkOmittedValue}) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection(
+            status: identical(status, sdkOmittedValue)
+                ? this.status
+                : status as String?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning AI detection for this repository. For more
 /// information, see "[Responsible detection of generic secrets with
 /// AI](https://docs.github.com/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/generic-secret-detection/responsible-ai-generic-secrets)."
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection({this.status});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection(
+      {this.status});
 
   ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection Function(
-    {String? status}
-  ) get copyWith => _copyWith;
+      {String? status}) get copyWith => _copyWith;
 
   ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning non-provider patterns for this repository. For more
 /// information, see "Supported secret scanning patterns."
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns({this.status});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns(
+      {this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns Function(
-    {String? status}
-  ) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns
+      Function({String? status}) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns
+      _copyWith({Object? status = sdkOmittedValue}) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns(
+            status: identical(status, sdkOmittedValue)
+                ? this.status
+                : status as String?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning delegated alert dismissal for this repository.
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal({this.status});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
+      {this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal Function(
-    {String? status}
-  ) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+      Function({String? status}) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+      _copyWith({Object? status = sdkOmittedValue}) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
+            status: identical(status, sdkOmittedValue)
+                ? this.status
+                : status as String?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Use the `status` property to enable or disable secret scanning delegated bypass for this repository.
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
+    implements SdkJsonModel {
   /// Can be `enabled` or `disabled`.
   final String? status;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass({this.status});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass(
+      {this.status});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass Function(
-    {String? status}
-  ) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
+      Function({String? status}) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass(
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
+      _copyWith({Object? status = sdkOmittedValue}) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass(
+            status: identical(status, sdkOmittedValue)
+                ? this.status
+                : status as String?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass(
-    status: json['status'] as String?,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass(
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value,
-  };
+        if (status case final value?) 'status': value,
+      };
 }
 
 class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
-  implements SdkJsonModel {
+    implements SdkJsonModel {
   /// The ID of the team or role selected as a bypass reviewer
   final int reviewerId;
+
   /// The type of the bypass reviewer
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+      reviewerType;
+
   /// The bypass mode for the reviewer
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode? mode;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?
+      mode;
 
   const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem({
     required this.reviewerId,
@@ -216,52 +264,68 @@ class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOpti
     this.mode,
   });
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem Function({
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+      Function({
     int reviewerId,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode? mode,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+        reviewerType,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?
+        mode,
   }) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem _copyWith({
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+      _copyWith({
     Object? reviewerId = sdkOmittedValue,
     Object? reviewerType = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
-  }) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: identical(reviewerId, sdkOmittedValue) ? this.reviewerId : reviewerId as int,
-    reviewerType: identical(
-      reviewerType,
-      sdkOmittedValue,
-    )
-      ? this.reviewerType
-      : reviewerType as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
-    mode: identical(
-      mode,
-      sdkOmittedValue,
-    )
-      ? this.mode
-      : mode as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?,
-  );
+  }) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: identical(reviewerId, sdkOmittedValue)
+                ? this.reviewerId
+                : reviewerId as int,
+            reviewerType: identical(
+              reviewerType,
+              sdkOmittedValue,
+            )
+                ? this.reviewerType
+                : reviewerType
+                    as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
+            mode: identical(
+              mode,
+              sdkOmittedValue,
+            )
+                ? this.mode
+                : mode
+                    as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: sdkRequired<int>((json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
-    reviewerType: sdkRequired<ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
-      json['reviewer_type'] != null
-        ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(json['reviewer_type'] as String)
-        : null,
-      'reviewer_type',
-    ),
-    mode: json['mode'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(json['mode'] as String)
-      : null,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: sdkRequired<int>(
+                (json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
+            reviewerType: sdkRequired<
+                ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
+              json['reviewer_type'] != null
+                  ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+                      .fromJson(json['reviewer_type'] as String)
+                  : null,
+              'reviewer_type',
+            ),
+            mode: json['mode'] != null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+                    .fromJson(json['mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reviewer_id': reviewerId,
-    'reviewer_type': reviewerType.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-  };
+        'reviewer_id': reviewerId,
+        'reviewer_type': reviewerType.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+      };
 }
 
 /// Feature options for secret scanning delegated bypass.
@@ -269,39 +333,50 @@ class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOpti
 /// `enabled`.
 /// You can send this object in the same request as `secret_scanning_delegated_bypass`, or update just the options in a
 /// separate request.
-class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions implements SdkJsonModel {
+class ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions
+    implements SdkJsonModel {
   /// The bypass reviewers for secret scanning delegated bypass.
   /// If you omit this field, the existing set of reviewers is unchanged.
-  final List<ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers;
+  final List<
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?
+      reviewers;
 
-  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions({this.reviewers});
+  const ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+      {this.reviewers});
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions Function({
-    List<ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers
-  }) get copyWith => _copyWith;
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions Function(
+      {List<ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?
+          reviewers}) get copyWith => _copyWith;
 
-  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions _copyWith(
-    {Object? reviewers = sdkOmittedValue}
-  ) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions(
-    reviewers: identical(
-      reviewers,
-      sdkOmittedValue,
-    )
-      ? this.reviewers
-      : reviewers as List<ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?,
-  );
+  ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions
+      _copyWith({Object? reviewers = sdkOmittedValue}) =>
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+            reviewers: identical(
+              reviewers,
+              sdkOmittedValue,
+            )
+                ? this.reviewers
+                : reviewers as List<
+                    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?,
+          );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions(
-    reviewers: (json['reviewers'] as List?)?.map(
-      (e) => ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+            reviewers: (json['reviewers'] as List?)
+                ?.map((e) =>
+                    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewers case final value?) 'reviewers': value.map((item) => item.toJson()).toList(),
-  };
+        if (reviewers case final value?)
+          'reviewers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Specify which security and analysis features to enable or disable for the repository.
@@ -317,32 +392,47 @@ class ReposUpdateRequestBodySecurityAndAnalysis implements SdkJsonModel {
   /// For more information, see "About GitHub Advanced
   /// Security."
   /// For standalone Code Scanning or Secret Protection products, this parameter cannot be used.
-  final ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity? advancedSecurity;
+  final ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity?
+      advancedSecurity;
+
   /// Use the `status` property to enable or disable GitHub Code Security for this repository.
   final ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity? codeSecurity;
+
   /// Use the `status` property to enable or disable secret scanning for this repository. For more information, see
   /// "About secret scanning."
   final ReposUpdateRequestBodySecurityAndAnalysisSecretScanning? secretScanning;
+
   /// Use the `status` property to enable or disable secret scanning push protection for this repository. For more
   /// information, see "Protecting pushes with secret scanning."
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection? secretScanningPushProtection;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection?
+      secretScanningPushProtection;
+
   /// Use the `status` property to enable or disable secret scanning AI detection for this repository. For more
   /// information, see "[Responsible detection of generic secrets with
   /// AI](https://docs.github.com/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/generic-secret-detection/responsible-ai-generic-secrets)."
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection? secretScanningAiDetection;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection?
+      secretScanningAiDetection;
+
   /// Use the `status` property to enable or disable secret scanning non-provider patterns for this repository. For more
   /// information, see "Supported secret scanning patterns."
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns?
+      secretScanningNonProviderPatterns;
+
   /// Use the `status` property to enable or disable secret scanning delegated alert dismissal for this repository.
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal?
+      secretScanningDelegatedAlertDismissal;
+
   /// Use the `status` property to enable or disable secret scanning delegated bypass for this repository.
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass? secretScanningDelegatedBypass;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass?
+      secretScanningDelegatedBypass;
+
   /// Feature options for secret scanning delegated bypass.
   /// This object is only honored when `security_and_analysis.secret_scanning_delegated_bypass.status` is set to
   /// `enabled`.
   /// You can send this object in the same request as `secret_scanning_delegated_bypass`, or update just the options in
   /// a separate request.
-  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions;
+  final ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions?
+      secretScanningDelegatedBypassOptions;
 
   const ReposUpdateRequestBodySecurityAndAnalysis({
     this.advancedSecurity,
@@ -360,12 +450,18 @@ class ReposUpdateRequestBodySecurityAndAnalysis implements SdkJsonModel {
     ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity? advancedSecurity,
     ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity? codeSecurity,
     ReposUpdateRequestBodySecurityAndAnalysisSecretScanning? secretScanning,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection? secretScanningPushProtection,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection? secretScanningAiDetection,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns? secretScanningNonProviderPatterns,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal? secretScanningDelegatedAlertDismissal,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass? secretScanningDelegatedBypass,
-    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions? secretScanningDelegatedBypassOptions,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection?
+        secretScanningPushProtection,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection?
+        secretScanningAiDetection,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns?
+        secretScanningNonProviderPatterns,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal?
+        secretScanningDelegatedAlertDismissal,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass?
+        secretScanningDelegatedBypass,
+    ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions?
+        secretScanningDelegatedBypassOptions,
   }) get copyWith => _copyWith;
 
   ReposUpdateRequestBodySecurityAndAnalysis _copyWith({
@@ -378,111 +474,150 @@ class ReposUpdateRequestBodySecurityAndAnalysis implements SdkJsonModel {
     Object? secretScanningDelegatedAlertDismissal = sdkOmittedValue,
     Object? secretScanningDelegatedBypass = sdkOmittedValue,
     Object? secretScanningDelegatedBypassOptions = sdkOmittedValue,
-  }) => ReposUpdateRequestBodySecurityAndAnalysis(
-    advancedSecurity: identical(
-      advancedSecurity,
-      sdkOmittedValue,
-    ) ? this.advancedSecurity : advancedSecurity as ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity?,
-    codeSecurity: identical(
-      codeSecurity,
-      sdkOmittedValue,
-    ) ? this.codeSecurity : codeSecurity as ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity?,
-    secretScanning: identical(
-      secretScanning,
-      sdkOmittedValue,
-    ) ? this.secretScanning : secretScanning as ReposUpdateRequestBodySecurityAndAnalysisSecretScanning?,
-    secretScanningPushProtection: identical(
-      secretScanningPushProtection,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningPushProtection
-      : secretScanningPushProtection as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection?,
-    secretScanningAiDetection: identical(
-      secretScanningAiDetection,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningAiDetection
-      : secretScanningAiDetection as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection?,
-    secretScanningNonProviderPatterns: identical(
-      secretScanningNonProviderPatterns,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningNonProviderPatterns
-      : secretScanningNonProviderPatterns as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns?,
-    secretScanningDelegatedAlertDismissal: identical(
-      secretScanningDelegatedAlertDismissal,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedAlertDismissal
-      : secretScanningDelegatedAlertDismissal as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal?,
-    secretScanningDelegatedBypass: identical(
-      secretScanningDelegatedBypass,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypass
-      : secretScanningDelegatedBypass as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass?,
-    secretScanningDelegatedBypassOptions: identical(
-      secretScanningDelegatedBypassOptions,
-      sdkOmittedValue,
-    )
-      ? this.secretScanningDelegatedBypassOptions
-      : secretScanningDelegatedBypassOptions as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions?,
-  );
+  }) =>
+      ReposUpdateRequestBodySecurityAndAnalysis(
+        advancedSecurity: identical(
+          advancedSecurity,
+          sdkOmittedValue,
+        )
+            ? this.advancedSecurity
+            : advancedSecurity
+                as ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity?,
+        codeSecurity: identical(
+          codeSecurity,
+          sdkOmittedValue,
+        )
+            ? this.codeSecurity
+            : codeSecurity
+                as ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity?,
+        secretScanning: identical(
+          secretScanning,
+          sdkOmittedValue,
+        )
+            ? this.secretScanning
+            : secretScanning
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanning?,
+        secretScanningPushProtection: identical(
+          secretScanningPushProtection,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningPushProtection
+            : secretScanningPushProtection
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection?,
+        secretScanningAiDetection: identical(
+          secretScanningAiDetection,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningAiDetection
+            : secretScanningAiDetection
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection?,
+        secretScanningNonProviderPatterns: identical(
+          secretScanningNonProviderPatterns,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningNonProviderPatterns
+            : secretScanningNonProviderPatterns
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns?,
+        secretScanningDelegatedAlertDismissal: identical(
+          secretScanningDelegatedAlertDismissal,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedAlertDismissal
+            : secretScanningDelegatedAlertDismissal
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal?,
+        secretScanningDelegatedBypass: identical(
+          secretScanningDelegatedBypass,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypass
+            : secretScanningDelegatedBypass
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass?,
+        secretScanningDelegatedBypassOptions: identical(
+          secretScanningDelegatedBypassOptions,
+          sdkOmittedValue,
+        )
+            ? this.secretScanningDelegatedBypassOptions
+            : secretScanningDelegatedBypassOptions
+                as ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions?,
+      );
 
-  factory ReposUpdateRequestBodySecurityAndAnalysis.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReposUpdateRequestBodySecurityAndAnalysis(
-    advancedSecurity: json['advanced_security'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity.fromJson(
-      json['advanced_security'] as Map<String, dynamic>
-    ) : null,
-    codeSecurity: json['code_security'] != null ? ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity.fromJson(
-      json['code_security'] as Map<String, dynamic>
-    ) : null,
-    secretScanning: json['secret_scanning'] != null ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanning.fromJson(
-      json['secret_scanning'] as Map<String, dynamic>
-    ) : null,
-    secretScanningPushProtection: json['secret_scanning_push_protection'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection.fromJson(
-      json['secret_scanning_push_protection'] as Map<String, dynamic>
-    ) : null,
-    secretScanningAiDetection: json['secret_scanning_ai_detection'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection.fromJson(
-      json['secret_scanning_ai_detection'] as Map<String, dynamic>
-    ) : null,
-    secretScanningNonProviderPatterns: json['secret_scanning_non_provider_patterns'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(
-      json['secret_scanning_non_provider_patterns'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedAlertDismissal: json[
-      'secret_scanning_delegated_alert_dismissal'
-    ] != null ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(
-      json['secret_scanning_delegated_alert_dismissal'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedBypass: json['secret_scanning_delegated_bypass'] != null
-      ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(
-      json['secret_scanning_delegated_bypass'] as Map<String, dynamic>
-    ) : null,
-    secretScanningDelegatedBypassOptions: json[
-      'secret_scanning_delegated_bypass_options'
-    ] != null ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(
-      json['secret_scanning_delegated_bypass_options'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReposUpdateRequestBodySecurityAndAnalysis.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReposUpdateRequestBodySecurityAndAnalysis(
+            advancedSecurity: json['advanced_security'] != null
+                ? ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity
+                    .fromJson(json['advanced_security'] as Map<String, dynamic>)
+                : null,
+            codeSecurity: json['code_security'] != null
+                ? ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity
+                    .fromJson(json['code_security'] as Map<String, dynamic>)
+                : null,
+            secretScanning: json['secret_scanning'] != null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanning
+                    .fromJson(json['secret_scanning'] as Map<String, dynamic>)
+                : null,
+            secretScanningPushProtection: json[
+                        'secret_scanning_push_protection'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection
+                    .fromJson(json['secret_scanning_push_protection']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningAiDetection: json['secret_scanning_ai_detection'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection
+                    .fromJson(json['secret_scanning_ai_detection']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningNonProviderPatterns: json[
+                        'secret_scanning_non_provider_patterns'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns
+                    .fromJson(json['secret_scanning_non_provider_patterns']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningDelegatedAlertDismissal: json[
+                        'secret_scanning_delegated_alert_dismissal'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+                    .fromJson(json['secret_scanning_delegated_alert_dismissal']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningDelegatedBypass: json[
+                        'secret_scanning_delegated_bypass'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
+                    .fromJson(json['secret_scanning_delegated_bypass']
+                        as Map<String, dynamic>)
+                : null,
+            secretScanningDelegatedBypassOptions: json[
+                        'secret_scanning_delegated_bypass_options'] !=
+                    null
+                ? ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions
+                    .fromJson(json['secret_scanning_delegated_bypass_options']
+                        as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (advancedSecurity case final value?) 'advanced_security': value.toJson(),
-    if (codeSecurity case final value?) 'code_security': value.toJson(),
-    if (secretScanning case final value?) 'secret_scanning': value.toJson(),
-    if (secretScanningPushProtection case final value?) 'secret_scanning_push_protection': value.toJson(),
-    if (secretScanningAiDetection case final value?) 'secret_scanning_ai_detection': value.toJson(),
-    if (secretScanningNonProviderPatterns case final value?) 'secret_scanning_non_provider_patterns': value.toJson(),
-    if (
-      secretScanningDelegatedAlertDismissal case final value?
-    ) 'secret_scanning_delegated_alert_dismissal': value.toJson(),
-    if (secretScanningDelegatedBypass case final value?) 'secret_scanning_delegated_bypass': value.toJson(),
-    if (
-      secretScanningDelegatedBypassOptions case final value?
-    ) 'secret_scanning_delegated_bypass_options': value.toJson(),
-  };
+        if (advancedSecurity case final value?)
+          'advanced_security': value.toJson(),
+        if (codeSecurity case final value?) 'code_security': value.toJson(),
+        if (secretScanning case final value?) 'secret_scanning': value.toJson(),
+        if (secretScanningPushProtection case final value?)
+          'secret_scanning_push_protection': value.toJson(),
+        if (secretScanningAiDetection case final value?)
+          'secret_scanning_ai_detection': value.toJson(),
+        if (secretScanningNonProviderPatterns case final value?)
+          'secret_scanning_non_provider_patterns': value.toJson(),
+        if (secretScanningDelegatedAlertDismissal case final value?)
+          'secret_scanning_delegated_alert_dismissal': value.toJson(),
+        if (secretScanningDelegatedBypass case final value?)
+          'secret_scanning_delegated_bypass': value.toJson(),
+        if (secretScanningDelegatedBypassOptions case final value?)
+          'secret_scanning_delegated_bypass_options': value.toJson(),
+      };
 }

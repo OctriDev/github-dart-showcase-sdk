@@ -8,41 +8,51 @@ class ProjectsV2IterationSettingsTitle implements SdkJsonModel {
   final String raw;
   final String html;
 
-  const ProjectsV2IterationSettingsTitle({required this.raw, required this.html});
+  const ProjectsV2IterationSettingsTitle(
+      {required this.raw, required this.html});
 
-  ProjectsV2IterationSettingsTitle Function({String raw, String html}) get copyWith => _copyWith;
+  ProjectsV2IterationSettingsTitle Function({String raw, String html})
+      get copyWith => _copyWith;
 
   ProjectsV2IterationSettingsTitle _copyWith({
     Object? raw = sdkOmittedValue,
     Object? html = sdkOmittedValue,
-  }) => ProjectsV2IterationSettingsTitle(
-    raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String,
-  );
+  }) =>
+      ProjectsV2IterationSettingsTitle(
+        raw: identical(raw, sdkOmittedValue) ? this.raw : raw as String,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String,
+      );
 
-  factory ProjectsV2IterationSettingsTitle.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ProjectsV2IterationSettingsTitle(
-    raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
-    html: sdkRequired<String>(json['html'] as String?, 'html'),
-  ), json);
+  factory ProjectsV2IterationSettingsTitle.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2IterationSettingsTitle(
+            raw: sdkRequired<String>(json['raw'] as String?, 'raw'),
+            html: sdkRequired<String>(json['html'] as String?, 'html'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'raw': raw,
-    'html': html,
-  };
+        'raw': raw,
+        'html': html,
+      };
 }
 
 /// An iteration setting for an iteration field
 class ProjectsV2IterationSettings implements SdkJsonModel {
   /// The unique identifier of the iteration setting.
   final String id;
+
   /// The start date of the iteration.
   final String startDate;
+
   /// The duration of the iteration in days.
   final int duration;
+
   /// The iteration title, in raw text and HTML formats.
   final ProjectsV2IterationSettingsTitle title;
+
   /// Whether the iteration has been completed.
   final bool completed;
 
@@ -68,31 +78,49 @@ class ProjectsV2IterationSettings implements SdkJsonModel {
     Object? duration = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? completed = sdkOmittedValue,
-  }) => ProjectsV2IterationSettings(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as int,
-    title: identical(title, sdkOmittedValue) ? this.title : title as ProjectsV2IterationSettingsTitle,
-    completed: identical(completed, sdkOmittedValue) ? this.completed : completed as bool,
-  );
+  }) =>
+      ProjectsV2IterationSettings(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as int,
+        title: identical(title, sdkOmittedValue)
+            ? this.title
+            : title as ProjectsV2IterationSettingsTitle,
+        completed: identical(completed, sdkOmittedValue)
+            ? this.completed
+            : completed as bool,
+      );
 
-  factory ProjectsV2IterationSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectsV2IterationSettings(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    startDate: sdkRequired<String>(json['start_date'] as String?, 'start_date'),
-    duration: sdkRequired<int>((json['duration'] as num?)?.toInt(), 'duration'),
-    title: sdkRequired<ProjectsV2IterationSettingsTitle>(
-      json['title'] != null ? ProjectsV2IterationSettingsTitle.fromJson(json['title'] as Map<String, dynamic>) : null,
-      'title',
-    ),
-    completed: sdkRequired<bool>(json['completed'] as bool?, 'completed'),
-  ), json);
+  factory ProjectsV2IterationSettings.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectsV2IterationSettings(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            startDate: sdkRequired<String>(
+                json['start_date'] as String?, 'start_date'),
+            duration: sdkRequired<int>(
+                (json['duration'] as num?)?.toInt(), 'duration'),
+            title: sdkRequired<ProjectsV2IterationSettingsTitle>(
+              json['title'] != null
+                  ? ProjectsV2IterationSettingsTitle.fromJson(
+                      json['title'] as Map<String, dynamic>)
+                  : null,
+              'title',
+            ),
+            completed:
+                sdkRequired<bool>(json['completed'] as bool?, 'completed'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'start_date': startDate,
-    'duration': duration,
-    'title': title.toJson(),
-    'completed': completed,
-  };
+        'id': id,
+        'start_date': startDate,
+        'duration': duration,
+        'title': title.toJson(),
+        'completed': completed,
+      };
 }

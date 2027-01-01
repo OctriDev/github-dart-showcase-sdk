@@ -22,11 +22,15 @@ Future<List<Event>> activityListPublicEvents(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ServiceUnavailable.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ServiceUnavailable.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -74,18 +78,24 @@ Future<List<Event>> activityListPublicEventsForRepoNetwork(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/networks/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEventsForRepoNetwork',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '301': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '301': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -107,15 +117,15 @@ Future<List<Event>> activityListPublicEventsForRepoNetwork(ClientConfig config,
 /// [perPage] The number of results per page (max 50). For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Thread>>
-    activityListNotificationsForAuthenticatedUser(ClientConfig config,
-        {bool? all,
-        bool? participating,
-        String? since,
-        String? before,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<List<Thread>> activityListNotificationsForAuthenticatedUser(
+    ClientConfig config,
+    {bool? all,
+    bool? participating,
+    String? since,
+    String? before,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
@@ -134,12 +144,17 @@ Future<List<Thread>>
             'per_page': perPage
           },
           operationId: 'activityListNotificationsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Thread.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Thread.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ValidationError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -157,8 +172,11 @@ Future<List<Thread>>
 ///   [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
 ///   `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
 /// [read] Whether the notification has been read.
-Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(ClientConfig config,
-    {String? lastReadAt, bool? read, RequestOptions? requestOptions}) async {
+Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
+    ClientConfig config,
+    {String? lastReadAt,
+    bool? read,
+    RequestOptions? requestOptions}) async {
   if (lastReadAt != null) {
     sdkValidateDateTime('last_read_at', lastReadAt);
   }
@@ -171,11 +189,15 @@ Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
             'read': SdkUtils.optional(read)
           },
           operationId: 'activityMarkNotificationsAsRead',
-          fromJsonRaw: (value) => ActivityMarkNotificationsAsReadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityMarkNotificationsAsReadResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -191,17 +213,19 @@ Future<ActivityMarkNotificationsAsReadResponse> activityMarkNotificationsAsRead(
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
 Future<Thread> activityGetThread(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Thread>('GET',
+  return (await sdkRequest<Thread>(
+          'GET',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'activityGetThread',
-          fromJsonRaw: (value) => Thread.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Thread.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -214,14 +238,17 @@ Future<Thread> activityGetThread(ClientConfig config,
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
 Future<void> activityMarkThreadAsRead(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'activityMarkThreadAsRead',
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -234,7 +261,8 @@ Future<void> activityMarkThreadAsRead(ClientConfig config,
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
 Future<void> activityMarkThreadAsDone(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
@@ -253,19 +281,23 @@ Future<void> activityMarkThreadAsDone(ClientConfig config,
 ///   corresponds to the value returned in the `id` field when you retrieve
 ///   notifications (for example with the [`GET /notifications`
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
-Future<ThreadSubscription> activityGetThreadSubscriptionForAuthenticatedUser(ClientConfig config,
-    {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ThreadSubscription>('GET',
+Future<ThreadSubscription> activityGetThreadSubscriptionForAuthenticatedUser(
+    ClientConfig config,
+    {required int threadId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ThreadSubscription>(
+          'GET',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
           operationId: 'activityGetThreadSubscriptionForAuthenticatedUser',
-          fromJsonRaw: (value) => ThreadSubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadSubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -285,17 +317,21 @@ Future<ThreadSubscription> activitySetThreadSubscription(ClientConfig config,
     {required int threadId,
     bool? ignored,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ThreadSubscription>('PUT',
+  return (await sdkRequest<ThreadSubscription>(
+          'PUT',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
           body: {'ignored': SdkUtils.optional(ignored)},
           operationId: 'activitySetThreadSubscription',
-          fromJsonRaw: (value) => ThreadSubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ThreadSubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -312,7 +348,8 @@ Future<ThreadSubscription> activitySetThreadSubscription(ClientConfig config,
 ///   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
 Future<void> activityDeleteThreadSubscription(ClientConfig config,
     {required int threadId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/notifications/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/subscription',
           config: config,
@@ -320,9 +357,9 @@ Future<void> activityDeleteThreadSubscription(ClientConfig config,
           operationId: 'activityDeleteThreadSubscription',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -346,7 +383,9 @@ Future<List<Event>> activityListPublicOrgEvents(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicOrgEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -369,13 +408,16 @@ Future<List<Event>> activityListRepoEvents(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/events',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListRepoEvents',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -400,17 +442,17 @@ Future<List<Event>> activityListRepoEvents(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Thread>>
-    activityListRepoNotificationsForAuthenticatedUser(ClientConfig config,
-        {required String owner,
-        required String repo,
-        bool? all,
-        bool? participating,
-        String? since,
-        String? before,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<Thread>> activityListRepoNotificationsForAuthenticatedUser(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    bool? all,
+    bool? participating,
+    String? since,
+    String? before,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (since != null) {
     sdkValidateDateTime('since', since);
   }
@@ -418,7 +460,8 @@ Future<List<Thread>>
     sdkValidateDateTime('before', before);
   }
 
-  return (await sdkRequest<List<Thread>>('GET',
+  return (await sdkRequest<List<Thread>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/notifications',
           config: config,
@@ -431,7 +474,9 @@ Future<List<Thread>>
             'page': page
           },
           operationId: 'activityListRepoNotificationsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Thread.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Thread.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -461,13 +506,16 @@ Future<ActivityMarkRepoNotificationsAsReadResponse>
     sdkValidateDateTime('last_read_at', lastReadAt);
   }
 
-  return (await sdkRequest<ActivityMarkRepoNotificationsAsReadResponse>('PUT',
+  return (await sdkRequest<ActivityMarkRepoNotificationsAsReadResponse>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/notifications',
           config: config,
           body: {'last_read_at': SdkUtils.optional(lastReadAt)},
           operationId: 'activityMarkRepoNotificationsAsRead',
-          fromJsonRaw: (value) => ActivityMarkRepoNotificationsAsReadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityMarkRepoNotificationsAsReadResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -486,22 +534,27 @@ Future<ActivityMarkRepoNotificationsAsReadResponse>
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActivityListStargazersForRepoResponse>
-    activityListStargazersForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActivityListStargazersForRepoResponse>('GET',
+Future<ActivityListStargazersForRepoResponse> activityListStargazersForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ActivityListStargazersForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stargazers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListStargazersForRepo',
-          fromJsonRaw: (value) => ActivityListStargazersForRepoResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              ActivityListStargazersForRepoResponse.fromJson(value),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -516,14 +569,19 @@ Future<ActivityGetStargazerCountForRepoResponse>
         {required String owner,
         required String repo,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ActivityGetStargazerCountForRepoResponse>('GET',
+  return (await sdkRequest<ActivityGetStargazerCountForRepoResponse>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stargazers/count',
           config: config,
           operationId: 'activityGetStargazerCountForRepo',
-          fromJsonRaw: (value) => ActivityGetStargazerCountForRepoResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityGetStargazerCountForRepoResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -541,13 +599,13 @@ Future<ActivityGetStargazerCountForRepoResponse>
 /// [page] The page number of the results to fetch (max 100). For more
 ///   information, see "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<StargazerHistory>>
-    activityGetStargazerHistoryForRepo(ClientConfig config,
-        {required String owner,
-        required String repo,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<StargazerHistory>> activityGetStargazerHistoryForRepo(
+    ClientConfig config,
+    {required String owner,
+    required String repo,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 30);
   }
@@ -555,17 +613,22 @@ Future<List<StargazerHistory>>
     validateRange('page', page, min: 1, max: 100);
   }
 
-  return (await sdkRequest<List<StargazerHistory>>('GET',
+  return (await sdkRequest<List<StargazerHistory>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/stargazers/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityGetStargazerHistoryForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => StargazerHistory.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  StargazerHistory.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
-          errors: {'422': (value) => ValidationError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '422': (value) =>
+                ValidationError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -586,15 +649,16 @@ Future<List<SimpleUser>> activityListWatchersForRepo(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<SimpleUser>>('GET',
+  return (await sdkRequest<List<SimpleUser>>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/subscribers',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListWatchersForRepo',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => SimpleUser.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => SimpleUser.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -608,14 +672,18 @@ Future<RepositorySubscription> activityGetRepoSubscription(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositorySubscription>('GET',
+  return (await sdkRequest<RepositorySubscription>(
+          'GET',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
           operationId: 'activityGetRepoSubscription',
-          fromJsonRaw: (value) => RepositorySubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositorySubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'403': (value) => BasicError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -637,7 +705,8 @@ Future<RepositorySubscription> activitySetRepoSubscription(ClientConfig config,
     bool? subscribed,
     bool? ignored,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RepositorySubscription>('PUT',
+  return (await sdkRequest<RepositorySubscription>(
+          'PUT',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
@@ -646,7 +715,8 @@ Future<RepositorySubscription> activitySetRepoSubscription(ClientConfig config,
             'ignored': SdkUtils.optional(ignored)
           },
           operationId: 'activitySetRepoSubscription',
-          fromJsonRaw: (value) => RepositorySubscription.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositorySubscription.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -662,7 +732,8 @@ Future<void> activityDeleteRepoSubscription(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/repos/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}/subscription',
           config: config,
@@ -687,13 +758,13 @@ Future<void> activityDeleteRepoSubscription(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Repository>>
-    activityListReposStarredByAuthenticatedUser(ClientConfig config,
-        {ActivityListReposStarredByAuthenticatedUserSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<Repository>> activityListReposStarredByAuthenticatedUser(
+    ClientConfig config,
+    {ActivityListReposStarredByAuthenticatedUserSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<Repository>>('GET', '/user/starred',
           config: config,
           query: {
@@ -703,13 +774,15 @@ Future<List<Repository>>
             'page': page
           },
           operationId: 'activityListReposStarredByAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => Repository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Repository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -723,7 +796,8 @@ Future<void> activityCheckRepoIsStarredByAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
@@ -731,10 +805,10 @@ Future<void> activityCheckRepoIsStarredByAuthenticatedUser(ClientConfig config,
           operationId: 'activityCheckRepoIsStarredByAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -748,7 +822,8 @@ Future<void> activityStarRepoForAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
@@ -756,10 +831,10 @@ Future<void> activityStarRepoForAuthenticatedUser(ClientConfig config,
           operationId: 'activityStarRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -772,7 +847,8 @@ Future<void> activityUnstarRepoForAuthenticatedUser(ClientConfig config,
     {required String owner,
     required String repo,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/user/starred/${SdkUtils.pathSegment('owner', owner)}'
               '/${SdkUtils.pathSegment('repo', repo)}',
           config: config,
@@ -780,10 +856,10 @@ Future<void> activityUnstarRepoForAuthenticatedUser(ClientConfig config,
           operationId: 'activityUnstarRepoForAuthenticatedUser',
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -795,20 +871,26 @@ Future<void> activityUnstarRepoForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<MinimalRepository>> activityListWatchedReposForAuthenticatedUser(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<List<MinimalRepository>> activityListWatchedReposForAuthenticatedUser(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MinimalRepository>>(
           'GET', '/user/subscriptions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListWatchedReposForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => BasicError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => BasicError.fromJson(value as Map<String, dynamic>),
+            '401': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                BasicError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -835,7 +917,9 @@ Future<List<Event>> activityListEventsForAuthenticatedUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListEventsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -852,20 +936,23 @@ Future<List<Event>> activityListEventsForAuthenticatedUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<Event>>
-    activityListOrgEventsForAuthenticatedUser(ClientConfig config,
-        {required String username,
-        required String org,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+Future<List<Event>> activityListOrgEventsForAuthenticatedUser(
+    ClientConfig config,
+    {required String username,
+    required String org,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/events/orgs'
               '/${SdkUtils.pathSegment('org', org)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListOrgEventsForAuthenticatedUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -890,7 +977,9 @@ Future<List<Event>> activityListPublicEventsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListPublicEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -916,7 +1005,9 @@ Future<List<Event>> activityListReceivedEventsForUser(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReceivedEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -936,13 +1027,16 @@ Future<List<Event>> activityListReceivedPublicEventsForUser(ClientConfig config,
     int? perPage,
     int? page,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<Event>>('GET',
+  return (await sdkRequest<List<Event>>(
+          'GET',
           '/users/${SdkUtils.pathSegment('username', username)}/received_events'
               '/public',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReceivedPublicEventsForUser',
-          fromJsonRaw: (value) => (value as List).map((item) => Event.fromJson(item as Map<String, dynamic>)).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) => Event.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }
@@ -966,14 +1060,14 @@ Future<List<Event>> activityListReceivedPublicEventsForUser(ClientConfig config,
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<ActivityListReposStarredByUserResponse>
-    activityListReposStarredByUser(ClientConfig config,
-        {required String username,
-        ActivityListReposStarredByAuthenticatedUserSort? sort,
-        SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<ActivityListReposStarredByUserResponse> activityListReposStarredByUser(
+    ClientConfig config,
+    {required String username,
+    ActivityListReposStarredByAuthenticatedUserSort? sort,
+    SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ActivityListReposStarredByUserResponse>(
           'GET', '/users/${SdkUtils.pathSegment('username', username)}/starred',
           config: config,
@@ -984,7 +1078,8 @@ Future<ActivityListReposStarredByUserResponse>
             'page': page
           },
           operationId: 'activityListReposStarredByUser',
-          fromJsonRaw: (value) => ActivityListReposStarredByUserResponse.fromJson(value),
+          fromJsonRaw: (value) =>
+              ActivityListReposStarredByUserResponse.fromJson(value),
           options: requestOptions))
       .data;
 }
@@ -1000,20 +1095,21 @@ Future<ActivityListReposStarredByUserResponse>
 /// [page] The page number of the results to fetch. For more information, see
 ///   "[Using pagination in the REST
 ///   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
-Future<List<MinimalRepository>>
-    activityListReposWatchedByUser(ClientConfig config,
-        {required String username,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<List<MinimalRepository>> activityListReposWatchedByUser(
+    ClientConfig config,
+    {required String username,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<MinimalRepository>>('GET',
           '/users/${SdkUtils.pathSegment('username', username)}/subscriptions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'activityListReposWatchedByUser',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => MinimalRepository.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  MinimalRepository.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions))
       .data;
 }

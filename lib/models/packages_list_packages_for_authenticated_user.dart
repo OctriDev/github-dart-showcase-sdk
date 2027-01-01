@@ -4,29 +4,37 @@
 part of 'packages.dart';
 
 final class PackagesListPackagesForAuthenticatedUserPackageType {
-
   final String value;
 
   const PackagesListPackagesForAuthenticatedUserPackageType._(this.value);
 
-  factory PackagesListPackagesForAuthenticatedUserPackageType.fromJson(String value) =>
-    PackagesListPackagesForAuthenticatedUserPackageType._(value);
+  factory PackagesListPackagesForAuthenticatedUserPackageType.fromJson(
+          String value) =>
+      PackagesListPackagesForAuthenticatedUserPackageType._(value);
 
-  static const npm = PackagesListPackagesForAuthenticatedUserPackageType._('npm');
-  static const maven = PackagesListPackagesForAuthenticatedUserPackageType._('maven');
-  static const rubygems = PackagesListPackagesForAuthenticatedUserPackageType._('rubygems');
-  static const docker = PackagesListPackagesForAuthenticatedUserPackageType._('docker');
-  static const nuget = PackagesListPackagesForAuthenticatedUserPackageType._('nuget');
-  static const container = PackagesListPackagesForAuthenticatedUserPackageType._('container');
+  static const npm =
+      PackagesListPackagesForAuthenticatedUserPackageType._('npm');
+  static const maven =
+      PackagesListPackagesForAuthenticatedUserPackageType._('maven');
+  static const rubygems =
+      PackagesListPackagesForAuthenticatedUserPackageType._('rubygems');
+  static const docker =
+      PackagesListPackagesForAuthenticatedUserPackageType._('docker');
+  static const nuget =
+      PackagesListPackagesForAuthenticatedUserPackageType._('nuget');
+  static const container =
+      PackagesListPackagesForAuthenticatedUserPackageType._('container');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PackagesListPackagesForAuthenticatedUserPackageType && other.value == value;
+      other is PackagesListPackagesForAuthenticatedUserPackageType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -7,6 +7,7 @@ part of 'code_security.dart';
 class CodeScanningOptions implements SdkJsonModel {
   /// Whether to allow repos which use advanced setup
   final bool? allowAdvanced;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -14,18 +15,24 @@ class CodeScanningOptions implements SdkJsonModel {
 
   CodeScanningOptions Function({bool? allowAdvanced}) get copyWith => _copyWith;
 
-  CodeScanningOptions _copyWith({Object? allowAdvanced = sdkOmittedValue}) => CodeScanningOptions(
-    allowAdvanced: identical(allowAdvanced, sdkOmittedValue) ? this.allowAdvanced : allowAdvanced as bool?,
-    clear: clear,
-  );
+  CodeScanningOptions _copyWith({Object? allowAdvanced = sdkOmittedValue}) =>
+      CodeScanningOptions(
+        allowAdvanced: identical(allowAdvanced, sdkOmittedValue)
+            ? this.allowAdvanced
+            : allowAdvanced as bool?,
+        clear: clear,
+      );
 
-  factory CodeScanningOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CodeScanningOptions(
-    allowAdvanced: json['allow_advanced'] as bool?,
-  ), json);
+  factory CodeScanningOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodeScanningOptions(
+            allowAdvanced: json['allow_advanced'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'allow_advanced'}),
-    if (allowAdvanced case final value?) 'allow_advanced': value,
-  };
+        ...sdkClearedFields(clear, const {'allow_advanced'}),
+        if (allowAdvanced case final value?) 'allow_advanced': value,
+      };
 }

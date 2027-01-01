@@ -3,73 +3,94 @@
 
 part of 'checks.dart';
 
-class CheckSuitePreferencePreferencesAutoTriggerChecksItem implements SdkJsonModel {
+class CheckSuitePreferencePreferencesAutoTriggerChecksItem
+    implements SdkJsonModel {
   final int appId;
   final bool setting;
 
-  const CheckSuitePreferencePreferencesAutoTriggerChecksItem({required this.appId, required this.setting});
+  const CheckSuitePreferencePreferencesAutoTriggerChecksItem(
+      {required this.appId, required this.setting});
 
-  CheckSuitePreferencePreferencesAutoTriggerChecksItem Function({int appId, bool setting}) get copyWith => _copyWith;
+  CheckSuitePreferencePreferencesAutoTriggerChecksItem Function(
+      {int appId, bool setting}) get copyWith => _copyWith;
 
   CheckSuitePreferencePreferencesAutoTriggerChecksItem _copyWith({
     Object? appId = sdkOmittedValue,
     Object? setting = sdkOmittedValue,
-  }) => CheckSuitePreferencePreferencesAutoTriggerChecksItem(
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
-    setting: identical(setting, sdkOmittedValue) ? this.setting : setting as bool,
-  );
+  }) =>
+      CheckSuitePreferencePreferencesAutoTriggerChecksItem(
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
+        setting: identical(setting, sdkOmittedValue)
+            ? this.setting
+            : setting as bool,
+      );
 
-  factory CheckSuitePreferencePreferencesAutoTriggerChecksItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CheckSuitePreferencePreferencesAutoTriggerChecksItem(
-    appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
-    setting: sdkRequired<bool>(json['setting'] as bool?, 'setting'),
-  ), json);
+  factory CheckSuitePreferencePreferencesAutoTriggerChecksItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckSuitePreferencePreferencesAutoTriggerChecksItem(
+            appId:
+                sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
+            setting: sdkRequired<bool>(json['setting'] as bool?, 'setting'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'app_id': appId,
-    'setting': setting,
-  };
+        'app_id': appId,
+        'setting': setting,
+      };
 }
 
 class CheckSuitePreferencePreferences implements SdkJsonModel {
-  final List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>? autoTriggerChecks;
+  final List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>?
+      autoTriggerChecks;
 
   const CheckSuitePreferencePreferences({this.autoTriggerChecks});
 
-  CheckSuitePreferencePreferences Function({
-    List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>? autoTriggerChecks
-  }) get copyWith => _copyWith;
+  CheckSuitePreferencePreferences Function(
+      {List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>?
+          autoTriggerChecks}) get copyWith => _copyWith;
 
-  CheckSuitePreferencePreferences _copyWith({
-    Object? autoTriggerChecks = sdkOmittedValue
-  }) => CheckSuitePreferencePreferences(
-    autoTriggerChecks: identical(
-      autoTriggerChecks,
-      sdkOmittedValue,
-    ) ? this.autoTriggerChecks : autoTriggerChecks as List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>?,
-  );
+  CheckSuitePreferencePreferences _copyWith(
+          {Object? autoTriggerChecks = sdkOmittedValue}) =>
+      CheckSuitePreferencePreferences(
+        autoTriggerChecks: identical(
+          autoTriggerChecks,
+          sdkOmittedValue,
+        )
+            ? this.autoTriggerChecks
+            : autoTriggerChecks
+                as List<CheckSuitePreferencePreferencesAutoTriggerChecksItem>?,
+      );
 
   factory CheckSuitePreferencePreferences.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CheckSuitePreferencePreferences(
-    autoTriggerChecks: (json['auto_trigger_checks'] as List?)?.map(
-      (e) => CheckSuitePreferencePreferencesAutoTriggerChecksItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          CheckSuitePreferencePreferences(
+            autoTriggerChecks: (json['auto_trigger_checks'] as List?)
+                ?.map((e) =>
+                    CheckSuitePreferencePreferencesAutoTriggerChecksItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (autoTriggerChecks case final value?) 'auto_trigger_checks': value.map((item) => item.toJson()).toList(),
-  };
+        if (autoTriggerChecks case final value?)
+          'auto_trigger_checks': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Check suite configuration preferences for a repository.
 class CheckSuitePreference implements SdkJsonModel {
   final CheckSuitePreferencePreferences preferences;
+
   /// Minimal Repository
   final MinimalRepository repository;
 
-  const CheckSuitePreference({required this.preferences, required this.repository});
+  const CheckSuitePreference(
+      {required this.preferences, required this.repository});
 
   CheckSuitePreference Function({
     CheckSuitePreferencePreferences preferences,
@@ -79,30 +100,42 @@ class CheckSuitePreference implements SdkJsonModel {
   CheckSuitePreference _copyWith({
     Object? preferences = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
-  }) => CheckSuitePreference(
-    preferences: identical(
-      preferences,
-      sdkOmittedValue,
-    ) ? this.preferences : preferences as CheckSuitePreferencePreferences,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-  );
+  }) =>
+      CheckSuitePreference(
+        preferences: identical(
+          preferences,
+          sdkOmittedValue,
+        )
+            ? this.preferences
+            : preferences as CheckSuitePreferencePreferences,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+      );
 
-  factory CheckSuitePreference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckSuitePreference(
-    preferences: sdkRequired<CheckSuitePreferencePreferences>(
-      json['preferences'] != null ? CheckSuitePreferencePreferences.fromJson(
-        json['preferences'] as Map<String, dynamic>
-      ) : null,
-      'preferences',
-    ),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-  ), json);
+  factory CheckSuitePreference.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckSuitePreference(
+            preferences: sdkRequired<CheckSuitePreferencePreferences>(
+              json['preferences'] != null
+                  ? CheckSuitePreferencePreferences.fromJson(
+                      json['preferences'] as Map<String, dynamic>)
+                  : null,
+              'preferences',
+            ),
+            repository: sdkRequired<MinimalRepository>(
+              json['repository'] != null
+                  ? MinimalRepository.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'preferences': preferences.toJson(),
-    'repository': repository.toJson(),
-  };
+        'preferences': preferences.toJson(),
+        'repository': repository.toJson(),
+      };
 }

@@ -7,13 +7,16 @@ class WebhookPingHookConfig implements SdkJsonModel {
   /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
   final String? contentType;
   final WebhookConfigInsecureSsl? insecureSsl;
+
   /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for [delivery signature
   /// headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
   final String? secret;
+
   /// The URL to which the payloads will be delivered.
   final String? url;
 
-  const WebhookPingHookConfig({this.contentType, this.insecureSsl, this.secret, this.url});
+  const WebhookPingHookConfig(
+      {this.contentType, this.insecureSsl, this.secret, this.url});
 
   WebhookPingHookConfig Function({
     String? contentType,
@@ -27,44 +30,60 @@ class WebhookPingHookConfig implements SdkJsonModel {
     Object? insecureSsl = sdkOmittedValue,
     Object? secret = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPingHookConfig(
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    insecureSsl: identical(insecureSsl, sdkOmittedValue) ? this.insecureSsl : insecureSsl as WebhookConfigInsecureSsl?,
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookPingHookConfig(
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        insecureSsl: identical(insecureSsl, sdkOmittedValue)
+            ? this.insecureSsl
+            : insecureSsl as WebhookConfigInsecureSsl?,
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookPingHookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPingHookConfig(
-    contentType: json['content_type'] as String?,
-    insecureSsl: json['insecure_ssl'] != null ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl']) : null,
-    secret: json['secret'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookPingHookConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookPingHookConfig(
+            contentType: json['content_type'] as String?,
+            insecureSsl: json['insecure_ssl'] != null
+                ? WebhookConfigInsecureSsl.fromJson(json['insecure_ssl'])
+                : null,
+            secret: json['secret'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (contentType case final value?) 'content_type': value,
-    if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
-    if (secret case final value?) 'secret': value,
-    if (url case final value?) 'url': value,
-  };
+        if (contentType case final value?) 'content_type': value,
+        if (insecureSsl case final value?) 'insecure_ssl': value.toJson(),
+        if (secret case final value?) 'secret': value,
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// The webhook that is being pinged
 class WebhookPingHook implements SdkJsonModel {
   /// Determines whether the hook is actually triggered for the events it subscribes to.
   final bool active;
+
   /// Only included for GitHub Apps. When you register a new GitHub App, GitHub sends a ping event to the webhook URL
   /// you specified during registration. The GitHub App ID sent in this field is required for authenticating an app.
   final int? appId;
   final WebhookPingHookConfig config;
   final String createdAt;
   final String? deliveriesUrl;
+
   /// Determines what events the hook is triggered for. Default: ['push'].
   final List<String> events;
+
   /// Unique identifier of the webhook.
   final int id;
   final HookResponse? lastResponse;
+
   /// The type of webhook. The only valid value is 'web'.
   final WebhookPingHookName name;
   final String? pingUrl;
@@ -122,84 +141,127 @@ class WebhookPingHook implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookPingHook(
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as WebhookPingHookConfig,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue) ? this.deliveriesUrl : deliveriesUrl as String?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    lastResponse: identical(lastResponse, sdkOmittedValue) ? this.lastResponse : lastResponse as HookResponse?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as WebhookPingHookName,
-    pingUrl: identical(pingUrl, sdkOmittedValue) ? this.pingUrl : pingUrl as String?,
-    testUrl: identical(testUrl, sdkOmittedValue) ? this.testUrl : testUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookPingHook(
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as WebhookPingHookConfig,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        deliveriesUrl: identical(deliveriesUrl, sdkOmittedValue)
+            ? this.deliveriesUrl
+            : deliveriesUrl as String?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        lastResponse: identical(lastResponse, sdkOmittedValue)
+            ? this.lastResponse
+            : lastResponse as HookResponse?,
+        name: identical(name, sdkOmittedValue)
+            ? this.name
+            : name as WebhookPingHookName,
+        pingUrl: identical(pingUrl, sdkOmittedValue)
+            ? this.pingUrl
+            : pingUrl as String?,
+        testUrl: identical(testUrl, sdkOmittedValue)
+            ? this.testUrl
+            : testUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookPingHook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPingHook(
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-    appId: (json['app_id'] as num?)?.toInt(),
-    config: sdkRequired<WebhookPingHookConfig>(
-      json['config'] != null ? WebhookPingHookConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-      'config',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    deliveriesUrl: json['deliveries_url'] as String?,
-    events: sdkRequired<List<String>>((json['events'] as List?)?.map((e) => e as String).toList(), 'events'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    lastResponse: json['last_response'] != null ? HookResponse.fromJson(
-      json['last_response'] as Map<String, dynamic>
-    ) : null,
-    name: sdkRequired<WebhookPingHookName>(
-      json['name'] != null ? WebhookPingHookName.fromJson(json['name'] as String) : null,
-      'name',
-    ),
-    pingUrl: json['ping_url'] as String?,
-    testUrl: json['test_url'] as String?,
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookPingHook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookPingHook(
+        active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+        appId: (json['app_id'] as num?)?.toInt(),
+        config: sdkRequired<WebhookPingHookConfig>(
+          json['config'] != null
+              ? WebhookPingHookConfig.fromJson(
+                  json['config'] as Map<String, dynamic>)
+              : null,
+          'config',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        deliveriesUrl: json['deliveries_url'] as String?,
+        events: sdkRequired<List<String>>(
+            (json['events'] as List?)?.map((e) => e as String).toList(),
+            'events'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        lastResponse: json['last_response'] != null
+            ? HookResponse.fromJson(
+                json['last_response'] as Map<String, dynamic>)
+            : null,
+        name: sdkRequired<WebhookPingHookName>(
+          json['name'] != null
+              ? WebhookPingHookName.fromJson(json['name'] as String)
+              : null,
+          'name',
+        ),
+        pingUrl: json['ping_url'] as String?,
+        testUrl: json['test_url'] as String?,
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        url: json['url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'active': active,
-    if (appId case final value?) 'app_id': value,
-    'config': config.toJson(),
-    'created_at': createdAt,
-    if (deliveriesUrl case final value?) 'deliveries_url': value,
-    'events': events,
-    'id': id,
-    if (lastResponse case final value?) 'last_response': value.toJson(),
-    'name': name.toJson(),
-    if (pingUrl case final value?) 'ping_url': value,
-    if (testUrl case final value?) 'test_url': value,
-    'type': type,
-    'updated_at': updatedAt,
-    if (url case final value?) 'url': value,
-  };
+        'active': active,
+        if (appId case final value?) 'app_id': value,
+        'config': config.toJson(),
+        'created_at': createdAt,
+        if (deliveriesUrl case final value?) 'deliveries_url': value,
+        'events': events,
+        'id': id,
+        if (lastResponse case final value?) 'last_response': value.toJson(),
+        'name': name.toJson(),
+        if (pingUrl case final value?) 'ping_url': value,
+        if (testUrl case final value?) 'test_url': value,
+        'type': type,
+        'updated_at': updatedAt,
+        if (url case final value?) 'url': value,
+      };
 }
 
 class WebhookPing implements SdkJsonModel {
   /// The webhook that is being pinged
   final WebhookPingHook? hook;
+
   /// The ID of the webhook that triggered the ping.
   final int? hookId;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks? organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks? repository;
+
   /// A GitHub user.
   final SimpleUser? sender;
+
   /// Random string of GitHub zen.
   final String? zen;
 
-  const WebhookPing({this.hook, this.hookId, this.organization, this.repository, this.sender, this.zen});
+  const WebhookPing(
+      {this.hook,
+      this.hookId,
+      this.organization,
+      this.repository,
+      this.sender,
+      this.zen});
 
   WebhookPing Function({
     WebhookPingHook? hook,
@@ -217,38 +279,56 @@ class WebhookPing implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
     Object? zen = sdkOmittedValue,
-  }) => WebhookPing(
-    hook: identical(hook, sdkOmittedValue) ? this.hook : hook as WebhookPingHook?,
-    hookId: identical(hookId, sdkOmittedValue) ? this.hookId : hookId as int?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks?,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser?,
-    zen: identical(zen, sdkOmittedValue) ? this.zen : zen as String?,
-  );
+  }) =>
+      WebhookPing(
+        hook: identical(hook, sdkOmittedValue)
+            ? this.hook
+            : hook as WebhookPingHook?,
+        hookId:
+            identical(hookId, sdkOmittedValue) ? this.hookId : hookId as int?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks?,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser?,
+        zen: identical(zen, sdkOmittedValue) ? this.zen : zen as String?,
+      );
 
-  factory WebhookPing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookPing(
-    hook: json['hook'] != null ? WebhookPingHook.fromJson(json['hook'] as Map<String, dynamic>) : null,
-    hookId: (json['hook_id'] as num?)?.toInt(),
-    organization: json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-      json['organization'] as Map<String, dynamic>
-    ) : null,
-    repository: json['repository'] != null ? RepositoryWebhooks.fromJson(
-      json['repository'] as Map<String, dynamic>
-    ) : null,
-    sender: json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-    zen: json['zen'] as String?,
-  ), json);
+  factory WebhookPing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookPing(
+        hook: json['hook'] != null
+            ? WebhookPingHook.fromJson(json['hook'] as Map<String, dynamic>)
+            : null,
+        hookId: (json['hook_id'] as num?)?.toInt(),
+        organization: json['organization'] != null
+            ? OrganizationSimpleWebhooks.fromJson(
+                json['organization'] as Map<String, dynamic>)
+            : null,
+        repository: json['repository'] != null
+            ? RepositoryWebhooks.fromJson(
+                json['repository'] as Map<String, dynamic>)
+            : null,
+        sender: json['sender'] != null
+            ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+            : null,
+        zen: json['zen'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hook case final value?) 'hook': value.toJson(),
-    if (hookId case final value?) 'hook_id': value,
-    if (organization case final value?) 'organization': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (sender case final value?) 'sender': value.toJson(),
-    if (zen case final value?) 'zen': value,
-  };
+        if (hook case final value?) 'hook': value.toJson(),
+        if (hookId case final value?) 'hook_id': value,
+        if (organization case final value?) 'organization': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (sender case final value?) 'sender': value.toJson(),
+        if (zen case final value?) 'zen': value,
+      };
 }

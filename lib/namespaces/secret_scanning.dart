@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class SecretScanningNamespace {
   final ClientConfig _config;
   SecretScanningNamespace(ClientConfig config) : _config = config;
+
   /// Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
   /// authenticated user must be an administrator or security manager for the organization to use this endpoint. OAuth
   /// app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
@@ -104,7 +105,8 @@ class SecretScanningNamespace {
   Future<void> bulkDeleteOrgCustomPatterns(
       {required String org,
       required List<SecretScanningCustomPatternToDelete> patterns,
-      SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction? postDeleteAction,
+      SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction?
+          postDeleteAction,
       RequestOptions? requestOptions}) async {
     return secret_scanning_methods.secretScanningBulkDeleteOrgCustomPatterns(
       _config,
@@ -154,13 +156,14 @@ class SecretScanningNamespace {
 
   /// Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
   /// `write:org` scope to use this endpoint.
-  Future<SecretScanningUpdateOrgPatternConfigsResponse>
-      updateOrgPatternConfigs(
-          {required String org,
-          String? patternConfigVersion,
-          List<SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem>? providerPatternSettings,
-          List<SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem>? customPatternSettings,
-          RequestOptions? requestOptions}) async {
+  Future<SecretScanningUpdateOrgPatternConfigsResponse> updateOrgPatternConfigs(
+      {required String org,
+      String? patternConfigVersion,
+      List<SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem>?
+          providerPatternSettings,
+      List<SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem>?
+          customPatternSettings,
+      RequestOptions? requestOptions}) async {
     return secret_scanning_methods.secretScanningUpdateOrgPatternConfigs(
       _config,
       org: org,
@@ -302,17 +305,16 @@ class SecretScanningNamespace {
   /// the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use
   /// the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
   /// permission.
-  Future<List<SecretScanningCustomPattern>>
-      listRepoCustomPatterns(
-          {required String owner,
-          required String repo,
-          SecretScanningListOrgCustomPatternsState? state,
-          SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
-          SecretScanningListOrgCustomPatternsSort? sort,
-          SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
-          String? before,
-          String? after,
-          RequestOptions? requestOptions}) async {
+  Future<List<SecretScanningCustomPattern>> listRepoCustomPatterns(
+      {required String owner,
+      required String repo,
+      SecretScanningListOrgCustomPatternsState? state,
+      SecretScanningListOrgCustomPatternsPushProtection? pushProtection,
+      SecretScanningListOrgCustomPatternsSort? sort,
+      SecurityAdvisoriesListGlobalAdvisoriesDirection? direction,
+      String? before,
+      String? after,
+      RequestOptions? requestOptions}) async {
     return secret_scanning_methods.secretScanningListRepoCustomPatterns(
       _config,
       owner: owner,
@@ -354,7 +356,8 @@ class SecretScanningNamespace {
       {required String owner,
       required String repo,
       required List<SecretScanningCustomPatternToDelete> patterns,
-      SecretScanningBulkDeleteRepoCustomPatternsRequestBodyPostDeleteAction? postDeleteAction,
+      SecretScanningBulkDeleteRepoCustomPatternsRequestBodyPostDeleteAction?
+          postDeleteAction,
       RequestOptions? requestOptions}) async {
     return secret_scanning_methods.secretScanningBulkDeleteRepoCustomPatterns(
       _config,
@@ -399,13 +402,12 @@ class SecretScanningNamespace {
   /// Creates a bypass for a previously push protected secret. The authenticated user must be the original author of the
   /// committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
   /// endpoint.
-  Future<SecretScanningPushProtectionBypass>
-      createPushProtectionBypass(
-          {required String owner,
-          required String repo,
-          required SecretScanningPushProtectionBypassReason reason,
-          required String placeholderId,
-          RequestOptions? requestOptions}) async {
+  Future<SecretScanningPushProtectionBypass> createPushProtectionBypass(
+      {required String owner,
+      required String repo,
+      required SecretScanningPushProtectionBypassReason reason,
+      required String placeholderId,
+      RequestOptions? requestOptions}) async {
     return secret_scanning_methods.secretScanningCreatePushProtectionBypass(
       _config,
       owner: owner,
@@ -432,5 +434,4 @@ class SecretScanningNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

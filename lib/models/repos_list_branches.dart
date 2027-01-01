@@ -9,23 +9,29 @@ class ShortBranchCommit implements SdkJsonModel {
 
   const ShortBranchCommit({required this.sha, required this.url});
 
-  ShortBranchCommit Function({String sha, String url}) get copyWith => _copyWith;
+  ShortBranchCommit Function({String sha, String url}) get copyWith =>
+      _copyWith;
 
-  ShortBranchCommit _copyWith({Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) => ShortBranchCommit(
-    sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  ShortBranchCommit _copyWith(
+          {Object? sha = sdkOmittedValue, Object? url = sdkOmittedValue}) =>
+      ShortBranchCommit(
+        sha: identical(sha, sdkOmittedValue) ? this.sha : sha as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory ShortBranchCommit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShortBranchCommit(
-    sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory ShortBranchCommit.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ShortBranchCommit(
+            sha: sdkRequired<String>(json['sha'] as String?, 'sha'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sha': sha,
-    'url': url,
-  };
+        'sha': sha,
+        'url': url,
+      };
 }
 
 /// Short Branch
@@ -33,6 +39,7 @@ class ShortBranch implements SdkJsonModel {
   final String name;
   final ShortBranchCommit commit;
   final bool protected;
+
   /// Branch Protection
   final BranchProtection? protection;
   final String? protectionUrl;
@@ -59,33 +66,48 @@ class ShortBranch implements SdkJsonModel {
     Object? protected = sdkOmittedValue,
     Object? protection = sdkOmittedValue,
     Object? protectionUrl = sdkOmittedValue,
-  }) => ShortBranch(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    commit: identical(commit, sdkOmittedValue) ? this.commit : commit as ShortBranchCommit,
-    protected: identical(protected, sdkOmittedValue) ? this.protected : protected as bool,
-    protection: identical(protection, sdkOmittedValue) ? this.protection : protection as BranchProtection?,
-    protectionUrl: identical(protectionUrl, sdkOmittedValue) ? this.protectionUrl : protectionUrl as String?,
-  );
+  }) =>
+      ShortBranch(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        commit: identical(commit, sdkOmittedValue)
+            ? this.commit
+            : commit as ShortBranchCommit,
+        protected: identical(protected, sdkOmittedValue)
+            ? this.protected
+            : protected as bool,
+        protection: identical(protection, sdkOmittedValue)
+            ? this.protection
+            : protection as BranchProtection?,
+        protectionUrl: identical(protectionUrl, sdkOmittedValue)
+            ? this.protectionUrl
+            : protectionUrl as String?,
+      );
 
-  factory ShortBranch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShortBranch(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    commit: sdkRequired<ShortBranchCommit>(
-      json['commit'] != null ? ShortBranchCommit.fromJson(json['commit'] as Map<String, dynamic>) : null,
-      'commit',
-    ),
-    protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
-    protection: json['protection'] != null ? BranchProtection.fromJson(
-      json['protection'] as Map<String, dynamic>
-    ) : null,
-    protectionUrl: json['protection_url'] as String?,
-  ), json);
+  factory ShortBranch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ShortBranch(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        commit: sdkRequired<ShortBranchCommit>(
+          json['commit'] != null
+              ? ShortBranchCommit.fromJson(
+                  json['commit'] as Map<String, dynamic>)
+              : null,
+          'commit',
+        ),
+        protected: sdkRequired<bool>(json['protected'] as bool?, 'protected'),
+        protection: json['protection'] != null
+            ? BranchProtection.fromJson(
+                json['protection'] as Map<String, dynamic>)
+            : null,
+        protectionUrl: json['protection_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'commit': commit.toJson(),
-    'protected': protected,
-    if (protection case final value?) 'protection': value.toJson(),
-    if (protectionUrl case final value?) 'protection_url': value,
-  };
+        'name': name,
+        'commit': commit.toJson(),
+        'protected': protected,
+        if (protection case final value?) 'protection': value.toJson(),
+        if (protectionUrl case final value?) 'protection_url': value,
+      };
 }

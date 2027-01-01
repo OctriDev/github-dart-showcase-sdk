@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class ProjectsNamespace {
   final ClientConfig _config;
   ProjectsNamespace(ClientConfig config) : _config = config;
+
   /// List all projects owned by a specific organization accessible by the authenticated user.
   Future<List<ProjectsV2>> listForOrg(
       {required String org,
@@ -522,5 +523,4 @@ class ProjectsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

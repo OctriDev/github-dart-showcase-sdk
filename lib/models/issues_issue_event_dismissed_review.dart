@@ -28,31 +28,42 @@ class IssueEventDismissedReview implements SdkJsonModel {
     Object? reviewId = sdkOmittedValue,
     Object? dismissalMessage = sdkOmittedValue,
     Object? dismissalCommitId = sdkOmittedValue,
-  }) => IssueEventDismissedReview(
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    reviewId: identical(reviewId, sdkOmittedValue) ? this.reviewId : reviewId as int,
-    dismissalMessage: identical(
-      dismissalMessage,
-      sdkOmittedValue,
-    ) ? this.dismissalMessage : dismissalMessage as String?,
-    dismissalCommitId: identical(
-      dismissalCommitId,
-      sdkOmittedValue,
-    ) ? this.dismissalCommitId : dismissalCommitId as String?,
-  );
+  }) =>
+      IssueEventDismissedReview(
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        reviewId: identical(reviewId, sdkOmittedValue)
+            ? this.reviewId
+            : reviewId as int,
+        dismissalMessage: identical(
+          dismissalMessage,
+          sdkOmittedValue,
+        )
+            ? this.dismissalMessage
+            : dismissalMessage as String?,
+        dismissalCommitId: identical(
+          dismissalCommitId,
+          sdkOmittedValue,
+        )
+            ? this.dismissalCommitId
+            : dismissalCommitId as String?,
+      );
 
-  factory IssueEventDismissedReview.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEventDismissedReview(
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    reviewId: sdkRequired<int>((json['review_id'] as num?)?.toInt(), 'review_id'),
-    dismissalMessage: json['dismissal_message'] as String?,
-    dismissalCommitId: json['dismissal_commit_id'] as String?,
-  ), json);
+  factory IssueEventDismissedReview.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueEventDismissedReview(
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            reviewId: sdkRequired<int>(
+                (json['review_id'] as num?)?.toInt(), 'review_id'),
+            dismissalMessage: json['dismissal_message'] as String?,
+            dismissalCommitId: json['dismissal_commit_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'state': state,
-    'review_id': reviewId,
-    'dismissal_message': dismissalMessage,
-    if (dismissalCommitId case final value?) 'dismissal_commit_id': value,
-  };
+        'state': state,
+        'review_id': reviewId,
+        'dismissal_message': dismissalMessage,
+        if (dismissalCommitId case final value?) 'dismissal_commit_id': value,
+      };
 }

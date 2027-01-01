@@ -10,34 +10,51 @@ class Email implements SdkJsonModel {
   final bool verified;
   final String? visibility;
 
-  const Email({required this.email, required this.primary, required this.verified, required this.visibility});
+  const Email(
+      {required this.email,
+      required this.primary,
+      required this.verified,
+      required this.visibility});
 
-  Email Function({String email, bool primary, bool verified, String? visibility}) get copyWith => _copyWith;
+  Email Function(
+      {String email,
+      bool primary,
+      bool verified,
+      String? visibility}) get copyWith => _copyWith;
 
   Email _copyWith({
     Object? email = sdkOmittedValue,
     Object? primary = sdkOmittedValue,
     Object? verified = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
-  }) => Email(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    primary: identical(primary, sdkOmittedValue) ? this.primary : primary as bool,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as String?,
-  );
+  }) =>
+      Email(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        primary: identical(primary, sdkOmittedValue)
+            ? this.primary
+            : primary as bool,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as String?,
+      );
 
-  factory Email.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Email(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    primary: sdkRequired<bool>(json['primary'] as bool?, 'primary'),
-    verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
-    visibility: json['visibility'] as String?,
-  ), json);
+  factory Email.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Email(
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        primary: sdkRequired<bool>(json['primary'] as bool?, 'primary'),
+        verified: sdkRequired<bool>(json['verified'] as bool?, 'verified'),
+        visibility: json['visibility'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-    'primary': primary,
-    'verified': verified,
-    'visibility': visibility,
-  };
+        'email': email,
+        'primary': primary,
+        'verified': verified,
+        'visibility': visibility,
+      };
 }

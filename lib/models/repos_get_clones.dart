@@ -9,33 +9,44 @@ class CloneTraffic implements SdkJsonModel {
   final int uniques;
   final List<Traffic> clones;
 
-  const CloneTraffic({required this.count, required this.uniques, required this.clones});
+  const CloneTraffic(
+      {required this.count, required this.uniques, required this.clones});
 
-  CloneTraffic Function({int count, int uniques, List<Traffic> clones}) get copyWith => _copyWith;
+  CloneTraffic Function({int count, int uniques, List<Traffic> clones})
+      get copyWith => _copyWith;
 
   CloneTraffic _copyWith({
     Object? count = sdkOmittedValue,
     Object? uniques = sdkOmittedValue,
     Object? clones = sdkOmittedValue,
-  }) => CloneTraffic(
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-    uniques: identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
-    clones: identical(clones, sdkOmittedValue) ? this.clones : clones as List<Traffic>,
-  );
+  }) =>
+      CloneTraffic(
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+        uniques:
+            identical(uniques, sdkOmittedValue) ? this.uniques : uniques as int,
+        clones: identical(clones, sdkOmittedValue)
+            ? this.clones
+            : clones as List<Traffic>,
+      );
 
-  factory CloneTraffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CloneTraffic(
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-    uniques: sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
-    clones: sdkRequired<List<Traffic>>(
-      (json['clones'] as List?)?.map((e) => Traffic.fromJson(e as Map<String, dynamic>)).toList(),
-      'clones',
-    ),
-  ), json);
+  factory CloneTraffic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CloneTraffic(
+        count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+        uniques:
+            sdkRequired<int>((json['uniques'] as num?)?.toInt(), 'uniques'),
+        clones: sdkRequired<List<Traffic>>(
+          (json['clones'] as List?)
+              ?.map((e) => Traffic.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'clones',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'count': count,
-    'uniques': uniques,
-    'clones': clones.map((item) => item.toJson()).toList(),
-  };
+        'count': count,
+        'uniques': uniques,
+        'clones': clones.map((item) => item.toJson()).toList(),
+      };
 }

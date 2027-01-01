@@ -6,39 +6,55 @@ part of 'dependency_graph.dart';
 class DependencyGraphSpdxSbomSbomCreationInfo implements SdkJsonModel {
   /// The date and time the SPDX document was created.
   final String created;
+
   /// The tools that were used to generate the SPDX document.
   final List<String> creators;
 
-  const DependencyGraphSpdxSbomSbomCreationInfo({required this.created, required this.creators});
+  const DependencyGraphSpdxSbomSbomCreationInfo(
+      {required this.created, required this.creators});
 
-  DependencyGraphSpdxSbomSbomCreationInfo Function({String created, List<String> creators}) get copyWith => _copyWith;
+  DependencyGraphSpdxSbomSbomCreationInfo Function(
+      {String created, List<String> creators}) get copyWith => _copyWith;
 
   DependencyGraphSpdxSbomSbomCreationInfo _copyWith({
     Object? created = sdkOmittedValue,
     Object? creators = sdkOmittedValue,
-  }) => DependencyGraphSpdxSbomSbomCreationInfo(
-    created: identical(created, sdkOmittedValue) ? this.created : created as String,
-    creators: identical(creators, sdkOmittedValue) ? this.creators : creators as List<String>,
-  );
+  }) =>
+      DependencyGraphSpdxSbomSbomCreationInfo(
+        created: identical(created, sdkOmittedValue)
+            ? this.created
+            : created as String,
+        creators: identical(creators, sdkOmittedValue)
+            ? this.creators
+            : creators as List<String>,
+      );
 
-  factory DependencyGraphSpdxSbomSbomCreationInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphSpdxSbomSbomCreationInfo(
-    created: sdkRequired<String>(json['created'] as String?, 'created'),
-    creators: sdkRequired<List<String>>((json['creators'] as List?)?.map((e) => e as String).toList(), 'creators'),
-  ), json);
+  factory DependencyGraphSpdxSbomSbomCreationInfo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbomSbomCreationInfo(
+            created: sdkRequired<String>(json['created'] as String?, 'created'),
+            creators: sdkRequired<List<String>>(
+                (json['creators'] as List?)?.map((e) => e as String).toList(),
+                'creators'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created': created,
-    'creators': creators,
-  };
+        'created': created,
+        'creators': creators,
+      };
 }
 
-class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem implements SdkJsonModel {
+class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem
+    implements SdkJsonModel {
   /// The category of reference to an external resource this reference refers to.
   final String referenceCategory;
+
   /// A locator for the particular external resource this reference refers to.
   final String referenceLocator;
+
   /// The category of reference to an external resource this reference refers to.
   final String referenceType;
 
@@ -58,54 +74,76 @@ class DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem implements SdkJson
     Object? referenceCategory = sdkOmittedValue,
     Object? referenceLocator = sdkOmittedValue,
     Object? referenceType = sdkOmittedValue,
-  }) => DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem(
-    referenceCategory: identical(
-      referenceCategory,
-      sdkOmittedValue,
-    ) ? this.referenceCategory : referenceCategory as String,
-    referenceLocator: identical(referenceLocator, sdkOmittedValue) ? this.referenceLocator : referenceLocator as String,
-    referenceType: identical(referenceType, sdkOmittedValue) ? this.referenceType : referenceType as String,
-  );
+  }) =>
+      DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem(
+        referenceCategory: identical(
+          referenceCategory,
+          sdkOmittedValue,
+        )
+            ? this.referenceCategory
+            : referenceCategory as String,
+        referenceLocator: identical(referenceLocator, sdkOmittedValue)
+            ? this.referenceLocator
+            : referenceLocator as String,
+        referenceType: identical(referenceType, sdkOmittedValue)
+            ? this.referenceType
+            : referenceType as String,
+      );
 
-  factory DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem(
-    referenceCategory: sdkRequired<String>(json['referenceCategory'] as String?, 'referenceCategory'),
-    referenceLocator: sdkRequired<String>(json['referenceLocator'] as String?, 'referenceLocator'),
-    referenceType: sdkRequired<String>(json['referenceType'] as String?, 'referenceType'),
-  ), json);
+  factory DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem(
+            referenceCategory: sdkRequired<String>(
+                json['referenceCategory'] as String?, 'referenceCategory'),
+            referenceLocator: sdkRequired<String>(
+                json['referenceLocator'] as String?, 'referenceLocator'),
+            referenceType: sdkRequired<String>(
+                json['referenceType'] as String?, 'referenceType'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'referenceCategory': referenceCategory,
-    'referenceLocator': referenceLocator,
-    'referenceType': referenceType,
-  };
+        'referenceCategory': referenceCategory,
+        'referenceLocator': referenceLocator,
+        'referenceType': referenceType,
+      };
 }
 
 class DependencyGraphSpdxSbomSbomPackagesItem implements SdkJsonModel {
   /// A unique SPDX identifier for the package.
   final String? spdxid;
+
   /// The name of the package.
   final String? name;
+
   /// The version of the package. If the package does not have an exact version specified,
   /// a version range is given.
   final String? versionInfo;
+
   /// The location where the package can be downloaded,
   /// or NOASSERTION if this has not been determined.
   final String? downloadLocation;
+
   /// Whether the package's file content has been subjected to
   /// analysis during the creation of the SPDX document.
   final bool? filesAnalyzed;
+
   /// The license of the package as determined while creating the SPDX document.
   final String? licenseConcluded;
+
   /// The license of the package as declared by its author, or NOASSERTION if this information
   /// was not available when the SPDX document was created.
   final String? licenseDeclared;
+
   /// The distribution source of this package, or NOASSERTION if this was not determined.
   final String? supplier;
+
   /// The copyright holders of the package, and any dates present with those notices, if available.
   final String? copyrightText;
-  final List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>? externalRefs;
+  final List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>?
+      externalRefs;
 
   const DependencyGraphSpdxSbomSbomPackagesItem({
     this.spdxid,
@@ -144,64 +182,92 @@ class DependencyGraphSpdxSbomSbomPackagesItem implements SdkJsonModel {
     Object? supplier = sdkOmittedValue,
     Object? copyrightText = sdkOmittedValue,
     Object? externalRefs = sdkOmittedValue,
-  }) => DependencyGraphSpdxSbomSbomPackagesItem(
-    spdxid: identical(spdxid, sdkOmittedValue) ? this.spdxid : spdxid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    versionInfo: identical(versionInfo, sdkOmittedValue) ? this.versionInfo : versionInfo as String?,
-    downloadLocation: identical(
-      downloadLocation,
-      sdkOmittedValue,
-    ) ? this.downloadLocation : downloadLocation as String?,
-    filesAnalyzed: identical(filesAnalyzed, sdkOmittedValue) ? this.filesAnalyzed : filesAnalyzed as bool?,
-    licenseConcluded: identical(
-      licenseConcluded,
-      sdkOmittedValue,
-    ) ? this.licenseConcluded : licenseConcluded as String?,
-    licenseDeclared: identical(licenseDeclared, sdkOmittedValue) ? this.licenseDeclared : licenseDeclared as String?,
-    supplier: identical(supplier, sdkOmittedValue) ? this.supplier : supplier as String?,
-    copyrightText: identical(copyrightText, sdkOmittedValue) ? this.copyrightText : copyrightText as String?,
-    externalRefs: identical(
-      externalRefs,
-      sdkOmittedValue,
-    ) ? this.externalRefs : externalRefs as List<DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>?,
-  );
+  }) =>
+      DependencyGraphSpdxSbomSbomPackagesItem(
+        spdxid: identical(spdxid, sdkOmittedValue)
+            ? this.spdxid
+            : spdxid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        versionInfo: identical(versionInfo, sdkOmittedValue)
+            ? this.versionInfo
+            : versionInfo as String?,
+        downloadLocation: identical(
+          downloadLocation,
+          sdkOmittedValue,
+        )
+            ? this.downloadLocation
+            : downloadLocation as String?,
+        filesAnalyzed: identical(filesAnalyzed, sdkOmittedValue)
+            ? this.filesAnalyzed
+            : filesAnalyzed as bool?,
+        licenseConcluded: identical(
+          licenseConcluded,
+          sdkOmittedValue,
+        )
+            ? this.licenseConcluded
+            : licenseConcluded as String?,
+        licenseDeclared: identical(licenseDeclared, sdkOmittedValue)
+            ? this.licenseDeclared
+            : licenseDeclared as String?,
+        supplier: identical(supplier, sdkOmittedValue)
+            ? this.supplier
+            : supplier as String?,
+        copyrightText: identical(copyrightText, sdkOmittedValue)
+            ? this.copyrightText
+            : copyrightText as String?,
+        externalRefs: identical(
+          externalRefs,
+          sdkOmittedValue,
+        )
+            ? this.externalRefs
+            : externalRefs as List<
+                DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem>?,
+      );
 
-  factory DependencyGraphSpdxSbomSbomPackagesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphSpdxSbomSbomPackagesItem(
-    spdxid: json['SPDXID'] as String?,
-    name: json['name'] as String?,
-    versionInfo: json['versionInfo'] as String?,
-    downloadLocation: json['downloadLocation'] as String?,
-    filesAnalyzed: json['filesAnalyzed'] as bool?,
-    licenseConcluded: json['licenseConcluded'] as String?,
-    licenseDeclared: json['licenseDeclared'] as String?,
-    supplier: json['supplier'] as String?,
-    copyrightText: json['copyrightText'] as String?,
-    externalRefs: (json['externalRefs'] as List?)?.map(
-      (e) => DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DependencyGraphSpdxSbomSbomPackagesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbomSbomPackagesItem(
+            spdxid: json['SPDXID'] as String?,
+            name: json['name'] as String?,
+            versionInfo: json['versionInfo'] as String?,
+            downloadLocation: json['downloadLocation'] as String?,
+            filesAnalyzed: json['filesAnalyzed'] as bool?,
+            licenseConcluded: json['licenseConcluded'] as String?,
+            licenseDeclared: json['licenseDeclared'] as String?,
+            supplier: json['supplier'] as String?,
+            copyrightText: json['copyrightText'] as String?,
+            externalRefs: (json['externalRefs'] as List?)
+                ?.map((e) =>
+                    DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (spdxid case final value?) 'SPDXID': value,
-    if (name case final value?) 'name': value,
-    if (versionInfo case final value?) 'versionInfo': value,
-    if (downloadLocation case final value?) 'downloadLocation': value,
-    if (filesAnalyzed case final value?) 'filesAnalyzed': value,
-    if (licenseConcluded case final value?) 'licenseConcluded': value,
-    if (licenseDeclared case final value?) 'licenseDeclared': value,
-    if (supplier case final value?) 'supplier': value,
-    if (copyrightText case final value?) 'copyrightText': value,
-    if (externalRefs case final value?) 'externalRefs': value.map((item) => item.toJson()).toList(),
-  };
+        if (spdxid case final value?) 'SPDXID': value,
+        if (name case final value?) 'name': value,
+        if (versionInfo case final value?) 'versionInfo': value,
+        if (downloadLocation case final value?) 'downloadLocation': value,
+        if (filesAnalyzed case final value?) 'filesAnalyzed': value,
+        if (licenseConcluded case final value?) 'licenseConcluded': value,
+        if (licenseDeclared case final value?) 'licenseDeclared': value,
+        if (supplier case final value?) 'supplier': value,
+        if (copyrightText case final value?) 'copyrightText': value,
+        if (externalRefs case final value?)
+          'externalRefs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DependencyGraphSpdxSbomSbomRelationshipsItem implements SdkJsonModel {
   /// The type of relationship between the two SPDX elements.
   final String? relationshipType;
+
   /// The SPDX identifier of the package that is the source of the relationship.
   final String? spdxElementId;
+
   /// The SPDX identifier of the package that is the target of the relationship.
   final String? relatedSpdxElement;
 
@@ -221,45 +287,60 @@ class DependencyGraphSpdxSbomSbomRelationshipsItem implements SdkJsonModel {
     Object? relationshipType = sdkOmittedValue,
     Object? spdxElementId = sdkOmittedValue,
     Object? relatedSpdxElement = sdkOmittedValue,
-  }) => DependencyGraphSpdxSbomSbomRelationshipsItem(
-    relationshipType: identical(
-      relationshipType,
-      sdkOmittedValue,
-    ) ? this.relationshipType : relationshipType as String?,
-    spdxElementId: identical(spdxElementId, sdkOmittedValue) ? this.spdxElementId : spdxElementId as String?,
-    relatedSpdxElement: identical(
-      relatedSpdxElement,
-      sdkOmittedValue,
-    ) ? this.relatedSpdxElement : relatedSpdxElement as String?,
-  );
+  }) =>
+      DependencyGraphSpdxSbomSbomRelationshipsItem(
+        relationshipType: identical(
+          relationshipType,
+          sdkOmittedValue,
+        )
+            ? this.relationshipType
+            : relationshipType as String?,
+        spdxElementId: identical(spdxElementId, sdkOmittedValue)
+            ? this.spdxElementId
+            : spdxElementId as String?,
+        relatedSpdxElement: identical(
+          relatedSpdxElement,
+          sdkOmittedValue,
+        )
+            ? this.relatedSpdxElement
+            : relatedSpdxElement as String?,
+      );
 
-  factory DependencyGraphSpdxSbomSbomRelationshipsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DependencyGraphSpdxSbomSbomRelationshipsItem(
-    relationshipType: json['relationshipType'] as String?,
-    spdxElementId: json['spdxElementId'] as String?,
-    relatedSpdxElement: json['relatedSpdxElement'] as String?,
-  ), json);
+  factory DependencyGraphSpdxSbomSbomRelationshipsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbomSbomRelationshipsItem(
+            relationshipType: json['relationshipType'] as String?,
+            spdxElementId: json['spdxElementId'] as String?,
+            relatedSpdxElement: json['relatedSpdxElement'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (relationshipType case final value?) 'relationshipType': value,
-    if (spdxElementId case final value?) 'spdxElementId': value,
-    if (relatedSpdxElement case final value?) 'relatedSpdxElement': value,
-  };
+        if (relationshipType case final value?) 'relationshipType': value,
+        if (spdxElementId case final value?) 'spdxElementId': value,
+        if (relatedSpdxElement case final value?) 'relatedSpdxElement': value,
+      };
 }
 
 class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
   /// The SPDX identifier for the SPDX document.
   final String spdxid;
+
   /// The version of the SPDX specification that this document conforms to.
   final String spdxVersion;
+
   /// An optional comment about the SPDX document.
   final String? comment;
   final DependencyGraphSpdxSbomSbomCreationInfo creationInfo;
+
   /// The name of the SPDX document.
   final String name;
+
   /// The license under which the SPDX document is licensed.
   final String dataLicense;
+
   /// The namespace for the SPDX document.
   final String documentNamespace;
   final List<DependencyGraphSpdxSbomSbomPackagesItem> packages;
@@ -299,58 +380,92 @@ class DependencyGraphSpdxSbomSbom implements SdkJsonModel {
     Object? documentNamespace = sdkOmittedValue,
     Object? packages = sdkOmittedValue,
     Object? relationships = sdkOmittedValue,
-  }) => DependencyGraphSpdxSbomSbom(
-    spdxid: identical(spdxid, sdkOmittedValue) ? this.spdxid : spdxid as String,
-    spdxVersion: identical(spdxVersion, sdkOmittedValue) ? this.spdxVersion : spdxVersion as String,
-    comment: identical(comment, sdkOmittedValue) ? this.comment : comment as String?,
-    creationInfo: identical(
-      creationInfo,
-      sdkOmittedValue,
-    ) ? this.creationInfo : creationInfo as DependencyGraphSpdxSbomSbomCreationInfo,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    dataLicense: identical(dataLicense, sdkOmittedValue) ? this.dataLicense : dataLicense as String,
-    documentNamespace: identical(
-      documentNamespace,
-      sdkOmittedValue,
-    ) ? this.documentNamespace : documentNamespace as String,
-    packages: identical(packages, sdkOmittedValue) ? this.packages : packages as List<DependencyGraphSpdxSbomSbomPackagesItem>,
-    relationships: identical(
-      relationships,
-      sdkOmittedValue,
-    ) ? this.relationships : relationships as List<DependencyGraphSpdxSbomSbomRelationshipsItem>?,
-  );
+  }) =>
+      DependencyGraphSpdxSbomSbom(
+        spdxid:
+            identical(spdxid, sdkOmittedValue) ? this.spdxid : spdxid as String,
+        spdxVersion: identical(spdxVersion, sdkOmittedValue)
+            ? this.spdxVersion
+            : spdxVersion as String,
+        comment: identical(comment, sdkOmittedValue)
+            ? this.comment
+            : comment as String?,
+        creationInfo: identical(
+          creationInfo,
+          sdkOmittedValue,
+        )
+            ? this.creationInfo
+            : creationInfo as DependencyGraphSpdxSbomSbomCreationInfo,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        dataLicense: identical(dataLicense, sdkOmittedValue)
+            ? this.dataLicense
+            : dataLicense as String,
+        documentNamespace: identical(
+          documentNamespace,
+          sdkOmittedValue,
+        )
+            ? this.documentNamespace
+            : documentNamespace as String,
+        packages: identical(packages, sdkOmittedValue)
+            ? this.packages
+            : packages as List<DependencyGraphSpdxSbomSbomPackagesItem>,
+        relationships: identical(
+          relationships,
+          sdkOmittedValue,
+        )
+            ? this.relationships
+            : relationships
+                as List<DependencyGraphSpdxSbomSbomRelationshipsItem>?,
+      );
 
-  factory DependencyGraphSpdxSbomSbom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DependencyGraphSpdxSbomSbom(
-    spdxid: sdkRequired<String>(json['SPDXID'] as String?, 'SPDXID'),
-    spdxVersion: sdkRequired<String>(json['spdxVersion'] as String?, 'spdxVersion'),
-    comment: json['comment'] as String?,
-    creationInfo: sdkRequired<DependencyGraphSpdxSbomSbomCreationInfo>(
-      json['creationInfo'] != null ? DependencyGraphSpdxSbomSbomCreationInfo.fromJson(
-        json['creationInfo'] as Map<String, dynamic>
-      ) : null,
-      'creationInfo',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    dataLicense: sdkRequired<String>(json['dataLicense'] as String?, 'dataLicense'),
-    documentNamespace: sdkRequired<String>(json['documentNamespace'] as String?, 'documentNamespace'),
-    packages: sdkRequired<List<DependencyGraphSpdxSbomSbomPackagesItem>>((json['packages'] as List?)?.map((e) => DependencyGraphSpdxSbomSbomPackagesItem.fromJson(e as Map<String, dynamic>)).toList(), 'packages'),
-    relationships: (json['relationships'] as List?)?.map(
-      (e) => DependencyGraphSpdxSbomSbomRelationshipsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DependencyGraphSpdxSbomSbom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbomSbom(
+            spdxid: sdkRequired<String>(json['SPDXID'] as String?, 'SPDXID'),
+            spdxVersion: sdkRequired<String>(
+                json['spdxVersion'] as String?, 'spdxVersion'),
+            comment: json['comment'] as String?,
+            creationInfo: sdkRequired<DependencyGraphSpdxSbomSbomCreationInfo>(
+              json['creationInfo'] != null
+                  ? DependencyGraphSpdxSbomSbomCreationInfo.fromJson(
+                      json['creationInfo'] as Map<String, dynamic>)
+                  : null,
+              'creationInfo',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            dataLicense: sdkRequired<String>(
+                json['dataLicense'] as String?, 'dataLicense'),
+            documentNamespace: sdkRequired<String>(
+                json['documentNamespace'] as String?, 'documentNamespace'),
+            packages:
+                sdkRequired<List<DependencyGraphSpdxSbomSbomPackagesItem>>(
+                    (json['packages'] as List?)
+                        ?.map((e) =>
+                            DependencyGraphSpdxSbomSbomPackagesItem.fromJson(
+                                e as Map<String, dynamic>))
+                        .toList(),
+                    'packages'),
+            relationships: (json['relationships'] as List?)
+                ?.map((e) =>
+                    DependencyGraphSpdxSbomSbomRelationshipsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'SPDXID': spdxid,
-    'spdxVersion': spdxVersion,
-    if (comment case final value?) 'comment': value,
-    'creationInfo': creationInfo.toJson(),
-    'name': name,
-    'dataLicense': dataLicense,
-    'documentNamespace': documentNamespace,
-    'packages': packages.map((item) => item.toJson()).toList(),
-    if (relationships case final value?) 'relationships': value.map((item) => item.toJson()).toList(),
-  };
+        'SPDXID': spdxid,
+        'spdxVersion': spdxVersion,
+        if (comment case final value?) 'comment': value,
+        'creationInfo': creationInfo.toJson(),
+        'name': name,
+        'dataLicense': dataLicense,
+        'documentNamespace': documentNamespace,
+        'packages': packages.map((item) => item.toJson()).toList(),
+        if (relationships case final value?)
+          'relationships': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A schema for the SPDX JSON format returned by the Dependency Graph.
@@ -359,21 +474,31 @@ class DependencyGraphSpdxSbom implements SdkJsonModel {
 
   const DependencyGraphSpdxSbom({required this.sbom});
 
-  DependencyGraphSpdxSbom Function({DependencyGraphSpdxSbomSbom sbom}) get copyWith => _copyWith;
+  DependencyGraphSpdxSbom Function({DependencyGraphSpdxSbomSbom sbom})
+      get copyWith => _copyWith;
 
-  DependencyGraphSpdxSbom _copyWith({Object? sbom = sdkOmittedValue}) => DependencyGraphSpdxSbom(
-    sbom: identical(sbom, sdkOmittedValue) ? this.sbom : sbom as DependencyGraphSpdxSbomSbom,
-  );
+  DependencyGraphSpdxSbom _copyWith({Object? sbom = sdkOmittedValue}) =>
+      DependencyGraphSpdxSbom(
+        sbom: identical(sbom, sdkOmittedValue)
+            ? this.sbom
+            : sbom as DependencyGraphSpdxSbomSbom,
+      );
 
-  factory DependencyGraphSpdxSbom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DependencyGraphSpdxSbom(
-    sbom: sdkRequired<DependencyGraphSpdxSbomSbom>(
-      json['sbom'] != null ? DependencyGraphSpdxSbomSbom.fromJson(json['sbom'] as Map<String, dynamic>) : null,
-      'sbom',
-    ),
-  ), json);
+  factory DependencyGraphSpdxSbom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DependencyGraphSpdxSbom(
+            sbom: sdkRequired<DependencyGraphSpdxSbomSbom>(
+              json['sbom'] != null
+                  ? DependencyGraphSpdxSbomSbom.fromJson(
+                      json['sbom'] as Map<String, dynamic>)
+                  : null,
+              'sbom',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sbom': sbom.toJson(),
-  };
+        'sbom': sbom.toJson(),
+      };
 }

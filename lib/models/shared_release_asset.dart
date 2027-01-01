@@ -9,9 +9,11 @@ class ReleaseAsset implements SdkJsonModel {
   final String browserDownloadUrl;
   final int id;
   final String nodeId;
+
   /// The file name of the asset.
   final String name;
   final String? label;
+
   /// State of the release asset.
   final ReleaseAssetState state;
   final String contentType;
@@ -20,6 +22,7 @@ class ReleaseAsset implements SdkJsonModel {
   final int downloadCount;
   final String createdAt;
   final String updatedAt;
+
   /// A GitHub user.
   final NullableSimpleUser? uploader;
 
@@ -72,61 +75,92 @@ class ReleaseAsset implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uploader = sdkOmittedValue,
-  }) => ReleaseAsset(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    browserDownloadUrl: identical(
-      browserDownloadUrl,
-      sdkOmittedValue,
-    ) ? this.browserDownloadUrl : browserDownloadUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ReleaseAssetState,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    downloadCount: identical(downloadCount, sdkOmittedValue) ? this.downloadCount : downloadCount as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    uploader: identical(uploader, sdkOmittedValue) ? this.uploader : uploader as NullableSimpleUser?,
-  );
+  }) =>
+      ReleaseAsset(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        browserDownloadUrl: identical(
+          browserDownloadUrl,
+          sdkOmittedValue,
+        )
+            ? this.browserDownloadUrl
+            : browserDownloadUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ReleaseAssetState,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        downloadCount: identical(downloadCount, sdkOmittedValue)
+            ? this.downloadCount
+            : downloadCount as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        uploader: identical(uploader, sdkOmittedValue)
+            ? this.uploader
+            : uploader as NullableSimpleUser?,
+      );
 
-  factory ReleaseAsset.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReleaseAsset(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    browserDownloadUrl: sdkRequired<String>(json['browser_download_url'] as String?, 'browser_download_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    label: json['label'] as String?,
-    state: sdkRequired<ReleaseAssetState>(
-      json['state'] != null ? ReleaseAssetState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    contentType: sdkRequired<String>(json['content_type'] as String?, 'content_type'),
-    size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
-    digest: json['digest'] as String?,
-    downloadCount: sdkRequired<int>((json['download_count'] as num?)?.toInt(), 'download_count'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    uploader: json['uploader'] != null ? NullableSimpleUser.fromJson(json['uploader'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ReleaseAsset.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReleaseAsset(
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        browserDownloadUrl: sdkRequired<String>(
+            json['browser_download_url'] as String?, 'browser_download_url'),
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        label: json['label'] as String?,
+        state: sdkRequired<ReleaseAssetState>(
+          json['state'] != null
+              ? ReleaseAssetState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        contentType: sdkRequired<String>(
+            json['content_type'] as String?, 'content_type'),
+        size: sdkRequired<int>((json['size'] as num?)?.toInt(), 'size'),
+        digest: json['digest'] as String?,
+        downloadCount: sdkRequired<int>(
+            (json['download_count'] as num?)?.toInt(), 'download_count'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        uploader: json['uploader'] != null
+            ? NullableSimpleUser.fromJson(
+                json['uploader'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'browser_download_url': browserDownloadUrl,
-    'id': id,
-    'node_id': nodeId,
-    'name': name,
-    'label': label,
-    'state': state.toJson(),
-    'content_type': contentType,
-    'size': size,
-    'digest': digest,
-    'download_count': downloadCount,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'uploader': uploader?.toJson(),
-  };
+        'url': url,
+        'browser_download_url': browserDownloadUrl,
+        'id': id,
+        'node_id': nodeId,
+        'name': name,
+        'label': label,
+        'state': state.toJson(),
+        'content_type': contentType,
+        'size': size,
+        'digest': digest,
+        'download_count': downloadCount,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'uploader': uploader?.toJson(),
+      };
 }

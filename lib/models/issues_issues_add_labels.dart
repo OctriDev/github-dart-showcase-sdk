@@ -11,32 +11,47 @@ class IssuesAddLabelsBodyObject implements SdkJsonModel {
 
   const IssuesAddLabelsBodyObject({this.labels});
 
-  IssuesAddLabelsBodyObject Function({List<IssuesAddLabelsBodyObjectLabelsItem>? labels}) get copyWith => _copyWith;
+  IssuesAddLabelsBodyObject Function(
+          {List<IssuesAddLabelsBodyObjectLabelsItem>? labels})
+      get copyWith => _copyWith;
 
-  IssuesAddLabelsBodyObject _copyWith({Object? labels = sdkOmittedValue}) => IssuesAddLabelsBodyObject(
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<IssuesAddLabelsBodyObjectLabelsItem>?,
-  );
+  IssuesAddLabelsBodyObject _copyWith({Object? labels = sdkOmittedValue}) =>
+      IssuesAddLabelsBodyObject(
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<IssuesAddLabelsBodyObjectLabelsItem>?,
+      );
 
-  factory IssuesAddLabelsBodyObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssuesAddLabelsBodyObject(
-    labels: (json['labels'] as List?)?.map((e) => IssuesAddLabelsBodyObjectLabelsItem.fromJson(e)).toList(),
-  ), json);
+  factory IssuesAddLabelsBodyObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddLabelsBodyObject(
+            labels: (json['labels'] as List?)
+                ?.map((e) => IssuesAddLabelsBodyObjectLabelsItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (labels case final value?) 'labels': value.map((item) => item.toJson()).toList(),
-  };
+        if (labels case final value?)
+          'labels': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class IssuesAddLabelsBodyObjectListItem implements SdkJsonModel {
   final String name;
+
   /// Optional reasoning for adding this label.
   final String? rationale;
+
   /// If `true`, the label is stored as a pending suggestion for human review rather than applied directly.
   final bool? suggest;
+
   /// The confidence level for this label choice.
   final IssuesAddLabelsBodyObjectListItemConfidence? confidence;
 
-  const IssuesAddLabelsBodyObjectListItem({required this.name, this.rationale, this.suggest, this.confidence});
+  const IssuesAddLabelsBodyObjectListItem(
+      {required this.name, this.rationale, this.suggest, this.confidence});
 
   IssuesAddLabelsBodyObjectListItem Function({
     String name,
@@ -50,48 +65,64 @@ class IssuesAddLabelsBodyObjectListItem implements SdkJsonModel {
     Object? rationale = sdkOmittedValue,
     Object? suggest = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => IssuesAddLabelsBodyObjectListItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesAddLabelsBodyObjectListItemConfidence?,
-  );
+  }) =>
+      IssuesAddLabelsBodyObjectListItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence as IssuesAddLabelsBodyObjectListItemConfidence?,
+      );
 
-  factory IssuesAddLabelsBodyObjectListItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddLabelsBodyObjectListItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesAddLabelsBodyObjectListItemConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+  factory IssuesAddLabelsBodyObjectListItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddLabelsBodyObjectListItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesAddLabelsBodyObjectListItemConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        'name': name,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }
 
 sealed class IssuesAddLabelsBody extends SdkUnion {
   const IssuesAddLabelsBody();
   factory IssuesAddLabelsBody.fromJson(Object? json) {
     if (json is List) {
-      try { return IssuesAddLabelsBodyListString(json.map((item) => item as String).toList()); } catch (_) {}
+      try {
+        return IssuesAddLabelsBodyListString(
+            json.map((item) => item as String).toList());
+      } catch (_) {}
     }
     if (json is List) {
       try {
-        return IssuesAddLabelsBodyListMapStringdynamic(json.map((item) => item as Map<String, dynamic>).toList());
+        return IssuesAddLabelsBodyListMapStringdynamic(
+            json.map((item) => item as Map<String, dynamic>).toList());
       } catch (_) {}
     }
     try {
-      return IssuesAddLabelsBodyObjectModel(IssuesAddLabelsBodyObject.fromJson(json as Map<String, dynamic>));
+      return IssuesAddLabelsBodyObjectModel(
+          IssuesAddLabelsBodyObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for IssuesAddLabelsBody");
   }
@@ -100,32 +131,40 @@ sealed class IssuesAddLabelsBody extends SdkUnion {
 final class IssuesAddLabelsBodyObjectModel extends IssuesAddLabelsBody {
   final IssuesAddLabelsBodyObject value;
   const IssuesAddLabelsBodyObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class IssuesAddLabelsBodyListString extends IssuesAddLabelsBody {
   final List<String> value;
   const IssuesAddLabelsBodyListString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class IssuesAddLabelsBodyListMapStringdynamic extends IssuesAddLabelsBody {
+final class IssuesAddLabelsBodyListMapStringdynamic
+    extends IssuesAddLabelsBody {
   final List<Map<String, dynamic>> value;
   const IssuesAddLabelsBodyListMapStringdynamic(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class IssuesAddLabelsBodyObjectLabelsItemObject implements SdkJsonModel {
   /// The name of the label to add.
   final String name;
+
   /// Optional reasoning for adding this label.
   final String? rationale;
+
   /// If `true`, the label is stored as a pending suggestion for human review rather than applied directly.
   final bool? suggest;
+
   /// The confidence level for this label choice.
   final IssuesAddLabelsBodyObjectLabelsItemObjectConfidence? confidence;
 
-  const IssuesAddLabelsBodyObjectLabelsItemObject({required this.name, this.rationale, this.suggest, this.confidence});
+  const IssuesAddLabelsBodyObjectLabelsItemObject(
+      {required this.name, this.rationale, this.suggest, this.confidence});
 
   IssuesAddLabelsBodyObjectLabelsItemObject Function({
     String name,
@@ -139,57 +178,76 @@ class IssuesAddLabelsBodyObjectLabelsItemObject implements SdkJsonModel {
     Object? rationale = sdkOmittedValue,
     Object? suggest = sdkOmittedValue,
     Object? confidence = sdkOmittedValue,
-  }) => IssuesAddLabelsBodyObjectLabelsItemObject(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    suggest: identical(suggest, sdkOmittedValue) ? this.suggest : suggest as bool?,
-    confidence: identical(
-      confidence,
-      sdkOmittedValue,
-    ) ? this.confidence : confidence as IssuesAddLabelsBodyObjectLabelsItemObjectConfidence?,
-  );
+  }) =>
+      IssuesAddLabelsBodyObjectLabelsItemObject(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        suggest: identical(suggest, sdkOmittedValue)
+            ? this.suggest
+            : suggest as bool?,
+        confidence: identical(
+          confidence,
+          sdkOmittedValue,
+        )
+            ? this.confidence
+            : confidence
+                as IssuesAddLabelsBodyObjectLabelsItemObjectConfidence?,
+      );
 
-  factory IssuesAddLabelsBodyObjectLabelsItemObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddLabelsBodyObjectLabelsItemObject(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    rationale: json['rationale'] as String?,
-    suggest: json['suggest'] as bool?,
-    confidence: json['confidence'] != null
-      ? IssuesAddLabelsBodyObjectLabelsItemObjectConfidence.fromJson(json['confidence'] as String)
-      : null,
-  ), json);
+  factory IssuesAddLabelsBodyObjectLabelsItemObject.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddLabelsBodyObjectLabelsItemObject(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            rationale: json['rationale'] as String?,
+            suggest: json['suggest'] as bool?,
+            confidence: json['confidence'] != null
+                ? IssuesAddLabelsBodyObjectLabelsItemObjectConfidence.fromJson(
+                    json['confidence'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (rationale case final value?) 'rationale': value,
-    if (suggest case final value?) 'suggest': value,
-    if (confidence case final value?) 'confidence': value.toJson(),
-  };
+        'name': name,
+        if (rationale case final value?) 'rationale': value,
+        if (suggest case final value?) 'suggest': value,
+        if (confidence case final value?) 'confidence': value.toJson(),
+      };
 }
 
 sealed class IssuesAddLabelsBodyObjectLabelsItem extends SdkUnion {
   const IssuesAddLabelsBodyObjectLabelsItem();
   factory IssuesAddLabelsBodyObjectLabelsItem.fromJson(Object? json) {
-    if (json is String) { return IssuesAddLabelsBodyObjectLabelsItemString(json); }
+    if (json is String) {
+      return IssuesAddLabelsBodyObjectLabelsItemString(json);
+    }
     try {
       return IssuesAddLabelsBodyObjectLabelsItemIssuesAddLabelsBodyObjectLabelsItemObject(
-        IssuesAddLabelsBodyObjectLabelsItemObject.fromJson(json as Map<String, dynamic>)
-      );
+          IssuesAddLabelsBodyObjectLabelsItemObject.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for IssuesAddLabelsBodyObjectLabelsItem");
+    throw FormatException(
+        "No variant matched for IssuesAddLabelsBodyObjectLabelsItem");
   }
 }
 
-final class IssuesAddLabelsBodyObjectLabelsItemString extends IssuesAddLabelsBodyObjectLabelsItem {
+final class IssuesAddLabelsBodyObjectLabelsItemString
+    extends IssuesAddLabelsBodyObjectLabelsItem {
   final String value;
   const IssuesAddLabelsBodyObjectLabelsItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class IssuesAddLabelsBodyObjectLabelsItemIssuesAddLabelsBodyObjectLabelsItemObject
-  extends IssuesAddLabelsBodyObjectLabelsItem {
+    extends IssuesAddLabelsBodyObjectLabelsItem {
   final IssuesAddLabelsBodyObjectLabelsItemObject value;
-  const IssuesAddLabelsBodyObjectLabelsItemIssuesAddLabelsBodyObjectLabelsItemObject(this.value);
-  @override Object? toJson() => value.toJson();
+  const IssuesAddLabelsBodyObjectLabelsItemIssuesAddLabelsBodyObjectLabelsItemObject(
+      this.value);
+  @override
+  Object? toJson() => value.toJson();
 }

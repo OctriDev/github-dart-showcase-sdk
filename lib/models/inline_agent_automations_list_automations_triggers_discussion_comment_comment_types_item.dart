@@ -5,338 +5,458 @@ part of 'inline.dart';
 
 // Inline operation models
 final class AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem
+          ._(value);
 
-  static const comment = AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem._('comment');
-  static const reply = AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem._('reply');
+  static const comment =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem
+          ._('comment');
+  static const reply =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem
+          ._('reply');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem
-      && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpenedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdatedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(
+          value);
 
-  static const hourly = AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._('hourly');
-  static const daily = AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._('daily');
-  static const weekly = AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._('weekly');
+  static const hourly =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(
+          'hourly');
+  static const daily =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(
+          'daily');
+  static const weekly =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem._(
+          'weekly');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be omitted
 /// whenever `cadence` includes `hourly`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc {
-
   final int value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc.fromJson(int value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc.fromJson(
+          int value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(
+          value);
 
-  static const v0 = AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(0);
-  static const v15 = AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(15);
-  static const v30 = AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(30);
-  static const v45 = AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(45);
+  static const v0 =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(0);
+  static const v15 =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(
+          15);
+  static const v30 =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(
+          30);
+  static const v45 =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc._(
+          45);
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIntervalMinuteUtc &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(
+          value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(
+          'trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope._(
+          'repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIssueCommentWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIssueLabeledWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersIssueOpenedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's `write_scope`
 /// is used. Organization or repository policy may restrict the effective scope to `trigger`.
 final class AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope
+          ._(value);
 
-  static const trigger = AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope._('trigger');
-  static const repository = AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope._('repository');
+  static const trigger =
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope
+          ._('trigger');
+  static const repository =
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope
+          ._('repository');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersPullRequestAssignedWriteScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem {
-
   final String value;
 
-  const AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem._(this.value);
+  const AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem._(
+      this.value);
 
-  factory AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem.fromJson(String value) =>
-    AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem._(value);
+  factory AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem.fromJson(
+          String value) =>
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem
+          ._(value);
 
-  static const timelineComment = AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem._('timeline_comment');
-  static const reviewComment = AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem._('review_comment');
+  static const timelineComment =
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem
+          ._('timeline_comment');
+  static const reviewComment =
+      AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem
+          ._('review_comment');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem
-      && other.value == value;
+      other
+          is AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

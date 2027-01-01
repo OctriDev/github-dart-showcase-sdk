@@ -8,21 +8,26 @@ class DemilestonedIssueEventMilestone implements SdkJsonModel {
 
   const DemilestonedIssueEventMilestone({required this.title});
 
-  DemilestonedIssueEventMilestone Function({String title}) get copyWith => _copyWith;
+  DemilestonedIssueEventMilestone Function({String title}) get copyWith =>
+      _copyWith;
 
-  DemilestonedIssueEventMilestone _copyWith({Object? title = sdkOmittedValue}) => DemilestonedIssueEventMilestone(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-  );
+  DemilestonedIssueEventMilestone _copyWith(
+          {Object? title = sdkOmittedValue}) =>
+      DemilestonedIssueEventMilestone(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+      );
 
   factory DemilestonedIssueEventMilestone.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DemilestonedIssueEventMilestone(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-  ), json);
+      sdkKeepRawJson(
+          DemilestonedIssueEventMilestone(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-  };
+        'title': title,
+      };
 }
 
 /// Demilestoned Issue Event
@@ -30,12 +35,14 @@ class DemilestonedIssueEvent implements SdkJsonModel {
   final int id;
   final String nodeId;
   final String url;
+
   /// A GitHub user.
   final SimpleUser actor;
   final String event;
   final String? commitId;
   final String? commitUrl;
   final String createdAt;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
@@ -79,56 +86,78 @@ class DemilestonedIssueEvent implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? performedViaGithubApp = sdkOmittedValue,
     Object? milestone = sdkOmittedValue,
-  }) => DemilestonedIssueEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    actor: identical(actor, sdkOmittedValue) ? this.actor : actor as SimpleUser,
-    event: identical(event, sdkOmittedValue) ? this.event : event as String,
-    commitId: identical(commitId, sdkOmittedValue) ? this.commitId : commitId as String?,
-    commitUrl: identical(commitUrl, sdkOmittedValue) ? this.commitUrl : commitUrl as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as DemilestonedIssueEventMilestone,
-  );
+  }) =>
+      DemilestonedIssueEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        actor: identical(actor, sdkOmittedValue)
+            ? this.actor
+            : actor as SimpleUser,
+        event: identical(event, sdkOmittedValue) ? this.event : event as String,
+        commitId: identical(commitId, sdkOmittedValue)
+            ? this.commitId
+            : commitId as String?,
+        commitUrl: identical(commitUrl, sdkOmittedValue)
+            ? this.commitUrl
+            : commitUrl as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as DemilestonedIssueEventMilestone,
+      );
 
-  factory DemilestonedIssueEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DemilestonedIssueEvent(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    actor: sdkRequired<SimpleUser>(
-      json['actor'] != null ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>) : null,
-      'actor',
-    ),
-    event: sdkRequired<String>(json['event'] as String?, 'event'),
-    commitId: json['commit_id'] as String?,
-    commitUrl: json['commit_url'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    milestone: sdkRequired<DemilestonedIssueEventMilestone>(
-      json['milestone'] != null ? DemilestonedIssueEventMilestone.fromJson(
-        json['milestone'] as Map<String, dynamic>
-      ) : null,
-      'milestone',
-    ),
-  ), json);
+  factory DemilestonedIssueEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DemilestonedIssueEvent(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            actor: sdkRequired<SimpleUser>(
+              json['actor'] != null
+                  ? SimpleUser.fromJson(json['actor'] as Map<String, dynamic>)
+                  : null,
+              'actor',
+            ),
+            event: sdkRequired<String>(json['event'] as String?, 'event'),
+            commitId: json['commit_id'] as String?,
+            commitUrl: json['commit_url'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            milestone: sdkRequired<DemilestonedIssueEventMilestone>(
+              json['milestone'] != null
+                  ? DemilestonedIssueEventMilestone.fromJson(
+                      json['milestone'] as Map<String, dynamic>)
+                  : null,
+              'milestone',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'actor': actor.toJson(),
-    'event': event,
-    'commit_id': commitId,
-    'commit_url': commitUrl,
-    'created_at': createdAt,
-    'performed_via_github_app': performedViaGithubApp?.toJson(),
-    'milestone': milestone.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'actor': actor.toJson(),
+        'event': event,
+        'commit_id': commitId,
+        'commit_url': commitUrl,
+        'created_at': createdAt,
+        'performed_via_github_app': performedViaGithubApp?.toJson(),
+        'milestone': milestone.toJson(),
+      };
 }

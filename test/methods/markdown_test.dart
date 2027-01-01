@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/methods/markdown.dart' as markdown_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,19 +11,22 @@ void main() {
   groupMethodTests('markdown', (config) {
     test('markdownRender', () async {
       final example = MethodExample('markdownRender');
-      final actual = await markdown_methods.markdownRender(config, text: 'Hello **world**', mode: null, context: null);
+      final actual = await markdown_methods.markdownRender(config,
+          text: 'Hello **world**', mode: null, context: null);
       example.expectAnswer(actual);
     });
 
     test('markdownRenderRaw', () async {
       final example = MethodExample('markdownRenderRaw');
-      final actual = await markdown_methods.markdownRenderRaw(config, body: 'string');
+      final actual =
+          await markdown_methods.markdownRenderRaw(config, body: 'string');
       example.expectAnswer(actual);
     });
 
     test('markdownRenderRaw', () async {
       final example = MethodExample('markdownRenderRaw', 'text/x-markdown');
-      final actual = await markdown_methods.markdownRenderRaw(config, body: 'string', contentType: 'text/x-markdown');
+      final actual = await markdown_methods.markdownRenderRaw(config,
+          body: 'string', contentType: 'text/x-markdown');
       example.expectAnswer(actual);
     });
   });

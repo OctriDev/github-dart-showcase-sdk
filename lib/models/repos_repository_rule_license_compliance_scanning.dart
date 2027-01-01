@@ -9,26 +9,34 @@ class RepositoryRuleLicenseComplianceScanning implements SdkJsonModel {
 
   const RepositoryRuleLicenseComplianceScanning({required this.type});
 
-  RepositoryRuleLicenseComplianceScanning Function({
-    RepositoryRuleLicenseComplianceScanningType type
-  }) get copyWith => _copyWith;
+  RepositoryRuleLicenseComplianceScanning Function(
+          {RepositoryRuleLicenseComplianceScanningType type})
+      get copyWith => _copyWith;
 
   RepositoryRuleLicenseComplianceScanning _copyWith(
-    {Object? type = sdkOmittedValue}
-  ) => RepositoryRuleLicenseComplianceScanning(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RepositoryRuleLicenseComplianceScanningType,
-  );
+          {Object? type = sdkOmittedValue}) =>
+      RepositoryRuleLicenseComplianceScanning(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RepositoryRuleLicenseComplianceScanningType,
+      );
 
-  factory RepositoryRuleLicenseComplianceScanning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RepositoryRuleLicenseComplianceScanning(
-    type: sdkRequired<RepositoryRuleLicenseComplianceScanningType>(
-      json['type'] != null ? RepositoryRuleLicenseComplianceScanningType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory RepositoryRuleLicenseComplianceScanning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryRuleLicenseComplianceScanning(
+            type: sdkRequired<RepositoryRuleLicenseComplianceScanningType>(
+              json['type'] != null
+                  ? RepositoryRuleLicenseComplianceScanningType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }

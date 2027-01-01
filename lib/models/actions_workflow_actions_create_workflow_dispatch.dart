@@ -7,36 +7,54 @@ part of 'actions_workflow.dart';
 class WorkflowDispatchResponse implements SdkJsonModel {
   /// The ID of the workflow run.
   final int workflowRunId;
+
   /// The URL to the workflow run.
   final String runUrl;
   final String htmlUrl;
 
-  const WorkflowDispatchResponse({required this.workflowRunId, required this.runUrl, required this.htmlUrl});
+  const WorkflowDispatchResponse(
+      {required this.workflowRunId,
+      required this.runUrl,
+      required this.htmlUrl});
 
-  WorkflowDispatchResponse Function({int workflowRunId, String runUrl, String htmlUrl}) get copyWith => _copyWith;
+  WorkflowDispatchResponse Function(
+      {int workflowRunId,
+      String runUrl,
+      String htmlUrl}) get copyWith => _copyWith;
 
   WorkflowDispatchResponse _copyWith({
     Object? workflowRunId = sdkOmittedValue,
     Object? runUrl = sdkOmittedValue,
     Object? htmlUrl = sdkOmittedValue,
-  }) => WorkflowDispatchResponse(
-    workflowRunId: identical(workflowRunId, sdkOmittedValue) ? this.workflowRunId : workflowRunId as int,
-    runUrl: identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-  );
+  }) =>
+      WorkflowDispatchResponse(
+        workflowRunId: identical(workflowRunId, sdkOmittedValue)
+            ? this.workflowRunId
+            : workflowRunId as int,
+        runUrl:
+            identical(runUrl, sdkOmittedValue) ? this.runUrl : runUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+      );
 
-  factory WorkflowDispatchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowDispatchResponse(
-    workflowRunId: sdkRequired<int>((json['workflow_run_id'] as num?)?.toInt(), 'workflow_run_id'),
-    runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-  ), json);
+  factory WorkflowDispatchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowDispatchResponse(
+            workflowRunId: sdkRequired<int>(
+                (json['workflow_run_id'] as num?)?.toInt(), 'workflow_run_id'),
+            runUrl: sdkRequired<String>(json['run_url'] as String?, 'run_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'workflow_run_id': workflowRunId,
-    'run_url': runUrl,
-    'html_url': htmlUrl,
-  };
+        'workflow_run_id': workflowRunId,
+        'run_url': runUrl,
+        'html_url': htmlUrl,
+      };
 }
 
 // WorkflowRunId = int

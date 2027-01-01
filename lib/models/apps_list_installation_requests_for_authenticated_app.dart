@@ -9,6 +9,7 @@ class IntegrationInstallationRequest implements SdkJsonModel {
   final int id;
   final String? nodeId;
   final IntegrationInstallationRequestAccount account;
+
   /// A GitHub user.
   final SimpleUser requester;
   final String createdAt;
@@ -35,61 +36,89 @@ class IntegrationInstallationRequest implements SdkJsonModel {
     Object? account = sdkOmittedValue,
     Object? requester = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => IntegrationInstallationRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    account: identical(account, sdkOmittedValue) ? this.account : account as IntegrationInstallationRequestAccount,
-    requester: identical(requester, sdkOmittedValue) ? this.requester : requester as SimpleUser,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      IntegrationInstallationRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as IntegrationInstallationRequestAccount,
+        requester: identical(requester, sdkOmittedValue)
+            ? this.requester
+            : requester as SimpleUser,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
   factory IntegrationInstallationRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IntegrationInstallationRequest(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: json['node_id'] as String?,
-    account: sdkRequired<IntegrationInstallationRequestAccount>(
-      json['account'] != null ? IntegrationInstallationRequestAccount.fromJson(json['account']) : null,
-      'account',
-    ),
-    requester: sdkRequired<SimpleUser>(
-      json['requester'] != null ? SimpleUser.fromJson(json['requester'] as Map<String, dynamic>) : null,
-      'requester',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+      sdkKeepRawJson(
+          IntegrationInstallationRequest(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: json['node_id'] as String?,
+            account: sdkRequired<IntegrationInstallationRequestAccount>(
+              json['account'] != null
+                  ? IntegrationInstallationRequestAccount.fromJson(
+                      json['account'])
+                  : null,
+              'account',
+            ),
+            requester: sdkRequired<SimpleUser>(
+              json['requester'] != null
+                  ? SimpleUser.fromJson(
+                      json['requester'] as Map<String, dynamic>)
+                  : null,
+              'requester',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (nodeId case final value?) 'node_id': value,
-    'account': account.toJson(),
-    'requester': requester.toJson(),
-    'created_at': createdAt,
-  };
+        'id': id,
+        if (nodeId case final value?) 'node_id': value,
+        'account': account.toJson(),
+        'requester': requester.toJson(),
+        'created_at': createdAt,
+      };
 }
 
 sealed class IntegrationInstallationRequestAccount extends SdkUnion {
   const IntegrationInstallationRequestAccount();
   factory IntegrationInstallationRequestAccount.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<IntegrationInstallationRequestAccount>(json, [
-        () => IntegrationInstallationRequestAccountSimpleUser(SimpleUser.fromJson(json)),
-        () => IntegrationInstallationRequestAccountEnterprise(Enterprise.fromJson(json)),
+      final closest =
+          sdkClosestMember<IntegrationInstallationRequestAccount>(json, [
+        () => IntegrationInstallationRequestAccountSimpleUser(
+            SimpleUser.fromJson(json)),
+        () => IntegrationInstallationRequestAccountEnterprise(
+            Enterprise.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for IntegrationInstallationRequestAccount");
+    throw FormatException(
+        "No variant matched for IntegrationInstallationRequestAccount");
   }
 }
 
-final class IntegrationInstallationRequestAccountSimpleUser extends IntegrationInstallationRequestAccount {
+final class IntegrationInstallationRequestAccountSimpleUser
+    extends IntegrationInstallationRequestAccount {
   final SimpleUser value;
   const IntegrationInstallationRequestAccountSimpleUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class IntegrationInstallationRequestAccountEnterprise extends IntegrationInstallationRequestAccount {
+final class IntegrationInstallationRequestAccountEnterprise
+    extends IntegrationInstallationRequestAccount {
   final Enterprise value;
   const IntegrationInstallationRequestAccountEnterprise(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

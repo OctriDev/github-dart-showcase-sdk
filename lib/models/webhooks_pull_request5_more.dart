@@ -9,8 +9,10 @@ class WebhooksPullRequest5 implements SdkJsonModel {
   final int? additions;
   final WebhooksPullRequest5Assignee? assignee;
   final List<WebhooksPullRequest5AssigneesItem?> assignees;
+
   /// How the author is associated with the repository.
   final WebhooksPullRequest5AuthorAssociation authorAssociation;
+
   /// The status of auto merging a pull request.
   final WebhooksPullRequest5AutoMerge? autoMerge;
   final WebhooksPullRequest5Base base;
@@ -24,6 +26,7 @@ class WebhooksPullRequest5 implements SdkJsonModel {
   final String createdAt;
   final int? deletions;
   final String diffUrl;
+
   /// Indicates whether or not the pull request is a draft.
   final bool draft;
   final WebhooksPullRequest5Head head;
@@ -32,6 +35,7 @@ class WebhooksPullRequest5 implements SdkJsonModel {
   final String issueUrl;
   final List<WebhooksPullRequest5LabelsItem> labels;
   final bool locked;
+
   /// Indicates whether maintainers can modify the pull request.
   final bool? maintainerCanModify;
   final String? mergeCommitSha;
@@ -40,9 +44,11 @@ class WebhooksPullRequest5 implements SdkJsonModel {
   final bool? merged;
   final String? mergedAt;
   final WebhooksPullRequest5MergedBy? mergedBy;
+
   /// A collection of related issues and pull requests.
   final WebhooksPullRequest5Milestone? milestone;
   final String nodeId;
+
   /// Number uniquely identifying the pull request within its repository.
   final int number;
   final String patchUrl;
@@ -52,11 +58,14 @@ class WebhooksPullRequest5 implements SdkJsonModel {
   final String reviewCommentUrl;
   final int? reviewComments;
   final String reviewCommentsUrl;
+
   /// The stack information associated with a pull request.
   final PullRequestStack? stack;
+
   /// State of this Pull Request. Either `open` or `closed`.
   final WebhooksPullRequest5State state;
   final String statusesUrl;
+
   /// The title of the pull request.
   final String title;
   final String updatedAt;
@@ -217,228 +226,364 @@ class WebhooksPullRequest5 implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => WebhooksPullRequest5(
-    links: identical(links, sdkOmittedValue) ? this.links : links as WebhooksPullRequest5Links,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as WebhooksPullRequest5ActiveLockReason?,
-    additions: identical(additions, sdkOmittedValue) ? this.additions : additions as int?,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as WebhooksPullRequest5Assignee?,
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    ) ? this.assignees : assignees as List<WebhooksPullRequest5AssigneesItem?>,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as WebhooksPullRequest5AuthorAssociation,
-    autoMerge: identical(autoMerge, sdkOmittedValue) ? this.autoMerge : autoMerge as WebhooksPullRequest5AutoMerge?,
-    base: identical(base, sdkOmittedValue) ? this.base : base as WebhooksPullRequest5Base,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    changedFiles: identical(changedFiles, sdkOmittedValue) ? this.changedFiles : changedFiles as int?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int?,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    commits: identical(commits, sdkOmittedValue) ? this.commits : commits as int?,
-    commitsUrl: identical(commitsUrl, sdkOmittedValue) ? this.commitsUrl : commitsUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    deletions: identical(deletions, sdkOmittedValue) ? this.deletions : deletions as int?,
-    diffUrl: identical(diffUrl, sdkOmittedValue) ? this.diffUrl : diffUrl as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
-    head: identical(head, sdkOmittedValue) ? this.head : head as WebhooksPullRequest5Head,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    issueUrl: identical(issueUrl, sdkOmittedValue) ? this.issueUrl : issueUrl as String,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<WebhooksPullRequest5LabelsItem>,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    maintainerCanModify: identical(
-      maintainerCanModify,
-      sdkOmittedValue,
-    ) ? this.maintainerCanModify : maintainerCanModify as bool?,
-    mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue) ? this.mergeCommitSha : mergeCommitSha as String?,
-    mergeable: identical(mergeable, sdkOmittedValue) ? this.mergeable : mergeable as bool?,
-    mergeableState: identical(mergeableState, sdkOmittedValue) ? this.mergeableState : mergeableState as String?,
-    merged: identical(merged, sdkOmittedValue) ? this.merged : merged as bool?,
-    mergedAt: identical(mergedAt, sdkOmittedValue) ? this.mergedAt : mergedAt as String?,
-    mergedBy: identical(mergedBy, sdkOmittedValue) ? this.mergedBy : mergedBy as WebhooksPullRequest5MergedBy?,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as WebhooksPullRequest5Milestone?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    patchUrl: identical(patchUrl, sdkOmittedValue) ? this.patchUrl : patchUrl as String,
-    rebaseable: identical(rebaseable, sdkOmittedValue) ? this.rebaseable : rebaseable as bool?,
-    requestedReviewers: identical(
-      requestedReviewers,
-      sdkOmittedValue,
-    ) ? this.requestedReviewers : requestedReviewers as List<WebhooksPullRequest5RequestedReviewersItem?>,
-    requestedTeams: identical(
-      requestedTeams,
-      sdkOmittedValue,
-    ) ? this.requestedTeams : requestedTeams as List<WebhooksPullRequest5RequestedTeamsItem>,
-    reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue) ? this.reviewCommentUrl : reviewCommentUrl as String,
-    reviewComments: identical(reviewComments, sdkOmittedValue) ? this.reviewComments : reviewComments as int?,
-    reviewCommentsUrl: identical(
-      reviewCommentsUrl,
-      sdkOmittedValue,
-    ) ? this.reviewCommentsUrl : reviewCommentsUrl as String,
-    stack: identical(stack, sdkOmittedValue) ? this.stack : stack as PullRequestStack?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WebhooksPullRequest5State,
-    statusesUrl: identical(statusesUrl, sdkOmittedValue) ? this.statusesUrl : statusesUrl as String,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as WebhooksPullRequest5User?,
-  );
+  }) =>
+      WebhooksPullRequest5(
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as WebhooksPullRequest5Links,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as WebhooksPullRequest5ActiveLockReason?,
+        additions: identical(additions, sdkOmittedValue)
+            ? this.additions
+            : additions as int?,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as WebhooksPullRequest5Assignee?,
+        assignees: identical(
+          assignees,
+          sdkOmittedValue,
+        )
+            ? this.assignees
+            : assignees as List<WebhooksPullRequest5AssigneesItem?>,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as WebhooksPullRequest5AuthorAssociation,
+        autoMerge: identical(autoMerge, sdkOmittedValue)
+            ? this.autoMerge
+            : autoMerge as WebhooksPullRequest5AutoMerge?,
+        base: identical(base, sdkOmittedValue)
+            ? this.base
+            : base as WebhooksPullRequest5Base,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        changedFiles: identical(changedFiles, sdkOmittedValue)
+            ? this.changedFiles
+            : changedFiles as int?,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int?,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        commits: identical(commits, sdkOmittedValue)
+            ? this.commits
+            : commits as int?,
+        commitsUrl: identical(commitsUrl, sdkOmittedValue)
+            ? this.commitsUrl
+            : commitsUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        deletions: identical(deletions, sdkOmittedValue)
+            ? this.deletions
+            : deletions as int?,
+        diffUrl: identical(diffUrl, sdkOmittedValue)
+            ? this.diffUrl
+            : diffUrl as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool,
+        head: identical(head, sdkOmittedValue)
+            ? this.head
+            : head as WebhooksPullRequest5Head,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        issueUrl: identical(issueUrl, sdkOmittedValue)
+            ? this.issueUrl
+            : issueUrl as String,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<WebhooksPullRequest5LabelsItem>,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        maintainerCanModify: identical(
+          maintainerCanModify,
+          sdkOmittedValue,
+        )
+            ? this.maintainerCanModify
+            : maintainerCanModify as bool?,
+        mergeCommitSha: identical(mergeCommitSha, sdkOmittedValue)
+            ? this.mergeCommitSha
+            : mergeCommitSha as String?,
+        mergeable: identical(mergeable, sdkOmittedValue)
+            ? this.mergeable
+            : mergeable as bool?,
+        mergeableState: identical(mergeableState, sdkOmittedValue)
+            ? this.mergeableState
+            : mergeableState as String?,
+        merged:
+            identical(merged, sdkOmittedValue) ? this.merged : merged as bool?,
+        mergedAt: identical(mergedAt, sdkOmittedValue)
+            ? this.mergedAt
+            : mergedAt as String?,
+        mergedBy: identical(mergedBy, sdkOmittedValue)
+            ? this.mergedBy
+            : mergedBy as WebhooksPullRequest5MergedBy?,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as WebhooksPullRequest5Milestone?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        patchUrl: identical(patchUrl, sdkOmittedValue)
+            ? this.patchUrl
+            : patchUrl as String,
+        rebaseable: identical(rebaseable, sdkOmittedValue)
+            ? this.rebaseable
+            : rebaseable as bool?,
+        requestedReviewers: identical(
+          requestedReviewers,
+          sdkOmittedValue,
+        )
+            ? this.requestedReviewers
+            : requestedReviewers
+                as List<WebhooksPullRequest5RequestedReviewersItem?>,
+        requestedTeams: identical(
+          requestedTeams,
+          sdkOmittedValue,
+        )
+            ? this.requestedTeams
+            : requestedTeams as List<WebhooksPullRequest5RequestedTeamsItem>,
+        reviewCommentUrl: identical(reviewCommentUrl, sdkOmittedValue)
+            ? this.reviewCommentUrl
+            : reviewCommentUrl as String,
+        reviewComments: identical(reviewComments, sdkOmittedValue)
+            ? this.reviewComments
+            : reviewComments as int?,
+        reviewCommentsUrl: identical(
+          reviewCommentsUrl,
+          sdkOmittedValue,
+        )
+            ? this.reviewCommentsUrl
+            : reviewCommentsUrl as String,
+        stack: identical(stack, sdkOmittedValue)
+            ? this.stack
+            : stack as PullRequestStack?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WebhooksPullRequest5State,
+        statusesUrl: identical(statusesUrl, sdkOmittedValue)
+            ? this.statusesUrl
+            : statusesUrl as String,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as WebhooksPullRequest5User?,
+      );
 
-  factory WebhooksPullRequest5.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhooksPullRequest5(
-    links: sdkRequired<WebhooksPullRequest5Links>(
-      json['_links'] != null ? WebhooksPullRequest5Links.fromJson(json['_links'] as Map<String, dynamic>) : null,
-      '_links',
-    ),
-    activeLockReason: json['active_lock_reason'] != null
-      ? WebhooksPullRequest5ActiveLockReason.fromJson(json['active_lock_reason'] as String)
-      : null,
-    additions: (json['additions'] as num?)?.toInt(),
-    assignee: json['assignee'] != null ? WebhooksPullRequest5Assignee.fromJson(
-      json['assignee'] as Map<String, dynamic>
-    ) : null,
-    assignees: sdkRequired<List<WebhooksPullRequest5AssigneesItem?>>(
-      (json['assignees'] as List?)?.map(
-        (e) => e == null ? null : WebhooksPullRequest5AssigneesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'assignees',
-    ),
-    authorAssociation: sdkRequired<WebhooksPullRequest5AuthorAssociation>(
-      json['author_association'] != null
-        ? WebhooksPullRequest5AuthorAssociation.fromJson(json['author_association'] as String)
-        : null,
-      'author_association',
-    ),
-    autoMerge: json['auto_merge'] != null ? WebhooksPullRequest5AutoMerge.fromJson(
-      json['auto_merge'] as Map<String, dynamic>
-    ) : null,
-    base: sdkRequired<WebhooksPullRequest5Base>(
-      json['base'] != null ? WebhooksPullRequest5Base.fromJson(json['base'] as Map<String, dynamic>) : null,
-      'base',
-    ),
-    body: json['body'] as String?,
-    changedFiles: (json['changed_files'] as num?)?.toInt(),
-    closedAt: json['closed_at'] as String?,
-    comments: (json['comments'] as num?)?.toInt(),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    commits: (json['commits'] as num?)?.toInt(),
-    commitsUrl: sdkRequired<String>(json['commits_url'] as String?, 'commits_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    deletions: (json['deletions'] as num?)?.toInt(),
-    diffUrl: sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
-    draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
-    head: sdkRequired<WebhooksPullRequest5Head>(
-      json['head'] != null ? WebhooksPullRequest5Head.fromJson(json['head'] as Map<String, dynamic>) : null,
-      'head',
-    ),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    issueUrl: sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
-    labels: sdkRequired<List<WebhooksPullRequest5LabelsItem>>(
-      (json['labels'] as List?)?.map(
-        (e) => WebhooksPullRequest5LabelsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'labels',
-    ),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    maintainerCanModify: json['maintainer_can_modify'] as bool?,
-    mergeCommitSha: json['merge_commit_sha'] as String?,
-    mergeable: json['mergeable'] as bool?,
-    mergeableState: json['mergeable_state'] as String?,
-    merged: json['merged'] as bool?,
-    mergedAt: json['merged_at'] as String?,
-    mergedBy: json['merged_by'] != null ? WebhooksPullRequest5MergedBy.fromJson(
-      json['merged_by'] as Map<String, dynamic>
-    ) : null,
-    milestone: json['milestone'] != null ? WebhooksPullRequest5Milestone.fromJson(
-      json['milestone'] as Map<String, dynamic>
-    ) : null,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    patchUrl: sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
-    rebaseable: json['rebaseable'] as bool?,
-    requestedReviewers: sdkRequired<List<WebhooksPullRequest5RequestedReviewersItem?>>(
-      (json['requested_reviewers'] as List?)?.map(
-        (e) => e == null ? null : WebhooksPullRequest5RequestedReviewersItem.fromJson(e)
-      ).toList(),
-      'requested_reviewers',
-    ),
-    requestedTeams: sdkRequired<List<WebhooksPullRequest5RequestedTeamsItem>>(
-      (json['requested_teams'] as List?)?.map(
-        (e) => WebhooksPullRequest5RequestedTeamsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'requested_teams',
-    ),
-    reviewCommentUrl: sdkRequired<String>(json['review_comment_url'] as String?, 'review_comment_url'),
-    reviewComments: (json['review_comments'] as num?)?.toInt(),
-    reviewCommentsUrl: sdkRequired<String>(json['review_comments_url'] as String?, 'review_comments_url'),
-    stack: json['stack'] != null ? PullRequestStack.fromJson(json['stack'] as Map<String, dynamic>) : null,
-    state: sdkRequired<WebhooksPullRequest5State>(
-      json['state'] != null ? WebhooksPullRequest5State.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    statusesUrl: sdkRequired<String>(json['statuses_url'] as String?, 'statuses_url'),
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    user: json['user'] != null ? WebhooksPullRequest5User.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WebhooksPullRequest5.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhooksPullRequest5(
+            links: sdkRequired<WebhooksPullRequest5Links>(
+              json['_links'] != null
+                  ? WebhooksPullRequest5Links.fromJson(
+                      json['_links'] as Map<String, dynamic>)
+                  : null,
+              '_links',
+            ),
+            activeLockReason: json['active_lock_reason'] != null
+                ? WebhooksPullRequest5ActiveLockReason.fromJson(
+                    json['active_lock_reason'] as String)
+                : null,
+            additions: (json['additions'] as num?)?.toInt(),
+            assignee: json['assignee'] != null
+                ? WebhooksPullRequest5Assignee.fromJson(
+                    json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: sdkRequired<List<WebhooksPullRequest5AssigneesItem?>>(
+              (json['assignees'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhooksPullRequest5AssigneesItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'assignees',
+            ),
+            authorAssociation:
+                sdkRequired<WebhooksPullRequest5AuthorAssociation>(
+              json['author_association'] != null
+                  ? WebhooksPullRequest5AuthorAssociation.fromJson(
+                      json['author_association'] as String)
+                  : null,
+              'author_association',
+            ),
+            autoMerge: json['auto_merge'] != null
+                ? WebhooksPullRequest5AutoMerge.fromJson(
+                    json['auto_merge'] as Map<String, dynamic>)
+                : null,
+            base: sdkRequired<WebhooksPullRequest5Base>(
+              json['base'] != null
+                  ? WebhooksPullRequest5Base.fromJson(
+                      json['base'] as Map<String, dynamic>)
+                  : null,
+              'base',
+            ),
+            body: json['body'] as String?,
+            changedFiles: (json['changed_files'] as num?)?.toInt(),
+            closedAt: json['closed_at'] as String?,
+            comments: (json['comments'] as num?)?.toInt(),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            commits: (json['commits'] as num?)?.toInt(),
+            commitsUrl: sdkRequired<String>(
+                json['commits_url'] as String?, 'commits_url'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            deletions: (json['deletions'] as num?)?.toInt(),
+            diffUrl:
+                sdkRequired<String>(json['diff_url'] as String?, 'diff_url'),
+            draft: sdkRequired<bool>(json['draft'] as bool?, 'draft'),
+            head: sdkRequired<WebhooksPullRequest5Head>(
+              json['head'] != null
+                  ? WebhooksPullRequest5Head.fromJson(
+                      json['head'] as Map<String, dynamic>)
+                  : null,
+              'head',
+            ),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            issueUrl:
+                sdkRequired<String>(json['issue_url'] as String?, 'issue_url'),
+            labels: sdkRequired<List<WebhooksPullRequest5LabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) => WebhooksPullRequest5LabelsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'labels',
+            ),
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            maintainerCanModify: json['maintainer_can_modify'] as bool?,
+            mergeCommitSha: json['merge_commit_sha'] as String?,
+            mergeable: json['mergeable'] as bool?,
+            mergeableState: json['mergeable_state'] as String?,
+            merged: json['merged'] as bool?,
+            mergedAt: json['merged_at'] as String?,
+            mergedBy: json['merged_by'] != null
+                ? WebhooksPullRequest5MergedBy.fromJson(
+                    json['merged_by'] as Map<String, dynamic>)
+                : null,
+            milestone: json['milestone'] != null
+                ? WebhooksPullRequest5Milestone.fromJson(
+                    json['milestone'] as Map<String, dynamic>)
+                : null,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            patchUrl:
+                sdkRequired<String>(json['patch_url'] as String?, 'patch_url'),
+            rebaseable: json['rebaseable'] as bool?,
+            requestedReviewers:
+                sdkRequired<List<WebhooksPullRequest5RequestedReviewersItem?>>(
+              (json['requested_reviewers'] as List?)
+                  ?.map((e) => e == null
+                      ? null
+                      : WebhooksPullRequest5RequestedReviewersItem.fromJson(e))
+                  .toList(),
+              'requested_reviewers',
+            ),
+            requestedTeams:
+                sdkRequired<List<WebhooksPullRequest5RequestedTeamsItem>>(
+              (json['requested_teams'] as List?)
+                  ?.map((e) => WebhooksPullRequest5RequestedTeamsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'requested_teams',
+            ),
+            reviewCommentUrl: sdkRequired<String>(
+                json['review_comment_url'] as String?, 'review_comment_url'),
+            reviewComments: (json['review_comments'] as num?)?.toInt(),
+            reviewCommentsUrl: sdkRequired<String>(
+                json['review_comments_url'] as String?, 'review_comments_url'),
+            stack: json['stack'] != null
+                ? PullRequestStack.fromJson(
+                    json['stack'] as Map<String, dynamic>)
+                : null,
+            state: sdkRequired<WebhooksPullRequest5State>(
+              json['state'] != null
+                  ? WebhooksPullRequest5State.fromJson(json['state'] as String)
+                  : null,
+              'state',
+            ),
+            statusesUrl: sdkRequired<String>(
+                json['statuses_url'] as String?, 'statuses_url'),
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            user: json['user'] != null
+                ? WebhooksPullRequest5User.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    '_links': links.toJson(),
-    'active_lock_reason': activeLockReason?.toJson(),
-    if (additions case final value?) 'additions': value,
-    'assignee': assignee?.toJson(),
-    'assignees': assignees.map((item) => item?.toJson()).toList(),
-    'author_association': authorAssociation.toJson(),
-    'auto_merge': autoMerge?.toJson(),
-    'base': base.toJson(),
-    'body': body,
-    if (changedFiles case final value?) 'changed_files': value,
-    'closed_at': closedAt,
-    if (comments case final value?) 'comments': value,
-    'comments_url': commentsUrl,
-    if (commits case final value?) 'commits': value,
-    'commits_url': commitsUrl,
-    'created_at': createdAt,
-    if (deletions case final value?) 'deletions': value,
-    'diff_url': diffUrl,
-    'draft': draft,
-    'head': head.toJson(),
-    'html_url': htmlUrl,
-    'id': id,
-    'issue_url': issueUrl,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'locked': locked,
-    if (maintainerCanModify case final value?) 'maintainer_can_modify': value,
-    'merge_commit_sha': mergeCommitSha,
-    if (mergeable case final value?) 'mergeable': value,
-    if (mergeableState case final value?) 'mergeable_state': value,
-    if (merged case final value?) 'merged': value,
-    'merged_at': mergedAt,
-    if (mergedBy case final value?) 'merged_by': value.toJson(),
-    'milestone': milestone?.toJson(),
-    'node_id': nodeId,
-    'number': number,
-    'patch_url': patchUrl,
-    if (rebaseable case final value?) 'rebaseable': value,
-    'requested_reviewers': requestedReviewers.map((item) => item?.toJson()).toList(),
-    'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
-    'review_comment_url': reviewCommentUrl,
-    if (reviewComments case final value?) 'review_comments': value,
-    'review_comments_url': reviewCommentsUrl,
-    if (stack case final value?) 'stack': value.toJson(),
-    'state': state.toJson(),
-    'statuses_url': statusesUrl,
-    'title': title,
-    'updated_at': updatedAt,
-    'url': url,
-    'user': user?.toJson(),
-  };
+        '_links': links.toJson(),
+        'active_lock_reason': activeLockReason?.toJson(),
+        if (additions case final value?) 'additions': value,
+        'assignee': assignee?.toJson(),
+        'assignees': assignees.map((item) => item?.toJson()).toList(),
+        'author_association': authorAssociation.toJson(),
+        'auto_merge': autoMerge?.toJson(),
+        'base': base.toJson(),
+        'body': body,
+        if (changedFiles case final value?) 'changed_files': value,
+        'closed_at': closedAt,
+        if (comments case final value?) 'comments': value,
+        'comments_url': commentsUrl,
+        if (commits case final value?) 'commits': value,
+        'commits_url': commitsUrl,
+        'created_at': createdAt,
+        if (deletions case final value?) 'deletions': value,
+        'diff_url': diffUrl,
+        'draft': draft,
+        'head': head.toJson(),
+        'html_url': htmlUrl,
+        'id': id,
+        'issue_url': issueUrl,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'locked': locked,
+        if (maintainerCanModify case final value?)
+          'maintainer_can_modify': value,
+        'merge_commit_sha': mergeCommitSha,
+        if (mergeable case final value?) 'mergeable': value,
+        if (mergeableState case final value?) 'mergeable_state': value,
+        if (merged case final value?) 'merged': value,
+        'merged_at': mergedAt,
+        if (mergedBy case final value?) 'merged_by': value.toJson(),
+        'milestone': milestone?.toJson(),
+        'node_id': nodeId,
+        'number': number,
+        'patch_url': patchUrl,
+        if (rebaseable case final value?) 'rebaseable': value,
+        'requested_reviewers':
+            requestedReviewers.map((item) => item?.toJson()).toList(),
+        'requested_teams': requestedTeams.map((item) => item.toJson()).toList(),
+        'review_comment_url': reviewCommentUrl,
+        if (reviewComments case final value?) 'review_comments': value,
+        'review_comments_url': reviewCommentsUrl,
+        if (stack case final value?) 'stack': value.toJson(),
+        'state': state.toJson(),
+        'statuses_url': statusesUrl,
+        'title': title,
+        'updated_at': updatedAt,
+        'url': url,
+        'user': user?.toJson(),
+      };
 }

@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The current state of the project.
 final class ProjectsV2State {
-
   final String value;
 
   const ProjectsV2State._(this.value);
@@ -18,25 +17,29 @@ final class ProjectsV2State {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsV2State && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsV2State && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The field's data type.
 final class ProjectsV2FieldDataType {
-
   final String value;
 
   const ProjectsV2FieldDataType._(this.value);
 
-  factory ProjectsV2FieldDataType.fromJson(String value) => ProjectsV2FieldDataType._(value);
+  factory ProjectsV2FieldDataType.fromJson(String value) =>
+      ProjectsV2FieldDataType._(value);
 
   static const assignees = ProjectsV2FieldDataType._('assignees');
-  static const linkedPullRequests = ProjectsV2FieldDataType._('linked_pull_requests');
+  static const linkedPullRequests =
+      ProjectsV2FieldDataType._('linked_pull_requests');
   static const reviewers = ProjectsV2FieldDataType._('reviewers');
   static const labels = ProjectsV2FieldDataType._('labels');
   static const milestone = ProjectsV2FieldDataType._('milestone');
@@ -49,27 +52,30 @@ final class ProjectsV2FieldDataType {
   static const iteration = ProjectsV2FieldDataType._('iteration');
   static const issueType = ProjectsV2FieldDataType._('issue_type');
   static const parentIssue = ProjectsV2FieldDataType._('parent_issue');
-  static const subIssuesProgress = ProjectsV2FieldDataType._('sub_issues_progress');
+  static const subIssuesProgress =
+      ProjectsV2FieldDataType._('sub_issues_progress');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsV2FieldDataType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsV2FieldDataType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The color associated with the option.
 final class ProjectsV2FieldSingleSelectOptionColor {
-
   final String value;
 
   const ProjectsV2FieldSingleSelectOptionColor._(this.value);
 
   factory ProjectsV2FieldSingleSelectOptionColor.fromJson(String value) =>
-    ProjectsV2FieldSingleSelectOptionColor._(value);
+      ProjectsV2FieldSingleSelectOptionColor._(value);
 
   static const blue = ProjectsV2FieldSingleSelectOptionColor._('BLUE');
   static const gray = ProjectsV2FieldSingleSelectOptionColor._('GRAY');
@@ -82,22 +88,25 @@ final class ProjectsV2FieldSingleSelectOptionColor {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsV2FieldSingleSelectOptionColor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsV2FieldSingleSelectOptionColor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status.
 final class ProjectsV2StatusUpdateStatus {
-
   final String value;
 
   const ProjectsV2StatusUpdateStatus._(this.value);
 
-  factory ProjectsV2StatusUpdateStatus.fromJson(String value) => ProjectsV2StatusUpdateStatus._(value);
+  factory ProjectsV2StatusUpdateStatus.fromJson(String value) =>
+      ProjectsV2StatusUpdateStatus._(value);
 
   static const inactive = ProjectsV2StatusUpdateStatus._('INACTIVE');
   static const onTrack = ProjectsV2StatusUpdateStatus._('ON_TRACK');
@@ -107,22 +116,25 @@ final class ProjectsV2StatusUpdateStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsV2StatusUpdateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsV2StatusUpdateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The layout of the view.
 final class ProjectsV2ViewLayout {
-
   final String value;
 
   const ProjectsV2ViewLayout._(this.value);
 
-  factory ProjectsV2ViewLayout.fromJson(String value) => ProjectsV2ViewLayout._(value);
+  factory ProjectsV2ViewLayout.fromJson(String value) =>
+      ProjectsV2ViewLayout._(value);
 
   static const table = ProjectsV2ViewLayout._('table');
   static const board = ProjectsV2ViewLayout._('board');
@@ -130,17 +142,19 @@ final class ProjectsV2ViewLayout {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsV2ViewLayout && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsV2ViewLayout && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// State of this Pull Request. Either `open` or `closed`.
 final class PullRequestState {
-
   final String value;
 
   const PullRequestState._(this.value);
@@ -152,21 +166,24 @@ final class PullRequestState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullRequestMergeAsyncResultStatus {
-
   final String value;
 
   const PullRequestMergeAsyncResultStatus._(this.value);
 
-  factory PullRequestMergeAsyncResultStatus.fromJson(String value) => PullRequestMergeAsyncResultStatus._(value);
+  factory PullRequestMergeAsyncResultStatus.fromJson(String value) =>
+      PullRequestMergeAsyncResultStatus._(value);
 
   static const pending = PullRequestMergeAsyncResultStatus._('pending');
   static const merged = PullRequestMergeAsyncResultStatus._('merged');
@@ -175,127 +192,150 @@ final class PullRequestMergeAsyncResultStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestMergeAsyncResultStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestMergeAsyncResultStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullRequestMergeAsyncResultDetailsWithUuidMergeAction {
-
   final String value;
 
   const PullRequestMergeAsyncResultDetailsWithUuidMergeAction._(this.value);
 
-  factory PullRequestMergeAsyncResultDetailsWithUuidMergeAction.fromJson(String value) =>
-    PullRequestMergeAsyncResultDetailsWithUuidMergeAction._(value);
+  factory PullRequestMergeAsyncResultDetailsWithUuidMergeAction.fromJson(
+          String value) =>
+      PullRequestMergeAsyncResultDetailsWithUuidMergeAction._(value);
 
-  static const default_ = PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('default');
-  static const mergeQueue = PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('merge_queue');
-  static const directMerge = PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('direct_merge');
+  static const default_ =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('default');
+  static const mergeQueue =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('merge_queue');
+  static const directMerge =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeAction._('direct_merge');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PullRequestMergeAsyncResultDetailsWithUuidMergeAction && other.value == value;
+      other is PullRequestMergeAsyncResultDetailsWithUuidMergeAction &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PullRequestMergeAsyncResultDetailsWithUuidMergeMethod {
-
   final String value;
 
   const PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._(this.value);
 
-  factory PullRequestMergeAsyncResultDetailsWithUuidMergeMethod.fromJson(String value) =>
-    PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._(value);
+  factory PullRequestMergeAsyncResultDetailsWithUuidMergeMethod.fromJson(
+          String value) =>
+      PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._(value);
 
-  static const default_ = PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('default');
-  static const merge = PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('merge');
-  static const squash = PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('squash');
-  static const rebase = PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('rebase');
+  static const default_ =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('default');
+  static const merge =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('merge');
+  static const squash =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('squash');
+  static const rebase =
+      PullRequestMergeAsyncResultDetailsWithUuidMergeMethod._('rebase');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is PullRequestMergeAsyncResultDetailsWithUuidMergeMethod && other.value == value;
+      other is PullRequestMergeAsyncResultDetailsWithUuidMergeMethod &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment
 final class PullRequestReviewCommentSide {
-
   final String value;
 
   const PullRequestReviewCommentSide._(this.value);
 
-  factory PullRequestReviewCommentSide.fromJson(String value) => PullRequestReviewCommentSide._(value);
+  factory PullRequestReviewCommentSide.fromJson(String value) =>
+      PullRequestReviewCommentSide._(value);
 
   static const left = PullRequestReviewCommentSide._('LEFT');
   static const right = PullRequestReviewCommentSide._('RIGHT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestReviewCommentSide && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentSide && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The side of the first line of the range for a multi-line comment.
 final class PullRequestReviewCommentStartSide {
-
   final String value;
 
   const PullRequestReviewCommentStartSide._(this.value);
 
-  factory PullRequestReviewCommentStartSide.fromJson(String value) => PullRequestReviewCommentStartSide._(value);
+  factory PullRequestReviewCommentStartSide.fromJson(String value) =>
+      PullRequestReviewCommentStartSide._(value);
 
   static const left = PullRequestReviewCommentStartSide._('LEFT');
   static const right = PullRequestReviewCommentStartSide._('RIGHT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestReviewCommentStartSide && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentStartSide && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The level at which the comment is targeted, can be a diff line or a file.
 final class PullRequestReviewCommentSubjectType {
-
   final String value;
 
   const PullRequestReviewCommentSubjectType._(this.value);
 
-  factory PullRequestReviewCommentSubjectType.fromJson(String value) => PullRequestReviewCommentSubjectType._(value);
+  factory PullRequestReviewCommentSubjectType.fromJson(String value) =>
+      PullRequestReviewCommentSubjectType._(value);
 
   static const line = PullRequestReviewCommentSubjectType._('line');
   static const file = PullRequestReviewCommentSubjectType._('file');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PullRequestReviewCommentSubjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PullRequestReviewCommentSubjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

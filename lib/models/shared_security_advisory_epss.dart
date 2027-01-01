@@ -10,24 +10,33 @@ class SecurityAdvisoryEpss implements SdkJsonModel {
 
   const SecurityAdvisoryEpss({this.percentage, this.percentile});
 
-  SecurityAdvisoryEpss Function({double? percentage, double? percentile}) get copyWith => _copyWith;
+  SecurityAdvisoryEpss Function({double? percentage, double? percentile})
+      get copyWith => _copyWith;
 
   SecurityAdvisoryEpss _copyWith({
     Object? percentage = sdkOmittedValue,
     Object? percentile = sdkOmittedValue,
-  }) => SecurityAdvisoryEpss(
-    percentage: identical(percentage, sdkOmittedValue) ? this.percentage : percentage as double?,
-    percentile: identical(percentile, sdkOmittedValue) ? this.percentile : percentile as double?,
-  );
+  }) =>
+      SecurityAdvisoryEpss(
+        percentage: identical(percentage, sdkOmittedValue)
+            ? this.percentage
+            : percentage as double?,
+        percentile: identical(percentile, sdkOmittedValue)
+            ? this.percentile
+            : percentile as double?,
+      );
 
-  factory SecurityAdvisoryEpss.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecurityAdvisoryEpss(
-    percentage: (json['percentage'] as num?)?.toDouble(),
-    percentile: (json['percentile'] as num?)?.toDouble(),
-  ), json);
+  factory SecurityAdvisoryEpss.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAdvisoryEpss(
+            percentage: (json['percentage'] as num?)?.toDouble(),
+            percentile: (json['percentile'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (percentage case final value?) 'percentage': value,
-    if (percentile case final value?) 'percentile': value,
-  };
+        if (percentage case final value?) 'percentage': value,
+        if (percentile case final value?) 'percentile': value,
+      };
 }

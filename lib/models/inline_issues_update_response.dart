@@ -7,6 +7,7 @@ part of 'inline.dart';
 class IssuesUpdateResponse implements SdkJsonModel {
   final int id;
   final String nodeId;
+
   /// URL for the issue
   final String url;
   final String repositoryUrl;
@@ -14,25 +15,34 @@ class IssuesUpdateResponse implements SdkJsonModel {
   final String commentsUrl;
   final String eventsUrl;
   final String htmlUrl;
+
   /// Number uniquely identifying the issue within its repository
   final int number;
+
   /// State of the issue; either 'open' or 'closed'
   final String state;
+
   /// The reason for the current state
   final IssueStateReason? stateReason;
+
   /// Title of the issue
   final String title;
+
   /// Contents of the issue
   final String? body;
+
   /// A GitHub user.
   final NullableSimpleUser? user;
+
   /// Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue; send
   /// an empty array to clear all labels from the issue; note that the labels are silently dropped for users without
   /// push access to the repository
   final List<IssueLabelsItem> labels;
+
   /// A GitHub user.
   final NullableSimpleUser? assignee;
   final List<SimpleUser>? assignees;
+
   /// A collection of related issues and pull requests.
   final NullableMilestone? milestone;
   final bool locked;
@@ -43,29 +53,37 @@ class IssuesUpdateResponse implements SdkJsonModel {
   final String createdAt;
   final String updatedAt;
   final bool? draft;
+
   /// A GitHub user.
   final NullableSimpleUser? closedBy;
   final String? bodyHtml;
   final String? bodyText;
   final String? timelineUrl;
+
   /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
   final IssueType? type;
+
   /// A repository on GitHub.
   final Repository? repository;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
   final NullableIntegration? performedViaGithubApp;
+
   /// How the author is associated with the repository.
   final AuthorAssociation? authorAssociation;
   final ReactionRollup? reactions;
   final SubIssuesSummary? subIssuesSummary;
+
   /// URL to get the parent issue of this issue, if it is a sub-issue
   final String? parentIssueUrl;
+
   /// Comments provide a way for people to collaborate on an issue.
   final NullableIssueComment? pinnedComment;
   final IssueDependenciesSummary? issueDependenciesSummary;
   final List<IssueFieldValue>? issueFieldValues;
+
   /// Pending suggestions for each suggestible field (`type`,
   /// `issue_field_values`, `labels`, `assignees`, `state`) the
   /// request touched. Omitted for fields not in the request or
@@ -204,181 +222,299 @@ class IssuesUpdateResponse implements SdkJsonModel {
     Object? issueDependenciesSummary = sdkOmittedValue,
     Object? issueFieldValues = sdkOmittedValue,
     Object? suggestions = sdkOmittedValue,
-  }) => IssuesUpdateResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    labelsUrl: identical(labelsUrl, sdkOmittedValue) ? this.labelsUrl : labelsUrl as String,
-    commentsUrl: identical(commentsUrl, sdkOmittedValue) ? this.commentsUrl : commentsUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    number: identical(number, sdkOmittedValue) ? this.number : number as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    stateReason: identical(stateReason, sdkOmittedValue) ? this.stateReason : stateReason as IssueStateReason?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as NullableSimpleUser?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<IssueLabelsItem>,
-    assignee: identical(assignee, sdkOmittedValue) ? this.assignee : assignee as NullableSimpleUser?,
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<SimpleUser>?,
-    milestone: identical(milestone, sdkOmittedValue) ? this.milestone : milestone as NullableMilestone?,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    activeLockReason: identical(
-      activeLockReason,
-      sdkOmittedValue,
-    ) ? this.activeLockReason : activeLockReason as String?,
-    comments: identical(comments, sdkOmittedValue) ? this.comments : comments as int,
-    pullRequest: identical(pullRequest, sdkOmittedValue) ? this.pullRequest : pullRequest as IssuePullRequest?,
-    closedAt: identical(closedAt, sdkOmittedValue) ? this.closedAt : closedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
-    closedBy: identical(closedBy, sdkOmittedValue) ? this.closedBy : closedBy as NullableSimpleUser?,
-    bodyHtml: identical(bodyHtml, sdkOmittedValue) ? this.bodyHtml : bodyHtml as String?,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    timelineUrl: identical(timelineUrl, sdkOmittedValue) ? this.timelineUrl : timelineUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as IssueType?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as Repository?,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    ) ? this.performedViaGithubApp : performedViaGithubApp as NullableIntegration?,
-    authorAssociation: identical(
-      authorAssociation,
-      sdkOmittedValue,
-    ) ? this.authorAssociation : authorAssociation as AuthorAssociation?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as ReactionRollup?,
-    subIssuesSummary: identical(
-      subIssuesSummary,
-      sdkOmittedValue,
-    ) ? this.subIssuesSummary : subIssuesSummary as SubIssuesSummary?,
-    parentIssueUrl: identical(parentIssueUrl, sdkOmittedValue) ? this.parentIssueUrl : parentIssueUrl as String?,
-    pinnedComment: identical(
-      pinnedComment,
-      sdkOmittedValue,
-    ) ? this.pinnedComment : pinnedComment as NullableIssueComment?,
-    issueDependenciesSummary: identical(
-      issueDependenciesSummary,
-      sdkOmittedValue,
-    ) ? this.issueDependenciesSummary : issueDependenciesSummary as IssueDependenciesSummary?,
-    issueFieldValues: identical(
-      issueFieldValues,
-      sdkOmittedValue,
-    ) ? this.issueFieldValues : issueFieldValues as List<IssueFieldValue>?,
-    suggestions: identical(
-      suggestions,
-      sdkOmittedValue,
-    ) ? this.suggestions : suggestions as IssuesUpdateResponseSuggestions?,
-  );
+  }) =>
+      IssuesUpdateResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        labelsUrl: identical(labelsUrl, sdkOmittedValue)
+            ? this.labelsUrl
+            : labelsUrl as String,
+        commentsUrl: identical(commentsUrl, sdkOmittedValue)
+            ? this.commentsUrl
+            : commentsUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        number:
+            identical(number, sdkOmittedValue) ? this.number : number as int,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        stateReason: identical(stateReason, sdkOmittedValue)
+            ? this.stateReason
+            : stateReason as IssueStateReason?,
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as NullableSimpleUser?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<IssueLabelsItem>,
+        assignee: identical(assignee, sdkOmittedValue)
+            ? this.assignee
+            : assignee as NullableSimpleUser?,
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<SimpleUser>?,
+        milestone: identical(milestone, sdkOmittedValue)
+            ? this.milestone
+            : milestone as NullableMilestone?,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        activeLockReason: identical(
+          activeLockReason,
+          sdkOmittedValue,
+        )
+            ? this.activeLockReason
+            : activeLockReason as String?,
+        comments: identical(comments, sdkOmittedValue)
+            ? this.comments
+            : comments as int,
+        pullRequest: identical(pullRequest, sdkOmittedValue)
+            ? this.pullRequest
+            : pullRequest as IssuePullRequest?,
+        closedAt: identical(closedAt, sdkOmittedValue)
+            ? this.closedAt
+            : closedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        draft: identical(draft, sdkOmittedValue) ? this.draft : draft as bool?,
+        closedBy: identical(closedBy, sdkOmittedValue)
+            ? this.closedBy
+            : closedBy as NullableSimpleUser?,
+        bodyHtml: identical(bodyHtml, sdkOmittedValue)
+            ? this.bodyHtml
+            : bodyHtml as String?,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        timelineUrl: identical(timelineUrl, sdkOmittedValue)
+            ? this.timelineUrl
+            : timelineUrl as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as IssueType?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as Repository?,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp as NullableIntegration?,
+        authorAssociation: identical(
+          authorAssociation,
+          sdkOmittedValue,
+        )
+            ? this.authorAssociation
+            : authorAssociation as AuthorAssociation?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as ReactionRollup?,
+        subIssuesSummary: identical(
+          subIssuesSummary,
+          sdkOmittedValue,
+        )
+            ? this.subIssuesSummary
+            : subIssuesSummary as SubIssuesSummary?,
+        parentIssueUrl: identical(parentIssueUrl, sdkOmittedValue)
+            ? this.parentIssueUrl
+            : parentIssueUrl as String?,
+        pinnedComment: identical(
+          pinnedComment,
+          sdkOmittedValue,
+        )
+            ? this.pinnedComment
+            : pinnedComment as NullableIssueComment?,
+        issueDependenciesSummary: identical(
+          issueDependenciesSummary,
+          sdkOmittedValue,
+        )
+            ? this.issueDependenciesSummary
+            : issueDependenciesSummary as IssueDependenciesSummary?,
+        issueFieldValues: identical(
+          issueFieldValues,
+          sdkOmittedValue,
+        )
+            ? this.issueFieldValues
+            : issueFieldValues as List<IssueFieldValue>?,
+        suggestions: identical(
+          suggestions,
+          sdkOmittedValue,
+        )
+            ? this.suggestions
+            : suggestions as IssuesUpdateResponseSuggestions?,
+      );
 
-  factory IssuesUpdateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssuesUpdateResponse(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    labelsUrl: sdkRequired<String>(json['labels_url'] as String?, 'labels_url'),
-    commentsUrl: sdkRequired<String>(json['comments_url'] as String?, 'comments_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    number: sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    stateReason: json['state_reason'] != null ? IssueStateReason.fromJson(json['state_reason'] as String) : null,
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    body: json['body'] as String?,
-    user: json['user'] != null ? NullableSimpleUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    labels: sdkRequired<List<IssueLabelsItem>>(
-      (json['labels'] as List?)?.map((e) => IssueLabelsItem.fromJson(e)).toList(),
-      'labels',
-    ),
-    assignee: json['assignee'] != null ? NullableSimpleUser.fromJson(json['assignee'] as Map<String, dynamic>) : null,
-    assignees: (json['assignees'] as List?)?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>)).toList(),
-    milestone: json['milestone'] != null ? NullableMilestone.fromJson(json['milestone'] as Map<String, dynamic>) : null,
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    activeLockReason: json['active_lock_reason'] as String?,
-    comments: sdkRequired<int>((json['comments'] as num?)?.toInt(), 'comments'),
-    pullRequest: json['pull_request'] != null ? IssuePullRequest.fromJson(
-      json['pull_request'] as Map<String, dynamic>
-    ) : null,
-    closedAt: json['closed_at'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    draft: json['draft'] as bool?,
-    closedBy: json['closed_by'] != null ? NullableSimpleUser.fromJson(json['closed_by'] as Map<String, dynamic>) : null,
-    bodyHtml: json['body_html'] as String?,
-    bodyText: json['body_text'] as String?,
-    timelineUrl: json['timeline_url'] as String?,
-    type: json['type'] != null ? IssueType.fromJson(json['type'] as Map<String, dynamic>) : null,
-    repository: json['repository'] != null ? Repository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-    performedViaGithubApp: json['performed_via_github_app'] != null ? NullableIntegration.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    authorAssociation: json['author_association'] != null
-      ? AuthorAssociation.fromJson(json['author_association'] as String)
-      : null,
-    reactions: json['reactions'] != null ? ReactionRollup.fromJson(json['reactions'] as Map<String, dynamic>) : null,
-    subIssuesSummary: json['sub_issues_summary'] != null ? SubIssuesSummary.fromJson(
-      json['sub_issues_summary'] as Map<String, dynamic>
-    ) : null,
-    parentIssueUrl: json['parent_issue_url'] as String?,
-    pinnedComment: json['pinned_comment'] != null ? NullableIssueComment.fromJson(
-      json['pinned_comment'] as Map<String, dynamic>
-    ) : null,
-    issueDependenciesSummary: json['issue_dependencies_summary'] != null ? IssueDependenciesSummary.fromJson(
-      json['issue_dependencies_summary'] as Map<String, dynamic>
-    ) : null,
-    issueFieldValues: (json['issue_field_values'] as List?)?.map(
-      (e) => IssueFieldValue.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    suggestions: json['suggestions'] != null ? IssuesUpdateResponseSuggestions.fromJson(
-      json['suggestions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory IssuesUpdateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesUpdateResponse(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+            labelsUrl: sdkRequired<String>(
+                json['labels_url'] as String?, 'labels_url'),
+            commentsUrl: sdkRequired<String>(
+                json['comments_url'] as String?, 'comments_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            number:
+                sdkRequired<int>((json['number'] as num?)?.toInt(), 'number'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            stateReason: json['state_reason'] != null
+                ? IssueStateReason.fromJson(json['state_reason'] as String)
+                : null,
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            body: json['body'] as String?,
+            user: json['user'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            labels: sdkRequired<List<IssueLabelsItem>>(
+              (json['labels'] as List?)
+                  ?.map((e) => IssueLabelsItem.fromJson(e))
+                  .toList(),
+              'labels',
+            ),
+            assignee: json['assignee'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['assignee'] as Map<String, dynamic>)
+                : null,
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => SimpleUser.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            milestone: json['milestone'] != null
+                ? NullableMilestone.fromJson(
+                    json['milestone'] as Map<String, dynamic>)
+                : null,
+            locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+            activeLockReason: json['active_lock_reason'] as String?,
+            comments: sdkRequired<int>(
+                (json['comments'] as num?)?.toInt(), 'comments'),
+            pullRequest: json['pull_request'] != null
+                ? IssuePullRequest.fromJson(
+                    json['pull_request'] as Map<String, dynamic>)
+                : null,
+            closedAt: json['closed_at'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            draft: json['draft'] as bool?,
+            closedBy: json['closed_by'] != null
+                ? NullableSimpleUser.fromJson(
+                    json['closed_by'] as Map<String, dynamic>)
+                : null,
+            bodyHtml: json['body_html'] as String?,
+            bodyText: json['body_text'] as String?,
+            timelineUrl: json['timeline_url'] as String?,
+            type: json['type'] != null
+                ? IssueType.fromJson(json['type'] as Map<String, dynamic>)
+                : null,
+            repository: json['repository'] != null
+                ? Repository.fromJson(
+                    json['repository'] as Map<String, dynamic>)
+                : null,
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? NullableIntegration.fromJson(
+                    json['performed_via_github_app'] as Map<String, dynamic>)
+                : null,
+            authorAssociation: json['author_association'] != null
+                ? AuthorAssociation.fromJson(
+                    json['author_association'] as String)
+                : null,
+            reactions: json['reactions'] != null
+                ? ReactionRollup.fromJson(
+                    json['reactions'] as Map<String, dynamic>)
+                : null,
+            subIssuesSummary: json['sub_issues_summary'] != null
+                ? SubIssuesSummary.fromJson(
+                    json['sub_issues_summary'] as Map<String, dynamic>)
+                : null,
+            parentIssueUrl: json['parent_issue_url'] as String?,
+            pinnedComment: json['pinned_comment'] != null
+                ? NullableIssueComment.fromJson(
+                    json['pinned_comment'] as Map<String, dynamic>)
+                : null,
+            issueDependenciesSummary: json['issue_dependencies_summary'] != null
+                ? IssueDependenciesSummary.fromJson(
+                    json['issue_dependencies_summary'] as Map<String, dynamic>)
+                : null,
+            issueFieldValues: (json['issue_field_values'] as List?)
+                ?.map(
+                    (e) => IssueFieldValue.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            suggestions: json['suggestions'] != null
+                ? IssuesUpdateResponseSuggestions.fromJson(
+                    json['suggestions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'node_id': nodeId,
-    'url': url,
-    'repository_url': repositoryUrl,
-    'labels_url': labelsUrl,
-    'comments_url': commentsUrl,
-    'events_url': eventsUrl,
-    'html_url': htmlUrl,
-    'number': number,
-    'state': state,
-    if (stateReason case final value?) 'state_reason': value.toJson(),
-    'title': title,
-    if (body case final value?) 'body': value,
-    'user': user?.toJson(),
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'assignee': assignee?.toJson(),
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-    'milestone': milestone?.toJson(),
-    'locked': locked,
-    if (activeLockReason case final value?) 'active_lock_reason': value,
-    'comments': comments,
-    if (pullRequest case final value?) 'pull_request': value.toJson(),
-    'closed_at': closedAt,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (draft case final value?) 'draft': value,
-    if (closedBy case final value?) 'closed_by': value.toJson(),
-    if (bodyHtml case final value?) 'body_html': value,
-    if (bodyText case final value?) 'body_text': value,
-    if (timelineUrl case final value?) 'timeline_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (repository case final value?) 'repository': value.toJson(),
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-    if (authorAssociation case final value?) 'author_association': value.toJson(),
-    if (reactions case final value?) 'reactions': value.toJson(),
-    if (subIssuesSummary case final value?) 'sub_issues_summary': value.toJson(),
-    if (parentIssueUrl case final value?) 'parent_issue_url': value,
-    if (pinnedComment case final value?) 'pinned_comment': value.toJson(),
-    if (issueDependenciesSummary case final value?) 'issue_dependencies_summary': value.toJson(),
-    if (issueFieldValues case final value?) 'issue_field_values': value.map((item) => item.toJson()).toList(),
-    if (suggestions case final value?) 'suggestions': value.toJson(),
-  };
+        'id': id,
+        'node_id': nodeId,
+        'url': url,
+        'repository_url': repositoryUrl,
+        'labels_url': labelsUrl,
+        'comments_url': commentsUrl,
+        'events_url': eventsUrl,
+        'html_url': htmlUrl,
+        'number': number,
+        'state': state,
+        if (stateReason case final value?) 'state_reason': value.toJson(),
+        'title': title,
+        if (body case final value?) 'body': value,
+        'user': user?.toJson(),
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'assignee': assignee?.toJson(),
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+        'milestone': milestone?.toJson(),
+        'locked': locked,
+        if (activeLockReason case final value?) 'active_lock_reason': value,
+        'comments': comments,
+        if (pullRequest case final value?) 'pull_request': value.toJson(),
+        'closed_at': closedAt,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (draft case final value?) 'draft': value,
+        if (closedBy case final value?) 'closed_by': value.toJson(),
+        if (bodyHtml case final value?) 'body_html': value,
+        if (bodyText case final value?) 'body_text': value,
+        if (timelineUrl case final value?) 'timeline_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (repository case final value?) 'repository': value.toJson(),
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+        if (authorAssociation case final value?)
+          'author_association': value.toJson(),
+        if (reactions case final value?) 'reactions': value.toJson(),
+        if (subIssuesSummary case final value?)
+          'sub_issues_summary': value.toJson(),
+        if (parentIssueUrl case final value?) 'parent_issue_url': value,
+        if (pinnedComment case final value?) 'pinned_comment': value.toJson(),
+        if (issueDependenciesSummary case final value?)
+          'issue_dependencies_summary': value.toJson(),
+        if (issueFieldValues case final value?)
+          'issue_field_values': value.map((item) => item.toJson()).toList(),
+        if (suggestions case final value?) 'suggestions': value.toJson(),
+      };
 }
 
 class IssuesAddAssigneesRequestBody implements SdkJsonModel {
@@ -388,26 +524,35 @@ class IssuesAddAssigneesRequestBody implements SdkJsonModel {
 
   const IssuesAddAssigneesRequestBody({this.assignees});
 
-  IssuesAddAssigneesRequestBody Function({
-    List<IssuesAddAssigneesRequestAssigneesItem>? assignees
-  }) get copyWith => _copyWith;
+  IssuesAddAssigneesRequestBody Function(
+          {List<IssuesAddAssigneesRequestAssigneesItem>? assignees})
+      get copyWith => _copyWith;
 
-  IssuesAddAssigneesRequestBody _copyWith({Object? assignees = sdkOmittedValue}) => IssuesAddAssigneesRequestBody(
-    assignees: identical(
-      assignees,
-      sdkOmittedValue,
-    ) ? this.assignees : assignees as List<IssuesAddAssigneesRequestAssigneesItem>?,
-  );
+  IssuesAddAssigneesRequestBody _copyWith(
+          {Object? assignees = sdkOmittedValue}) =>
+      IssuesAddAssigneesRequestBody(
+        assignees: identical(
+          assignees,
+          sdkOmittedValue,
+        )
+            ? this.assignees
+            : assignees as List<IssuesAddAssigneesRequestAssigneesItem>?,
+      );
 
   factory IssuesAddAssigneesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddAssigneesRequestBody(
-    assignees: (json['assignees'] as List?)?.map((e) => IssuesAddAssigneesRequestAssigneesItem.fromJson(e)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          IssuesAddAssigneesRequestBody(
+            assignees: (json['assignees'] as List?)
+                ?.map((e) => IssuesAddAssigneesRequestAssigneesItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (assignees case final value?) 'assignees': value.map((item) => item.toJson()).toList(),
-  };
+        if (assignees case final value?)
+          'assignees': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class IssuesRemoveAssigneesRequestBody implements SdkJsonModel {
@@ -417,21 +562,30 @@ class IssuesRemoveAssigneesRequestBody implements SdkJsonModel {
 
   const IssuesRemoveAssigneesRequestBody({this.assignees});
 
-  IssuesRemoveAssigneesRequestBody Function({List<String>? assignees}) get copyWith => _copyWith;
+  IssuesRemoveAssigneesRequestBody Function({List<String>? assignees})
+      get copyWith => _copyWith;
 
-  IssuesRemoveAssigneesRequestBody _copyWith({Object? assignees = sdkOmittedValue}) => IssuesRemoveAssigneesRequestBody(
-    assignees: identical(assignees, sdkOmittedValue) ? this.assignees : assignees as List<String>?,
-  );
+  IssuesRemoveAssigneesRequestBody _copyWith(
+          {Object? assignees = sdkOmittedValue}) =>
+      IssuesRemoveAssigneesRequestBody(
+        assignees: identical(assignees, sdkOmittedValue)
+            ? this.assignees
+            : assignees as List<String>?,
+      );
 
-  factory IssuesRemoveAssigneesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesRemoveAssigneesRequestBody(
-    assignees: (json['assignees'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory IssuesRemoveAssigneesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesRemoveAssigneesRequestBody(
+            assignees:
+                (json['assignees'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (assignees case final value?) 'assignees': value,
-  };
+        if (assignees case final value?) 'assignees': value,
+      };
 }
 
 class IssuesCreateCommentRequestBody implements SdkJsonModel {
@@ -440,21 +594,25 @@ class IssuesCreateCommentRequestBody implements SdkJsonModel {
 
   const IssuesCreateCommentRequestBody({required this.body});
 
-  IssuesCreateCommentRequestBody Function({String body}) get copyWith => _copyWith;
+  IssuesCreateCommentRequestBody Function({String body}) get copyWith =>
+      _copyWith;
 
-  IssuesCreateCommentRequestBody _copyWith({Object? body = sdkOmittedValue}) => IssuesCreateCommentRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-  );
+  IssuesCreateCommentRequestBody _copyWith({Object? body = sdkOmittedValue}) =>
+      IssuesCreateCommentRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+      );
 
   factory IssuesCreateCommentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesCreateCommentRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-  ), json);
+      sdkKeepRawJson(
+          IssuesCreateCommentRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-  };
+        'body': body,
+      };
 }
 
 class IssuesAddBlockedByDependencyRequestBody implements SdkJsonModel {
@@ -463,21 +621,27 @@ class IssuesAddBlockedByDependencyRequestBody implements SdkJsonModel {
 
   const IssuesAddBlockedByDependencyRequestBody({required this.issueId});
 
-  IssuesAddBlockedByDependencyRequestBody Function({int issueId}) get copyWith => _copyWith;
+  IssuesAddBlockedByDependencyRequestBody Function({int issueId})
+      get copyWith => _copyWith;
 
   IssuesAddBlockedByDependencyRequestBody _copyWith(
-    {Object? issueId = sdkOmittedValue}
-  ) => IssuesAddBlockedByDependencyRequestBody(
-    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
-  );
+          {Object? issueId = sdkOmittedValue}) =>
+      IssuesAddBlockedByDependencyRequestBody(
+        issueId:
+            identical(issueId, sdkOmittedValue) ? this.issueId : issueId as int,
+      );
 
-  factory IssuesAddBlockedByDependencyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(IssuesAddBlockedByDependencyRequestBody(
-    issueId: sdkRequired<int>((json['issue_id'] as num?)?.toInt(), 'issue_id'),
-  ), json);
+  factory IssuesAddBlockedByDependencyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssuesAddBlockedByDependencyRequestBody(
+            issueId: sdkRequired<int>(
+                (json['issue_id'] as num?)?.toInt(), 'issue_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'issue_id': issueId,
-  };
+        'issue_id': issueId,
+      };
 }

@@ -4,24 +4,28 @@
 part of 'orgs_orgs.dart';
 
 final class OrgsListMembershipsForAuthenticatedUserState {
-
   final String value;
 
   const OrgsListMembershipsForAuthenticatedUserState._(this.value);
 
   factory OrgsListMembershipsForAuthenticatedUserState.fromJson(String value) =>
-    OrgsListMembershipsForAuthenticatedUserState._(value);
+      OrgsListMembershipsForAuthenticatedUserState._(value);
 
-  static const active = OrgsListMembershipsForAuthenticatedUserState._('active');
-  static const pending = OrgsListMembershipsForAuthenticatedUserState._('pending');
+  static const active =
+      OrgsListMembershipsForAuthenticatedUserState._('active');
+  static const pending =
+      OrgsListMembershipsForAuthenticatedUserState._('pending');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrgsListMembershipsForAuthenticatedUserState && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrgsListMembershipsForAuthenticatedUserState &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

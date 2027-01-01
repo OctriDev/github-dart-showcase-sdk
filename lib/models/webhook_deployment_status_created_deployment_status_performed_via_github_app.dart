@@ -6,21 +6,31 @@ part of 'webhook_deployment_status_created.dart';
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
 /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are
 /// first class actors within GitHub.
-class WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp implements SdkJsonModel {
+class WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp
+    implements SdkJsonModel {
   final String? createdAt;
   final String? description;
+
   /// The list of events for the GitHub app
-  final List<WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>? events;
+  final List<
+          WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>?
+      events;
   final String? externalUrl;
   final String htmlUrl;
+
   /// Unique identifier of the GitHub app
   final int? id;
+
   /// The name of the GitHub app
   final String name;
   final String nodeId;
-  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner? owner;
+  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner?
+      owner;
+
   /// The set of permissions for the GitHub app
-  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions? permissions;
+  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions?
+      permissions;
+
   /// The slug name of the GitHub app
   final String? slug;
   final String? updatedAt;
@@ -43,19 +53,23 @@ class WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp implem
   WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp Function({
     String? createdAt,
     String? description,
-    List<WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>? events,
+    List<WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>?
+        events,
     String? externalUrl,
     String htmlUrl,
     int? id,
     String name,
     String nodeId,
-    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner? owner,
-    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions? permissions,
+    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner?
+        owner,
+    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions?
+        permissions,
     String? slug,
     String? updatedAt,
   }) get copyWith => _copyWith;
 
-  WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp _copyWith({
+  WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp
+      _copyWith({
     Object? createdAt = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? events = sdkOmittedValue,
@@ -68,70 +82,99 @@ class WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp implem
     Object? permissions = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    events: identical(
-      events,
-      sdkOmittedValue,
-    ) ? this.events : events as List<WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>?,
-    externalUrl: identical(externalUrl, sdkOmittedValue) ? this.externalUrl : externalUrl as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    owner: identical(
-      owner,
-      sdkOmittedValue,
-    ) ? this.owner : owner as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner?,
-    permissions: identical(
-      permissions,
-      sdkOmittedValue,
-    )
-      ? this.permissions
-      : permissions as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+          WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp(
+            createdAt: identical(createdAt, sdkOmittedValue)
+                ? this.createdAt
+                : createdAt as String?,
+            description: identical(description, sdkOmittedValue)
+                ? this.description
+                : description as String?,
+            events: identical(
+              events,
+              sdkOmittedValue,
+            )
+                ? this.events
+                : events as List<
+                    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem>?,
+            externalUrl: identical(externalUrl, sdkOmittedValue)
+                ? this.externalUrl
+                : externalUrl as String?,
+            htmlUrl: identical(htmlUrl, sdkOmittedValue)
+                ? this.htmlUrl
+                : htmlUrl as String,
+            id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+            name: identical(name, sdkOmittedValue) ? this.name : name as String,
+            nodeId: identical(nodeId, sdkOmittedValue)
+                ? this.nodeId
+                : nodeId as String,
+            owner: identical(
+              owner,
+              sdkOmittedValue,
+            )
+                ? this.owner
+                : owner
+                    as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner?,
+            permissions: identical(
+              permissions,
+              sdkOmittedValue,
+            )
+                ? this.permissions
+                : permissions
+                    as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions?,
+            slug:
+                identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+            updatedAt: identical(updatedAt, sdkOmittedValue)
+                ? this.updatedAt
+                : updatedAt as String?,
+          );
 
-  factory WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp(
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    events: (json['events'] as List?)?.map(
-      (e) => WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem.fromJson(e as String)
-    ).toList(),
-    externalUrl: json['external_url'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    id: (json['id'] as num?)?.toInt(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    owner: json['owner'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner.fromJson(json['owner'] as Map<String, dynamic>)
-      : null,
-    permissions: json['permissions'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions.fromJson(
-      json['permissions'] as Map<String, dynamic>
-    ) : null,
-    slug: json['slug'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp(
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            events: (json['events'] as List?)
+                ?.map((e) =>
+                    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppEventsItem
+                        .fromJson(e as String))
+                .toList(),
+            externalUrl: json['external_url'] as String?,
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            id: (json['id'] as num?)?.toInt(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            owner: json['owner'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppOwner
+                    .fromJson(json['owner'] as Map<String, dynamic>)
+                : null,
+            permissions: json['permissions'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppPermissions
+                    .fromJson(json['permissions'] as Map<String, dynamic>)
+                : null,
+            slug: json['slug'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'description': description,
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-    'external_url': externalUrl,
-    'html_url': htmlUrl,
-    'id': id,
-    'name': name,
-    'node_id': nodeId,
-    'owner': owner?.toJson(),
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (slug case final value?) 'slug': value,
-    'updated_at': updatedAt,
-  };
+        'created_at': createdAt,
+        'description': description,
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+        'external_url': externalUrl,
+        'html_url': htmlUrl,
+        'id': id,
+        'name': name,
+        'node_id': nodeId,
+        'owner': owner?.toJson(),
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (slug case final value?) 'slug': value,
+        'updated_at': updatedAt,
+      };
 }
 
 /// The [deployment status](https://docs.github.com/rest/deployments/statuses#list-deployment-statuses).
@@ -139,6 +182,7 @@ class WebhookDeploymentStatusCreatedDeploymentStatus implements SdkJsonModel {
   final String createdAt;
   final WebhookDeploymentStatusCreatedDeploymentStatusCreator? creator;
   final String deploymentUrl;
+
   /// The optional human-readable description added to the status.
   final String description;
   final String environment;
@@ -146,13 +190,17 @@ class WebhookDeploymentStatusCreatedDeploymentStatus implements SdkJsonModel {
   final int id;
   final String? logUrl;
   final String nodeId;
+
   /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and
   /// granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps
   /// are first class actors within GitHub.
-  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp? performedViaGithubApp;
+  final WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp?
+      performedViaGithubApp;
   final String repositoryUrl;
+
   /// The new state. Can be `pending`, `success`, `failure`, or `error`.
   final String state;
+
   /// The optional link added to the status.
   final String targetUrl;
   final String updatedAt;
@@ -186,7 +234,8 @@ class WebhookDeploymentStatusCreatedDeploymentStatus implements SdkJsonModel {
     int id,
     String? logUrl,
     String nodeId,
-    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp? performedViaGithubApp,
+    WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp?
+        performedViaGithubApp,
     String repositoryUrl,
     String state,
     String targetUrl,
@@ -210,74 +259,110 @@ class WebhookDeploymentStatusCreatedDeploymentStatus implements SdkJsonModel {
     Object? targetUrl = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedDeploymentStatus(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    creator: identical(
-      creator,
-      sdkOmittedValue,
-    ) ? this.creator : creator as WebhookDeploymentStatusCreatedDeploymentStatusCreator?,
-    deploymentUrl: identical(deploymentUrl, sdkOmittedValue) ? this.deploymentUrl : deploymentUrl as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String,
-    environmentUrl: identical(environmentUrl, sdkOmittedValue) ? this.environmentUrl : environmentUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    logUrl: identical(logUrl, sdkOmittedValue) ? this.logUrl : logUrl as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    performedViaGithubApp: identical(
-      performedViaGithubApp,
-      sdkOmittedValue,
-    )
-      ? this.performedViaGithubApp
-      : performedViaGithubApp as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp?,
-    repositoryUrl: identical(repositoryUrl, sdkOmittedValue) ? this.repositoryUrl : repositoryUrl as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String,
-    targetUrl: identical(targetUrl, sdkOmittedValue) ? this.targetUrl : targetUrl as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedDeploymentStatus(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        creator: identical(
+          creator,
+          sdkOmittedValue,
+        )
+            ? this.creator
+            : creator as WebhookDeploymentStatusCreatedDeploymentStatusCreator?,
+        deploymentUrl: identical(deploymentUrl, sdkOmittedValue)
+            ? this.deploymentUrl
+            : deploymentUrl as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String,
+        environmentUrl: identical(environmentUrl, sdkOmittedValue)
+            ? this.environmentUrl
+            : environmentUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        logUrl: identical(logUrl, sdkOmittedValue)
+            ? this.logUrl
+            : logUrl as String?,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        performedViaGithubApp: identical(
+          performedViaGithubApp,
+          sdkOmittedValue,
+        )
+            ? this.performedViaGithubApp
+            : performedViaGithubApp
+                as WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp?,
+        repositoryUrl: identical(repositoryUrl, sdkOmittedValue)
+            ? this.repositoryUrl
+            : repositoryUrl as String,
+        state: identical(state, sdkOmittedValue) ? this.state : state as String,
+        targetUrl: identical(targetUrl, sdkOmittedValue)
+            ? this.targetUrl
+            : targetUrl as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory WebhookDeploymentStatusCreatedDeploymentStatus.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedDeploymentStatus(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    creator: json['creator'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentStatusCreator.fromJson(json['creator'] as Map<String, dynamic>)
-      : null,
-    deploymentUrl: sdkRequired<String>(json['deployment_url'] as String?, 'deployment_url'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    environment: sdkRequired<String>(json['environment'] as String?, 'environment'),
-    environmentUrl: json['environment_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    logUrl: json['log_url'] as String?,
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    performedViaGithubApp: json['performed_via_github_app'] != null
-      ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp.fromJson(
-      json['performed_via_github_app'] as Map<String, dynamic>
-    ) : null,
-    repositoryUrl: sdkRequired<String>(json['repository_url'] as String?, 'repository_url'),
-    state: sdkRequired<String>(json['state'] as String?, 'state'),
-    targetUrl: sdkRequired<String>(json['target_url'] as String?, 'target_url'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory WebhookDeploymentStatusCreatedDeploymentStatus.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedDeploymentStatus(
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            creator: json['creator'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentStatusCreator
+                    .fromJson(json['creator'] as Map<String, dynamic>)
+                : null,
+            deploymentUrl: sdkRequired<String>(
+                json['deployment_url'] as String?, 'deployment_url'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            environment: sdkRequired<String>(
+                json['environment'] as String?, 'environment'),
+            environmentUrl: json['environment_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            logUrl: json['log_url'] as String?,
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            performedViaGithubApp: json['performed_via_github_app'] != null
+                ? WebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp
+                    .fromJson(json['performed_via_github_app']
+                        as Map<String, dynamic>)
+                : null,
+            repositoryUrl: sdkRequired<String>(
+                json['repository_url'] as String?, 'repository_url'),
+            state: sdkRequired<String>(json['state'] as String?, 'state'),
+            targetUrl: sdkRequired<String>(
+                json['target_url'] as String?, 'target_url'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'creator': creator?.toJson(),
-    'deployment_url': deploymentUrl,
-    'description': description,
-    'environment': environment,
-    if (environmentUrl case final value?) 'environment_url': value,
-    'id': id,
-    if (logUrl case final value?) 'log_url': value,
-    'node_id': nodeId,
-    if (performedViaGithubApp case final value?) 'performed_via_github_app': value.toJson(),
-    'repository_url': repositoryUrl,
-    'state': state,
-    'target_url': targetUrl,
-    'updated_at': updatedAt,
-    'url': url,
-  };
+        'created_at': createdAt,
+        'creator': creator?.toJson(),
+        'deployment_url': deploymentUrl,
+        'description': description,
+        'environment': environment,
+        if (environmentUrl case final value?) 'environment_url': value,
+        'id': id,
+        if (logUrl case final value?) 'log_url': value,
+        'node_id': nodeId,
+        if (performedViaGithubApp case final value?)
+          'performed_via_github_app': value.toJson(),
+        'repository_url': repositoryUrl,
+        'state': state,
+        'target_url': targetUrl,
+        'updated_at': updatedAt,
+        'url': url,
+      };
 }
 
 class WebhookDeploymentStatusCreatedWorkflowRunActor implements SdkJsonModel {
@@ -377,91 +462,131 @@ class WebhookDeploymentStatusCreatedWorkflowRunActor implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => WebhookDeploymentStatusCreatedWorkflowRunActor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookDeploymentStatusCreatedWorkflowRunActorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      WebhookDeploymentStatusCreatedWorkflowRunActor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookDeploymentStatusCreatedWorkflowRunActorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory WebhookDeploymentStatusCreatedWorkflowRunActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookDeploymentStatusCreatedWorkflowRunActor(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookDeploymentStatusCreatedWorkflowRunActorType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory WebhookDeploymentStatusCreatedWorkflowRunActor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDeploymentStatusCreatedWorkflowRunActor(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookDeploymentStatusCreatedWorkflowRunActorType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }

@@ -96,96 +96,136 @@ class WebhookWorkflowRunInProgressWorkflowRunActor implements SdkJsonModel {
     Object? subscriptionsUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgressWorkflowRunActor(
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String?,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String?,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String?,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String?,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String?,
-    organizationsUrl: identical(
-      organizationsUrl,
-      sdkOmittedValue,
-    ) ? this.organizationsUrl : organizationsUrl as String?,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String?,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool?,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String?,
-    subscriptionsUrl: identical(
-      subscriptionsUrl,
-      sdkOmittedValue,
-    ) ? this.subscriptionsUrl : subscriptionsUrl as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookWorkflowRunInProgressWorkflowRunActorType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      WebhookWorkflowRunInProgressWorkflowRunActor(
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String?,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String?,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String?,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String?,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        nodeId: identical(nodeId, sdkOmittedValue)
+            ? this.nodeId
+            : nodeId as String?,
+        organizationsUrl: identical(
+          organizationsUrl,
+          sdkOmittedValue,
+        )
+            ? this.organizationsUrl
+            : organizationsUrl as String?,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String?,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool?,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String?,
+        subscriptionsUrl: identical(
+          subscriptionsUrl,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookWorkflowRunInProgressWorkflowRunActorType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory WebhookWorkflowRunInProgressWorkflowRunActor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgressWorkflowRunActor(
-    avatarUrl: json['avatar_url'] as String?,
-    deleted: json['deleted'] as bool?,
-    email: json['email'] as String?,
-    eventsUrl: json['events_url'] as String?,
-    followersUrl: json['followers_url'] as String?,
-    followingUrl: json['following_url'] as String?,
-    gistsUrl: json['gists_url'] as String?,
-    gravatarId: json['gravatar_id'] as String?,
-    htmlUrl: json['html_url'] as String?,
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    name: json['name'] as String?,
-    nodeId: json['node_id'] as String?,
-    organizationsUrl: json['organizations_url'] as String?,
-    receivedEventsUrl: json['received_events_url'] as String?,
-    reposUrl: json['repos_url'] as String?,
-    siteAdmin: json['site_admin'] as bool?,
-    starredUrl: json['starred_url'] as String?,
-    subscriptionsUrl: json['subscriptions_url'] as String?,
-    type: json['type'] != null
-      ? WebhookWorkflowRunInProgressWorkflowRunActorType.fromJson(json['type'] as String)
-      : null,
-    url: json['url'] as String?,
-  ), json);
+  factory WebhookWorkflowRunInProgressWorkflowRunActor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgressWorkflowRunActor(
+            avatarUrl: json['avatar_url'] as String?,
+            deleted: json['deleted'] as bool?,
+            email: json['email'] as String?,
+            eventsUrl: json['events_url'] as String?,
+            followersUrl: json['followers_url'] as String?,
+            followingUrl: json['following_url'] as String?,
+            gistsUrl: json['gists_url'] as String?,
+            gravatarId: json['gravatar_id'] as String?,
+            htmlUrl: json['html_url'] as String?,
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            name: json['name'] as String?,
+            nodeId: json['node_id'] as String?,
+            organizationsUrl: json['organizations_url'] as String?,
+            receivedEventsUrl: json['received_events_url'] as String?,
+            reposUrl: json['repos_url'] as String?,
+            siteAdmin: json['site_admin'] as bool?,
+            starredUrl: json['starred_url'] as String?,
+            subscriptionsUrl: json['subscriptions_url'] as String?,
+            type: json['type'] != null
+                ? WebhookWorkflowRunInProgressWorkflowRunActorType.fromJson(
+                    json['type'] as String)
+                : null,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avatarUrl case final value?) 'avatar_url': value,
-    if (deleted case final value?) 'deleted': value,
-    if (email case final value?) 'email': value,
-    if (eventsUrl case final value?) 'events_url': value,
-    if (followersUrl case final value?) 'followers_url': value,
-    if (followingUrl case final value?) 'following_url': value,
-    if (gistsUrl case final value?) 'gists_url': value,
-    if (gravatarId case final value?) 'gravatar_id': value,
-    if (htmlUrl case final value?) 'html_url': value,
-    'id': id,
-    'login': login,
-    if (name case final value?) 'name': value,
-    if (nodeId case final value?) 'node_id': value,
-    if (organizationsUrl case final value?) 'organizations_url': value,
-    if (receivedEventsUrl case final value?) 'received_events_url': value,
-    if (reposUrl case final value?) 'repos_url': value,
-    if (siteAdmin case final value?) 'site_admin': value,
-    if (starredUrl case final value?) 'starred_url': value,
-    if (subscriptionsUrl case final value?) 'subscriptions_url': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        if (avatarUrl case final value?) 'avatar_url': value,
+        if (deleted case final value?) 'deleted': value,
+        if (email case final value?) 'email': value,
+        if (eventsUrl case final value?) 'events_url': value,
+        if (followersUrl case final value?) 'followers_url': value,
+        if (followingUrl case final value?) 'following_url': value,
+        if (gistsUrl case final value?) 'gists_url': value,
+        if (gravatarId case final value?) 'gravatar_id': value,
+        if (htmlUrl case final value?) 'html_url': value,
+        'id': id,
+        'login': login,
+        if (name case final value?) 'name': value,
+        if (nodeId case final value?) 'node_id': value,
+        if (organizationsUrl case final value?) 'organizations_url': value,
+        if (receivedEventsUrl case final value?) 'received_events_url': value,
+        if (reposUrl case final value?) 'repos_url': value,
+        if (siteAdmin case final value?) 'site_admin': value,
+        if (starredUrl case final value?) 'starred_url': value,
+        if (subscriptionsUrl case final value?) 'subscriptions_url': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
-class WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor implements SdkJsonModel {
+class WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor
+    implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
@@ -209,34 +249,43 @@ class WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor implements SdkJson
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
 /// Metaproperties for Git author/committer information.
-class WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter implements SdkJsonModel {
+class WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter
+    implements SdkJsonModel {
   final String? date;
   final String? email;
+
   /// The git author's name.
   final String name;
   final String? username;
@@ -260,33 +309,42 @@ class WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter implements SdkJ
     Object? email = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? username = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter(
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-  );
+  }) =>
+      WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter(
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+      );
 
-  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter(
-    date: json['date'] as String?,
-    email: json['email'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    username: json['username'] as String?,
-  ), json);
+  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter(
+            date: json['date'] as String?,
+            email: json['email'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            username: json['username'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (date case final value?) 'date': value,
-    'email': email,
-    'name': name,
-    if (username case final value?) 'username': value,
-  };
+        if (date case final value?) 'date': value,
+        'email': email,
+        'name': name,
+        if (username case final value?) 'username': value,
+      };
 }
 
-class WebhookWorkflowRunInProgressWorkflowRunHeadCommit implements SdkJsonModel {
+class WebhookWorkflowRunInProgressWorkflowRunHeadCommit
+    implements SdkJsonModel {
   /// Metaproperties for Git author/committer information.
   final WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor author;
+
   /// Metaproperties for Git author/committer information.
   final WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter committer;
   final String id;
@@ -319,48 +377,67 @@ class WebhookWorkflowRunInProgressWorkflowRunHeadCommit implements SdkJsonModel 
     Object? message = sdkOmittedValue,
     Object? timestamp = sdkOmittedValue,
     Object? treeId = sdkOmittedValue,
-  }) => WebhookWorkflowRunInProgressWorkflowRunHeadCommit(
-    author: identical(
-      author,
-      sdkOmittedValue,
-    ) ? this.author : author as WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor,
-    committer: identical(
-      committer,
-      sdkOmittedValue,
-    ) ? this.committer : committer as WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    treeId: identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
-  );
+  }) =>
+      WebhookWorkflowRunInProgressWorkflowRunHeadCommit(
+        author: identical(
+          author,
+          sdkOmittedValue,
+        )
+            ? this.author
+            : author as WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor,
+        committer: identical(
+          committer,
+          sdkOmittedValue,
+        )
+            ? this.committer
+            : committer
+                as WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        treeId:
+            identical(treeId, sdkOmittedValue) ? this.treeId : treeId as String,
+      );
 
-  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookWorkflowRunInProgressWorkflowRunHeadCommit(
-    author: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor>(
-      json['author'] != null
-        ? WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor.fromJson(json['author'] as Map<String, dynamic>)
-        : null,
-      'author',
-    ),
-    committer: sdkRequired<WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter>(
-      json['committer'] != null ? WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter.fromJson(
-        json['committer'] as Map<String, dynamic>
-      ) : null,
-      'committer',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
-  ), json);
+  factory WebhookWorkflowRunInProgressWorkflowRunHeadCommit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookWorkflowRunInProgressWorkflowRunHeadCommit(
+            author: sdkRequired<
+                WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor>(
+              json['author'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor
+                      .fromJson(json['author'] as Map<String, dynamic>)
+                  : null,
+              'author',
+            ),
+            committer: sdkRequired<
+                WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter>(
+              json['committer'] != null
+                  ? WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter
+                      .fromJson(json['committer'] as Map<String, dynamic>)
+                  : null,
+              'committer',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            timestamp:
+                sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+            treeId: sdkRequired<String>(json['tree_id'] as String?, 'tree_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'committer': committer.toJson(),
-    'id': id,
-    'message': message,
-    'timestamp': timestamp,
-    'tree_id': treeId,
-  };
+        'author': author.toJson(),
+        'committer': committer.toJson(),
+        'id': id,
+        'message': message,
+        'timestamp': timestamp,
+        'tree_id': treeId,
+      };
 }

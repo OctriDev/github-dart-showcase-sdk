@@ -9,50 +9,61 @@ part of 'inline.dart';
 /// - `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more
 ///   than one commit).
 final class AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle {
-
   final String value;
 
-  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(this.value);
+  const AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(
+      this.value);
 
-  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle.fromJson(String value) =>
-    AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._(value);
+  factory AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle.fromJson(
+          String value) =>
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._(value);
 
-  static const prTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._('PR_TITLE');
-  static const commitOrPrTitle = AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle._('COMMIT_OR_PR_TITLE');
+  static const prTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._('PR_TITLE');
+  static const commitOrPrTitle =
+      AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
+          ._('COMMIT_OR_PR_TITLE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle
-      && other.value == value;
+      other
+          is AppsListReposAccessibleToInstallationResponseRepositoriesItemSquashMergeCommitTitle &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The rendering mode.
 final class MarkdownRenderRequestBodyMode {
-
   final String value;
 
   const MarkdownRenderRequestBodyMode._(this.value);
 
-  factory MarkdownRenderRequestBodyMode.fromJson(String value) => MarkdownRenderRequestBodyMode._(value);
+  factory MarkdownRenderRequestBodyMode.fromJson(String value) =>
+      MarkdownRenderRequestBodyMode._(value);
 
   static const markdown = MarkdownRenderRequestBodyMode._('markdown');
   static const gfm = MarkdownRenderRequestBodyMode._('gfm');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MarkdownRenderRequestBodyMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MarkdownRenderRequestBodyMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the budget for this organization.
@@ -63,29 +74,36 @@ final class MarkdownRenderRequestBodyMode {
 /// `user` and `multi_user_customer` scopes are only supported when
 /// `budget_product_sku` is `ai_credits` or `premium_requests`.
 final class BillingCreateOrganizationBudgetRequestBodyBudgetScope {
-
   final String value;
 
   const BillingCreateOrganizationBudgetRequestBodyBudgetScope._(this.value);
 
-  factory BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(String value) =>
-    BillingCreateOrganizationBudgetRequestBodyBudgetScope._(value);
+  factory BillingCreateOrganizationBudgetRequestBodyBudgetScope.fromJson(
+          String value) =>
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._(value);
 
-  static const organization = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('organization');
-  static const repository = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('repository');
-  static const multiUserCustomer = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('multi_user_customer');
-  static const user = BillingCreateOrganizationBudgetRequestBodyBudgetScope._('user');
+  static const organization =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('organization');
+  static const repository =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('repository');
+  static const multiUserCustomer =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._(
+          'multi_user_customer');
+  static const user =
+      BillingCreateOrganizationBudgetRequestBodyBudgetScope._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is BillingCreateOrganizationBudgetRequestBodyBudgetScope && other.value == value;
+      other is BillingCreateOrganizationBudgetRequestBodyBudgetScope &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of pricing model used by the budget. Determines how `budget_product_sku` is interpreted.
@@ -94,54 +112,66 @@ final class BillingCreateOrganizationBudgetRequestBodyBudgetScope {
 ///   `actions` or `packages`.
 /// - `SkuPricing`: Covers a single, specific SKU. Set `budget_product_sku` to a SKU such as `actions_linux`.
 final class BillingCreateOrganizationBudgetRequestBodyBudgetType {
-
   final String value;
 
   const BillingCreateOrganizationBudgetRequestBodyBudgetType._(this.value);
 
-  factory BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(String value) =>
-    BillingCreateOrganizationBudgetRequestBodyBudgetType._(value);
+  factory BillingCreateOrganizationBudgetRequestBodyBudgetType.fromJson(
+          String value) =>
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._(value);
 
-  static const bundlepricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('BundlePricing');
-  static const productpricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('ProductPricing');
-  static const skupricing = BillingCreateOrganizationBudgetRequestBodyBudgetType._('SkuPricing');
+  static const bundlepricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('BundlePricing');
+  static const productpricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('ProductPricing');
+  static const skupricing =
+      BillingCreateOrganizationBudgetRequestBodyBudgetType._('SkuPricing');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is BillingCreateOrganizationBudgetRequestBodyBudgetType && other.value == value;
+      other is BillingCreateOrganizationBudgetRequestBodyBudgetType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Default permission level members have for organization repositories.
 final class OrgsUpdateRequestBodyDefaultRepositoryPermission {
-
   final String value;
 
   const OrgsUpdateRequestBodyDefaultRepositoryPermission._(this.value);
 
-  factory OrgsUpdateRequestBodyDefaultRepositoryPermission.fromJson(String value) =>
-    OrgsUpdateRequestBodyDefaultRepositoryPermission._(value);
+  factory OrgsUpdateRequestBodyDefaultRepositoryPermission.fromJson(
+          String value) =>
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._(value);
 
-  static const read = OrgsUpdateRequestBodyDefaultRepositoryPermission._('read');
-  static const write = OrgsUpdateRequestBodyDefaultRepositoryPermission._('write');
-  static const admin = OrgsUpdateRequestBodyDefaultRepositoryPermission._('admin');
-  static const none = OrgsUpdateRequestBodyDefaultRepositoryPermission._('none');
+  static const read =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('read');
+  static const write =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('write');
+  static const admin =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('admin');
+  static const none =
+      OrgsUpdateRequestBodyDefaultRepositoryPermission._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is OrgsUpdateRequestBodyDefaultRepositoryPermission && other.value == value;
+  bool operator ==(Object other) =>
+      other is OrgsUpdateRequestBodyDefaultRepositoryPermission &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies which types of repositories non-admin organization members can create. `private` is only available to
@@ -150,28 +180,33 @@ final class OrgsUpdateRequestBodyDefaultRepositoryPermission {
 /// repositories. Using this parameter overrides values set in `members_can_create_repositories`. See the parameter
 /// deprecation notice in the operation description for details.
 final class OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType {
-
   final String value;
 
   const OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(this.value);
 
-  factory OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType.fromJson(String value) =>
-    OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(value);
+  factory OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType.fromJson(
+          String value) =>
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._(value);
 
-  static const all = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('all');
-  static const private = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('private');
-  static const none = OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('none');
+  static const all =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('all');
+  static const private =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('private');
+  static const none =
+      OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType && other.value == value;
+      other is OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// CodeQL query suite to be used. If you specify the `query_suite` parameter, the default setup will be configured with
@@ -180,158 +215,204 @@ final class OrgsUpdateRequestBodyMembersAllowedRepositoryCreationType {
 /// If you don't specify any `query_suite` in your request, the preferred query suite of the organization will be
 /// applied.
 final class OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite {
-
   final String value;
 
-  const OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(this.value);
+  const OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+      this.value);
 
-  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite.fromJson(String value) =>
-    OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(value);
+  factory OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite.fromJson(
+          String value) =>
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          value);
 
-  static const default_ = OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._('default');
-  static const extended = OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._('extended');
+  static const default_ =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          'default');
+  static const extended =
+      OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite._(
+          'extended');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite && other.value == value;
+      other
+          is OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The source of the runner image.
 final class ActionsCreateHostedRunnerForOrgRequestBodyImageSource {
-
   final String value;
 
   const ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(this.value);
 
-  factory ActionsCreateHostedRunnerForOrgRequestBodyImageSource.fromJson(String value) =>
-    ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(value);
+  factory ActionsCreateHostedRunnerForOrgRequestBodyImageSource.fromJson(
+          String value) =>
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._(value);
 
-  static const github = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('github');
-  static const partner = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('partner');
-  static const custom = ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('custom');
+  static const github =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('github');
+  static const partner =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('partner');
+  static const custom =
+      ActionsCreateHostedRunnerForOrgRequestBodyImageSource._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateHostedRunnerForOrgRequestBodyImageSource && other.value == value;
+      other is ActionsCreateHostedRunnerForOrgRequestBodyImageSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The source type of the runner image to use. Must match the source of the image specified by `image_id`. Can be one
 /// of `github`, `partner`, or `custom`.
 final class ActionsUpdateHostedRunnerForOrgRequestBodyImageSource {
-
   final String value;
 
   const ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(this.value);
 
-  factory ActionsUpdateHostedRunnerForOrgRequestBodyImageSource.fromJson(String value) =>
-    ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(value);
+  factory ActionsUpdateHostedRunnerForOrgRequestBodyImageSource.fromJson(
+          String value) =>
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._(value);
 
-  static const github = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('github');
-  static const partner = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('partner');
-  static const custom = ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('custom');
+  static const github =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('github');
+  static const partner =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('partner');
+  static const custom =
+      ActionsUpdateHostedRunnerForOrgRequestBodyImageSource._('custom');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsUpdateHostedRunnerForOrgRequestBodyImageSource && other.value == value;
+      other is ActionsUpdateHostedRunnerForOrgRequestBodyImageSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The policy that controls whether self-hosted runners can be used in the organization
 final class ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories {
-
   final String value;
 
-  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(this.value);
+  const ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(
+      this.value);
 
-  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson(String value) =>
-    ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._(value);
+  factory ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories.fromJson(
+          String value) =>
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._(value);
 
-  static const all = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('all');
-  static const selected = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('selected');
-  static const none = ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories._('none');
+  static const all =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('all');
+  static const selected =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('selected');
+  static const none =
+      ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories
+          ._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories && other.value == value;
+      other
+          is ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Visibility of a runner group. You can select all repositories, select individual repositories, or limit access to
 /// private repositories.
 final class ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility {
-
   final String value;
 
-  const ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(this.value);
+  const ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+      this.value);
 
-  factory ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(String value) =>
-    ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
+  factory ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
 
-  static const selected = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('selected');
-  static const all = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
-  static const private = ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('private');
+  static const selected =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'selected');
+  static const all =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
+  static const private =
+      ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility && other.value == value;
+      other is ActionsCreateSelfHostedRunnerGroupForOrgRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Visibility of a runner group. You can select all repositories, select individual repositories, or all private
 /// repositories.
 final class ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility {
-
   final String value;
 
-  const ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(this.value);
+  const ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+      this.value);
 
-  factory ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(String value) =>
-    ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
+  factory ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility.fromJson(
+          String value) =>
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(value);
 
-  static const selected = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('selected');
-  static const all = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
-  static const private = ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('private');
+  static const selected =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'selected');
+  static const all =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._('all');
+  static const private =
+      ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility._(
+          'private');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility && other.value == value;
+      other is ActionsUpdateSelfHostedRunnerGroupForOrgRequestBodyVisibility &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

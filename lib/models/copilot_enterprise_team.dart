@@ -10,16 +10,19 @@ class EnterpriseTeam implements SdkJsonModel {
   final String? description;
   final String slug;
   final String url;
+
   /// Retired: this field will not be returned with GHEC enterprise teams.
   final String? syncToOrganizations;
   final String? organizationSelectionType;
   final String? groupId;
+
   /// Retired: this field will not be returned with GHEC enterprise teams.
   final String? groupName;
   final String htmlUrl;
   final String membersUrl;
   final String createdAt;
   final String updatedAt;
+
   /// Whether team members will receive notifications when the team is mentioned.
   final EnterpriseTeamNotificationSetting? notificationSetting;
 
@@ -72,66 +75,97 @@ class EnterpriseTeam implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? notificationSetting = sdkOmittedValue,
-  }) => EnterpriseTeam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    syncToOrganizations: identical(
-      syncToOrganizations,
-      sdkOmittedValue,
-    ) ? this.syncToOrganizations : syncToOrganizations as String?,
-    organizationSelectionType: identical(
-      organizationSelectionType,
-      sdkOmittedValue,
-    ) ? this.organizationSelectionType : organizationSelectionType as String?,
-    groupId: identical(groupId, sdkOmittedValue) ? this.groupId : groupId as String?,
-    groupName: identical(groupName, sdkOmittedValue) ? this.groupName : groupName as String?,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    membersUrl: identical(membersUrl, sdkOmittedValue) ? this.membersUrl : membersUrl as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    notificationSetting: identical(
-      notificationSetting,
-      sdkOmittedValue,
-    ) ? this.notificationSetting : notificationSetting as EnterpriseTeamNotificationSetting?,
-  );
+  }) =>
+      EnterpriseTeam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        syncToOrganizations: identical(
+          syncToOrganizations,
+          sdkOmittedValue,
+        )
+            ? this.syncToOrganizations
+            : syncToOrganizations as String?,
+        organizationSelectionType: identical(
+          organizationSelectionType,
+          sdkOmittedValue,
+        )
+            ? this.organizationSelectionType
+            : organizationSelectionType as String?,
+        groupId: identical(groupId, sdkOmittedValue)
+            ? this.groupId
+            : groupId as String?,
+        groupName: identical(groupName, sdkOmittedValue)
+            ? this.groupName
+            : groupName as String?,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        membersUrl: identical(membersUrl, sdkOmittedValue)
+            ? this.membersUrl
+            : membersUrl as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        notificationSetting: identical(
+          notificationSetting,
+          sdkOmittedValue,
+        )
+            ? this.notificationSetting
+            : notificationSetting as EnterpriseTeamNotificationSetting?,
+      );
 
-  factory EnterpriseTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EnterpriseTeam(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    syncToOrganizations: json['sync_to_organizations'] as String?,
-    organizationSelectionType: json['organization_selection_type'] as String?,
-    groupId: json['group_id'] as String?,
-    groupName: json['group_name'] as String?,
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    membersUrl: sdkRequired<String>(json['members_url'] as String?, 'members_url'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    notificationSetting: json['notification_setting'] != null
-      ? EnterpriseTeamNotificationSetting.fromJson(json['notification_setting'] as String)
-      : null,
-  ), json);
+  factory EnterpriseTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EnterpriseTeam(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        description: json['description'] as String?,
+        slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        syncToOrganizations: json['sync_to_organizations'] as String?,
+        organizationSelectionType:
+            json['organization_selection_type'] as String?,
+        groupId: json['group_id'] as String?,
+        groupName: json['group_name'] as String?,
+        htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+        membersUrl:
+            sdkRequired<String>(json['members_url'] as String?, 'members_url'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        notificationSetting: json['notification_setting'] != null
+            ? EnterpriseTeamNotificationSetting.fromJson(
+                json['notification_setting'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    if (description case final value?) 'description': value,
-    'slug': slug,
-    'url': url,
-    if (syncToOrganizations case final value?) 'sync_to_organizations': value,
-    if (organizationSelectionType case final value?) 'organization_selection_type': value,
-    'group_id': groupId,
-    if (groupName case final value?) 'group_name': value,
-    'html_url': htmlUrl,
-    'members_url': membersUrl,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (notificationSetting case final value?) 'notification_setting': value.toJson(),
-  };
+        'id': id,
+        'name': name,
+        if (description case final value?) 'description': value,
+        'slug': slug,
+        'url': url,
+        if (syncToOrganizations case final value?)
+          'sync_to_organizations': value,
+        if (organizationSelectionType case final value?)
+          'organization_selection_type': value,
+        'group_id': groupId,
+        if (groupName case final value?) 'group_name': value,
+        'html_url': htmlUrl,
+        'members_url': membersUrl,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (notificationSetting case final value?)
+          'notification_setting': value.toJson(),
+      };
 }

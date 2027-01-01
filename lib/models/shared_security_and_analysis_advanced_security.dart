@@ -10,27 +10,33 @@ class SecurityAndAnalysisAdvancedSecurity implements SdkJsonModel {
 
   const SecurityAndAnalysisAdvancedSecurity({this.status});
 
-  SecurityAndAnalysisAdvancedSecurity Function({
-    SecurityAndAnalysisAdvancedSecurityStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisAdvancedSecurity Function(
+          {SecurityAndAnalysisAdvancedSecurityStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisAdvancedSecurity _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisAdvancedSecurity(
-    status: identical(status, sdkOmittedValue) ? this.status : status as SecurityAndAnalysisAdvancedSecurityStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisAdvancedSecurity(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SecurityAndAnalysisAdvancedSecurityStatus?,
+      );
 
-  factory SecurityAndAnalysisAdvancedSecurity.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisAdvancedSecurity(
-    status: json['status'] != null
-      ? SecurityAndAnalysisAdvancedSecurityStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisAdvancedSecurity.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisAdvancedSecurity(
+            status: json['status'] != null
+                ? SecurityAndAnalysisAdvancedSecurityStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class SecurityAndAnalysisCodeSecurity implements SdkJsonModel {
@@ -38,21 +44,32 @@ class SecurityAndAnalysisCodeSecurity implements SdkJsonModel {
 
   const SecurityAndAnalysisCodeSecurity({this.status});
 
-  SecurityAndAnalysisCodeSecurity Function({SecurityAndAnalysisCodeSecurityStatus? status}) get copyWith => _copyWith;
+  SecurityAndAnalysisCodeSecurity Function(
+          {SecurityAndAnalysisCodeSecurityStatus? status})
+      get copyWith => _copyWith;
 
-  SecurityAndAnalysisCodeSecurity _copyWith({Object? status = sdkOmittedValue}) => SecurityAndAnalysisCodeSecurity(
-    status: identical(status, sdkOmittedValue) ? this.status : status as SecurityAndAnalysisCodeSecurityStatus?,
-  );
+  SecurityAndAnalysisCodeSecurity _copyWith(
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisCodeSecurity(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SecurityAndAnalysisCodeSecurityStatus?,
+      );
 
   factory SecurityAndAnalysisCodeSecurity.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisCodeSecurity(
-    status: json['status'] != null ? SecurityAndAnalysisCodeSecurityStatus.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          SecurityAndAnalysisCodeSecurity(
+            status: json['status'] != null
+                ? SecurityAndAnalysisCodeSecurityStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// Enable or disable Dependabot security updates for the repository.
@@ -62,30 +79,36 @@ class SecurityAndAnalysisDependabotSecurityUpdates implements SdkJsonModel {
 
   const SecurityAndAnalysisDependabotSecurityUpdates({this.status});
 
-  SecurityAndAnalysisDependabotSecurityUpdates Function({
-    SecurityAndAnalysisDependabotSecurityUpdatesStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisDependabotSecurityUpdates Function(
+          {SecurityAndAnalysisDependabotSecurityUpdatesStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisDependabotSecurityUpdates _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisDependabotSecurityUpdates(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisDependabotSecurityUpdatesStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisDependabotSecurityUpdates(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as SecurityAndAnalysisDependabotSecurityUpdatesStatus?,
+      );
 
-  factory SecurityAndAnalysisDependabotSecurityUpdates.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisDependabotSecurityUpdates(
-    status: json['status'] != null
-      ? SecurityAndAnalysisDependabotSecurityUpdatesStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisDependabotSecurityUpdates.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisDependabotSecurityUpdates(
+            status: json['status'] != null
+                ? SecurityAndAnalysisDependabotSecurityUpdatesStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class SecurityAndAnalysisSecretScanning implements SdkJsonModel {
@@ -93,23 +116,33 @@ class SecurityAndAnalysisSecretScanning implements SdkJsonModel {
 
   const SecurityAndAnalysisSecretScanning({this.status});
 
-  SecurityAndAnalysisSecretScanning Function({
-    SecurityAndAnalysisSecretScanningStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanning Function(
+          {SecurityAndAnalysisSecretScanningStatus? status})
+      get copyWith => _copyWith;
 
-  SecurityAndAnalysisSecretScanning _copyWith({Object? status = sdkOmittedValue}) => SecurityAndAnalysisSecretScanning(
-    status: identical(status, sdkOmittedValue) ? this.status : status as SecurityAndAnalysisSecretScanningStatus?,
-  );
+  SecurityAndAnalysisSecretScanning _copyWith(
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanning(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SecurityAndAnalysisSecretScanningStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanning(
-    status: json['status'] != null ? SecurityAndAnalysisSecretScanningStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanning.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanning(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class SecurityAndAnalysisSecretScanningPushProtection implements SdkJsonModel {
@@ -117,61 +150,75 @@ class SecurityAndAnalysisSecretScanningPushProtection implements SdkJsonModel {
 
   const SecurityAndAnalysisSecretScanningPushProtection({this.status});
 
-  SecurityAndAnalysisSecretScanningPushProtection Function({
-    SecurityAndAnalysisSecretScanningPushProtectionStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningPushProtection Function(
+          {SecurityAndAnalysisSecretScanningPushProtectionStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningPushProtection _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningPushProtection(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisSecretScanningPushProtectionStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningPushProtection(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as SecurityAndAnalysisSecretScanningPushProtectionStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningPushProtection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningPushProtection(
-    status: json['status'] != null
-      ? SecurityAndAnalysisSecretScanningPushProtectionStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningPushProtection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningPushProtection(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningPushProtectionStatus
+                    .fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
-class SecurityAndAnalysisSecretScanningNonProviderPatterns implements SdkJsonModel {
+class SecurityAndAnalysisSecretScanningNonProviderPatterns
+    implements SdkJsonModel {
   final SecurityAndAnalysisSecretScanningNonProviderPatternsStatus? status;
 
   const SecurityAndAnalysisSecretScanningNonProviderPatterns({this.status});
 
-  SecurityAndAnalysisSecretScanningNonProviderPatterns Function({
-    SecurityAndAnalysisSecretScanningNonProviderPatternsStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningNonProviderPatterns Function(
+          {SecurityAndAnalysisSecretScanningNonProviderPatternsStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningNonProviderPatterns _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningNonProviderPatterns(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisSecretScanningNonProviderPatternsStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningNonProviderPatterns(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status
+                as SecurityAndAnalysisSecretScanningNonProviderPatternsStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningNonProviderPatterns(
-    status: json['status'] != null
-      ? SecurityAndAnalysisSecretScanningNonProviderPatternsStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningNonProviderPatterns.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningNonProviderPatterns(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningNonProviderPatternsStatus
+                    .fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class SecurityAndAnalysisSecretScanningAiDetection implements SdkJsonModel {
@@ -179,61 +226,75 @@ class SecurityAndAnalysisSecretScanningAiDetection implements SdkJsonModel {
 
   const SecurityAndAnalysisSecretScanningAiDetection({this.status});
 
-  SecurityAndAnalysisSecretScanningAiDetection Function({
-    SecurityAndAnalysisSecretScanningAiDetectionStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningAiDetection Function(
+          {SecurityAndAnalysisSecretScanningAiDetectionStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningAiDetection _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningAiDetection(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisSecretScanningAiDetectionStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningAiDetection(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as SecurityAndAnalysisSecretScanningAiDetectionStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningAiDetection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningAiDetection(
-    status: json['status'] != null
-      ? SecurityAndAnalysisSecretScanningAiDetectionStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningAiDetection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningAiDetection(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningAiDetectionStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
-class SecurityAndAnalysisSecretScanningDelegatedAlertDismissal implements SdkJsonModel {
+class SecurityAndAnalysisSecretScanningDelegatedAlertDismissal
+    implements SdkJsonModel {
   final SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus? status;
 
   const SecurityAndAnalysisSecretScanningDelegatedAlertDismissal({this.status});
 
-  SecurityAndAnalysisSecretScanningDelegatedAlertDismissal Function({
-    SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningDelegatedAlertDismissal Function(
+      {SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus?
+          status}) get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningDelegatedAlertDismissal _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status
+                as SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
-    status: json['status'] != null
-      ? SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningDelegatedAlertDismissal.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningDelegatedAlertDismissal(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus
+                    .fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class SecurityAndAnalysisSecretScanningDelegatedBypass implements SdkJsonModel {
@@ -241,39 +302,50 @@ class SecurityAndAnalysisSecretScanningDelegatedBypass implements SdkJsonModel {
 
   const SecurityAndAnalysisSecretScanningDelegatedBypass({this.status});
 
-  SecurityAndAnalysisSecretScanningDelegatedBypass Function({
-    SecurityAndAnalysisSecretScanningDelegatedBypassStatus? status
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningDelegatedBypass Function(
+          {SecurityAndAnalysisSecretScanningDelegatedBypassStatus? status})
+      get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningDelegatedBypass _copyWith(
-    {Object? status = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningDelegatedBypass(
-    status: identical(
-      status,
-      sdkOmittedValue,
-    ) ? this.status : status as SecurityAndAnalysisSecretScanningDelegatedBypassStatus?,
-  );
+          {Object? status = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningDelegatedBypass(
+        status: identical(
+          status,
+          sdkOmittedValue,
+        )
+            ? this.status
+            : status as SecurityAndAnalysisSecretScanningDelegatedBypassStatus?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningDelegatedBypass(
-    status: json['status'] != null
-      ? SecurityAndAnalysisSecretScanningDelegatedBypassStatus.fromJson(json['status'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypass.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningDelegatedBypass(
+            status: json['status'] != null
+                ? SecurityAndAnalysisSecretScanningDelegatedBypassStatus
+                    .fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
-class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem implements SdkJsonModel {
+class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+    implements SdkJsonModel {
   /// The ID of the team or role selected as a bypass reviewer
   final int reviewerId;
+
   /// The type of the bypass reviewer
-  final SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType;
+  final SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+      reviewerType;
+
   /// The bypass mode for the reviewer
-  final SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode? mode;
+  final SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?
+      mode;
 
   const SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem({
     required this.reviewerId,
@@ -281,80 +353,111 @@ class SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem imple
     this.mode,
   });
 
-  SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem Function({
+  SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+      Function({
     int reviewerId,
-    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType reviewerType,
-    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode? mode,
+    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+        reviewerType,
+    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?
+        mode,
   }) get copyWith => _copyWith;
 
-  SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem _copyWith({
+  SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+      _copyWith({
     Object? reviewerId = sdkOmittedValue,
     Object? reviewerType = sdkOmittedValue,
     Object? mode = sdkOmittedValue,
-  }) => SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: identical(reviewerId, sdkOmittedValue) ? this.reviewerId : reviewerId as int,
-    reviewerType: identical(
-      reviewerType,
-      sdkOmittedValue,
-    )
-      ? this.reviewerType
-      : reviewerType as SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
-    mode: identical(
-      mode,
-      sdkOmittedValue,
-    ) ? this.mode : mode as SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?,
-  );
+  }) =>
+          SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: identical(reviewerId, sdkOmittedValue)
+                ? this.reviewerId
+                : reviewerId as int,
+            reviewerType: identical(
+              reviewerType,
+              sdkOmittedValue,
+            )
+                ? this.reviewerType
+                : reviewerType
+                    as SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType,
+            mode: identical(
+              mode,
+              sdkOmittedValue,
+            )
+                ? this.mode
+                : mode
+                    as SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode?,
+          );
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
-    reviewerId: sdkRequired<int>((json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
-    reviewerType: sdkRequired<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
-      json['reviewer_type'] != null
-        ? SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType.fromJson(json['reviewer_type'] as String)
-        : null,
-      'reviewer_type',
-    ),
-    mode: json['mode'] != null
-      ? SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode.fromJson(json['mode'] as String)
-      : null,
-  ), json);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem(
+            reviewerId: sdkRequired<int>(
+                (json['reviewer_id'] as num?)?.toInt(), 'reviewer_id'),
+            reviewerType: sdkRequired<
+                SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType>(
+              json['reviewer_type'] != null
+                  ? SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemReviewerType
+                      .fromJson(json['reviewer_type'] as String)
+                  : null,
+              'reviewer_type',
+            ),
+            mode: json['mode'] != null
+                ? SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItemMode
+                    .fromJson(json['mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reviewer_id': reviewerId,
-    'reviewer_type': reviewerType.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-  };
+        'reviewer_id': reviewerId,
+        'reviewer_type': reviewerType.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+      };
 }
 
-class SecurityAndAnalysisSecretScanningDelegatedBypassOptions implements SdkJsonModel {
+class SecurityAndAnalysisSecretScanningDelegatedBypassOptions
+    implements SdkJsonModel {
   /// The bypass reviewers for secret scanning delegated bypass
-  final List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers;
+  final List<
+          SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?
+      reviewers;
 
-  const SecurityAndAnalysisSecretScanningDelegatedBypassOptions({this.reviewers});
+  const SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+      {this.reviewers});
 
-  SecurityAndAnalysisSecretScanningDelegatedBypassOptions Function({
-    List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>? reviewers
-  }) get copyWith => _copyWith;
+  SecurityAndAnalysisSecretScanningDelegatedBypassOptions Function(
+      {List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?
+          reviewers}) get copyWith => _copyWith;
 
   SecurityAndAnalysisSecretScanningDelegatedBypassOptions _copyWith(
-    {Object? reviewers = sdkOmittedValue}
-  ) => SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
-    reviewers: identical(
-      reviewers,
-      sdkOmittedValue,
-    ) ? this.reviewers : reviewers as List<SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?,
-  );
+          {Object? reviewers = sdkOmittedValue}) =>
+      SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+        reviewers: identical(
+          reviewers,
+          sdkOmittedValue,
+        )
+            ? this.reviewers
+            : reviewers as List<
+                SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem>?,
+      );
 
-  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
-    reviewers: (json['reviewers'] as List?)?.map(
-      (e) => SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory SecurityAndAnalysisSecretScanningDelegatedBypassOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SecurityAndAnalysisSecretScanningDelegatedBypassOptions(
+            reviewers: (json['reviewers'] as List?)
+                ?.map((e) =>
+                    SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reviewers case final value?) 'reviewers': value.map((item) => item.toJson()).toList(),
-  };
+        if (reviewers case final value?)
+          'reviewers': value.map((item) => item.toJson()).toList(),
+      };
 }

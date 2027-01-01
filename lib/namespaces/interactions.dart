@@ -6,11 +6,13 @@ part of '../git_hub.dart';
 class InteractionsNamespace {
   final ClientConfig _config;
   InteractionsNamespace(ClientConfig config) : _config = config;
+
   /// Shows which type of GitHub user can interact with this organization and when the restriction expires. If there is
   /// no restrictions, you will see an empty response.
   Future<InteractionsGetRestrictionsForOrgResponse> getRestrictionsForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return interactions_methods.interactionsGetRestrictionsForOrg(_config, org: org, requestOptions: requestOptions);
+    return interactions_methods.interactionsGetRestrictionsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given
@@ -35,14 +37,16 @@ class InteractionsNamespace {
   /// organization owner to remove restrictions.
   Future<void> removeRestrictionsForOrg(
       {required String org, RequestOptions? requestOptions}) async {
-    return interactions_methods.interactionsRemoveRestrictionsForOrg(_config, org: org, requestOptions: requestOptions);
+    return interactions_methods.interactionsRemoveRestrictionsForOrg(_config,
+        org: org, requestOptions: requestOptions);
   }
 
   /// Gets the pull request creation cap configuration for an organization. The cap limits the total number of open pull
   /// requests a user can have across all public repositories in the organization at one time. Only users with admin
   /// access to the organization can view the cap configuration.
-  Future<InteractionsGetPullRequestCreationCapForOrgResponse> getPullRequestCreationCapForOrg(
-      {required String org, RequestOptions? requestOptions}) async {
+  Future<InteractionsGetPullRequestCreationCapForOrgResponse>
+      getPullRequestCreationCapForOrg(
+          {required String org, RequestOptions? requestOptions}) async {
     return interactions_methods.interactionsGetPullRequestCreationCapForOrg(
       _config,
       org: org,
@@ -72,11 +76,10 @@ class InteractionsNamespace {
 
   /// Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are
   /// no restrictions, you will see an empty response.
-  Future<InteractionsGetRestrictionsForRepoResponse>
-      getRestrictionsForRepo(
-          {required String owner,
-          required String repo,
-          RequestOptions? requestOptions}) async {
+  Future<InteractionsGetRestrictionsForRepoResponse> getRestrictionsForRepo(
+      {required String owner,
+      required String repo,
+      RequestOptions? requestOptions}) async {
     return interactions_methods.interactionsGetRestrictionsForRepo(
       _config,
       owner: owner,
@@ -208,8 +211,9 @@ class InteractionsNamespace {
   }
 
   /// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
-  Future<InteractionsGetRestrictionsForAuthenticatedUserResponse> getRestrictionsForAuthenticatedUser(
-      {RequestOptions? requestOptions}) async {
+  Future<InteractionsGetRestrictionsForAuthenticatedUserResponse>
+      getRestrictionsForAuthenticatedUser(
+          {RequestOptions? requestOptions}) async {
     return interactions_methods.interactionsGetRestrictionsForAuthenticatedUser(
       _config,
       requestOptions: requestOptions,
@@ -219,11 +223,10 @@ class InteractionsNamespace {
   /// Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the
   /// interaction limit at the user level will overwrite any interaction limits that are set for individual repositories
   /// owned by the user.
-  Future<InteractionLimitResponse>
-      setRestrictionsForAuthenticatedUser(
-          {required InteractionGroup limit,
-          InteractionExpiry? expiry,
-          RequestOptions? requestOptions}) async {
+  Future<InteractionLimitResponse> setRestrictionsForAuthenticatedUser(
+      {required InteractionGroup limit,
+      InteractionExpiry? expiry,
+      RequestOptions? requestOptions}) async {
     return interactions_methods.interactionsSetRestrictionsForAuthenticatedUser(
       _config,
       limit: limit,
@@ -235,10 +238,10 @@ class InteractionsNamespace {
   /// Removes any interaction restrictions from your public repositories.
   Future<void> removeRestrictionsForAuthenticatedUser(
       {RequestOptions? requestOptions}) async {
-    return interactions_methods.interactionsRemoveRestrictionsForAuthenticatedUser(
+    return interactions_methods
+        .interactionsRemoveRestrictionsForAuthenticatedUser(
       _config,
       requestOptions: requestOptions,
     );
   }
-
 }

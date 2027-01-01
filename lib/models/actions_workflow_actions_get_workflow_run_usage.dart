@@ -7,29 +7,39 @@ class WorkflowRunUsageBillableUBUNTUJobRunsItem implements SdkJsonModel {
   final int jobId;
   final int durationMs;
 
-  const WorkflowRunUsageBillableUBUNTUJobRunsItem({required this.jobId, required this.durationMs});
+  const WorkflowRunUsageBillableUBUNTUJobRunsItem(
+      {required this.jobId, required this.durationMs});
 
-  WorkflowRunUsageBillableUBUNTUJobRunsItem Function({int jobId, int durationMs}) get copyWith => _copyWith;
+  WorkflowRunUsageBillableUBUNTUJobRunsItem Function(
+      {int jobId, int durationMs}) get copyWith => _copyWith;
 
   WorkflowRunUsageBillableUBUNTUJobRunsItem _copyWith({
     Object? jobId = sdkOmittedValue,
     Object? durationMs = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableUBUNTUJobRunsItem(
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
-    durationMs: identical(durationMs, sdkOmittedValue) ? this.durationMs : durationMs as int,
-  );
+  }) =>
+      WorkflowRunUsageBillableUBUNTUJobRunsItem(
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
+        durationMs: identical(durationMs, sdkOmittedValue)
+            ? this.durationMs
+            : durationMs as int,
+      );
 
-  factory WorkflowRunUsageBillableUBUNTUJobRunsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableUBUNTUJobRunsItem(
-    jobId: sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
-    durationMs: sdkRequired<int>((json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
-  ), json);
+  factory WorkflowRunUsageBillableUBUNTUJobRunsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableUBUNTUJobRunsItem(
+            jobId:
+                sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
+            durationMs: sdkRequired<int>(
+                (json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'job_id': jobId,
-    'duration_ms': durationMs,
-  };
+        'job_id': jobId,
+        'duration_ms': durationMs,
+      };
 }
 
 class WorkflowRunUsageBillableUBUNTU implements SdkJsonModel {
@@ -37,7 +47,8 @@ class WorkflowRunUsageBillableUBUNTU implements SdkJsonModel {
   final int jobs;
   final List<WorkflowRunUsageBillableUBUNTUJobRunsItem>? jobRuns;
 
-  const WorkflowRunUsageBillableUBUNTU({required this.totalMs, required this.jobs, this.jobRuns});
+  const WorkflowRunUsageBillableUBUNTU(
+      {required this.totalMs, required this.jobs, this.jobRuns});
 
   WorkflowRunUsageBillableUBUNTU Function({
     int totalMs,
@@ -49,59 +60,78 @@ class WorkflowRunUsageBillableUBUNTU implements SdkJsonModel {
     Object? totalMs = sdkOmittedValue,
     Object? jobs = sdkOmittedValue,
     Object? jobRuns = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableUBUNTU(
-    totalMs: identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
-    jobRuns: identical(
-      jobRuns,
-      sdkOmittedValue,
-    ) ? this.jobRuns : jobRuns as List<WorkflowRunUsageBillableUBUNTUJobRunsItem>?,
-  );
+  }) =>
+      WorkflowRunUsageBillableUBUNTU(
+        totalMs:
+            identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
+        jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
+        jobRuns: identical(
+          jobRuns,
+          sdkOmittedValue,
+        )
+            ? this.jobRuns
+            : jobRuns as List<WorkflowRunUsageBillableUBUNTUJobRunsItem>?,
+      );
 
   factory WorkflowRunUsageBillableUBUNTU.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableUBUNTU(
-    totalMs: sdkRequired<int>((json['total_ms'] as num?)?.toInt(), 'total_ms'),
-    jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
-    jobRuns: (json['job_runs'] as List?)?.map(
-      (e) => WorkflowRunUsageBillableUBUNTUJobRunsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableUBUNTU(
+            totalMs: sdkRequired<int>(
+                (json['total_ms'] as num?)?.toInt(), 'total_ms'),
+            jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
+            jobRuns: (json['job_runs'] as List?)
+                ?.map((e) => WorkflowRunUsageBillableUBUNTUJobRunsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_ms': totalMs,
-    'jobs': jobs,
-    if (jobRuns case final value?) 'job_runs': value.map((item) => item.toJson()).toList(),
-  };
+        'total_ms': totalMs,
+        'jobs': jobs,
+        if (jobRuns case final value?)
+          'job_runs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class WorkflowRunUsageBillableMACOSJobRunsItem implements SdkJsonModel {
   final int jobId;
   final int durationMs;
 
-  const WorkflowRunUsageBillableMACOSJobRunsItem({required this.jobId, required this.durationMs});
+  const WorkflowRunUsageBillableMACOSJobRunsItem(
+      {required this.jobId, required this.durationMs});
 
-  WorkflowRunUsageBillableMACOSJobRunsItem Function({int jobId, int durationMs}) get copyWith => _copyWith;
+  WorkflowRunUsageBillableMACOSJobRunsItem Function({int jobId, int durationMs})
+      get copyWith => _copyWith;
 
   WorkflowRunUsageBillableMACOSJobRunsItem _copyWith({
     Object? jobId = sdkOmittedValue,
     Object? durationMs = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableMACOSJobRunsItem(
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
-    durationMs: identical(durationMs, sdkOmittedValue) ? this.durationMs : durationMs as int,
-  );
+  }) =>
+      WorkflowRunUsageBillableMACOSJobRunsItem(
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
+        durationMs: identical(durationMs, sdkOmittedValue)
+            ? this.durationMs
+            : durationMs as int,
+      );
 
-  factory WorkflowRunUsageBillableMACOSJobRunsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableMACOSJobRunsItem(
-    jobId: sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
-    durationMs: sdkRequired<int>((json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
-  ), json);
+  factory WorkflowRunUsageBillableMACOSJobRunsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableMACOSJobRunsItem(
+            jobId:
+                sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
+            durationMs: sdkRequired<int>(
+                (json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'job_id': jobId,
-    'duration_ms': durationMs,
-  };
+        'job_id': jobId,
+        'duration_ms': durationMs,
+      };
 }
 
 class WorkflowRunUsageBillableMACOS implements SdkJsonModel {
@@ -109,7 +139,8 @@ class WorkflowRunUsageBillableMACOS implements SdkJsonModel {
   final int jobs;
   final List<WorkflowRunUsageBillableMACOSJobRunsItem>? jobRuns;
 
-  const WorkflowRunUsageBillableMACOS({required this.totalMs, required this.jobs, this.jobRuns});
+  const WorkflowRunUsageBillableMACOS(
+      {required this.totalMs, required this.jobs, this.jobRuns});
 
   WorkflowRunUsageBillableMACOS Function({
     int totalMs,
@@ -121,59 +152,78 @@ class WorkflowRunUsageBillableMACOS implements SdkJsonModel {
     Object? totalMs = sdkOmittedValue,
     Object? jobs = sdkOmittedValue,
     Object? jobRuns = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableMACOS(
-    totalMs: identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
-    jobRuns: identical(
-      jobRuns,
-      sdkOmittedValue,
-    ) ? this.jobRuns : jobRuns as List<WorkflowRunUsageBillableMACOSJobRunsItem>?,
-  );
+  }) =>
+      WorkflowRunUsageBillableMACOS(
+        totalMs:
+            identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
+        jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
+        jobRuns: identical(
+          jobRuns,
+          sdkOmittedValue,
+        )
+            ? this.jobRuns
+            : jobRuns as List<WorkflowRunUsageBillableMACOSJobRunsItem>?,
+      );
 
   factory WorkflowRunUsageBillableMACOS.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableMACOS(
-    totalMs: sdkRequired<int>((json['total_ms'] as num?)?.toInt(), 'total_ms'),
-    jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
-    jobRuns: (json['job_runs'] as List?)?.map(
-      (e) => WorkflowRunUsageBillableMACOSJobRunsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableMACOS(
+            totalMs: sdkRequired<int>(
+                (json['total_ms'] as num?)?.toInt(), 'total_ms'),
+            jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
+            jobRuns: (json['job_runs'] as List?)
+                ?.map((e) => WorkflowRunUsageBillableMACOSJobRunsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_ms': totalMs,
-    'jobs': jobs,
-    if (jobRuns case final value?) 'job_runs': value.map((item) => item.toJson()).toList(),
-  };
+        'total_ms': totalMs,
+        'jobs': jobs,
+        if (jobRuns case final value?)
+          'job_runs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class WorkflowRunUsageBillableWINDOWSJobRunsItem implements SdkJsonModel {
   final int jobId;
   final int durationMs;
 
-  const WorkflowRunUsageBillableWINDOWSJobRunsItem({required this.jobId, required this.durationMs});
+  const WorkflowRunUsageBillableWINDOWSJobRunsItem(
+      {required this.jobId, required this.durationMs});
 
-  WorkflowRunUsageBillableWINDOWSJobRunsItem Function({int jobId, int durationMs}) get copyWith => _copyWith;
+  WorkflowRunUsageBillableWINDOWSJobRunsItem Function(
+      {int jobId, int durationMs}) get copyWith => _copyWith;
 
   WorkflowRunUsageBillableWINDOWSJobRunsItem _copyWith({
     Object? jobId = sdkOmittedValue,
     Object? durationMs = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableWINDOWSJobRunsItem(
-    jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
-    durationMs: identical(durationMs, sdkOmittedValue) ? this.durationMs : durationMs as int,
-  );
+  }) =>
+      WorkflowRunUsageBillableWINDOWSJobRunsItem(
+        jobId: identical(jobId, sdkOmittedValue) ? this.jobId : jobId as int,
+        durationMs: identical(durationMs, sdkOmittedValue)
+            ? this.durationMs
+            : durationMs as int,
+      );
 
-  factory WorkflowRunUsageBillableWINDOWSJobRunsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableWINDOWSJobRunsItem(
-    jobId: sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
-    durationMs: sdkRequired<int>((json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
-  ), json);
+  factory WorkflowRunUsageBillableWINDOWSJobRunsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableWINDOWSJobRunsItem(
+            jobId:
+                sdkRequired<int>((json['job_id'] as num?)?.toInt(), 'job_id'),
+            durationMs: sdkRequired<int>(
+                (json['duration_ms'] as num?)?.toInt(), 'duration_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'job_id': jobId,
-    'duration_ms': durationMs,
-  };
+        'job_id': jobId,
+        'duration_ms': durationMs,
+      };
 }
 
 class WorkflowRunUsageBillableWINDOWS implements SdkJsonModel {
@@ -181,7 +231,8 @@ class WorkflowRunUsageBillableWINDOWS implements SdkJsonModel {
   final int jobs;
   final List<WorkflowRunUsageBillableWINDOWSJobRunsItem>? jobRuns;
 
-  const WorkflowRunUsageBillableWINDOWS({required this.totalMs, required this.jobs, this.jobRuns});
+  const WorkflowRunUsageBillableWINDOWS(
+      {required this.totalMs, required this.jobs, this.jobRuns});
 
   WorkflowRunUsageBillableWINDOWS Function({
     int totalMs,
@@ -193,30 +244,40 @@ class WorkflowRunUsageBillableWINDOWS implements SdkJsonModel {
     Object? totalMs = sdkOmittedValue,
     Object? jobs = sdkOmittedValue,
     Object? jobRuns = sdkOmittedValue,
-  }) => WorkflowRunUsageBillableWINDOWS(
-    totalMs: identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
-    jobRuns: identical(
-      jobRuns,
-      sdkOmittedValue,
-    ) ? this.jobRuns : jobRuns as List<WorkflowRunUsageBillableWINDOWSJobRunsItem>?,
-  );
+  }) =>
+      WorkflowRunUsageBillableWINDOWS(
+        totalMs:
+            identical(totalMs, sdkOmittedValue) ? this.totalMs : totalMs as int,
+        jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as int,
+        jobRuns: identical(
+          jobRuns,
+          sdkOmittedValue,
+        )
+            ? this.jobRuns
+            : jobRuns as List<WorkflowRunUsageBillableWINDOWSJobRunsItem>?,
+      );
 
   factory WorkflowRunUsageBillableWINDOWS.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WorkflowRunUsageBillableWINDOWS(
-    totalMs: sdkRequired<int>((json['total_ms'] as num?)?.toInt(), 'total_ms'),
-    jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
-    jobRuns: (json['job_runs'] as List?)?.map(
-      (e) => WorkflowRunUsageBillableWINDOWSJobRunsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          WorkflowRunUsageBillableWINDOWS(
+            totalMs: sdkRequired<int>(
+                (json['total_ms'] as num?)?.toInt(), 'total_ms'),
+            jobs: sdkRequired<int>((json['jobs'] as num?)?.toInt(), 'jobs'),
+            jobRuns: (json['job_runs'] as List?)
+                ?.map((e) =>
+                    WorkflowRunUsageBillableWINDOWSJobRunsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_ms': totalMs,
-    'jobs': jobs,
-    if (jobRuns case final value?) 'job_runs': value.map((item) => item.toJson()).toList(),
-  };
+        'total_ms': totalMs,
+        'jobs': jobs,
+        if (jobRuns case final value?)
+          'job_runs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class WorkflowRunUsageBillable implements SdkJsonModel {
@@ -236,28 +297,43 @@ class WorkflowRunUsageBillable implements SdkJsonModel {
     Object? ubuntu = sdkOmittedValue,
     Object? macos = sdkOmittedValue,
     Object? windows = sdkOmittedValue,
-  }) => WorkflowRunUsageBillable(
-    ubuntu: identical(ubuntu, sdkOmittedValue) ? this.ubuntu : ubuntu as WorkflowRunUsageBillableUBUNTU?,
-    macos: identical(macos, sdkOmittedValue) ? this.macos : macos as WorkflowRunUsageBillableMACOS?,
-    windows: identical(windows, sdkOmittedValue) ? this.windows : windows as WorkflowRunUsageBillableWINDOWS?,
-  );
+  }) =>
+      WorkflowRunUsageBillable(
+        ubuntu: identical(ubuntu, sdkOmittedValue)
+            ? this.ubuntu
+            : ubuntu as WorkflowRunUsageBillableUBUNTU?,
+        macos: identical(macos, sdkOmittedValue)
+            ? this.macos
+            : macos as WorkflowRunUsageBillableMACOS?,
+        windows: identical(windows, sdkOmittedValue)
+            ? this.windows
+            : windows as WorkflowRunUsageBillableWINDOWS?,
+      );
 
-  factory WorkflowRunUsageBillable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowRunUsageBillable(
-    ubuntu: json['UBUNTU'] != null
-      ? WorkflowRunUsageBillableUBUNTU.fromJson(json['UBUNTU'] as Map<String, dynamic>)
-      : null,
-    macos: json['MACOS'] != null ? WorkflowRunUsageBillableMACOS.fromJson(json['MACOS'] as Map<String, dynamic>) : null,
-    windows: json['WINDOWS'] != null
-      ? WorkflowRunUsageBillableWINDOWS.fromJson(json['WINDOWS'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory WorkflowRunUsageBillable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowRunUsageBillable(
+            ubuntu: json['UBUNTU'] != null
+                ? WorkflowRunUsageBillableUBUNTU.fromJson(
+                    json['UBUNTU'] as Map<String, dynamic>)
+                : null,
+            macos: json['MACOS'] != null
+                ? WorkflowRunUsageBillableMACOS.fromJson(
+                    json['MACOS'] as Map<String, dynamic>)
+                : null,
+            windows: json['WINDOWS'] != null
+                ? WorkflowRunUsageBillableWINDOWS.fromJson(
+                    json['WINDOWS'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ubuntu case final value?) 'UBUNTU': value.toJson(),
-    if (macos case final value?) 'MACOS': value.toJson(),
-    if (windows case final value?) 'WINDOWS': value.toJson(),
-  };
+        if (ubuntu case final value?) 'UBUNTU': value.toJson(),
+        if (macos case final value?) 'MACOS': value.toJson(),
+        if (windows case final value?) 'WINDOWS': value.toJson(),
+      };
 }
 
 /// Workflow Run Usage
@@ -267,27 +343,40 @@ class WorkflowRunUsage implements SdkJsonModel {
 
   const WorkflowRunUsage({required this.billable, this.runDurationMs});
 
-  WorkflowRunUsage Function({WorkflowRunUsageBillable billable, int? runDurationMs}) get copyWith => _copyWith;
+  WorkflowRunUsage Function(
+      {WorkflowRunUsageBillable billable,
+      int? runDurationMs}) get copyWith => _copyWith;
 
   WorkflowRunUsage _copyWith({
     Object? billable = sdkOmittedValue,
     Object? runDurationMs = sdkOmittedValue,
-  }) => WorkflowRunUsage(
-    billable: identical(billable, sdkOmittedValue) ? this.billable : billable as WorkflowRunUsageBillable,
-    runDurationMs: identical(runDurationMs, sdkOmittedValue) ? this.runDurationMs : runDurationMs as int?,
-  );
+  }) =>
+      WorkflowRunUsage(
+        billable: identical(billable, sdkOmittedValue)
+            ? this.billable
+            : billable as WorkflowRunUsageBillable,
+        runDurationMs: identical(runDurationMs, sdkOmittedValue)
+            ? this.runDurationMs
+            : runDurationMs as int?,
+      );
 
-  factory WorkflowRunUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowRunUsage(
-    billable: sdkRequired<WorkflowRunUsageBillable>(
-      json['billable'] != null ? WorkflowRunUsageBillable.fromJson(json['billable'] as Map<String, dynamic>) : null,
-      'billable',
-    ),
-    runDurationMs: (json['run_duration_ms'] as num?)?.toInt(),
-  ), json);
+  factory WorkflowRunUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowRunUsage(
+            billable: sdkRequired<WorkflowRunUsageBillable>(
+              json['billable'] != null
+                  ? WorkflowRunUsageBillable.fromJson(
+                      json['billable'] as Map<String, dynamic>)
+                  : null,
+              'billable',
+            ),
+            runDurationMs: (json['run_duration_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'billable': billable.toJson(),
-    if (runDurationMs case final value?) 'run_duration_ms': value,
-  };
+        'billable': billable.toJson(),
+        if (runDurationMs case final value?) 'run_duration_ms': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../git_hub.dart';
 class SearchNamespace {
   final ClientConfig _config;
   SearchNamespace(ClientConfig config) : _config = config;
+
   /// Searches for query terms inside of a file. This method returns up to 100 results [per
   /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for code, you can get
   /// text match metadata for the file **content** and file **path** fields when you pass the `text-match` media type.
@@ -172,7 +173,8 @@ class SearchNamespace {
       int? perPage,
       int? page,
       RequestOptions? requestOptions}) async {
-    return search_methods.searchTopics(_config, q: q, perPage: perPage, page: page, requestOptions: requestOptions);
+    return search_methods.searchTopics(_config,
+        q: q, perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Find users via various criteria. This method returns up to 100 results [per
@@ -205,5 +207,4 @@ class SearchNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

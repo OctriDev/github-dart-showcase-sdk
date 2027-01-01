@@ -4,7 +4,6 @@
 part of 'search.dart';
 
 final class SearchUsersSort {
-
   final String value;
 
   const SearchUsersSort._(this.value);
@@ -17,12 +16,15 @@ final class SearchUsersSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchUsersSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchUsersSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// User Search Result Item
@@ -175,126 +177,197 @@ class UserSearchResultItem implements SdkJsonModel {
     Object? company = sdkOmittedValue,
     Object? suspendedAt = sdkOmittedValue,
     Object? userViewType = sdkOmittedValue,
-  }) => UserSearchResultItem(
-    login: identical(login, sdkOmittedValue) ? this.login : login as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    nodeId: identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
-    avatarUrl: identical(avatarUrl, sdkOmittedValue) ? this.avatarUrl : avatarUrl as String,
-    gravatarId: identical(gravatarId, sdkOmittedValue) ? this.gravatarId : gravatarId as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    htmlUrl: identical(htmlUrl, sdkOmittedValue) ? this.htmlUrl : htmlUrl as String,
-    followersUrl: identical(followersUrl, sdkOmittedValue) ? this.followersUrl : followersUrl as String,
-    subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue) ? this.subscriptionsUrl : subscriptionsUrl as String,
-    organizationsUrl: identical(organizationsUrl, sdkOmittedValue) ? this.organizationsUrl : organizationsUrl as String,
-    reposUrl: identical(reposUrl, sdkOmittedValue) ? this.reposUrl : reposUrl as String,
-    receivedEventsUrl: identical(
-      receivedEventsUrl,
-      sdkOmittedValue,
-    ) ? this.receivedEventsUrl : receivedEventsUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double,
-    followingUrl: identical(followingUrl, sdkOmittedValue) ? this.followingUrl : followingUrl as String,
-    gistsUrl: identical(gistsUrl, sdkOmittedValue) ? this.gistsUrl : gistsUrl as String,
-    starredUrl: identical(starredUrl, sdkOmittedValue) ? this.starredUrl : starredUrl as String,
-    eventsUrl: identical(eventsUrl, sdkOmittedValue) ? this.eventsUrl : eventsUrl as String,
-    publicRepos: identical(publicRepos, sdkOmittedValue) ? this.publicRepos : publicRepos as int?,
-    publicGists: identical(publicGists, sdkOmittedValue) ? this.publicGists : publicGists as int?,
-    followers: identical(followers, sdkOmittedValue) ? this.followers : followers as int?,
-    following: identical(following, sdkOmittedValue) ? this.following : following as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    bio: identical(bio, sdkOmittedValue) ? this.bio : bio as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    siteAdmin: identical(siteAdmin, sdkOmittedValue) ? this.siteAdmin : siteAdmin as bool,
-    hireable: identical(hireable, sdkOmittedValue) ? this.hireable : hireable as bool?,
-    textMatches: identical(
-      textMatches,
-      sdkOmittedValue,
-    ) ? this.textMatches : textMatches as List<SearchResultTextMatchesItem>?,
-    blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as String?,
-    suspendedAt: identical(suspendedAt, sdkOmittedValue) ? this.suspendedAt : suspendedAt as String?,
-    userViewType: identical(userViewType, sdkOmittedValue) ? this.userViewType : userViewType as String?,
-  );
+  }) =>
+      UserSearchResultItem(
+        login: identical(login, sdkOmittedValue) ? this.login : login as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        nodeId:
+            identical(nodeId, sdkOmittedValue) ? this.nodeId : nodeId as String,
+        avatarUrl: identical(avatarUrl, sdkOmittedValue)
+            ? this.avatarUrl
+            : avatarUrl as String,
+        gravatarId: identical(gravatarId, sdkOmittedValue)
+            ? this.gravatarId
+            : gravatarId as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        htmlUrl: identical(htmlUrl, sdkOmittedValue)
+            ? this.htmlUrl
+            : htmlUrl as String,
+        followersUrl: identical(followersUrl, sdkOmittedValue)
+            ? this.followersUrl
+            : followersUrl as String,
+        subscriptionsUrl: identical(subscriptionsUrl, sdkOmittedValue)
+            ? this.subscriptionsUrl
+            : subscriptionsUrl as String,
+        organizationsUrl: identical(organizationsUrl, sdkOmittedValue)
+            ? this.organizationsUrl
+            : organizationsUrl as String,
+        reposUrl: identical(reposUrl, sdkOmittedValue)
+            ? this.reposUrl
+            : reposUrl as String,
+        receivedEventsUrl: identical(
+          receivedEventsUrl,
+          sdkOmittedValue,
+        )
+            ? this.receivedEventsUrl
+            : receivedEventsUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        score: identical(score, sdkOmittedValue) ? this.score : score as double,
+        followingUrl: identical(followingUrl, sdkOmittedValue)
+            ? this.followingUrl
+            : followingUrl as String,
+        gistsUrl: identical(gistsUrl, sdkOmittedValue)
+            ? this.gistsUrl
+            : gistsUrl as String,
+        starredUrl: identical(starredUrl, sdkOmittedValue)
+            ? this.starredUrl
+            : starredUrl as String,
+        eventsUrl: identical(eventsUrl, sdkOmittedValue)
+            ? this.eventsUrl
+            : eventsUrl as String,
+        publicRepos: identical(publicRepos, sdkOmittedValue)
+            ? this.publicRepos
+            : publicRepos as int?,
+        publicGists: identical(publicGists, sdkOmittedValue)
+            ? this.publicGists
+            : publicGists as int?,
+        followers: identical(followers, sdkOmittedValue)
+            ? this.followers
+            : followers as int?,
+        following: identical(following, sdkOmittedValue)
+            ? this.following
+            : following as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        bio: identical(bio, sdkOmittedValue) ? this.bio : bio as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        siteAdmin: identical(siteAdmin, sdkOmittedValue)
+            ? this.siteAdmin
+            : siteAdmin as bool,
+        hireable: identical(hireable, sdkOmittedValue)
+            ? this.hireable
+            : hireable as bool?,
+        textMatches: identical(
+          textMatches,
+          sdkOmittedValue,
+        )
+            ? this.textMatches
+            : textMatches as List<SearchResultTextMatchesItem>?,
+        blog: identical(blog, sdkOmittedValue) ? this.blog : blog as String?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as String?,
+        suspendedAt: identical(suspendedAt, sdkOmittedValue)
+            ? this.suspendedAt
+            : suspendedAt as String?,
+        userViewType: identical(userViewType, sdkOmittedValue)
+            ? this.userViewType
+            : userViewType as String?,
+      );
 
-  factory UserSearchResultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSearchResultItem(
-    login: sdkRequired<String>(json['login'] as String?, 'login'),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
-    avatarUrl: sdkRequired<String>(json['avatar_url'] as String?, 'avatar_url'),
-    gravatarId: json['gravatar_id'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    htmlUrl: sdkRequired<String>(json['html_url'] as String?, 'html_url'),
-    followersUrl: sdkRequired<String>(json['followers_url'] as String?, 'followers_url'),
-    subscriptionsUrl: sdkRequired<String>(json['subscriptions_url'] as String?, 'subscriptions_url'),
-    organizationsUrl: sdkRequired<String>(json['organizations_url'] as String?, 'organizations_url'),
-    reposUrl: sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
-    receivedEventsUrl: sdkRequired<String>(json['received_events_url'] as String?, 'received_events_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    score: sdkRequired<double>((json['score'] as num?)?.toDouble(), 'score'),
-    followingUrl: sdkRequired<String>(json['following_url'] as String?, 'following_url'),
-    gistsUrl: sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
-    starredUrl: sdkRequired<String>(json['starred_url'] as String?, 'starred_url'),
-    eventsUrl: sdkRequired<String>(json['events_url'] as String?, 'events_url'),
-    publicRepos: (json['public_repos'] as num?)?.toInt(),
-    publicGists: (json['public_gists'] as num?)?.toInt(),
-    followers: (json['followers'] as num?)?.toInt(),
-    following: (json['following'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    name: json['name'] as String?,
-    bio: json['bio'] as String?,
-    email: json['email'] as String?,
-    location: json['location'] as String?,
-    siteAdmin: sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
-    hireable: json['hireable'] as bool?,
-    textMatches: (json['text_matches'] as List?)?.map(
-      (e) => SearchResultTextMatchesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    blog: json['blog'] as String?,
-    company: json['company'] as String?,
-    suspendedAt: json['suspended_at'] as String?,
-    userViewType: json['user_view_type'] as String?,
-  ), json);
+  factory UserSearchResultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSearchResultItem(
+            login: sdkRequired<String>(json['login'] as String?, 'login'),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            nodeId: sdkRequired<String>(json['node_id'] as String?, 'node_id'),
+            avatarUrl: sdkRequired<String>(
+                json['avatar_url'] as String?, 'avatar_url'),
+            gravatarId: json['gravatar_id'] as String?,
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            htmlUrl:
+                sdkRequired<String>(json['html_url'] as String?, 'html_url'),
+            followersUrl: sdkRequired<String>(
+                json['followers_url'] as String?, 'followers_url'),
+            subscriptionsUrl: sdkRequired<String>(
+                json['subscriptions_url'] as String?, 'subscriptions_url'),
+            organizationsUrl: sdkRequired<String>(
+                json['organizations_url'] as String?, 'organizations_url'),
+            reposUrl:
+                sdkRequired<String>(json['repos_url'] as String?, 'repos_url'),
+            receivedEventsUrl: sdkRequired<String>(
+                json['received_events_url'] as String?, 'received_events_url'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            score: sdkRequired<double>(
+                (json['score'] as num?)?.toDouble(), 'score'),
+            followingUrl: sdkRequired<String>(
+                json['following_url'] as String?, 'following_url'),
+            gistsUrl:
+                sdkRequired<String>(json['gists_url'] as String?, 'gists_url'),
+            starredUrl: sdkRequired<String>(
+                json['starred_url'] as String?, 'starred_url'),
+            eventsUrl: sdkRequired<String>(
+                json['events_url'] as String?, 'events_url'),
+            publicRepos: (json['public_repos'] as num?)?.toInt(),
+            publicGists: (json['public_gists'] as num?)?.toInt(),
+            followers: (json['followers'] as num?)?.toInt(),
+            following: (json['following'] as num?)?.toInt(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            name: json['name'] as String?,
+            bio: json['bio'] as String?,
+            email: json['email'] as String?,
+            location: json['location'] as String?,
+            siteAdmin:
+                sdkRequired<bool>(json['site_admin'] as bool?, 'site_admin'),
+            hireable: json['hireable'] as bool?,
+            textMatches: (json['text_matches'] as List?)
+                ?.map((e) => SearchResultTextMatchesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            blog: json['blog'] as String?,
+            company: json['company'] as String?,
+            suspendedAt: json['suspended_at'] as String?,
+            userViewType: json['user_view_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'login': login,
-    'id': id,
-    'node_id': nodeId,
-    'avatar_url': avatarUrl,
-    'gravatar_id': gravatarId,
-    'url': url,
-    'html_url': htmlUrl,
-    'followers_url': followersUrl,
-    'subscriptions_url': subscriptionsUrl,
-    'organizations_url': organizationsUrl,
-    'repos_url': reposUrl,
-    'received_events_url': receivedEventsUrl,
-    'type': type,
-    'score': score,
-    'following_url': followingUrl,
-    'gists_url': gistsUrl,
-    'starred_url': starredUrl,
-    'events_url': eventsUrl,
-    if (publicRepos case final value?) 'public_repos': value,
-    if (publicGists case final value?) 'public_gists': value,
-    if (followers case final value?) 'followers': value,
-    if (following case final value?) 'following': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (name case final value?) 'name': value,
-    if (bio case final value?) 'bio': value,
-    if (email case final value?) 'email': value,
-    if (location case final value?) 'location': value,
-    'site_admin': siteAdmin,
-    if (hireable case final value?) 'hireable': value,
-    if (textMatches case final value?) 'text_matches': value.map((item) => item.toJson()).toList(),
-    if (blog case final value?) 'blog': value,
-    if (company case final value?) 'company': value,
-    if (suspendedAt case final value?) 'suspended_at': value,
-    if (userViewType case final value?) 'user_view_type': value,
-  };
+        'login': login,
+        'id': id,
+        'node_id': nodeId,
+        'avatar_url': avatarUrl,
+        'gravatar_id': gravatarId,
+        'url': url,
+        'html_url': htmlUrl,
+        'followers_url': followersUrl,
+        'subscriptions_url': subscriptionsUrl,
+        'organizations_url': organizationsUrl,
+        'repos_url': reposUrl,
+        'received_events_url': receivedEventsUrl,
+        'type': type,
+        'score': score,
+        'following_url': followingUrl,
+        'gists_url': gistsUrl,
+        'starred_url': starredUrl,
+        'events_url': eventsUrl,
+        if (publicRepos case final value?) 'public_repos': value,
+        if (publicGists case final value?) 'public_gists': value,
+        if (followers case final value?) 'followers': value,
+        if (following case final value?) 'following': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (name case final value?) 'name': value,
+        if (bio case final value?) 'bio': value,
+        if (email case final value?) 'email': value,
+        if (location case final value?) 'location': value,
+        'site_admin': siteAdmin,
+        if (hireable case final value?) 'hireable': value,
+        if (textMatches case final value?)
+          'text_matches': value.map((item) => item.toJson()).toList(),
+        if (blog case final value?) 'blog': value,
+        if (company case final value?) 'company': value,
+        if (suspendedAt case final value?) 'suspended_at': value,
+        if (userViewType case final value?) 'user_view_type': value,
+      };
 }

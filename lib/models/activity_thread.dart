@@ -9,41 +9,56 @@ class ThreadSubject implements SdkJsonModel {
   final String latestCommentUrl;
   final String type;
 
-  const ThreadSubject({required this.title, required this.url, required this.latestCommentUrl, required this.type});
+  const ThreadSubject(
+      {required this.title,
+      required this.url,
+      required this.latestCommentUrl,
+      required this.type});
 
-  ThreadSubject Function({String title, String url, String latestCommentUrl, String type}) get copyWith => _copyWith;
+  ThreadSubject Function(
+      {String title,
+      String url,
+      String latestCommentUrl,
+      String type}) get copyWith => _copyWith;
 
   ThreadSubject _copyWith({
     Object? title = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? latestCommentUrl = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ThreadSubject(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    latestCommentUrl: identical(latestCommentUrl, sdkOmittedValue) ? this.latestCommentUrl : latestCommentUrl as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+      ThreadSubject(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        latestCommentUrl: identical(latestCommentUrl, sdkOmittedValue)
+            ? this.latestCommentUrl
+            : latestCommentUrl as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory ThreadSubject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ThreadSubject(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    latestCommentUrl: sdkRequired<String>(json['latest_comment_url'] as String?, 'latest_comment_url'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory ThreadSubject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ThreadSubject(
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        latestCommentUrl: sdkRequired<String>(
+            json['latest_comment_url'] as String?, 'latest_comment_url'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    'url': url,
-    'latest_comment_url': latestCommentUrl,
-    'type': type,
-  };
+        'title': title,
+        'url': url,
+        'latest_comment_url': latestCommentUrl,
+        'type': type,
+      };
 }
 
 /// Thread
 class Thread implements SdkJsonModel {
   final String id;
+
   /// Minimal Repository
   final MinimalRepository repository;
   final ThreadSubject subject;
@@ -88,46 +103,68 @@ class Thread implements SdkJsonModel {
     Object? lastReadAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? subscriptionUrl = sdkOmittedValue,
-  }) => Thread(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as MinimalRepository,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as ThreadSubject,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-    unread: identical(unread, sdkOmittedValue) ? this.unread : unread as bool,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    lastReadAt: identical(lastReadAt, sdkOmittedValue) ? this.lastReadAt : lastReadAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    subscriptionUrl: identical(subscriptionUrl, sdkOmittedValue) ? this.subscriptionUrl : subscriptionUrl as String,
-  );
+  }) =>
+      Thread(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as MinimalRepository,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as ThreadSubject,
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+        unread:
+            identical(unread, sdkOmittedValue) ? this.unread : unread as bool,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        lastReadAt: identical(lastReadAt, sdkOmittedValue)
+            ? this.lastReadAt
+            : lastReadAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        subscriptionUrl: identical(subscriptionUrl, sdkOmittedValue)
+            ? this.subscriptionUrl
+            : subscriptionUrl as String,
+      );
 
-  factory Thread.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Thread(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    repository: sdkRequired<MinimalRepository>(
-      json['repository'] != null ? MinimalRepository.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    subject: sdkRequired<ThreadSubject>(
-      json['subject'] != null ? ThreadSubject.fromJson(json['subject'] as Map<String, dynamic>) : null,
-      'subject',
-    ),
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-    unread: sdkRequired<bool>(json['unread'] as bool?, 'unread'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    lastReadAt: json['last_read_at'] as String?,
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    subscriptionUrl: sdkRequired<String>(json['subscription_url'] as String?, 'subscription_url'),
-  ), json);
+  factory Thread.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Thread(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        repository: sdkRequired<MinimalRepository>(
+          json['repository'] != null
+              ? MinimalRepository.fromJson(
+                  json['repository'] as Map<String, dynamic>)
+              : null,
+          'repository',
+        ),
+        subject: sdkRequired<ThreadSubject>(
+          json['subject'] != null
+              ? ThreadSubject.fromJson(json['subject'] as Map<String, dynamic>)
+              : null,
+          'subject',
+        ),
+        reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+        unread: sdkRequired<bool>(json['unread'] as bool?, 'unread'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        lastReadAt: json['last_read_at'] as String?,
+        url: sdkRequired<String>(json['url'] as String?, 'url'),
+        subscriptionUrl: sdkRequired<String>(
+            json['subscription_url'] as String?, 'subscription_url'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'repository': repository.toJson(),
-    'subject': subject.toJson(),
-    'reason': reason,
-    'unread': unread,
-    'updated_at': updatedAt,
-    'last_read_at': lastReadAt,
-    'url': url,
-    'subscription_url': subscriptionUrl,
-  };
+        'id': id,
+        'repository': repository.toJson(),
+        'subject': subject.toJson(),
+        'reason': reason,
+        'unread': unread,
+        'updated_at': updatedAt,
+        'last_read_at': lastReadAt,
+        'url': url,
+        'subscription_url': subscriptionUrl,
+      };
 }

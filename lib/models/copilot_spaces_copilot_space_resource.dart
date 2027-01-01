@@ -7,14 +7,19 @@ part of 'copilot_spaces.dart';
 class CopilotSpaceResource implements SdkJsonModel {
   /// The unique identifier of the resource.
   final int id;
+
   /// The type of the resource.
   final CopilotSpaceResourceResourceType resourceType;
+
   /// The ID of the associated chat attachment, if any.
   final int? copilotChatAttachmentId;
+
   /// Resource-specific metadata. The keys and values depend on the resource type.
   final Map<String, Object?> metadata;
+
   /// The date and time the resource was created.
   final String createdAt;
+
   /// The date and time the resource was last updated.
   final String updatedAt;
 
@@ -43,45 +48,67 @@ class CopilotSpaceResource implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => CopilotSpaceResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as CopilotSpaceResourceResourceType,
-    copilotChatAttachmentId: identical(
-      copilotChatAttachmentId,
-      sdkOmittedValue,
-    ) ? this.copilotChatAttachmentId : copilotChatAttachmentId as int?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, Object?>,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      CopilotSpaceResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType as CopilotSpaceResourceResourceType,
+        copilotChatAttachmentId: identical(
+          copilotChatAttachmentId,
+          sdkOmittedValue,
+        )
+            ? this.copilotChatAttachmentId
+            : copilotChatAttachmentId as int?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, Object?>,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory CopilotSpaceResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CopilotSpaceResource(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    resourceType: sdkRequired<CopilotSpaceResourceResourceType>(
-      json['resource_type'] != null ? CopilotSpaceResourceResourceType.fromJson(json['resource_type'] as String) : null,
-      'resource_type',
-    ),
-    copilotChatAttachmentId: (json['copilot_chat_attachment_id'] as num?)?.toInt(),
-    metadata: sdkRequired<Map<String, Object?>>(
-      json['metadata'] == null
-        ? null
-        : Map<String, dynamic>.from(json['metadata'] as Map).map((key, value) => MapEntry(key, value)),
-      'metadata',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory CopilotSpaceResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CopilotSpaceResource(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            resourceType: sdkRequired<CopilotSpaceResourceResourceType>(
+              json['resource_type'] != null
+                  ? CopilotSpaceResourceResourceType.fromJson(
+                      json['resource_type'] as String)
+                  : null,
+              'resource_type',
+            ),
+            copilotChatAttachmentId:
+                (json['copilot_chat_attachment_id'] as num?)?.toInt(),
+            metadata: sdkRequired<Map<String, Object?>>(
+              json['metadata'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['metadata'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'metadata',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'resource_type': resourceType.toJson(),
-    if (copilotChatAttachmentId case final value?) 'copilot_chat_attachment_id': value,
-    'metadata': metadata,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'resource_type': resourceType.toJson(),
+        if (copilotChatAttachmentId case final value?)
+          'copilot_chat_attachment_id': value,
+        'metadata': metadata,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

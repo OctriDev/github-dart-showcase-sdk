@@ -4,7 +4,8 @@
 part of 'inline.dart';
 
 // Inline operation models
-class CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults implements SdkJsonModel {
+class CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults
+    implements SdkJsonModel {
   final String location;
   final String? devcontainerPath;
 
@@ -21,33 +22,45 @@ class CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults implements
   CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults _copyWith({
     Object? location = sdkOmittedValue,
     Object? devcontainerPath = sdkOmittedValue,
-  }) => CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults(
-    location: identical(location, sdkOmittedValue) ? this.location : location as String,
-    devcontainerPath: identical(
-      devcontainerPath,
-      sdkOmittedValue,
-    ) ? this.devcontainerPath : devcontainerPath as String?,
-  );
+  }) =>
+      CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults(
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String,
+        devcontainerPath: identical(
+          devcontainerPath,
+          sdkOmittedValue,
+        )
+            ? this.devcontainerPath
+            : devcontainerPath as String?,
+      );
 
-  factory CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults(
-    location: sdkRequired<String>(json['location'] as String?, 'location'),
-    devcontainerPath: json['devcontainer_path'] as String?,
-  ), json);
+  factory CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults(
+            location:
+                sdkRequired<String>(json['location'] as String?, 'location'),
+            devcontainerPath: json['devcontainer_path'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'location': location,
-    'devcontainer_path': devcontainerPath,
-  };
+        'location': location,
+        'devcontainer_path': devcontainerPath,
+      };
 }
 
-class CodespacesPreFlightWithRepoForAuthenticatedUserResponse implements SdkJsonModel {
+class CodespacesPreFlightWithRepoForAuthenticatedUserResponse
+    implements SdkJsonModel {
   /// A GitHub user.
   final SimpleUser? billableOwner;
-  final CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults? defaults;
+  final CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults?
+      defaults;
 
-  const CodespacesPreFlightWithRepoForAuthenticatedUserResponse({this.billableOwner, this.defaults});
+  const CodespacesPreFlightWithRepoForAuthenticatedUserResponse(
+      {this.billableOwner, this.defaults});
 
   CodespacesPreFlightWithRepoForAuthenticatedUserResponse Function({
     SimpleUser? billableOwner,
@@ -57,36 +70,48 @@ class CodespacesPreFlightWithRepoForAuthenticatedUserResponse implements SdkJson
   CodespacesPreFlightWithRepoForAuthenticatedUserResponse _copyWith({
     Object? billableOwner = sdkOmittedValue,
     Object? defaults = sdkOmittedValue,
-  }) => CodespacesPreFlightWithRepoForAuthenticatedUserResponse(
-    billableOwner: identical(billableOwner, sdkOmittedValue) ? this.billableOwner : billableOwner as SimpleUser?,
-    defaults: identical(
-      defaults,
-      sdkOmittedValue,
-    ) ? this.defaults : defaults as CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults?,
-  );
+  }) =>
+      CodespacesPreFlightWithRepoForAuthenticatedUserResponse(
+        billableOwner: identical(billableOwner, sdkOmittedValue)
+            ? this.billableOwner
+            : billableOwner as SimpleUser?,
+        defaults: identical(
+          defaults,
+          sdkOmittedValue,
+        )
+            ? this.defaults
+            : defaults
+                as CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults?,
+      );
 
-  factory CodespacesPreFlightWithRepoForAuthenticatedUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesPreFlightWithRepoForAuthenticatedUserResponse(
-    billableOwner: json['billable_owner'] != null ? SimpleUser.fromJson(
-      json['billable_owner'] as Map<String, dynamic>
-    ) : null,
-    defaults: json['defaults'] != null ? CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults.fromJson(
-      json['defaults'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CodespacesPreFlightWithRepoForAuthenticatedUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesPreFlightWithRepoForAuthenticatedUserResponse(
+            billableOwner: json['billable_owner'] != null
+                ? SimpleUser.fromJson(
+                    json['billable_owner'] as Map<String, dynamic>)
+                : null,
+            defaults: json['defaults'] != null
+                ? CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults
+                    .fromJson(json['defaults'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (billableOwner case final value?) 'billable_owner': value.toJson(),
-    if (defaults case final value?) 'defaults': value.toJson(),
-  };
+        if (billableOwner case final value?) 'billable_owner': value.toJson(),
+        if (defaults case final value?) 'defaults': value.toJson(),
+      };
 }
 
 class CodespacesListRepoSecretsResponse implements SdkJsonModel {
   final int totalCount;
   final List<RepoCodespacesSecret> secrets;
 
-  const CodespacesListRepoSecretsResponse({required this.totalCount, required this.secrets});
+  const CodespacesListRepoSecretsResponse(
+      {required this.totalCount, required this.secrets});
 
   CodespacesListRepoSecretsResponse Function({
     int totalCount,
@@ -96,25 +121,37 @@ class CodespacesListRepoSecretsResponse implements SdkJsonModel {
   CodespacesListRepoSecretsResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => CodespacesListRepoSecretsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<RepoCodespacesSecret>,
-  );
+  }) =>
+      CodespacesListRepoSecretsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<RepoCodespacesSecret>,
+      );
 
-  factory CodespacesListRepoSecretsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListRepoSecretsResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<RepoCodespacesSecret>>(
-      (json['secrets'] as List?)?.map((e) => RepoCodespacesSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory CodespacesListRepoSecretsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListRepoSecretsResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<RepoCodespacesSecret>>(
+              (json['secrets'] as List?)
+                  ?.map((e) =>
+                      RepoCodespacesSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CodespacesCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
@@ -122,10 +159,12 @@ class CodespacesCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   /// using the public key retrieved from the [Get a repository public
   /// key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-repository-public-key) endpoint.
   final String? encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String? keyId;
 
-  const CodespacesCreateOrUpdateRepoSecretRequestBody({this.encryptedValue, this.keyId});
+  const CodespacesCreateOrUpdateRepoSecretRequestBody(
+      {this.encryptedValue, this.keyId});
 
   CodespacesCreateOrUpdateRepoSecretRequestBody Function({
     String? encryptedValue,
@@ -135,45 +174,62 @@ class CodespacesCreateOrUpdateRepoSecretRequestBody implements SdkJsonModel {
   CodespacesCreateOrUpdateRepoSecretRequestBody _copyWith({
     Object? encryptedValue = sdkOmittedValue,
     Object? keyId = sdkOmittedValue,
-  }) => CodespacesCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
-  );
+  }) =>
+      CodespacesCreateOrUpdateRepoSecretRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String?,
+        keyId:
+            identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
+      );
 
-  factory CodespacesCreateOrUpdateRepoSecretRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateOrUpdateRepoSecretRequestBody(
-    encryptedValue: json['encrypted_value'] as String?,
-    keyId: json['key_id'] as String?,
-  ), json);
+  factory CodespacesCreateOrUpdateRepoSecretRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateOrUpdateRepoSecretRequestBody(
+            encryptedValue: json['encrypted_value'] as String?,
+            keyId: json['key_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (encryptedValue case final value?) 'encrypted_value': value,
-    if (keyId case final value?) 'key_id': value,
-  };
+        if (encryptedValue case final value?) 'encrypted_value': value,
+        if (keyId case final value?) 'key_id': value,
+      };
 }
 
-class CodespacesCreateWithPrForAuthenticatedUserRequestBody implements SdkJsonModel {
+class CodespacesCreateWithPrForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if
   /// not provided.
   final String? location;
+
   /// The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces
   /// `location`, which is closing down.
   final CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo? geo;
+
   /// IP for location auto-detection when proxying a request
   final String? clientIp;
+
   /// Machine type to use for this codespace
   final String? machine;
+
   /// Path to devcontainer.json config to use for this codespace
   final String? devcontainerPath;
+
   /// Whether to authorize requested permissions from devcontainer.json
   final bool? multiRepoPermissionsOptOut;
+
   /// Working directory for this codespace
   final String? workingDirectory;
+
   /// Time in minutes before codespace stops from inactivity
   final int? idleTimeoutMinutes;
+
   /// Display name for this codespace
   final String? displayName;
+
   /// Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0
   /// and 43200 (30 days).
   final int? retentionPeriodMinutes;
@@ -215,70 +271,100 @@ class CodespacesCreateWithPrForAuthenticatedUserRequestBody implements SdkJsonMo
     Object? idleTimeoutMinutes = sdkOmittedValue,
     Object? displayName = sdkOmittedValue,
     Object? retentionPeriodMinutes = sdkOmittedValue,
-  }) => CodespacesCreateWithPrForAuthenticatedUserRequestBody(
-    location: identical(location, sdkOmittedValue) ? this.location : location as String?,
-    geo: identical(geo, sdkOmittedValue) ? this.geo : geo as CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo?,
-    clientIp: identical(clientIp, sdkOmittedValue) ? this.clientIp : clientIp as String?,
-    machine: identical(machine, sdkOmittedValue) ? this.machine : machine as String?,
-    devcontainerPath: identical(
-      devcontainerPath,
-      sdkOmittedValue,
-    ) ? this.devcontainerPath : devcontainerPath as String?,
-    multiRepoPermissionsOptOut: identical(
-      multiRepoPermissionsOptOut,
-      sdkOmittedValue,
-    ) ? this.multiRepoPermissionsOptOut : multiRepoPermissionsOptOut as bool?,
-    workingDirectory: identical(
-      workingDirectory,
-      sdkOmittedValue,
-    ) ? this.workingDirectory : workingDirectory as String?,
-    idleTimeoutMinutes: identical(
-      idleTimeoutMinutes,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutMinutes : idleTimeoutMinutes as int?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    retentionPeriodMinutes: identical(
-      retentionPeriodMinutes,
-      sdkOmittedValue,
-    ) ? this.retentionPeriodMinutes : retentionPeriodMinutes as int?,
-  );
+  }) =>
+      CodespacesCreateWithPrForAuthenticatedUserRequestBody(
+        location: identical(location, sdkOmittedValue)
+            ? this.location
+            : location as String?,
+        geo: identical(geo, sdkOmittedValue)
+            ? this.geo
+            : geo as CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo?,
+        clientIp: identical(clientIp, sdkOmittedValue)
+            ? this.clientIp
+            : clientIp as String?,
+        machine: identical(machine, sdkOmittedValue)
+            ? this.machine
+            : machine as String?,
+        devcontainerPath: identical(
+          devcontainerPath,
+          sdkOmittedValue,
+        )
+            ? this.devcontainerPath
+            : devcontainerPath as String?,
+        multiRepoPermissionsOptOut: identical(
+          multiRepoPermissionsOptOut,
+          sdkOmittedValue,
+        )
+            ? this.multiRepoPermissionsOptOut
+            : multiRepoPermissionsOptOut as bool?,
+        workingDirectory: identical(
+          workingDirectory,
+          sdkOmittedValue,
+        )
+            ? this.workingDirectory
+            : workingDirectory as String?,
+        idleTimeoutMinutes: identical(
+          idleTimeoutMinutes,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutMinutes
+            : idleTimeoutMinutes as int?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        retentionPeriodMinutes: identical(
+          retentionPeriodMinutes,
+          sdkOmittedValue,
+        )
+            ? this.retentionPeriodMinutes
+            : retentionPeriodMinutes as int?,
+      );
 
-  factory CodespacesCreateWithPrForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateWithPrForAuthenticatedUserRequestBody(
-    location: json['location'] as String?,
-    geo: json['geo'] != null
-      ? CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo.fromJson(json['geo'] as String)
-      : null,
-    clientIp: json['client_ip'] as String?,
-    machine: json['machine'] as String?,
-    devcontainerPath: json['devcontainer_path'] as String?,
-    multiRepoPermissionsOptOut: json['multi_repo_permissions_opt_out'] as bool?,
-    workingDirectory: json['working_directory'] as String?,
-    idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
-    displayName: json['display_name'] as String?,
-    retentionPeriodMinutes: (json['retention_period_minutes'] as num?)?.toInt(),
-  ), json);
+  factory CodespacesCreateWithPrForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateWithPrForAuthenticatedUserRequestBody(
+            location: json['location'] as String?,
+            geo: json['geo'] != null
+                ? CodespacesCreateWithPrForAuthenticatedUserRequestBodyGeo
+                    .fromJson(json['geo'] as String)
+                : null,
+            clientIp: json['client_ip'] as String?,
+            machine: json['machine'] as String?,
+            devcontainerPath: json['devcontainer_path'] as String?,
+            multiRepoPermissionsOptOut:
+                json['multi_repo_permissions_opt_out'] as bool?,
+            workingDirectory: json['working_directory'] as String?,
+            idleTimeoutMinutes: (json['idle_timeout_minutes'] as num?)?.toInt(),
+            displayName: json['display_name'] as String?,
+            retentionPeriodMinutes:
+                (json['retention_period_minutes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (location case final value?) 'location': value,
-    if (geo case final value?) 'geo': value.toJson(),
-    if (clientIp case final value?) 'client_ip': value,
-    if (machine case final value?) 'machine': value,
-    if (devcontainerPath case final value?) 'devcontainer_path': value,
-    if (multiRepoPermissionsOptOut case final value?) 'multi_repo_permissions_opt_out': value,
-    if (workingDirectory case final value?) 'working_directory': value,
-    if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
-    if (displayName case final value?) 'display_name': value,
-    if (retentionPeriodMinutes case final value?) 'retention_period_minutes': value,
-  };
+        if (location case final value?) 'location': value,
+        if (geo case final value?) 'geo': value.toJson(),
+        if (clientIp case final value?) 'client_ip': value,
+        if (machine case final value?) 'machine': value,
+        if (devcontainerPath case final value?) 'devcontainer_path': value,
+        if (multiRepoPermissionsOptOut case final value?)
+          'multi_repo_permissions_opt_out': value,
+        if (workingDirectory case final value?) 'working_directory': value,
+        if (idleTimeoutMinutes case final value?) 'idle_timeout_minutes': value,
+        if (displayName case final value?) 'display_name': value,
+        if (retentionPeriodMinutes case final value?)
+          'retention_period_minutes': value,
+      };
 }
 
 class CodespacesListForAuthenticatedUserResponse implements SdkJsonModel {
   final int totalCount;
   final List<Codespace> codespaces;
 
-  const CodespacesListForAuthenticatedUserResponse({required this.totalCount, required this.codespaces});
+  const CodespacesListForAuthenticatedUserResponse(
+      {required this.totalCount, required this.codespaces});
 
   CodespacesListForAuthenticatedUserResponse Function({
     int totalCount,
@@ -288,32 +374,45 @@ class CodespacesListForAuthenticatedUserResponse implements SdkJsonModel {
   CodespacesListForAuthenticatedUserResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? codespaces = sdkOmittedValue,
-  }) => CodespacesListForAuthenticatedUserResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    codespaces: identical(codespaces, sdkOmittedValue) ? this.codespaces : codespaces as List<Codespace>,
-  );
+  }) =>
+      CodespacesListForAuthenticatedUserResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        codespaces: identical(codespaces, sdkOmittedValue)
+            ? this.codespaces
+            : codespaces as List<Codespace>,
+      );
 
-  factory CodespacesListForAuthenticatedUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListForAuthenticatedUserResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    codespaces: sdkRequired<List<Codespace>>(
-      (json['codespaces'] as List?)?.map((e) => Codespace.fromJson(e as Map<String, dynamic>)).toList(),
-      'codespaces',
-    ),
-  ), json);
+  factory CodespacesListForAuthenticatedUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListForAuthenticatedUserResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            codespaces: sdkRequired<List<Codespace>>(
+              (json['codespaces'] as List?)
+                  ?.map((e) => Codespace.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'codespaces',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'codespaces': codespaces.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'codespaces': codespaces.map((item) => item.toJson()).toList(),
+      };
 }
 
-class CodespacesListSecretsForAuthenticatedUserResponse implements SdkJsonModel {
+class CodespacesListSecretsForAuthenticatedUserResponse
+    implements SdkJsonModel {
   final int totalCount;
   final List<CodespacesSecret> secrets;
 
-  const CodespacesListSecretsForAuthenticatedUserResponse({required this.totalCount, required this.secrets});
+  const CodespacesListSecretsForAuthenticatedUserResponse(
+      {required this.totalCount, required this.secrets});
 
   CodespacesListSecretsForAuthenticatedUserResponse Function({
     int totalCount,
@@ -323,34 +422,49 @@ class CodespacesListSecretsForAuthenticatedUserResponse implements SdkJsonModel 
   CodespacesListSecretsForAuthenticatedUserResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
-  }) => CodespacesListSecretsForAuthenticatedUserResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<CodespacesSecret>,
-  );
+  }) =>
+      CodespacesListSecretsForAuthenticatedUserResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<CodespacesSecret>,
+      );
 
-  factory CodespacesListSecretsForAuthenticatedUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListSecretsForAuthenticatedUserResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    secrets: sdkRequired<List<CodespacesSecret>>(
-      (json['secrets'] as List?)?.map((e) => CodespacesSecret.fromJson(e as Map<String, dynamic>)).toList(),
-      'secrets',
-    ),
-  ), json);
+  factory CodespacesListSecretsForAuthenticatedUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListSecretsForAuthenticatedUserResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            secrets: sdkRequired<List<CodespacesSecret>>(
+              (json['secrets'] as List?)
+                  ?.map((e) =>
+                      CodespacesSecret.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'secrets',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'secrets': secrets.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'secrets': secrets.map((item) => item.toJson()).toList(),
+      };
 }
 
-class CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody implements SdkJsonModel {
+class CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody
+    implements SdkJsonModel {
   /// Value for your secret, encrypted with [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
   /// using the public key retrieved from the [Get the public key for the authenticated
   /// user](https://docs.github.com/rest/codespaces/secrets#get-public-key-for-the-authenticated-user) endpoint.
   final String? encryptedValue;
+
   /// ID of the key you used to encrypt the secret.
   final String keyId;
+
   /// An array of repository ids that can access the user secret. You can manage the list of selected repositories using
   /// the [List selected repositories for a user
   /// secret](https://docs.github.com/rest/codespaces/secrets#list-selected-repositories-for-a-user-secret), [Set
@@ -359,7 +473,9 @@ class CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody implements S
   /// a selected repository from a user
   /// secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
   /// endpoints.
-  final List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? selectedRepositoryIds;
+  final List<
+          CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?
+      selectedRepositoryIds;
 
   const CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody({
     this.encryptedValue,
@@ -370,42 +486,55 @@ class CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody implements S
   CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody Function({
     String? encryptedValue,
     String keyId,
-    List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>? selectedRepositoryIds,
+    List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?
+        selectedRepositoryIds,
   }) get copyWith => _copyWith;
 
   CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody _copyWith({
     Object? encryptedValue = sdkOmittedValue,
     Object? keyId = sdkOmittedValue,
     Object? selectedRepositoryIds = sdkOmittedValue,
-  }) => CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody(
-    encryptedValue: identical(encryptedValue, sdkOmittedValue) ? this.encryptedValue : encryptedValue as String?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
-    selectedRepositoryIds: identical(
-      selectedRepositoryIds,
-      sdkOmittedValue,
-    )
-      ? this.selectedRepositoryIds
-      : selectedRepositoryIds as List<CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?,
-  );
+  }) =>
+      CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody(
+        encryptedValue: identical(encryptedValue, sdkOmittedValue)
+            ? this.encryptedValue
+            : encryptedValue as String?,
+        keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String,
+        selectedRepositoryIds: identical(
+          selectedRepositoryIds,
+          sdkOmittedValue,
+        )
+            ? this.selectedRepositoryIds
+            : selectedRepositoryIds as List<
+                CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem>?,
+      );
 
-  factory CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody(
-    encryptedValue: json['encrypted_value'] as String?,
-    keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
-    selectedRepositoryIds: (json['selected_repository_ids'] as List?)?.map(
-      (e) => CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem.fromJson(e)
-    ).toList(),
-  ), json);
+  factory CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody(
+            encryptedValue: json['encrypted_value'] as String?,
+            keyId: sdkRequired<String>(json['key_id'] as String?, 'key_id'),
+            selectedRepositoryIds: (json['selected_repository_ids'] as List?)
+                ?.map((e) =>
+                    CodespacesCreateOrUpdateSecretForAuthenticatedUserBodySelectedRepositoryIdsItem
+                        .fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (encryptedValue case final value?) 'encrypted_value': value,
-    'key_id': keyId,
-    if (selectedRepositoryIds case final value?) 'selected_repository_ids': value.map((item) => item.toJson()).toList(),
-  };
+        if (encryptedValue case final value?) 'encrypted_value': value,
+        'key_id': keyId,
+        if (selectedRepositoryIds case final value?)
+          'selected_repository_ids':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class CodespacesListRepositoriesForSecretForAuthenticatedUserResponse implements SdkJsonModel {
+class CodespacesListRepositoriesForSecretForAuthenticatedUserResponse
+    implements SdkJsonModel {
   final int totalCount;
   final List<MinimalRepository> repositories;
 
@@ -422,26 +551,38 @@ class CodespacesListRepositoriesForSecretForAuthenticatedUserResponse implements
   CodespacesListRepositoriesForSecretForAuthenticatedUserResponse _copyWith({
     Object? totalCount = sdkOmittedValue,
     Object? repositories = sdkOmittedValue,
-  }) => CodespacesListRepositoriesForSecretForAuthenticatedUserResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int,
-    repositories: identical(
-      repositories,
-      sdkOmittedValue,
-    ) ? this.repositories : repositories as List<MinimalRepository>,
-  );
+  }) =>
+      CodespacesListRepositoriesForSecretForAuthenticatedUserResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int,
+        repositories: identical(
+          repositories,
+          sdkOmittedValue,
+        )
+            ? this.repositories
+            : repositories as List<MinimalRepository>,
+      );
 
-  factory CodespacesListRepositoriesForSecretForAuthenticatedUserResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CodespacesListRepositoriesForSecretForAuthenticatedUserResponse(
-    totalCount: sdkRequired<int>((json['total_count'] as num?)?.toInt(), 'total_count'),
-    repositories: sdkRequired<List<MinimalRepository>>(
-      (json['repositories'] as List?)?.map((e) => MinimalRepository.fromJson(e as Map<String, dynamic>)).toList(),
-      'repositories',
-    ),
-  ), json);
+  factory CodespacesListRepositoriesForSecretForAuthenticatedUserResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CodespacesListRepositoriesForSecretForAuthenticatedUserResponse(
+            totalCount: sdkRequired<int>(
+                (json['total_count'] as num?)?.toInt(), 'total_count'),
+            repositories: sdkRequired<List<MinimalRepository>>(
+              (json['repositories'] as List?)
+                  ?.map((e) =>
+                      MinimalRepository.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'repositories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total_count': totalCount,
-    'repositories': repositories.map((item) => item.toJson()).toList(),
-  };
+        'total_count': totalCount,
+        'repositories': repositories.map((item) => item.toJson()).toList(),
+      };
 }

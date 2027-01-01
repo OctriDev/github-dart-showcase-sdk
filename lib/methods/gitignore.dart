@@ -13,7 +13,8 @@ Future<List<String>> listTemplates(ClientConfig config,
   return (await sdkRequest<List<String>>('GET', '/gitignore/templates',
           config: config,
           operationId: 'listTemplates',
-          fromJsonRaw: (value) => (value as List).map((item) => item as String).toList(),
+          fromJsonRaw: (value) =>
+              (value as List).map((item) => item as String).toList(),
           options: requestOptions))
       .data;
 }
@@ -31,7 +32,8 @@ Future<GitignoreTemplate> gitignoreGetTemplate(ClientConfig config,
           'GET', '/gitignore/templates/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'gitignoreGetTemplate',
-          fromJsonRaw: (value) => GitignoreTemplate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GitignoreTemplate.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

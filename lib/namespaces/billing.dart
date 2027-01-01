@@ -6,19 +6,19 @@ part of '../git_hub.dart';
 class BillingNamespace {
   final ClientConfig _config;
   BillingNamespace(ClientConfig config) : _config = config;
+
   /// Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of an
   /// organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
   /// accessible via this endpoint.
-  Future<BillingAiCreditUsageReportOrg>
-      getGithubBillingAiCreditUsageReportOrg(
-          {required String org,
-          int? year,
-          int? month,
-          int? day,
-          String? user,
-          String? model,
-          String? product,
-          RequestOptions? requestOptions}) async {
+  Future<BillingAiCreditUsageReportOrg> getGithubBillingAiCreditUsageReportOrg(
+      {required String org,
+      int? year,
+      int? month,
+      int? day,
+      String? user,
+      String? model,
+      String? product,
+      RequestOptions? requestOptions}) async {
     return billing_methods.billingGetGithubBillingAiCreditUsageReportOrg(
       _config,
       org: org,
@@ -90,7 +90,8 @@ class BillingNamespace {
       {required String org,
       required String budgetId,
       RequestOptions? requestOptions}) async {
-    return billing_methods.billingGetBudgetOrg(_config, org: org, budgetId: budgetId, requestOptions: requestOptions);
+    return billing_methods.billingGetBudgetOrg(_config,
+        org: org, budgetId: budgetId, requestOptions: requestOptions);
   }
 
   /// Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates
@@ -182,16 +183,15 @@ class BillingNamespace {
   /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets a summary report of usage for
   /// an organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
   /// organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
-  Future<BillingUsageSummaryReportOrg>
-      getGithubBillingUsageSummaryReportOrg(
-          {required String org,
-          int? year,
-          int? month,
-          int? day,
-          String? repository,
-          String? product,
-          String? sku,
-          RequestOptions? requestOptions}) async {
+  Future<BillingUsageSummaryReportOrg> getGithubBillingUsageSummaryReportOrg(
+      {required String org,
+      int? year,
+      int? month,
+      int? day,
+      String? repository,
+      String? product,
+      String? sku,
+      RequestOptions? requestOptions}) async {
     return billing_methods.billingGetGithubBillingUsageSummaryReportOrg(
       _config,
       org: org,
@@ -271,16 +271,15 @@ class BillingNamespace {
 
   /// &gt; [!NOTE] &gt; This endpoint is in public preview and is subject to change. Gets a summary report of usage for
   /// a user. **Note:** Only data from the past 24 months is accessible via this endpoint.
-  Future<BillingUsageSummaryReportUser>
-      getGithubBillingUsageSummaryReportUser(
-          {required String username,
-          int? year,
-          int? month,
-          int? day,
-          String? repository,
-          String? product,
-          String? sku,
-          RequestOptions? requestOptions}) async {
+  Future<BillingUsageSummaryReportUser> getGithubBillingUsageSummaryReportUser(
+      {required String username,
+      int? year,
+      int? month,
+      int? day,
+      String? repository,
+      String? product,
+      String? sku,
+      RequestOptions? requestOptions}) async {
     return billing_methods.billingGetGithubBillingUsageSummaryReportUser(
       _config,
       username: username,
@@ -293,5 +292,4 @@ class BillingNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

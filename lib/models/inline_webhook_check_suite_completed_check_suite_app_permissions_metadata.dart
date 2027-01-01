@@ -5,314 +5,416 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsMetadata &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration
+          ._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration
+          ._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationAdministration &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationHooks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPackages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationPlan &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._('write');
-  static const admin = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._('admin');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(
+          'write');
+  static const admin =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects._(
+          'admin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationProjects &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSecrets &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners
+          ._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners
+          ._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationSelfHostedRunners &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking
+          ._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking
+          ._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking
+          ._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsOrganizationUserBlocking &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPackages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages {
-
   final String value;
 
   const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._(this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPages &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._(value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._('read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests && other.value == value;
+      other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsPullRequests &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks {
-
   final String value;
 
-  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(this.value);
+  const WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(
+      this.value);
 
-  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks.fromJson(String value) =>
-    WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(value);
+  factory WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks.fromJson(
+          String value) =>
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(
+          value);
 
-  static const read = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._('read');
-  static const write = WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._('write');
+  static const read =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(
+          'read');
+  static const write =
+      WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks._(
+          'write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks && other.value == value;
+      other
+          is WebhookCheckSuiteCompletedCheckSuiteAppPermissionsRepositoryHooks &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -6,12 +6,14 @@ part of 'apps.dart';
 class NullableScopedInstallation implements SdkJsonModel {
   /// The permissions granted to the fine-grained access token.
   final AppPermissions permissions;
+
   /// Describe whether all repositories have been selected or there's a selection involved
   final NullableScopedInstallationRepositorySelection repositorySelection;
   final String? singleFileName;
   final bool? hasMultipleSingleFiles;
   final List<String>? singleFilePaths;
   final String repositoriesUrl;
+
   /// A GitHub user.
   final SimpleUser account;
 
@@ -43,54 +45,84 @@ class NullableScopedInstallation implements SdkJsonModel {
     Object? singleFilePaths = sdkOmittedValue,
     Object? repositoriesUrl = sdkOmittedValue,
     Object? account = sdkOmittedValue,
-  }) => NullableScopedInstallation(
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as AppPermissions,
-    repositorySelection: identical(
-      repositorySelection,
-      sdkOmittedValue,
-    ) ? this.repositorySelection : repositorySelection as NullableScopedInstallationRepositorySelection,
-    singleFileName: identical(singleFileName, sdkOmittedValue) ? this.singleFileName : singleFileName as String?,
-    hasMultipleSingleFiles: identical(
-      hasMultipleSingleFiles,
-      sdkOmittedValue,
-    ) ? this.hasMultipleSingleFiles : hasMultipleSingleFiles as bool?,
-    singleFilePaths: identical(
-      singleFilePaths,
-      sdkOmittedValue,
-    ) ? this.singleFilePaths : singleFilePaths as List<String>?,
-    repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue) ? this.repositoriesUrl : repositoriesUrl as String,
-    account: identical(account, sdkOmittedValue) ? this.account : account as SimpleUser,
-  );
+  }) =>
+      NullableScopedInstallation(
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as AppPermissions,
+        repositorySelection: identical(
+          repositorySelection,
+          sdkOmittedValue,
+        )
+            ? this.repositorySelection
+            : repositorySelection
+                as NullableScopedInstallationRepositorySelection,
+        singleFileName: identical(singleFileName, sdkOmittedValue)
+            ? this.singleFileName
+            : singleFileName as String?,
+        hasMultipleSingleFiles: identical(
+          hasMultipleSingleFiles,
+          sdkOmittedValue,
+        )
+            ? this.hasMultipleSingleFiles
+            : hasMultipleSingleFiles as bool?,
+        singleFilePaths: identical(
+          singleFilePaths,
+          sdkOmittedValue,
+        )
+            ? this.singleFilePaths
+            : singleFilePaths as List<String>?,
+        repositoriesUrl: identical(repositoriesUrl, sdkOmittedValue)
+            ? this.repositoriesUrl
+            : repositoriesUrl as String,
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as SimpleUser,
+      );
 
-  factory NullableScopedInstallation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NullableScopedInstallation(
-    permissions: sdkRequired<AppPermissions>(
-      json['permissions'] != null ? AppPermissions.fromJson(json['permissions'] as Map<String, dynamic>) : null,
-      'permissions',
-    ),
-    repositorySelection: sdkRequired<NullableScopedInstallationRepositorySelection>(
-      json['repository_selection'] != null
-        ? NullableScopedInstallationRepositorySelection.fromJson(json['repository_selection'] as String)
-        : null,
-      'repository_selection',
-    ),
-    singleFileName: json['single_file_name'] as String?,
-    hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
-    singleFilePaths: (json['single_file_paths'] as List?)?.map((e) => e as String).toList(),
-    repositoriesUrl: sdkRequired<String>(json['repositories_url'] as String?, 'repositories_url'),
-    account: sdkRequired<SimpleUser>(
-      json['account'] != null ? SimpleUser.fromJson(json['account'] as Map<String, dynamic>) : null,
-      'account',
-    ),
-  ), json);
+  factory NullableScopedInstallation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NullableScopedInstallation(
+            permissions: sdkRequired<AppPermissions>(
+              json['permissions'] != null
+                  ? AppPermissions.fromJson(
+                      json['permissions'] as Map<String, dynamic>)
+                  : null,
+              'permissions',
+            ),
+            repositorySelection:
+                sdkRequired<NullableScopedInstallationRepositorySelection>(
+              json['repository_selection'] != null
+                  ? NullableScopedInstallationRepositorySelection.fromJson(
+                      json['repository_selection'] as String)
+                  : null,
+              'repository_selection',
+            ),
+            singleFileName: json['single_file_name'] as String?,
+            hasMultipleSingleFiles: json['has_multiple_single_files'] as bool?,
+            singleFilePaths: (json['single_file_paths'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            repositoriesUrl: sdkRequired<String>(
+                json['repositories_url'] as String?, 'repositories_url'),
+            account: sdkRequired<SimpleUser>(
+              json['account'] != null
+                  ? SimpleUser.fromJson(json['account'] as Map<String, dynamic>)
+                  : null,
+              'account',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'permissions': permissions.toJson(),
-    'repository_selection': repositorySelection.toJson(),
-    'single_file_name': singleFileName,
-    if (hasMultipleSingleFiles case final value?) 'has_multiple_single_files': value,
-    if (singleFilePaths case final value?) 'single_file_paths': value,
-    'repositories_url': repositoriesUrl,
-    'account': account.toJson(),
-  };
+        'permissions': permissions.toJson(),
+        'repository_selection': repositorySelection.toJson(),
+        'single_file_name': singleFileName,
+        if (hasMultipleSingleFiles case final value?)
+          'has_multiple_single_files': value,
+        if (singleFilePaths case final value?) 'single_file_paths': value,
+        'repositories_url': repositoriesUrl,
+        'account': account.toJson(),
+      };
 }

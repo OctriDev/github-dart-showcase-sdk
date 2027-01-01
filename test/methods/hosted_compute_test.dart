@@ -2,21 +2,27 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_github/octridev_github.dart';
-import 'package:octridev_github/methods/hosted_compute.dart' as hosted_compute_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_github/methods/hosted_compute.dart'
+    as hosted_compute_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('hosted_compute', (config) {
     test('hostedComputeCreateNetworkConfigurationForOrg', () async {
-      final example = MethodExample('hostedComputeCreateNetworkConfigurationForOrg');
-      final actual = await hosted_compute_methods.hostedComputeCreateNetworkConfigurationForOrg(
+      final example =
+          MethodExample('hostedComputeCreateNetworkConfigurationForOrg');
+      final actual = await hosted_compute_methods
+          .hostedComputeCreateNetworkConfigurationForOrg(
         config,
         org: 'org',
         name: 'my-network-configuration',
         networkSettingsIds: ['23456789ABDCEF1'],
-        computeService: HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService.fromJson('actions'),
+        computeService:
+            HostedComputeCreateNetworkConfigurationForOrgRequestBodyComputeService
+                .fromJson('actions'),
         failoverNetworkSettingsIds: null,
         failoverNetworkEnabled: null,
       );
@@ -24,7 +30,8 @@ void main() {
     });
 
     test('hostedComputeDeleteNetworkConfigurationFromOrg', () async {
-      await hosted_compute_methods.hostedComputeDeleteNetworkConfigurationFromOrg(
+      await hosted_compute_methods
+          .hostedComputeDeleteNetworkConfigurationFromOrg(
         config,
         org: 'org',
         networkConfigurationId: 'network_configuration-1',
@@ -32,8 +39,10 @@ void main() {
     });
 
     test('hostedComputeGetNetworkConfigurationForOrg', () async {
-      final example = MethodExample('hostedComputeGetNetworkConfigurationForOrg');
-      final actual = await hosted_compute_methods.hostedComputeGetNetworkConfigurationForOrg(
+      final example =
+          MethodExample('hostedComputeGetNetworkConfigurationForOrg');
+      final actual = await hosted_compute_methods
+          .hostedComputeGetNetworkConfigurationForOrg(
         config,
         org: 'org',
         networkConfigurationId: 'network_configuration-1',
@@ -43,7 +52,8 @@ void main() {
 
     test('hostedComputeGetNetworkSettingsForOrg', () async {
       final example = MethodExample('hostedComputeGetNetworkSettingsForOrg');
-      final actual = await hosted_compute_methods.hostedComputeGetNetworkSettingsForOrg(
+      final actual =
+          await hosted_compute_methods.hostedComputeGetNetworkSettingsForOrg(
         config,
         org: 'org',
         networkSettingsId: 'network_settings-1',
@@ -52,8 +62,10 @@ void main() {
     });
 
     test('hostedComputeListNetworkConfigurationsForOrg', () async {
-      final example = MethodExample('hostedComputeListNetworkConfigurationsForOrg');
-      final actual = await hosted_compute_methods.hostedComputeListNetworkConfigurationsForOrg(
+      final example =
+          MethodExample('hostedComputeListNetworkConfigurationsForOrg');
+      final actual = await hosted_compute_methods
+          .hostedComputeListNetworkConfigurationsForOrg(
         config,
         org: 'org',
         perPage: 30,
@@ -63,13 +75,17 @@ void main() {
     });
 
     test('hostedComputeUpdateNetworkConfigurationForOrg', () async {
-      final example = MethodExample('hostedComputeUpdateNetworkConfigurationForOrg');
-      final actual = await hosted_compute_methods.hostedComputeUpdateNetworkConfigurationForOrg(
+      final example =
+          MethodExample('hostedComputeUpdateNetworkConfigurationForOrg');
+      final actual = await hosted_compute_methods
+          .hostedComputeUpdateNetworkConfigurationForOrg(
         config,
         org: 'org',
         networkConfigurationId: 'network_configuration-1',
         name: 'my-network-configuration',
-        computeService: HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService.fromJson('actions'),
+        computeService:
+            HostedComputeUpdateNetworkConfigurationForOrgRequestBodyComputeService
+                .fromJson('actions'),
         networkSettingsIds: ['23456789ABDCEF1'],
         failoverNetworkSettingsIds: null,
         failoverNetworkEnabled: null,

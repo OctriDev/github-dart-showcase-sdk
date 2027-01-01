@@ -5,25 +5,33 @@ part of 'webhook_issue_relates_to_added.dart';
 
 class WebhookIssueRelatesToAdded implements SdkJsonModel {
   final WebhookIssueRelatesToAddedAction action;
+
   /// The ID of the issue the relationship was added to.
   final double? issueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? issue;
+
   /// The ID of the related issue. Only present when both issues belong to the same repository.
   final double? relatedIssueId;
+
   /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
   final Issue? relatedIssue;
+
   /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
   /// for and sent to a GitHub App. For more information,
   /// see "[Using webhooks with GitHub
   /// Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
   final SimpleInstallation? installation;
+
   /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
   /// organization, or when the event occurs from activity in a repository owned by an organization.
   final OrganizationSimpleWebhooks organization;
+
   /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
   /// when the event occurs from activity in a repository.
   final RepositoryWebhooks repository;
+
   /// A GitHub user.
   final SimpleUser sender;
 
@@ -61,59 +69,93 @@ class WebhookIssueRelatesToAdded implements SdkJsonModel {
     Object? organization = sdkOmittedValue,
     Object? repository = sdkOmittedValue,
     Object? sender = sdkOmittedValue,
-  }) => WebhookIssueRelatesToAdded(
-    action: identical(action, sdkOmittedValue) ? this.action : action as WebhookIssueRelatesToAddedAction,
-    issueId: identical(issueId, sdkOmittedValue) ? this.issueId : issueId as double?,
-    issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue?,
-    relatedIssueId: identical(relatedIssueId, sdkOmittedValue) ? this.relatedIssueId : relatedIssueId as double?,
-    relatedIssue: identical(relatedIssue, sdkOmittedValue) ? this.relatedIssue : relatedIssue as Issue?,
-    installation: identical(installation, sdkOmittedValue) ? this.installation : installation as SimpleInstallation?,
-    organization: identical(
-      organization,
-      sdkOmittedValue,
-    ) ? this.organization : organization as OrganizationSimpleWebhooks,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as RepositoryWebhooks,
-    sender: identical(sender, sdkOmittedValue) ? this.sender : sender as SimpleUser,
-  );
+  }) =>
+      WebhookIssueRelatesToAdded(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as WebhookIssueRelatesToAddedAction,
+        issueId: identical(issueId, sdkOmittedValue)
+            ? this.issueId
+            : issueId as double?,
+        issue: identical(issue, sdkOmittedValue) ? this.issue : issue as Issue?,
+        relatedIssueId: identical(relatedIssueId, sdkOmittedValue)
+            ? this.relatedIssueId
+            : relatedIssueId as double?,
+        relatedIssue: identical(relatedIssue, sdkOmittedValue)
+            ? this.relatedIssue
+            : relatedIssue as Issue?,
+        installation: identical(installation, sdkOmittedValue)
+            ? this.installation
+            : installation as SimpleInstallation?,
+        organization: identical(
+          organization,
+          sdkOmittedValue,
+        )
+            ? this.organization
+            : organization as OrganizationSimpleWebhooks,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as RepositoryWebhooks,
+        sender: identical(sender, sdkOmittedValue)
+            ? this.sender
+            : sender as SimpleUser,
+      );
 
-  factory WebhookIssueRelatesToAdded.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookIssueRelatesToAdded(
-    action: sdkRequired<WebhookIssueRelatesToAddedAction>(
-      json['action'] != null ? WebhookIssueRelatesToAddedAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    issueId: (json['issue_id'] as num?)?.toDouble(),
-    issue: json['issue'] != null ? Issue.fromJson(json['issue'] as Map<String, dynamic>) : null,
-    relatedIssueId: (json['related_issue_id'] as num?)?.toDouble(),
-    relatedIssue: json['related_issue'] != null ? Issue.fromJson(json['related_issue'] as Map<String, dynamic>) : null,
-    installation: json['installation'] != null ? SimpleInstallation.fromJson(
-      json['installation'] as Map<String, dynamic>
-    ) : null,
-    organization: sdkRequired<OrganizationSimpleWebhooks>(
-      json['organization'] != null ? OrganizationSimpleWebhooks.fromJson(
-        json['organization'] as Map<String, dynamic>
-      ) : null,
-      'organization',
-    ),
-    repository: sdkRequired<RepositoryWebhooks>(
-      json['repository'] != null ? RepositoryWebhooks.fromJson(json['repository'] as Map<String, dynamic>) : null,
-      'repository',
-    ),
-    sender: sdkRequired<SimpleUser>(
-      json['sender'] != null ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>) : null,
-      'sender',
-    ),
-  ), json);
+  factory WebhookIssueRelatesToAdded.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookIssueRelatesToAdded(
+            action: sdkRequired<WebhookIssueRelatesToAddedAction>(
+              json['action'] != null
+                  ? WebhookIssueRelatesToAddedAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            issueId: (json['issue_id'] as num?)?.toDouble(),
+            issue: json['issue'] != null
+                ? Issue.fromJson(json['issue'] as Map<String, dynamic>)
+                : null,
+            relatedIssueId: (json['related_issue_id'] as num?)?.toDouble(),
+            relatedIssue: json['related_issue'] != null
+                ? Issue.fromJson(json['related_issue'] as Map<String, dynamic>)
+                : null,
+            installation: json['installation'] != null
+                ? SimpleInstallation.fromJson(
+                    json['installation'] as Map<String, dynamic>)
+                : null,
+            organization: sdkRequired<OrganizationSimpleWebhooks>(
+              json['organization'] != null
+                  ? OrganizationSimpleWebhooks.fromJson(
+                      json['organization'] as Map<String, dynamic>)
+                  : null,
+              'organization',
+            ),
+            repository: sdkRequired<RepositoryWebhooks>(
+              json['repository'] != null
+                  ? RepositoryWebhooks.fromJson(
+                      json['repository'] as Map<String, dynamic>)
+                  : null,
+              'repository',
+            ),
+            sender: sdkRequired<SimpleUser>(
+              json['sender'] != null
+                  ? SimpleUser.fromJson(json['sender'] as Map<String, dynamic>)
+                  : null,
+              'sender',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    if (issueId case final value?) 'issue_id': value,
-    if (issue case final value?) 'issue': value.toJson(),
-    if (relatedIssueId case final value?) 'related_issue_id': value,
-    if (relatedIssue case final value?) 'related_issue': value.toJson(),
-    if (installation case final value?) 'installation': value.toJson(),
-    'organization': organization.toJson(),
-    'repository': repository.toJson(),
-    'sender': sender.toJson(),
-  };
+        'action': action.toJson(),
+        if (issueId case final value?) 'issue_id': value,
+        if (issue case final value?) 'issue': value.toJson(),
+        if (relatedIssueId case final value?) 'related_issue_id': value,
+        if (relatedIssue case final value?) 'related_issue': value.toJson(),
+        if (installation case final value?) 'installation': value.toJson(),
+        'organization': organization.toJson(),
+        'repository': repository.toJson(),
+        'sender': sender.toJson(),
+      };
 }

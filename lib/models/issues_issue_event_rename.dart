@@ -12,19 +12,24 @@ class IssueEventRename implements SdkJsonModel {
 
   IssueEventRename Function({String from, String to}) get copyWith => _copyWith;
 
-  IssueEventRename _copyWith({Object? from = sdkOmittedValue, Object? to = sdkOmittedValue}) => IssueEventRename(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    to: identical(to, sdkOmittedValue) ? this.to : to as String,
-  );
+  IssueEventRename _copyWith(
+          {Object? from = sdkOmittedValue, Object? to = sdkOmittedValue}) =>
+      IssueEventRename(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        to: identical(to, sdkOmittedValue) ? this.to : to as String,
+      );
 
-  factory IssueEventRename.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IssueEventRename(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-    to: sdkRequired<String>(json['to'] as String?, 'to'),
-  ), json);
+  factory IssueEventRename.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          IssueEventRename(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+            to: sdkRequired<String>(json['to'] as String?, 'to'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'to': to,
-  };
+        'from': from,
+        'to': to,
+      };
 }
